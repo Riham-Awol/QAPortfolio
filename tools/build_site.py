@@ -97,7 +97,7 @@ def page(rel, title, desc, body, current, scripts=("main.js",), data=False):
 def head(eyebrow, h2, lead="", id_=None):
     return f'<div class="section-head"><p class="eyebrow">{eyebrow}</p><h2>{h2}</h2>{f"<p class=lead>{lead}</p>" if lead else ""}</div>'
 def page_head(eyebrow, h1, lead):
-    return f'<section class="page-head"><div class="wrap"><p class="eyebrow">{eyebrow}</p><h1 class="ph">{h1}</h1><p class="lead">{lead}</p></div><a class="scroll-cue" href="#content" aria-label="Scroll to content"><span>Scroll</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a></section><div id="content"></div>'
+    return f'<section class="page-head"><div class="wrap"><p class="eyebrow">{eyebrow}</p><h1 class="ph">{h1}</h1><p class="lead">{lead}</p></div></section>'
 
 # ======================================================================== shared data
 def project_meta():
@@ -325,9 +325,20 @@ def contact():
      <option>Test task</option><option>Question about my portfolio</option><option>Other</option></select></label>
    <label>Message *<textarea name="message" rows="6" required minlength="10" placeholder="Your message"></textarea></label>
    <p class="form-error" role="alert" hidden></p>
-   <div class="form-foot"><p class="small muted">Sending opens your e-mail app with the message filled in. Nothing is stored on this site.</p>
+   <div class="form-foot"><p class="small muted">Your message is sent from your own e-mail account. Nothing is stored on this site.</p>
     <button class="btn primary" type="submit">{svg("send")} Send message</button></div>
   </form>
+  <div class="send-panel" id="send-panel" hidden tabindex="-1">
+   <h3>Your message is ready. Choose how to send it:</h3>
+   <div class="send-opts">
+    <a class="btn primary" id="send-gmail" target="_blank" rel="noopener">Send with Gmail</a>
+    <a class="btn" id="send-outlook" target="_blank" rel="noopener">Send with Outlook</a>
+    <a class="btn" id="send-app">Open my e-mail app</a>
+    <button class="btn" type="button" id="send-copy">Copy message</button>
+   </div>
+   <p class="small muted" id="send-status" role="status">Or e-mail it yourself to <a href="mailto:{C.EMAIL}">{C.EMAIL}</a>.</p>
+   <button class="linkish" type="button" id="send-edit">← Edit the message</button>
+  </div>
  </div>
  <aside class="cp-card">
   <h2>Hi! I’m happy to help with your <em>testing</em>.</h2>
@@ -645,7 +656,7 @@ def project_pages():
         lst = lambda xs: "<ul>" + "".join(f"<li>{esc(x)}</li>" for x in xs) + "</ul>"
         body = f"""<section class="page-head"><div class="wrap"><p class="eyebrow"><a href="../index.html#projects">Projects</a> / {p['name']}</p><h1 class="ph">{p['name']}</h1>
 <p class="lead">{esc(p['kind'])} · {esc(p['stack'])}</p>
-<div class="btns">{ext(p['live'], 'Open live site') if p['live'] else ''}{(' ' + ext(p['repo'], 'GitHub repository')) if p['repo'] else ''}</div></div><a class="scroll-cue" href="#content" aria-label="Scroll to content"><span>Scroll</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a></section><div id="content"></div>
+<div class="btns">{ext(p['live'], 'Open live site') if p['live'] else ''}{(' ' + ext(p['repo'], 'GitHub repository')) if p['repo'] else ''}</div></div></section>
 <section class="pp"><div class="wrap pp-grid">
 <aside class="pp-side"><div class="panel"><b>At a glance</b><dl class="kv">
 <dt>Cases (15 Dec)</dt><dd>{m['executed'] or '—'}</dd><dt>Passed</dt><dd>{m['passed'] if m['executed'] else '—'}</dd><dt>Failed</dt><dd>{m['failed'] if m['executed'] else '—'}</dd>
