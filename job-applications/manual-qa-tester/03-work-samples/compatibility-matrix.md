@@ -17,8 +17,11 @@ Only combinations that were actually run are listed as results. Phones and table
 | BevSupply | Small phone 320×640 | 5 key pages: layout, JS errors, sideways scroll, images | Issues: 3 broken image(s) — BUG-04 |
 | TaskFlow | Small phone 320×640 | 3 key pages: layout, JS errors, sideways scroll, images | Pass |
 | BevSupply | Desktop window resized to 390×844 | Home page | Fail — 4 px sideways scroll (BUG-05) |
-| Both | Firefox, Safari (WebKit), Microsoft Edge | — | Not tested in this cycle |
-| Both | Real Android / iPhone devices | — | Not tested in this cycle |
+| BrandAI | Desktop 1366×900, Pixel 7 (emulated), 390 px | Landing page | Pass |
+| CineVault | Desktop 1366×900, Pixel 7 (emulated), 390 px | Home page | Issues — intermittent JS error (BUG-07) |
+| Her Solution | Desktop 1366×900, Pixel 7 (emulated), 390 px | Calculator and unlocked home | Pass |
+| All | Firefox, Safari (WebKit), Microsoft Edge | — | Not tested in this cycle |
+| All | Real Android / iPhone devices | — | Not tested in this cycle |
 
 **Browser:** Chromium 158 (Playwright 1.63). Chrome and Edge use the same engine, but Edge itself was not run.
 

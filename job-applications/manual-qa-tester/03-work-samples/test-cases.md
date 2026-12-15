@@ -1,9 +1,13 @@
-# Test cases — TaskFlow and BevSupply (live sites, 15 Dec 2026)
+# Test cases — five live web apps (15 Dec 2026)
 
 Real test cases, run against the live production sites. Every result below is from that run.
 
 - **TaskFlow** (https://shi-task-management-system.vercel.app): 19 cases, 19 passed, 0 failed
 - **BevSupply** (https://e-commerce-frontend-eta-lac.vercel.app): 18 cases, 12 passed, 6 failed
+- **BrandAI** (https://brandai-app.vercel.app): 5 cases, 5 passed, 0 failed
+- **CineVault** (https://cinevault-sigma-gold.vercel.app): 7 cases, 6 passed, 1 failed
+- **Her Solution** (https://hersolution.vercel.app): 6 cases, 6 passed, 0 failed
+- **Her Solution** was tested read-only: no report was submitted, and SOS and the silent alarm were not triggered, because they alert real responders.
 - **Browser:** Chromium 158, desktop 1366×900 unless the case says otherwise (phones are emulated)
 - **Scripts and raw results:** [`qa-runs/2026-12-15`](../../../qa-runs/2026-12-15/)
 
@@ -54,3 +58,36 @@ Real test cases, run against the live production sites. Every result below is fr
 | E-16 | Invalid discount code is rejected with a message | Negative | Cart → enter FAKECODE → Apply | Error message, total unchanged | message: "Invalid coupon code"; total $15.74 (before $15.74) | **Pass** | [screenshot](../../../assets/evidence/bevsupply/E-16-invalid-coupon.jpg) |
 | E-17 | Valid code BEV10 reduces the order total | Calculation | Cart (6 × Classic Cola, $3.00) → BEV10 → Apply | Discount shown, total recalculated | "BEV10 applied": subtotal $3.00, coupon −$0.30, tax $0.22 (8% of $2.70), delivery $12.50, total $15.42 (correct) | **Pass** | [screenshot](../../../assets/evidence/bevsupply/E-17-coupon-bev10.jpg) |
 | E-18 | Bulk tier price is used in the cart | Calculation | Product page qty 48 → Add to cart → open cart | Subtotal 48 × $0.48 = $23.04 | Cart subtotal $24.00 (48 × $0.50); tier ignored | **Fail — BUG-02** | [screenshot](../../../assets/evidence/bevsupply/E-18-cart-48-units.jpg) |
+
+## BrandAI
+
+| ID | Scenario | Type | Steps | Expected result | Actual result | Status | Evidence |
+|---|---|---|---|---|---|---|---|
+| B-01 | Landing page loads | Smoke | Open / | Renders; no JS errors; no broken images | title "Brand AI — Your AI Marketing Team"; JS errors 0; broken images 0 | **Pass** | [screenshot](../../../assets/evidence/brandai/B-01-landing.jpg) |
+| B-02 | Sign in with empty form is blocked | Validation | Click "Sign in" with empty fields | Validation message, no request | "Enter your email address. / Enter your password." | **Pass** | script log |
+| B-03 | Wrong credentials show a generic error | Negative / security | Unknown e-mail + wrong password | Generic error; stays on /login | URL /login; "Incorrect email or password." | **Pass** | [screenshot](../../../assets/evidence/brandai/B-03-login-wrong.jpg) |
+| B-04 | Studio page requires sign-in | Security / access | Open /launch while signed out | Sign-in page shown | title "Sign in · Brand AI", URL /login?callbackUrl=%2Flaunch | **Pass** | script log |
+| B-05 | Landing page at 390 px | Responsive | Open / at 390×844 | No sideways scroll | overflow 0px | **Pass** | [screenshot](../../../assets/evidence/brandai/B-05-mobile.jpg) |
+
+## CineVault
+
+| ID | Scenario | Type | Steps | Expected result | Actual result | Status | Evidence |
+|---|---|---|---|---|---|---|---|
+| C-01 | Home page loads with live movie rows | Smoke | Open / | Hero and rows load; posters load; no JavaScript errors | Page and TMDB posters load, but React error #418 (hydration mismatch: server HTML differs from the browser render) was thrown on 2 of 8 page loads. (archive.org thumbnails in the Free-to-Watch row were blocked by the test network and not checked.) | **Fail — BUG-07** | [screenshot](../../../assets/evidence/cinevault/C-01-home.jpg) |
+| C-02 | Search "inception" finds the film | Positive | Search "inception" | Inception (2010) in the results | link to /movies/27205 found: true | **Pass** | [screenshot](../../../assets/evidence/cinevault/C-02-search.jpg) |
+| C-03 | Movie details and "Where to Watch" for Ethiopia | Positive | Open Inception details | Title, rating, cast and region availability (ET default) | "Inception" shown: true; region text: "Where to watch" | **Pass** | [screenshot](../../../assets/evidence/cinevault/C-03-details.jpg) |
+| C-04 | Trailer opens in a modal and closes with Esc | UI / accessibility | Click "Watch Trailer", then press Esc | Modal opens; Esc closes it | dialog opened: true; closed with Esc: true (YouTube video itself not loaded: blocked in the test network) | **Pass** | [screenshot](../../../assets/evidence/cinevault/C-04-trailer.jpg) |
+| C-05 | Watchlist requires sign-in | Security / access | Open /watchlist signed out | Sign-in page shown | title "Sign in · CineVault" | **Pass** | script log |
+| C-06 | Wrong credentials show a generic error | Negative / security | Unknown e-mail + wrong password | Generic error message | "Incorrect e-mail or password." | **Pass** | [screenshot](../../../assets/evidence/cinevault/C-06-login-wrong.jpg) |
+| C-07 | Home page at 390 px | Responsive | Open / at 390×844 | No sideways scroll | overflow 0px | **Pass** | [screenshot](../../../assets/evidence/cinevault/C-07-mobile.jpg) |
+
+## Her Solution
+
+| ID | Scenario | Type | Steps | Expected result | Actual result | Status | Evidence |
+|---|---|---|---|---|---|---|---|
+| H-01 | App opens disguised as a calculator | Safety feature | Open / on a phone-size screen | Looks like a plain calculator; page title "Calculator" | title "Calculator"; keypad visible: true | **Pass** | [screenshot](../../../assets/evidence/hersolution/H-01-calculator-disguise.jpg) |
+| H-02 | Calculator really calculates (disguise is convincing) | Positive | Type 12 + 30 = | Display shows 42 | display "42" | **Pass** | script log |
+| H-03 | Wrong PIN does not unlock the app | Negative / security | Type 9999 = | Stays a calculator | calculator still shown: true | **Pass** | script log |
+| H-04 | Demo PIN unlocks the support app | Positive | Type 1234 = | Support home "You are not alone." opens | unlocked: true | **Pass** | [screenshot](../../../assets/evidence/hersolution/H-04-unlocked.jpg) |
+| H-05 | Unlocked app at 390 px | Responsive | After unlocking, check layout | No sideways scroll, no broken images, no JS errors | overflow 0px; broken images 0; JS errors 0 | **Pass** | script log |
+| H-06 | Quick exit hides the app instantly | Safety feature | Tap "Quick exit" | The app is replaced at once by a neutral page | Page left immediately and navigated to www.google.com (a neutral site). Google itself could not load in the test network, so the screenshot shows the browser error page. | **Pass** | script log |

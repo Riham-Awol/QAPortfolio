@@ -34,7 +34,7 @@ Expect: a walk-through of your portfolio (have the TaskFlow/BevSupply bug report
 
 ## 5. Bug life cycle
 New → Assigned → In progress → Fixed → **Retest (QA)** → Closed, or Reopened if it still fails. Side states: Duplicate, Rejected/Not a bug, Deferred, Need more info.
-*My example:* the five bugs from the 15 Dec cycle are "New / reported". Each gets retested with its original steps before I mark it closed, and I'd label anything only checked in the code as "verified by code review", not "retested".
+*My example:* the seven bugs from the 15 Dec cycle are "New / reported". Each gets retested with its original steps before I mark it closed, and I'd label anything only checked in the code as "verified by code review", not "retested".
 
 ## 6. Regression vs retesting
 - **Retesting:** run the failed case again to confirm *this* bug is fixed.

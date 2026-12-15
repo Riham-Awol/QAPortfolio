@@ -1,12 +1,14 @@
-# Bug reports — TaskFlow and BevSupply (15 Dec 2026)
+# Bug reports — live web apps (15 Dec 2026)
 
-Real bugs found in the test cycle on the live sites. All five are open and will be retested once fixed.
+Real bugs found in the test cycle on the live sites and in CI logs. All 7 are open and will be retested once fixed.
 
 | ID | App | Title | Severity | Priority |
 |---|---|---|---|---|
 | [BUG-01](#bug-01) | BevSupply | Sign-in always fails with "Internal server error": every API call that reads the database returns HTTP 500 | Critical | P1 |
 | [BUG-02](#bug-02) | BevSupply | Bulk-tier prices are advertised on the product page but never charged | High | P2 |
 | [BUG-03](#bug-03) | TaskFlow | CI pipeline has failed on every push since 10 Dec 2026: the test encryption key is the wrong length, so E2E and Docker checks never run | Medium | P2 |
+| [BUG-06](#bug-06) | BrandAI | CI is red although all 390 tests pass: the Docker build copies a public/ folder that does not exist | Medium | P3 |
+| [BUG-07](#bug-07) | CineVault | Home page sometimes throws React error #418 (hydration mismatch) | Low | P3 |
 | [BUG-04](#bug-04) | BevSupply | Two product photos are broken (Isotonic Sports Blue 500ml, Sparkling Grape 275ml) | Low | P3 |
 | [BUG-05](#bug-05) | BevSupply | Home page is 4 px wider than a 390 px window, so it can be scrolled sideways | Low | P4 |
 
@@ -110,6 +112,70 @@ _Cart: 48 units charged at $0.50 = $24.00_
 **Notes / impact:** The value in .github/workflows/ci.yml (ci-only-not-a-secret-ci-only-not-a-secret==) decodes to 30 bytes, not 32. This is a test-setup problem, not a product bug, but it means regressions currently reach production without the automated safety net. Fix: generate the CI key with openssl rand -base64 32.
 
 **Evidence:** [GitHub Actions run](https://github.com/Riham-Awol/Task-Management-System/actions/runs/49236596441)
+
+
+---
+
+## BUG-06
+
+**CI is red although all 390 tests pass: the Docker build copies a public/ folder that does not exist**
+
+| Field | Value |
+|---|---|
+| Application | BrandAI |
+| Severity | Medium |
+| Priority | P3 |
+| Status | Open — reported to developer |
+| Environment | GitHub Actions · workflow CI · run 49236481626 (commit 67f292e), 14 Dec 2026 |
+| Browser / device | ubuntu-latest runner, Docker Buildx |
+| Preconditions | Any push to the repository |
+
+**Steps to reproduce**
+
+1. Open the latest CI run
+2. Check the test job, then the docker job → step "Build the production image"
+
+**Expected result:** Tests pass and the production image builds, so the run is green
+
+**Actual result:** Tests all pass (unit 193/193, integration 150/150, Playwright E2E 47 passed), but the Docker build fails: "/app/public": not found. Every CI run in the visible history is red for this reason, so a real test failure would not stand out.
+
+**Notes / impact:** The Dockerfile has COPY --from=build /app/public ./public, but the repository has no public/ folder. Fix: add an empty public/.gitkeep, or remove that line.
+
+**Evidence:** [GitHub Actions run](https://github.com/Riham-Awol/BrandAI/actions/runs/49236481626)
+
+
+---
+
+## BUG-07
+
+**Home page sometimes throws React error #418 (hydration mismatch)**
+
+| Field | Value |
+|---|---|
+| Application | CineVault |
+| Severity | Low |
+| Priority | P3 |
+| Status | Open — reported to developer |
+| Environment | Production · https://cinevault-sigma-gold.vercel.app · 15 Dec 2026 |
+| Browser / device | Chromium 158, desktop 1366×900, fresh browser profile each time |
+| Preconditions | Signed out, empty cache |
+
+**Steps to reproduce**
+
+1. Open the home page in a fresh browser
+2. Watch the console
+3. Repeat 8 times
+
+**Expected result:** No JavaScript errors
+
+**Actual result:** "Minified React error #418" on 2 of 8 loads: the HTML from the server did not match what React rendered in the browser. The page still looks right to the user.
+
+**Notes / impact:** Intermittent, so I recorded the rate (2/8). Typical causes are values that differ between server and browser, such as the current time or a random pick for the rotating hero. React throws away the server HTML and re-renders, which costs load time. Cause not confirmed yet.
+
+**Evidence**
+
+![Home page (the error is in the console, not visible on screen)](../../../assets/evidence/cinevault/C-01-home.jpg)  
+_Home page (the error is in the console, not visible on screen)_
 
 
 ---

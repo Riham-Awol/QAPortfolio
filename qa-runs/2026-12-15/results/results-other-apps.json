@@ -1,0 +1,182 @@
+[
+ {
+  "id": "B-01",
+  "app": "BrandAI",
+  "title": "Landing page loads",
+  "steps": "Open /",
+  "expected": "Renders; no JS errors; no broken images",
+  "actual": "title \"Brand AI \u2014 Your AI Marketing Team\"; JS errors 0; broken images 0",
+  "status": "PASS",
+  "shot": "B-01-landing.png"
+ },
+ {
+  "id": "B-02",
+  "app": "BrandAI",
+  "title": "Sign in with empty form is blocked",
+  "steps": "Click \"Sign in\" with empty fields",
+  "expected": "Validation message, no request",
+  "actual": "\"Enter your email address. / Enter your password.\"",
+  "status": "PASS",
+  "shot": null
+ },
+ {
+  "id": "B-03",
+  "app": "BrandAI",
+  "title": "Wrong credentials show a generic error",
+  "steps": "Unknown e-mail + wrong password",
+  "expected": "Generic error; stays on /login",
+  "actual": "URL /login; \"Incorrect email or password.\"",
+  "status": "PASS",
+  "shot": "B-03-login-wrong.png"
+ },
+ {
+  "id": "B-04",
+  "app": "BrandAI",
+  "title": "Studio page requires sign-in",
+  "steps": "Open /launch while signed out",
+  "expected": "Sign-in page shown",
+  "actual": "title \"Sign in \u00b7 Brand AI\", URL /login?callbackUrl=%2Flaunch",
+  "status": "PASS",
+  "shot": null
+ },
+ {
+  "id": "B-05",
+  "app": "BrandAI",
+  "title": "Landing page at 390 px",
+  "steps": "Open / at 390\u00d7844",
+  "expected": "No sideways scroll",
+  "actual": "overflow 0px",
+  "status": "PASS",
+  "shot": "B-05-mobile.png"
+ },
+ {
+  "id": "C-01",
+  "app": "CineVault",
+  "title": "Home page loads with live movie rows",
+  "steps": "Open /",
+  "expected": "Hero and rows load; posters load; no JavaScript errors",
+  "actual": "Page and TMDB posters load, but React error #418 (hydration mismatch: server HTML differs from the browser render) was thrown on 2 of 8 page loads. (archive.org thumbnails in the Free-to-Watch row were blocked by the test network and not checked.)",
+  "status": "FAIL",
+  "shot": "C-01-home.png"
+ },
+ {
+  "id": "C-02",
+  "app": "CineVault",
+  "title": "Search \"inception\" finds the film",
+  "steps": "Search \"inception\"",
+  "expected": "Inception (2010) in the results",
+  "actual": "link to /movies/27205 found: true",
+  "status": "PASS",
+  "shot": "C-02-search.png"
+ },
+ {
+  "id": "C-03",
+  "app": "CineVault",
+  "title": "Movie details and \"Where to Watch\" for Ethiopia",
+  "steps": "Open Inception details",
+  "expected": "Title, rating, cast and region availability (ET default)",
+  "actual": "\"Inception\" shown: true; region text: \"Where to watch\"",
+  "status": "PASS",
+  "shot": "C-03-details.png"
+ },
+ {
+  "id": "C-04",
+  "app": "CineVault",
+  "title": "Trailer opens in a modal and closes with Esc",
+  "steps": "Click \"Watch Trailer\", then press Esc",
+  "expected": "Modal opens; Esc closes it",
+  "actual": "dialog opened: true; closed with Esc: true (YouTube video itself not loaded: blocked in the test network)",
+  "status": "PASS",
+  "shot": "C-04-trailer.png"
+ },
+ {
+  "id": "C-05",
+  "app": "CineVault",
+  "title": "Watchlist requires sign-in",
+  "steps": "Open /watchlist signed out",
+  "expected": "Sign-in page shown",
+  "actual": "title \"Sign in \u00b7 CineVault\"",
+  "status": "PASS",
+  "shot": null
+ },
+ {
+  "id": "C-06",
+  "app": "CineVault",
+  "title": "Wrong credentials show a generic error",
+  "steps": "Unknown e-mail + wrong password",
+  "expected": "Generic error message",
+  "actual": "\"Incorrect e-mail or password.\"",
+  "status": "PASS",
+  "shot": "C-06-login-wrong.png"
+ },
+ {
+  "id": "C-07",
+  "app": "CineVault",
+  "title": "Home page at 390 px",
+  "steps": "Open / at 390\u00d7844",
+  "expected": "No sideways scroll",
+  "actual": "overflow 0px",
+  "status": "PASS",
+  "shot": "C-07-mobile.png"
+ },
+ {
+  "id": "H-01",
+  "app": "Her Solution",
+  "title": "App opens disguised as a calculator",
+  "steps": "Open / on a phone-size screen",
+  "expected": "Looks like a plain calculator; page title \"Calculator\"",
+  "actual": "title \"Calculator\"; keypad visible: true",
+  "status": "PASS",
+  "shot": "H-01-calculator-disguise.png"
+ },
+ {
+  "id": "H-02",
+  "app": "Her Solution",
+  "title": "Calculator really calculates (disguise is convincing)",
+  "steps": "Type 12 + 30 =",
+  "expected": "Display shows 42",
+  "actual": "display \"42\"",
+  "status": "PASS",
+  "shot": null
+ },
+ {
+  "id": "H-03",
+  "app": "Her Solution",
+  "title": "Wrong PIN does not unlock the app",
+  "steps": "Type 9999 =",
+  "expected": "Stays a calculator",
+  "actual": "calculator still shown: true",
+  "status": "PASS",
+  "shot": null
+ },
+ {
+  "id": "H-04",
+  "app": "Her Solution",
+  "title": "Demo PIN unlocks the support app",
+  "steps": "Type 1234 =",
+  "expected": "Support home \"You are not alone.\" opens",
+  "actual": "unlocked: true",
+  "status": "PASS",
+  "shot": "H-04-unlocked.png"
+ },
+ {
+  "id": "H-05",
+  "app": "Her Solution",
+  "title": "Unlocked app at 390 px",
+  "steps": "After unlocking, check layout",
+  "expected": "No sideways scroll, no broken images, no JS errors",
+  "actual": "overflow 0px; broken images 0; JS errors 0",
+  "status": "PASS",
+  "shot": null
+ },
+ {
+  "id": "H-06",
+  "app": "Her Solution",
+  "title": "Quick exit hides the app instantly",
+  "steps": "Tap \"Quick exit\"",
+  "expected": "The app is replaced at once by a neutral page",
+  "actual": "Page left immediately and navigated to www.google.com (a neutral site). Google itself could not load in the test network, so the screenshot shows the browser error page.",
+  "status": "PASS",
+  "shot": null
+ }
+]

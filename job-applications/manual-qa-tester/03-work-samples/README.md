@@ -3,8 +3,8 @@
 | # | Sample | File | Label |
 |---|---|---|---|
 | 1 | Test plan for two live applications | [test-plan.md](test-plan.md) | Real (TaskFlow, BevSupply) |
-| 2 | 37 test cases with real results | [test-cases.md](test-cases.md) | Real |
-| 3 | 5 detailed bug reports with evidence | [bug-reports.md](bug-reports.md) | Real |
+| 2 | 55 test cases with real results (5 live apps) | [test-cases.md](test-cases.md) | Real |
+| 3 | 7 detailed bug reports with evidence | [bug-reports.md](bug-reports.md) | Real |
 | 4 | Regression checklist | [regression-checklist.md](regression-checklist.md) | Reusable checklist, based on the real test cases |
 | 5 | Browser/device compatibility matrix | [compatibility-matrix.md](compatibility-matrix.md) | Real (gaps marked) |
 | 6 | Automation examples | [automation-examples.md](automation-examples.md) | Real code + results |
