@@ -48,10 +48,19 @@ NAV = [("index.html", "Home"), ("dashboard.html", "Dashboard"), ("test-cases.htm
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
          '<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Space+Mono:wght@400;700&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">')
 
+def asset_version():
+    import hashlib
+    h = hashlib.sha1()
+    for f in ["assets/css/style.css", "assets/js/main.js", "assets/js/app.js", "assets/js/contact.js", "assets/data/qa-data.js"]:
+        p = os.path.join(ROOT, f)
+        if os.path.exists(p): h.update(open(p, "rb").read())
+    return h.hexdigest()[:8]
+
 def page(rel, title, desc, body, current, scripts=("main.js",), data=False):
+    V = asset_version()
     pre = "../" * rel.count("/")
     nav = "".join(f'<li><a href="{pre}{h}"{" aria-current=page class=active" if h == current else ""}>{t}</a></li>' for h, t in NAV)
-    js = (f'<script src="{pre}assets/data/qa-data.js"></script>' if data else "") + "".join(f'<script src="{pre}assets/js/{s}"></script>' for s in scripts)
+    js = (f'<script src="{pre}assets/data/qa-data.js?v={V}"></script>' if data else "") + "".join(f'<script src="{pre}assets/js/{s}?v={V}"></script>' for s in scripts)
     write(rel, f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -64,7 +73,7 @@ def page(rel, title, desc, body, current, scripts=("main.js",), data=False):
 <link rel="icon" href="{pre}assets/img/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="{pre}assets/img/apple-touch-icon.png">
 <meta name="theme-color" content="#232f4b">
-<link rel="stylesheet" href="{pre}assets/css/style.css">
+<link rel="stylesheet" href="{pre}assets/css/style.css?v={V}">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -88,7 +97,7 @@ def page(rel, title, desc, body, current, scripts=("main.js",), data=False):
 def head(eyebrow, h2, lead="", id_=None):
     return f'<div class="section-head"><p class="eyebrow">{eyebrow}</p><h2>{h2}</h2>{f"<p class=lead>{lead}</p>" if lead else ""}</div>'
 def page_head(eyebrow, h1, lead):
-    return f'<section class="page-head"><div class="wrap"><p class="eyebrow">{eyebrow}</p><h1 class="ph">{h1}</h1><p class="lead">{lead}</p></div></section>'
+    return f'<section class="page-head"><div class="wrap"><p class="eyebrow">{eyebrow}</p><h1 class="ph">{h1}</h1><p class="lead">{lead}</p></div><a class="scroll-cue" href="#content" aria-label="Scroll to content"><span>Scroll</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a></section><div id="content"></div>'
 
 # ======================================================================== shared data
 def project_meta():
@@ -636,7 +645,7 @@ def project_pages():
         lst = lambda xs: "<ul>" + "".join(f"<li>{esc(x)}</li>" for x in xs) + "</ul>"
         body = f"""<section class="page-head"><div class="wrap"><p class="eyebrow"><a href="../index.html#projects">Projects</a> / {p['name']}</p><h1 class="ph">{p['name']}</h1>
 <p class="lead">{esc(p['kind'])} · {esc(p['stack'])}</p>
-<div class="btns">{ext(p['live'], 'Open live site') if p['live'] else ''}{(' ' + ext(p['repo'], 'GitHub repository')) if p['repo'] else ''}</div></div></section>
+<div class="btns">{ext(p['live'], 'Open live site') if p['live'] else ''}{(' ' + ext(p['repo'], 'GitHub repository')) if p['repo'] else ''}</div></div><a class="scroll-cue" href="#content" aria-label="Scroll to content"><span>Scroll</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a></section><div id="content"></div>
 <section class="pp"><div class="wrap pp-grid">
 <aside class="pp-side"><div class="panel"><b>At a glance</b><dl class="kv">
 <dt>Cases (15 Dec)</dt><dd>{m['executed'] or '—'}</dd><dt>Passed</dt><dd>{m['passed'] if m['executed'] else '—'}</dd><dt>Failed</dt><dd>{m['failed'] if m['executed'] else '—'}</dd>

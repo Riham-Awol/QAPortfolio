@@ -8,7 +8,7 @@
   const pct = (a, b) => (b ? Math.round((1000 * a) / b) / 10 + '%' : 'Unavailable');
   const label = (s) => `<span class="label ${s === 'Passed' ? 'pass' : s === 'Failed' ? 'fail' : 'block'}">${s === 'Passed' ? '✓ ' : s === 'Failed' ? '✕ ' : ''}${esc(s)}</span>`;
   const sevCls = { Critical: 'fail', Major: 'fail', Medium: 'block', Minor: 'muted-l', Trivial: 'muted-l' };
-  const PRE = document.querySelector('link[href$="style.css"]').getAttribute('href').replace('assets/css/style.css', '');
+  const PRE = document.querySelector('link[href*="assets/css/style.css"]').getAttribute('href').replace(/assets\/css\/style.css.*$/, '');
   const OPEN = ['New', 'Assigned', 'In Progress', 'Reopened', 'Deferred', 'Retest'];
   const FIXED = ['Fixed', 'Retest', 'Verified', 'Closed'];
   const COLORS = { Passed: '#0aac23', Failed: '#dc3c3d', Blocked: '#fbb315', 'Not executed': '#8d96ad', bar: '#232f4b' };

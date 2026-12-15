@@ -95,7 +95,7 @@ section{padding:92px 0;position:relative}
 /* ---------- hero ---------- */
 .hero{padding:44px 0 76px;overflow:hidden}
 .hero-frame{border:1px solid var(--line);border-radius:6px;background:#fff;padding:54px 48px 46px;position:relative;box-shadow:var(--shadow)}
-.hero-frame::before{content:"•••";position:absolute;left:22px;top:12px;font-size:22px;letter-spacing:2px;color:var(--navy)}
+
 .hero-grid{display:grid;grid-template-columns:1.35fr .85fr;gap:40px;align-items:center}
 .hero h1{margin:14px 0 6px;font-weight:400;line-height:.92;letter-spacing:-.01em;color:var(--navy)}
 .hero h1 .bold{font-family:var(--sans);font-weight:900;font-stretch:62%;font-size:clamp(64px,10vw,132px);text-transform:uppercase}
@@ -720,3 +720,19 @@ table.mini{width:100%}table.mini td{overflow-wrap:anywhere}
 .fstrip .fcopy{grid-template-columns:none}
 @media (max-width:900px){.fgrid{grid-template-columns:1fr 1fr}.fbrand{grid-column:1/-1}.fstrip .wrap{grid-template-columns:1fr}}
 @media (max-width:480px){.fgrid{grid-template-columns:1fr}}
+
+/* v3.7: page headers fill the first screen, like the home hero */
+.page-head{position:relative;min-height:calc(100svh - 68px);box-sizing:border-box;display:flex;align-items:center;
+  padding:clamp(40px,8vh,96px) 0 clamp(72px,12vh,120px)}
+.page-head>.wrap{width:calc(100% - 2*var(--gutter))}
+.page-head .eyebrow{font-size:clamp(12px,1.7vh,16px)}
+.page-head .ph,.page-head h1{font-size:clamp(58px,min(13vw,20vh),230px);line-height:.9;margin:clamp(10px,2vh,24px) 0 clamp(16px,3vh,36px)}
+.page-head .lead{font-size:clamp(17px,min(2.2vw,2.8vh),27px);max-width:min(980px,100%);line-height:1.55}
+.page-head .btns{margin-top:clamp(14px,3vh,36px)}
+.scroll-cue{position:absolute;left:50%;bottom:clamp(14px,3vh,32px);transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;
+  color:var(--navy);font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;text-decoration:none}
+.scroll-cue svg{width:40px;height:40px;padding:9px;border:1.5px solid var(--navy);border-radius:50%;background:#fff;box-sizing:border-box;animation:cue 1.8s ease-in-out infinite}
+.scroll-cue:hover{text-decoration:none}.scroll-cue:hover svg{background:var(--navy);color:#fff}
+@keyframes cue{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+@media (prefers-reduced-motion:reduce){.scroll-cue svg{animation:none}}
+#content{scroll-margin-top:68px}
