@@ -1,0 +1,4 @@
+node_modules/
+.aut/
+test-results/
+playwright-report/
