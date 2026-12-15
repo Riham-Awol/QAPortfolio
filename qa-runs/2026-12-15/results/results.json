@@ -1,0 +1,372 @@
+[
+ {
+  "id": "T-01",
+  "app": "TaskFlow",
+  "title": "Landing page loads",
+  "steps": "Open /",
+  "expected": "Renders, no console errors",
+  "actual": "title \"TaskFlow \u00b7 Projects, tasks and finance for software teams\", errors: 0",
+  "status": "PASS",
+  "shot": "T-01-landing.png"
+ },
+ {
+  "id": "T-02",
+  "app": "TaskFlow",
+  "title": "Log in with empty fields is blocked",
+  "steps": "Click \"Log in\" with empty form",
+  "expected": "Validation message",
+  "actual": "Form uses its own validation: \"Enter a valid email\" and \"Password is required\" shown under the fields",
+  "status": "PASS",
+  "shot": "T-02-empty-login.png"
+ },
+ {
+  "id": "T-03",
+  "app": "TaskFlow",
+  "title": "Wrong credentials show a generic error",
+  "steps": "Unknown email + wrong password",
+  "expected": "\"Incorrect email or password.\" (does not reveal whether the email exists)",
+  "actual": "\"Incorrect email or password.\"",
+  "status": "PASS",
+  "shot": "T-03-login-wrong.png"
+ },
+ {
+  "id": "T-04",
+  "app": "TaskFlow",
+  "title": "Protected page redirects to login when signed out",
+  "steps": "Open /o/northwind-digital/projects signed out",
+  "expected": "Redirect to /login",
+  "actual": "landed on /login",
+  "status": "PASS",
+  "shot": null
+ },
+ {
+  "id": "T-05",
+  "app": "TaskFlow",
+  "title": "Forgot password does not reveal unknown emails",
+  "steps": "Request reset for unknown email",
+  "expected": "Neutral confirmation message",
+  "actual": "\"If an account exists for that email, a reset link has been sent. The link works once and expires after an hour. / Nothing arrived? Check your spam folder, or try another email.\"",
+  "status": "PASS",
+  "shot": "T-05-forgot.png"
+ },
+ {
+  "id": "T-06",
+  "app": "TaskFlow",
+  "title": "Registration rejects a weak password",
+  "steps": "Register with password \"abc\"",
+  "expected": "Error explaining the password rule; no account created",
+  "actual": "URL /register; \"Password / Password must be at least 8 characters\"",
+  "status": "PASS",
+  "shot": "T-06-weak-password.png"
+ },
+ {
+  "id": "T-07",
+  "app": "TaskFlow",
+  "title": "Mobile layout (390 px) of landing and login",
+  "steps": "Open / and /login at 390x844",
+  "expected": "No horizontal scroll",
+  "actual": "landing: ok, login: ok",
+  "status": "PASS",
+  "shot": "T-07-mobile-login.png"
+ },
+ {
+  "id": "T-08",
+  "app": "TaskFlow",
+  "title": "New user can register and lands on their workspace dashboard",
+  "steps": "Register name/email/strong password/workspace \"QA Test Workspace\"",
+  "expected": "Account + workspace created, signed in, dashboard shown",
+  "actual": "Redirected to /o/qa-test-workspace/dashboard?welcome=1; session cookie tf_session is HttpOnly, Secure, SameSite=Lax",
+  "status": "PASS",
+  "shot": "T-08-after-register.png"
+ },
+ {
+  "id": "T-09",
+  "app": "TaskFlow",
+  "title": "Create project with empty name is blocked",
+  "steps": "Projects \u2192 New, submit with empty name",
+  "expected": "Error on \"Project name\", nothing created",
+  "actual": "URL /projects/new; Required; html5: \"\"",
+  "status": "PASS",
+  "shot": "T-09-empty-project.png"
+ },
+ {
+  "id": "T-10",
+  "app": "TaskFlow",
+  "title": "Deadline earlier than start date is rejected",
+  "steps": "Start 2027-01-20, deadline 2027-01-10, submit",
+  "expected": "Validation error, project not created",
+  "actual": "URL /projects/new; Deadline must be after the start date",
+  "status": "PASS",
+  "shot": "T-10-deadline-before-start.png"
+ },
+ {
+  "id": "T-11",
+  "app": "TaskFlow",
+  "title": "Negative budget is rejected",
+  "steps": "Budget \"-500\", submit",
+  "expected": "Validation error",
+  "actual": "URL /projects/new; Enter a valid non-negative amount (max 2 decimals)",
+  "status": "PASS",
+  "shot": "T-11-negative-budget.png"
+ },
+ {
+  "id": "T-12",
+  "app": "TaskFlow",
+  "title": "Create a valid project; HTML in the name is shown as text",
+  "steps": "Name \"QA Smoke <img src=x onerror=alert(1)>\", budget 1000, dates Jan\u2013Feb 2027",
+  "expected": "Project created; name displayed literally; no script runs",
+  "actual": "URL /projects/cmxoebp98001il008ue56zbg2; heading \"QA Smoke <img src=x onerror=alert(1)>\"; alert fired: false",
+  "status": "PASS",
+  "shot": "T-12-project-created.png"
+ },
+ {
+  "id": "T-13",
+  "app": "TaskFlow",
+  "title": "User cannot open another organization's workspace",
+  "steps": "Signed in as QA user, open /o/northwind-digital/dashboard",
+  "expected": "Not found / no access; no data from that org",
+  "actual": "landed /o/northwind-digital/dashboard; \"404  PAGE NOT FOUND This page got lost in the shuffle.  The link may be broken, the page may have moved, or your account\"",
+  "status": "PASS",
+  "shot": "T-13-other-tenant.png"
+ },
+ {
+  "id": "T-14",
+  "app": "TaskFlow",
+  "title": "Task due date earlier than start date is rejected",
+  "steps": "New task: start 2027-01-15, due 2027-01-05",
+  "expected": "Validation error, task not created",
+  "actual": "dialog still open: true; Due date must be after the start date",
+  "status": "PASS",
+  "shot": "T-14-task-dates.png"
+ },
+ {
+  "id": "T-15",
+  "app": "TaskFlow",
+  "title": "Negative estimated hours is rejected",
+  "steps": "New task: estimated hours -3",
+  "expected": "Validation error",
+  "actual": "dialog still open: true; (no message) Value must be greater than or equal to 0.",
+  "status": "PASS",
+  "shot": "T-15-negative-hours.png"
+ },
+ {
+  "id": "T-16",
+  "app": "TaskFlow",
+  "title": "Created task appears on the Kanban board",
+  "steps": "New task \"QA: write login regression checklist\", 4 h, submit",
+  "expected": "Dialog closes, card shows in its status column",
+  "actual": "card visible: true",
+  "status": "PASS",
+  "shot": "T-16-task-on-kanban.png"
+ },
+ {
+  "id": "T-17",
+  "app": "TaskFlow",
+  "title": "Same task shows in Table view",
+  "steps": "Switch view Kanban \u2192 Table",
+  "expected": "Task row present with same data",
+  "actual": "row visible: true",
+  "status": "PASS",
+  "shot": "T-17-table-view.png"
+ },
+ {
+  "id": "T-18",
+  "app": "TaskFlow",
+  "title": "After signing out, the dashboard is no longer reachable",
+  "steps": "User menu \u2192 Sign out, then open the dashboard URL",
+  "expected": "Redirected to /login",
+  "actual": "after sign-out: /login; dashboard URL \u2192 /login",
+  "status": "PASS",
+  "shot": "T-18-after-logout.png"
+ },
+ {
+  "id": "T-19",
+  "app": "TaskFlow",
+  "title": "Old session cookie stops working after sign-out",
+  "steps": "Copy tf_session before sign-out, replay it afterwards in a fresh browser",
+  "expected": "Server rejects it \u2192 /login",
+  "actual": "replayed cookie \u2192 /login",
+  "status": "PASS",
+  "shot": null
+ },
+ {
+  "id": "E-01",
+  "app": "BevSupply",
+  "title": "Home page loads with navigation and featured products",
+  "steps": "Open /",
+  "expected": "Page renders, no console errors, all images load",
+  "actual": "Page renders; 1 product image broken (Isotonic Sports Blue 500ml)",
+  "status": "FAIL",
+  "shot": "E-01-home.png"
+ },
+ {
+  "id": "E-02",
+  "app": "BevSupply",
+  "title": "Search for \"cola\" returns only matching products",
+  "steps": "Type \"cola\" in header search, press Enter",
+  "expected": "Only cola products listed",
+  "actual": "URL /products?q=cola; 2 product links, non-matching: none",
+  "status": "PASS",
+  "shot": "E-02-search-cola.png"
+ },
+ {
+  "id": "E-03",
+  "app": "BevSupply",
+  "title": "Category filter \"Water\" shows only water products",
+  "steps": "Open /products?category=water",
+  "expected": "Only water products",
+  "actual": "1 products: /product/alpine-spring-water-500ml",
+  "status": "PASS",
+  "shot": "E-03-category-water.png"
+ },
+ {
+  "id": "E-04",
+  "app": "BevSupply",
+  "title": "Product list API responds (checked in the browser network tab)",
+  "steps": "Open /products, watch network",
+  "expected": "GET /api/products returns 200",
+  "actual": "GET /api/products returns HTTP 500 {\"message\":\"Internal server error\"}; storefront silently falls back to its built-in catalogue",
+  "status": "FAIL",
+  "shot": null
+ },
+ {
+  "id": "E-05",
+  "app": "BevSupply",
+  "title": "Add to cart updates the header cart badge",
+  "steps": "Product page \"Classic Cola\" \u2192 Add to cart",
+  "expected": "Cart badge increases",
+  "actual": "badge before \"\" after \"6\"",
+  "status": "PASS",
+  "shot": "E-05-added-to-cart.png"
+ },
+ {
+  "id": "E-06",
+  "app": "BevSupply",
+  "title": "Cart shows the added item with minimum quantity and correct subtotal",
+  "steps": "Open /cart after E-05",
+  "expected": "Classic Cola, qty 6 (minimum), subtotal $3.00",
+  "actual": "Classic Cola \u00d76 at $0.50 = $3.00; tax 8% $0.24; delivery $12.50; total $15.74 (all correct)",
+  "status": "PASS",
+  "shot": "E-06-cart.png"
+ },
+ {
+  "id": "E-07",
+  "app": "BevSupply",
+  "title": "Cart persists after page reload",
+  "steps": "Reload /cart",
+  "expected": "Item still in cart",
+  "actual": "Item still present",
+  "status": "PASS",
+  "shot": null
+ },
+ {
+  "id": "E-08",
+  "app": "BevSupply",
+  "title": "Checkout while signed out",
+  "steps": "With item in cart, open /checkout (not signed in)",
+  "expected": "Asks to sign in, or shows checkout form; no payment possible without account details",
+  "actual": "URL /checkout; \"Sign in to check out Your cart is saved. Sign in or create a free trade account to place your order and track delivery. Sign in Create account\"",
+  "status": "PASS",
+  "shot": "E-08-checkout-logged-out.png"
+ },
+ {
+  "id": "E-09",
+  "app": "BevSupply",
+  "title": "Sign in with empty fields is blocked",
+  "steps": "Click \"Sign in\" with empty form",
+  "expected": "Browser validation on email",
+  "actual": "validation: \"Please fill out this field.\"",
+  "status": "PASS",
+  "shot": null
+ },
+ {
+  "id": "E-10",
+  "app": "BevSupply",
+  "title": "Sign in with wrong credentials shows an error",
+  "steps": "Enter unknown email + wrong password, submit",
+  "expected": "Clear error message, stays on /login",
+  "actual": "Stays on /login, but message is \"Internal server error\" (the API returns HTTP 500 for every sign-in attempt)",
+  "status": "FAIL",
+  "shot": "E-10-login-wrong.png"
+ },
+ {
+  "id": "E-11",
+  "app": "BevSupply",
+  "title": "Register rejects an invalid email",
+  "steps": "Enter \"not-an-email\", submit",
+  "expected": "Validation message, no account created",
+  "actual": "validation: \"Please include an '@' in the email address. 'not-an-email' is missing an '@'.\"",
+  "status": "PASS",
+  "shot": null
+ },
+ {
+  "id": "E-12",
+  "app": "BevSupply",
+  "title": "Unknown URL shows a 404 page",
+  "steps": "Open /no-such-page-qa",
+  "expected": "\"Page not found\" with way back",
+  "actual": "\"Page not found\"",
+  "status": "PASS",
+  "shot": "E-12-404.png"
+ },
+ {
+  "id": "E-13",
+  "app": "BevSupply",
+  "title": "Layout in a 390 px wide window, and the mobile menu",
+  "steps": "Open / at 390x844, open menu",
+  "expected": "No horizontal scroll, menu opens",
+  "actual": "Page scrolls 4 px sideways at 390 px in a narrowed desktop window (delivery-zone cards). Not reproduced in emulated Pixel 7 / iPhone 13.",
+  "status": "FAIL",
+  "shot": "BUG-03-zone-cards-overflow-390.png"
+ },
+ {
+  "id": "E-14",
+  "app": "BevSupply",
+  "title": "Bulk price tier applies at the 48-unit boundary",
+  "steps": "Classic Cola: set qty 47, then 48 (tiers: 6+ $0.50, 48+ $0.48)",
+  "expected": "47 \u2192 $23.50 (47\u00d70.50); 48 \u2192 $23.04 (48\u00d70.48)",
+  "actual": "47 \u2192 $23.50; 48 \u2192 $24.00",
+  "status": "FAIL",
+  "shot": "E-14-bulk-tier-48.png"
+ },
+ {
+  "id": "E-15",
+  "app": "BevSupply",
+  "title": "Quantity below the minimum order (6) is corrected",
+  "steps": "Type 3 in quantity, leave the field",
+  "expected": "Quantity resets to 6 or an error is shown",
+  "actual": "field shows 6, subtotal $3.00",
+  "status": "PASS",
+  "shot": null
+ },
+ {
+  "id": "E-16",
+  "app": "BevSupply",
+  "title": "Invalid discount code is rejected with a message",
+  "steps": "Cart \u2192 enter FAKECODE \u2192 Apply",
+  "expected": "Error message, total unchanged",
+  "actual": "message: \"Invalid coupon code\"; total $15.74 (before $15.74)",
+  "status": "PASS",
+  "shot": "E-16-invalid-coupon.png"
+ },
+ {
+  "id": "E-17",
+  "app": "BevSupply",
+  "title": "Valid code BEV10 reduces the order total",
+  "steps": "Cart (6 \u00d7 Classic Cola, $3.00) \u2192 BEV10 \u2192 Apply",
+  "expected": "Discount shown, total recalculated",
+  "actual": "\"BEV10 applied\": subtotal $3.00, coupon \u2212$0.30, tax $0.22 (8% of $2.70), delivery $12.50, total $15.42 (correct)",
+  "status": "PASS",
+  "shot": "E-17-coupon-bev10.png"
+ },
+ {
+  "id": "E-18",
+  "app": "BevSupply",
+  "title": "Bulk tier price is used in the cart",
+  "steps": "Product page qty 48 \u2192 Add to cart \u2192 open cart",
+  "expected": "Subtotal 48 \u00d7 $0.48 = $23.04",
+  "actual": "Cart subtotal $24.00 (48 \u00d7 $0.50); tier ignored",
+  "status": "FAIL",
+  "shot": "E-18-cart-48-units.png"
+ }
+]

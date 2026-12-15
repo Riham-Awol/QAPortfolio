@@ -17,30 +17,35 @@ a{color:#1f5eff;text-decoration:none}
 </style></head><body>
 <h1>Riham Awol Hassen</h1>
 <div class="role">Junior QA Engineer — Manual Testing · Bug Reporting · Test Automation</div>
-<div class="contact">Addis Ababa, Ethiopia (UTC+3) · Remote · rihamha1920@gmail.com · github.com/Riham-Awol · QA portfolio: github.com/Riham-Awol/QAPortfolio</div>
+<div class="contact">Addis Ababa, Ethiopia (UTC+3) · Remote · rihamha1920@gmail.com · github.com/Riham-Awol · QA portfolio: riham-awol.github.io/QAPortfolio</div>
 
 <h2>Profile</h2>
-<p>QA engineer with about two years of hands-on experience building and testing web applications. I write test plans and test cases, find and reproduce bugs, report them with clear steps and evidence, and retest after fixes. My main QA project is 5C Mentorship, a live mentorship and payments platform, where I ran the post-development QA phase: 43 end-to-end test cases run before and after fixes, 282 defects logged and retested, and a nightly regression pipeline covering Chromium, Firefox and WebKit. My development background helps me explain to developers where a problem comes from.</p>
+<p>QA engineer with about two years of hands-on experience building and testing web applications. I write test plans and test cases, find and reproduce bugs, report them with clear steps and evidence, and retest after fixes. My most recent QA work is a full test cycle on two live applications, a task management system and a B2B e-commerce store: 37 test cases, 11 API checks and 6 screen sizes per app, with 5 bugs reported, including a sign-in outage and a pricing error. My development background helps me explain to developers where a problem comes from.</p>
 
 <h2>Skills</h2>
 <div class="skills">
 <div><b>Manual testing:</b> test plans, test scenarios, test cases; functional, UI, validation, negative, boundary-value and exploratory testing; regression and retesting</div>
 <div><b>Bug reporting:</b> reproducible steps, expected vs actual, severity/priority, screenshots, retest verification</div>
-<div><b>Browser &amp; device:</b> Chrome/Chromium, Edge, Firefox, WebKit (Safari engine); responsive testing at phone, tablet and desktop widths; DevTools</div>
-<div><b>API testing:</b> Postman collections, Newman in CI; status codes, response validation, auth (401/403) and negative cases</div>
-<div><b>Automation:</b> Playwright (JS/TS), Selenium WebDriver (Python), k6 load checks, GitHub Actions; learning Java + Selenium + Cucumber</div>
-<div><b>Other:</b> Git/GitHub, JavaScript, Python, React, Node.js, MongoDB, PostgreSQL, accessibility basics (axe, Lighthouse), OWASP ZAP basics</div>
+<div><b>Browser &amp; device:</b> Chrome/Chromium; responsive testing from 320 px phones to 1920 px desktops; device emulation; DevTools (console, network)</div>
+<div><b>API testing:</b> Postman and scripted API checks; status codes, validation errors, auth (401) and negative cases</div>
+<div><b>Automation:</b> Playwright (JS/TS), Vitest, Selenium WebDriver (Python), GitHub Actions CI; learning Java + Selenium + Cucumber</div>
+<div><b>Other:</b> Git/GitHub, JavaScript, Python, React, Node.js, Next.js, PostgreSQL, MySQL, accessibility basics (alt text, contrast, touch targets)</div>
 </div>
 
 <h2>QA Experience</h2>
-<h3>QA &amp; Development — 5C Mentorship Platform (freelance)</h3>
-<p class="meta">April 2026 – present · web app (React, Node.js, MongoDB) and mobile app · live at www.5c-mentorship.com</p>
+<h3>Developer &amp; Tester — TaskFlow (project &amp; task management system)</h3>
+<p class="meta">December 2026 · Next.js, PostgreSQL · live at shi-task-management-system.vercel.app · github.com/Riham-Awol/Task-Management-System</p>
 <ul>
-<li>Planned and ran the post-development QA phase; first pass found 15 bugs (3 critical, e.g. paid mentees locked out of course content); all resolved and verified.</li>
-<li>Built a 43-case end-to-end test workbook (registration, payments, refunds, sessions, roles, mobile, cross-browser); each case run before and after fixes, with screenshots and database evidence. 282 defects logged; 281 closed after retest.</li>
-<li>Found and documented mobile layout defects on 320–412 px phones (header pushing the profile menu off-screen, top bar covering dialogs) and interrupted-workflow defects (double withdrawals, checkout locked after leaving PayPal).</li>
-<li>Automated regression: Playwright (74 Chromium + 53 Firefox + 53 WebKit browser tests), Postman/Newman (29 API assertions), Selenium cross-checks, k6 load tests; nightly GitHub Actions run green on 14 Dec 2026.</li>
-<li>Ran a final regression of 38 cases (37/38, then 38/38 on the next build) and wrote the QA and release-readiness reports for the owner.</li>
+<li>Ran 19 UI test cases on the live site (registration, login, password reset, projects, tasks, Kanban/Table views, sign-out): all passed, with a screenshot for each.</li>
+<li>Covered boundary and negative cases (deadline before start date, negative budget and hours, weak password) and basic security: workspace isolation between companies, HTML in a project name, session cookie revoked after sign-out.</li>
+<li>Found that CI had failed on every push since 10 Dec 2026 (test key decoded to 30 bytes instead of 32), so 4 of 165 tests failed and the E2E job was skipped; reported with the root cause and fix.</li>
+</ul>
+<h3>Developer &amp; Tester — BevSupply (B2B e-commerce store)</h3>
+<p class="meta">December 2026 · Next.js, Express, MySQL · live at e-commerce-frontend-eta-lac.vercel.app · github.com/Riham-Awol/E-Commerce</p>
+<ul>
+<li>Ran 18 UI test cases (search, filters, cart, pricing, coupons, checkout access, forms, 404, mobile) and 8 API checks: 12/18 and 4/8 passed.</li>
+<li>Reported a critical defect: every database-backed API call returned HTTP 500, so no customer could sign in. Isolated it by showing that validation (400) and auth (401) responses still worked.</li>
+<li>Found with boundary testing (47 vs 48 units) that advertised bulk-tier prices were never charged in the product page or cart; also reported broken product images and a 4 px horizontal overflow.</li>
 </ul>
 <h3>Developer &amp; Tester — PaySure (payment verification SaaS, personal project)</h3>
 <p class="meta">December 2026 · Next.js, PostgreSQL · github.com/Riham-Awol/NehasPay</p>

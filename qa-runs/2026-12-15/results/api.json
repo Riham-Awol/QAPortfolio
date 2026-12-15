@@ -1,0 +1,123 @@
+[
+ {
+  "id": "API-01",
+  "app": "BevSupply",
+  "method": "GET",
+  "path": "/api/health",
+  "expected": "200",
+  "status": 200,
+  "body": "{\"success\":true,\"service\":\"bevsupply-api\",\"time\":\"2026-12-15T07:50:59.843Z\"}",
+  "desc": "Service is up",
+  "result": "PASS"
+ },
+ {
+  "id": "API-02",
+  "app": "BevSupply",
+  "method": "GET",
+  "path": "/api/products?limit=5",
+  "expected": "200",
+  "status": 500,
+  "body": "{\"success\":false,\"message\":\"Internal server error\"}",
+  "desc": "Product list returned",
+  "result": "FAIL"
+ },
+ {
+  "id": "API-03",
+  "app": "BevSupply",
+  "method": "GET",
+  "path": "/api/categories",
+  "expected": "200",
+  "status": 500,
+  "body": "{\"success\":false,\"message\":\"Internal server error\"}",
+  "desc": "Category list returned",
+  "result": "FAIL"
+ },
+ {
+  "id": "API-04",
+  "app": "BevSupply",
+  "method": "POST",
+  "path": "/api/auth/login",
+  "expected": "401",
+  "status": 500,
+  "body": "{\"success\":false,\"message\":\"Internal server error\"}",
+  "desc": "Wrong credentials rejected with 401 and a clear message",
+  "result": "FAIL"
+ },
+ {
+  "id": "API-05",
+  "app": "BevSupply",
+  "method": "POST",
+  "path": "/api/auth/login",
+  "expected": "400",
+  "status": 400,
+  "body": "{\"success\":false,\"message\":\"Validation failed\",\"details\":{\"email\":[\"Invalid email\"],\"password\":[\"Required\"]}}",
+  "desc": "Invalid body rejected with 400 validation error",
+  "result": "PASS"
+ },
+ {
+  "id": "API-06",
+  "app": "BevSupply",
+  "method": "GET",
+  "path": "/api/auth/me",
+  "expected": "401",
+  "status": 401,
+  "body": "{\"success\":false,\"message\":\"Missing access token\"}",
+  "desc": "No token \u2192 401",
+  "result": "PASS"
+ },
+ {
+  "id": "API-07",
+  "app": "BevSupply",
+  "method": "POST",
+  "path": "/api/payments/checkout-session",
+  "expected": "401",
+  "status": 401,
+  "body": "{\"success\":false,\"message\":\"Missing access token\"}",
+  "desc": "Payment session without login \u2192 401",
+  "result": "PASS"
+ },
+ {
+  "id": "API-08",
+  "app": "BevSupply",
+  "method": "POST",
+  "path": "/api/coupons/validate",
+  "expected": "4xx",
+  "status": 500,
+  "body": "{\"success\":false,\"message\":\"Internal server error\"}",
+  "desc": "Unknown coupon rejected",
+  "result": "FAIL"
+ },
+ {
+  "id": "API-09",
+  "app": "TaskFlow",
+  "method": "GET",
+  "path": "/api/health",
+  "expected": "200",
+  "status": 200,
+  "body": "{\"status\":\"ok\"}",
+  "desc": "Service and database are up",
+  "result": "PASS"
+ },
+ {
+  "id": "API-10",
+  "app": "TaskFlow",
+  "method": "GET",
+  "path": "/api/search?q=test",
+  "expected": "401",
+  "status": 401,
+  "body": "{\"error\":\"Unauthorized\"}",
+  "desc": "Search without a session \u2192 401",
+  "result": "PASS"
+ },
+ {
+  "id": "API-11",
+  "app": "TaskFlow",
+  "method": "GET",
+  "path": "/api/notifications",
+  "expected": "401",
+  "status": 401,
+  "body": "{\"error\":\"Unauthorized\"}",
+  "desc": "Notifications without a session \u2192 401",
+  "result": "PASS"
+ }
+]

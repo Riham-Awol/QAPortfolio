@@ -4,12 +4,32 @@ I have **not** changed your other repositories. Below is what each one shows a r
 
 | Repository | Visibility | What a recruiter sees | Action |
 |---|---|---|---|
-| QAPortfolio | **Private** | This portfolio and application package | **Make public** (Settings → General → Danger Zone → Change visibility) or host it, then merge this branch |
-| mentee-mentor (5C) | Private | — | Keep private (client-like project); evidence is reproduced in QAPortfolio. Optionally give a reviewer read access |
+| QAPortfolio | **Private** | This portfolio, test scripts and application package | **Make public** (Settings → General → Danger Zone → Change visibility), then turn on GitHub Pages (Settings → Pages → Source: GitHub Actions) |
+| Task-Management-System (TaskFlow) | Public | Live app, 165 Vitest tests, CI workflow (currently red: BUG-03) | Fix the CI key (BUG-03) so the CI badge is green; add the QA section below |
+| E-Commerce (BevSupply) | Public | Live storefront and API | Fix BUG-01 and BUG-02, then add the QA section below |
 | NehasPay (PaySure) | Public | Phase test reports exist, but the README doesn't mention them | Add the QA section below |
 | BeautyLux (Yora) | Private | — | Optional: run the Playwright suite and save the report before showing it |
 | Portfolio / Riham-Website | Public | Developer portfolio | Add a link to the QA portfolio |
 | qa-automation-learning | Not found in this account | — | Push it (or make it visible), re-run, and add a README with current results |
+
+## Suggested README section — Task-Management-System (TaskFlow)
+```markdown
+## Testing
+
+- **Unit + integration:** 165 Vitest tests on a real PostgreSQL database (`npm test`), run in GitHub Actions on every push, followed by a browser smoke test (`npm run test:e2e`) and a Docker build.
+- **Live-site test cycle (15 Dec 2026):** 19 UI test cases (registration, login, projects, tasks, Kanban/Table views, sign-out, workspace isolation, session revocation), all passed. Results and screenshots: [QA portfolio](https://riham-awol.github.io/QAPortfolio/#test-cases).
+
+Test design and execution: Riham Awol. AI assistance (Claude) was used for parts of the code and documentation.
+```
+
+## Suggested README section — E-Commerce (BevSupply)
+```markdown
+## Testing
+
+Live-site test cycle (15 Dec 2026): 18 UI test cases and 8 API checks covering search, filters, cart totals, bulk-price tiers, coupons, checkout access, forms and responsive layout. Bugs found are tracked in the [QA portfolio](https://riham-awol.github.io/QAPortfolio/#bugs) (BUG-01, 02, 04, 05).
+
+Test design and execution: Riham Awol. AI assistance (Claude) was used for parts of the code and documentation.
+```
 
 ## Suggested README section — NehasPay (PaySure)
 ```markdown

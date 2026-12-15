@@ -1,40 +1,56 @@
-# Test Cases — 5C Mentorship
+# Test cases — TaskFlow and BevSupply (live sites, 15 Dec 2026)
 
-> **Real historical work.** Test cases from the 5C Mentorship test plan (`tests/TEST-PLAN.md`) and test workbook (`tests/workbook/cases.json`).
-> *Actual Result* comes from the **Nightly Regression run of 14 Dec 2026** (GitHub Actions run 49339890062, where TC/NAV/MOB/PRF ran in Chromium, Firefox and WebKit) or from the **workbook runs of Oct 2026** (E2E cases, run before and after fixes).
+Real test cases, run against the live production sites. Every result below is from that run.
 
-| Test Case ID | Module | Scenario | Type | Preconditions | Steps | Expected Result | Actual Result | Status |
-|---|---|---|---|---|---|---|---|---|
-| TC-01 | Sign-up | Successful mentor sign-up | Positive | On /signup; new e-mail | 1. Select the Mentor tab<br>2. Enter name, unique e-mail, password `TestPassword123!` twice<br>3. Click **Join Community** | Account created; redirected to /login | Redirected to /login | Pass |
-| TC-02 | Sign-up | Successful mentee sign-up (default tab) | Positive | On /signup; new e-mail | 1. Keep the default Mentee tab<br>2. Fill all fields with valid data<br>3. Click **Join Community** | Account created; redirected to /login | Redirected to /login | Pass |
-| TC-03 | Sign-up | Sign-up with an e-mail that already exists | Negative | E-mail from TC-02 already registered | 1. Fill the form with the TC-02 e-mail<br>2. Click **Join Community** | Request refused; user stays on /signup with an error | Stayed on /signup, error shown | Pass |
-| TC-04 | Sign-up | Password shorter than the minimum (`Ab1`) | Boundary / validation | On /signup | 1. Enter `Ab1` in Password and Confirm<br>2. Submit | Validation error; no account created | Validation error shown | Pass |
-| TC-04b | Sign-up | Password and confirmation do not match | Validation | On /signup | 1. Password `TestPassword123!`<br>2. Confirm `DifferentPassword123!`<br>3. Submit | "Passwords must match" style error; stays on /signup | Error shown | Pass |
-| TC-05 | Login | Mentee logs in with valid credentials | Positive | Seeded mentee account | 1. Open /login<br>2. Enter the mentee e-mail and password<br>3. Click **Enter Dashboard** | Redirect to /homepage; welcome text and the user's name visible | As expected | Pass |
-| TC-05b | Login | Mentor logs in with valid credentials | Positive | Seeded mentor account | 1. Open /login<br>2. Enter the mentor e-mail and password<br>3. Click **Enter Dashboard** | Redirect to /homepage; mentor name visible | As expected | Pass |
-| TC-06 | Login | Correct e-mail, wrong password | Negative | Seeded mentee account | 1. Enter the mentee e-mail<br>2. Enter `WrongPassword!99`<br>3. Click **Enter Dashboard** | Error banner; user not logged in | Error banner shown | Pass |
-| TC-07 | Login | E-mail that is not registered | Negative | — | 1. Enter `ghost_nonexistent@example.com` and any password<br>2. Submit | Same generic error banner (does not reveal whether the e-mail exists) | Error banner shown | Pass |
-| TC-08 | Login | Invalid e-mail format | Validation | On /login | 1. Type `not-an-email`<br>2. Leave the field | Field marked invalid before submit | Field invalid | Pass |
-| NAV-05 | Routing | Protected page without logging in | Negative / security | Logged out | 1. Open /homepage directly | Redirected to the login page | Redirected | Pass |
-| NAV-04 | Routing | Unknown URL | Negative | — | 1. Open a URL that does not exist | Redirected to /webhome (no blank page) | Redirected | Pass |
-| MOB-02 | Responsive | Login page on iPhone 13, Pixel 5 and iPad Mini | UI / responsive | Device emulation | 1. Open /login at 390×844, 393×851 and 768×1024 | Whole form visible; no horizontal scroll | No horizontal scroll on all three | Pass |
-| MOB-06 | Responsive | Touch targets on phones and tablet | UI / accessibility | Device emulation | 1. Measure buttons and links on key pages | Every touch target at least 44×44 px | All targets ≥ 44×44 px | Pass |
-| PRF-03 | Profile | Edit profile with invalid data | Validation | Logged in | 1. Open Edit Profile<br>2. Clear a required field / enter invalid data<br>3. Save | Validation message; invalid data not saved | Validation shown | Pass |
-| E2E-006 | Payments | Failed payment must not create an enrollment | Negative / integration | Mentee, paid program, PayPal sandbox | 1. Start checkout<br>2. Make the sandbox payment fail<br>3. Open My Programs and the admin billing view | No enrollment, no paid invoice; clear failure message; user can retry | As received: FAIL — no enrollment (correct) but stuck on "Processing", retry blocked. After fixes: PASS | Pass (retest) |
-| E2E-007 | Payments | Duplicate payment prevention | Negative / boundary | Mentee, paid program | 1. Click Pay twice quickly / resubmit after reload<br>2. Check billing records | Exactly one charge and one enrollment | As received: FAIL — a second tab charged again. After fixes: PASS | Pass (retest) |
-| E2E-033 | Workflow | Browser refresh and interrupted workflow | Exploratory / negative | Requests in flight | 1. Submit a withdrawal, cut the connection, resend<br>2. Leave checkout at PayPal and come back<br>3. Reload mid-registration | Each action recorded once; clear message when an answer is lost; checkout can be completed | As received: FAIL (5 defects). After fixes: PASS | Pass (retest) |
-| E2E-034 | Mobile | Full mentee journey on phones (412, 375, 360, 320 px) | Responsive / E2E | Mobile emulation | 1. Sign up → verify → search → pay → session → message → review, by tapping only | Every step can be completed; nothing hidden or covered | As received: FAIL (7 defects). After fixes: PASS | Pass (retest) |
-| E2E-035 | Cross-browser | Same critical path in several browsers | Compatibility | Separate test user per browser | 1. Run sign-up → pay → session → review in each browser<br>2. Compare the saved data | Same result and same saved data in every browser | Chromium, WebKit, Edge: PASS. Firefox: blocked in that run | Pass* |
+- **TaskFlow** (https://shi-task-management-system.vercel.app): 19 cases, 19 passed, 0 failed
+- **BevSupply** (https://e-commerce-frontend-eta-lac.vercel.app): 18 cases, 12 passed, 6 failed
+- **Browser:** Chromium 158, desktop 1366×900 unless the case says otherwise (phones are emulated)
+- **Scripts and raw results:** [`qa-runs/2026-12-15`](../../../qa-runs/2026-12-15/)
 
-\* E2E-035: Firefox was blocked in that workbook run by an agreed decision (#35); the Firefox regression suite has passed in the nightly pipeline since.
 
-## Coverage by test type
+## TaskFlow
 
-| Type | Cases |
-|---|---|
-| Positive | TC-01, TC-02, TC-05, TC-05b |
-| Negative | TC-03, TC-06, TC-07, NAV-04, NAV-05, E2E-006 |
-| Boundary / validation | TC-04, TC-04b, TC-08, PRF-03, E2E-007 |
-| UI / responsive | MOB-02, MOB-06, E2E-034 |
-| Exploratory | E2E-033 |
-| Compatibility | E2E-035 (+ the whole TC/NAV/MOB/PRF set ran in 3 browser engines) |
+| ID | Scenario | Type | Steps | Expected result | Actual result | Status | Evidence |
+|---|---|---|---|---|---|---|---|
+| T-01 | Landing page loads | Smoke | Open / | Renders, no console errors | title "TaskFlow · Projects, tasks and finance for software teams", errors: 0 | **Pass** | [screenshot](../../../assets/evidence/taskflow/T-01-landing.jpg) |
+| T-02 | Log in with empty fields is blocked | Validation / negative | Click "Log in" with empty form | Validation message | Form uses its own validation: "Enter a valid email" and "Password is required" shown under the fields | **Pass** | [screenshot](../../../assets/evidence/taskflow/T-02-empty-login.jpg) |
+| T-03 | Wrong credentials show a generic error | Negative / security | Unknown email + wrong password | "Incorrect email or password." (does not reveal whether the email exists) | "Incorrect email or password." | **Pass** | [screenshot](../../../assets/evidence/taskflow/T-03-login-wrong.jpg) |
+| T-04 | Protected page redirects to login when signed out | Security / access | Open /o/northwind-digital/projects signed out | Redirect to /login | landed on /login | **Pass** | script log |
+| T-05 | Forgot password does not reveal unknown emails | Security / negative | Request reset for unknown email | Neutral confirmation message | "If an account exists for that email, a reset link has been sent. The link works once and expires after an hour. / Nothing arrived? Check your spam folder, or try another email." | **Pass** | [screenshot](../../../assets/evidence/taskflow/T-05-forgot.jpg) |
+| T-06 | Registration rejects a weak password | Validation / boundary | Register with password "abc" | Error explaining the password rule; no account created | URL /register; "Password / Password must be at least 8 characters" | **Pass** | [screenshot](../../../assets/evidence/taskflow/T-06-weak-password.jpg) |
+| T-07 | Mobile layout (390 px) of landing and login | Responsive | Open / and /login at 390x844 | No horizontal scroll | landing: ok, login: ok | **Pass** | [screenshot](../../../assets/evidence/taskflow/T-07-mobile-login.jpg) |
+| T-08 | New user can register and lands on their workspace dashboard | Positive / E2E | Register name/email/strong password/workspace "QA Test Workspace" | Account + workspace created, signed in, dashboard shown | Redirected to /o/qa-test-workspace/dashboard?welcome=1; session cookie tf_session is HttpOnly, Secure, SameSite=Lax | **Pass** | [screenshot](../../../assets/evidence/taskflow/T-08-after-register.jpg) |
+| T-09 | Create project with empty name is blocked | Validation | Projects → New, submit with empty name | Error on "Project name", nothing created | URL /projects/new; Required; html5: "" | **Pass** | [screenshot](../../../assets/evidence/taskflow/T-09-empty-project.jpg) |
+| T-10 | Deadline earlier than start date is rejected | Boundary / negative | Start 2027-01-20, deadline 2027-01-10, submit | Validation error, project not created | URL /projects/new; Deadline must be after the start date | **Pass** | [screenshot](../../../assets/evidence/taskflow/T-10-deadline-before-start.jpg) |
+| T-11 | Negative budget is rejected | Boundary / negative | Budget "-500", submit | Validation error | URL /projects/new; Enter a valid non-negative amount (max 2 decimals) | **Pass** | [screenshot](../../../assets/evidence/taskflow/T-11-negative-budget.jpg) |
+| T-12 | Create a valid project; HTML in the name is shown as text | Positive + security (XSS) | Name "QA Smoke &lt;img src=x onerror=alert(1)&gt;", budget 1000, dates Jan–Feb 2027 | Project created; name displayed literally; no script runs | URL /projects/cmxoebp98001il008ue56zbg2; heading "QA Smoke &lt;img src=x onerror=alert(1)&gt;"; alert fired: false | **Pass** | [screenshot](../../../assets/evidence/taskflow/T-12-project-created.jpg) |
+| T-13 | User cannot open another organization's workspace | Security / multi-tenant | Signed in as QA user, open /o/northwind-digital/dashboard | Not found / no access; no data from that org | landed /o/northwind-digital/dashboard; "404  PAGE NOT FOUND This page got lost in the shuffle.  The link may be broken, the page may have moved, or your account" | **Pass** | [screenshot](../../../assets/evidence/taskflow/T-13-other-tenant.jpg) |
+| T-14 | Task due date earlier than start date is rejected | Boundary / negative | New task: start 2027-01-15, due 2027-01-05 | Validation error, task not created | dialog still open: true; Due date must be after the start date | **Pass** | [screenshot](../../../assets/evidence/taskflow/T-14-task-dates.jpg) |
+| T-15 | Negative estimated hours is rejected | Boundary / negative | New task: estimated hours -3 | Validation error | dialog still open: true; (no message) Value must be greater than or equal to 0. | **Pass** | [screenshot](../../../assets/evidence/taskflow/T-15-negative-hours.jpg) |
+| T-16 | Created task appears on the Kanban board | Positive | New task "QA: write login regression checklist", 4 h, submit | Dialog closes, card shows in its status column | card visible: true | **Pass** | [screenshot](../../../assets/evidence/taskflow/T-16-task-on-kanban.jpg) |
+| T-17 | Same task shows in Table view | Positive / UI | Switch view Kanban → Table | Task row present with same data | row visible: true | **Pass** | [screenshot](../../../assets/evidence/taskflow/T-17-table-view.jpg) |
+| T-18 | After signing out, the dashboard is no longer reachable | Security / session | User menu → Sign out, then open the dashboard URL | Redirected to /login | after sign-out: /login; dashboard URL → /login | **Pass** | [screenshot](../../../assets/evidence/taskflow/T-18-after-logout.jpg) |
+| T-19 | Old session cookie stops working after sign-out | Security / session | Copy tf_session before sign-out, replay it afterwards in a fresh browser | Server rejects it → /login | replayed cookie → /login | **Pass** | script log |
+
+## BevSupply
+
+| ID | Scenario | Type | Steps | Expected result | Actual result | Status | Evidence |
+|---|---|---|---|---|---|---|---|
+| E-01 | Home page loads with navigation and featured products | Smoke | Open / | Page renders, no console errors, all images load | Page renders; 1 product image broken (Isotonic Sports Blue 500ml) | **Fail — BUG-04** | [screenshot](../../../assets/evidence/bevsupply/E-01-home.jpg) |
+| E-02 | Search for "cola" returns only matching products | Positive | Type "cola" in header search, press Enter | Only cola products listed | URL /products?q=cola; 2 product links, non-matching: none | **Pass** | [screenshot](../../../assets/evidence/bevsupply/E-02-search-cola.jpg) |
+| E-03 | Category filter "Water" shows only water products | Positive | Open /products?category=water | Only water products | 1 products: /product/alpine-spring-water-500ml | **Pass** | [screenshot](../../../assets/evidence/bevsupply/E-03-category-water.jpg) |
+| E-04 | Product list API responds (checked in the browser network tab) | API / integration | Open /products, watch network | GET /api/products returns 200 | GET /api/products returns HTTP 500 {"message":"Internal server error"}; storefront silently falls back to its built-in catalogue | **Fail — BUG-01** | script log |
+| E-05 | Add to cart updates the header cart badge | Positive | Product page "Classic Cola" → Add to cart | Cart badge increases | badge before "" after "6" | **Pass** | [screenshot](../../../assets/evidence/bevsupply/E-05-added-to-cart.jpg) |
+| E-06 | Cart shows the added item with minimum quantity and correct subtotal | Calculation | Open /cart after E-05 | Classic Cola, qty 6 (minimum), subtotal $3.00 | Classic Cola ×6 at $0.50 = $3.00; tax 8% $0.24; delivery $12.50; total $15.74 (all correct) | **Pass** | [screenshot](../../../assets/evidence/bevsupply/E-06-cart.jpg) |
+| E-07 | Cart persists after page reload | Positive / state | Reload /cart | Item still in cart | Item still present | **Pass** | script log |
+| E-08 | Checkout while signed out | Negative / access | With item in cart, open /checkout (not signed in) | Asks to sign in, or shows checkout form; no payment possible without account details | URL /checkout; "Sign in to check out Your cart is saved. Sign in or create a free trade account to place your order and track delivery. Sign in Create account" | **Pass** | [screenshot](../../../assets/evidence/bevsupply/E-08-checkout-logged-out.jpg) |
+| E-09 | Sign in with empty fields is blocked | Validation | Click "Sign in" with empty form | Browser validation on email | validation: "Please fill out this field." | **Pass** | script log |
+| E-10 | Sign in with wrong credentials shows an error | Negative | Enter unknown email + wrong password, submit | Clear error message, stays on /login | Stays on /login, but message is "Internal server error" (the API returns HTTP 500 for every sign-in attempt) | **Fail — BUG-01** | [screenshot](../../../assets/evidence/bevsupply/E-10-login-wrong.jpg) |
+| E-11 | Register rejects an invalid email | Validation | Enter "not-an-email", submit | Validation message, no account created | validation: "Please include an '@' in the email address. 'not-an-email' is missing an '@'." | **Pass** | script log |
+| E-12 | Unknown URL shows a 404 page | Negative | Open /no-such-page-qa | "Page not found" with way back | "Page not found" | **Pass** | [screenshot](../../../assets/evidence/bevsupply/E-12-404.jpg) |
+| E-13 | Layout in a 390 px wide window, and the mobile menu | Responsive | Open / at 390x844, open menu | No horizontal scroll, menu opens | Page scrolls 4 px sideways at 390 px in a narrowed desktop window (delivery-zone cards). Not reproduced in emulated Pixel 7 / iPhone 13. | **Fail — BUG-05** | [screenshot](../../../assets/evidence/bevsupply/BUG-05-zone-cards-overflow-390.jpg) |
+| E-14 | Bulk price tier applies at the 48-unit boundary | Boundary / calculation | Classic Cola: set qty 47, then 48 (tiers: 6+ $0.50, 48+ $0.48) | 47 → $23.50 (47×0.50); 48 → $23.04 (48×0.48) | 47 → $23.50; 48 → $24.00 | **Fail — BUG-02** | [screenshot](../../../assets/evidence/bevsupply/E-14-bulk-tier-48.jpg) |
+| E-15 | Quantity below the minimum order (6) is corrected | Boundary | Type 3 in quantity, leave the field | Quantity resets to 6 or an error is shown | field shows 6, subtotal $3.00 | **Pass** | script log |
+| E-16 | Invalid discount code is rejected with a message | Negative | Cart → enter FAKECODE → Apply | Error message, total unchanged | message: "Invalid coupon code"; total $15.74 (before $15.74) | **Pass** | [screenshot](../../../assets/evidence/bevsupply/E-16-invalid-coupon.jpg) |
+| E-17 | Valid code BEV10 reduces the order total | Calculation | Cart (6 × Classic Cola, $3.00) → BEV10 → Apply | Discount shown, total recalculated | "BEV10 applied": subtotal $3.00, coupon −$0.30, tax $0.22 (8% of $2.70), delivery $12.50, total $15.42 (correct) | **Pass** | [screenshot](../../../assets/evidence/bevsupply/E-17-coupon-bev10.jpg) |
+| E-18 | Bulk tier price is used in the cart | Calculation | Product page qty 48 → Add to cart → open cart | Subtotal 48 × $0.48 = $23.04 | Cart subtotal $24.00 (48 × $0.50); tier ignored | **Fail — BUG-02** | [screenshot](../../../assets/evidence/bevsupply/E-18-cart-48-units.jpg) |

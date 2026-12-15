@@ -1,25 +1,29 @@
 # Missing Evidence and Next Steps
 
-## Not found during the review (please provide or confirm)
+## Gaps (provide, or leave clearly marked)
 | Item | Status | What to do |
 |---|---|---|
-| **qa-automation-learning** (Java, Selenium, Cucumber, Maven, SauceDemo) | Not in your GitHub account or this session; GitHub search found no repo of yours with that name | Push it to GitHub, re-run it, and send the link. Until then the portfolio lists Java/Cucumber as "learning" and shows no results |
-| **Digital lending application QA** (loans, approvals, repayments, maker/checker, digital signatures) | No documents, bug reports or screenshots found in any repository I could access (`myfinance` is empty) | Share sanitized test cases/bug reports **if your agreement allows it**. Until then the portfolio shows an "evidence to be added" placeholder and the CV doesn't mention it |
-| **"2 years of QA experience"** | Your CV shows ~2 years in software (internship Jun 2024 → freelance → 2026), with the dedicated QA phase on 5C from April 2026 | The portfolio says "about two years of hands-on experience building and testing web applications". Keep that wording; it's accurate |
-| Real-device testing (phone / tablet) | All mobile results are emulation | Record a 2–3 minute video of you testing 5C or Yora on your own phone; add it to the evidence gallery |
-| Screen recordings | None found | One short bug-reproduction video adds a lot (the posting asks for reels/recordings) |
-| Yora Beauty test results | 61 Playwright tests exist, but no recorded run | Run `npm run test:e2e` once and save the report/screenshot |
-| Education wording | Your developer CV says "University of Technology and Innovation, expected Sept 2026"; your certificate says HiLCoE, graduated 16 March 2026 | The QA CV uses the certificate. Update the developer CV so they match |
-| Tester name in 5C run records | Workbook runs record "Tester: not recorded" | Set `WORKBOOK_TESTER` in future runs so your name appears in the evidence |
+| **qa-automation-learning** (Java, Selenium, Cucumber, Maven, SauceDemo) | Not in your GitHub account | Push it, re-run it, and send the link. Until then the portfolio lists Java/Cucumber as "learning" and shows no results |
+| **Digital lending application QA** | No evidence found in any repository | Removed from the portfolio. Add sanitized samples later **only if your agreement allows it** |
+| **Firefox / Safari** | The 15 Dec cycle ran in Chromium only | Run the same scripts with `npx playwright install firefox webkit`, or test by hand, and add the results to the matrix |
+| **Real devices** | All phone and tablet results are emulated | Test TaskFlow and BevSupply on your own phone; record a 2–3 minute video |
+| **Screen recordings** | None | One short bug-reproduction video (e.g. BUG-02: 47 vs 48 units) adds a lot; the posting asks for recordings |
+| **Retests** | All 5 bugs are open | Fix them (or have them fixed), re-run the scripts, and update the statuses: "found → fixed → retested" is the strongest story |
+| **Yora Beauty test results** | 61 Playwright tests exist, but no recorded run | Run them once and save the report |
+| **Education wording** | Your developer CV says "University of Technology and Innovation, expected Sept 2026"; your certificate says HiLCoE, 16 March 2026 | The QA CV uses the certificate. Update the developer CV so they match |
+
+## Clean-up on your live sites
+- TaskFlow production now has a test account and workspace, **"QA Test Workspace"**, with a project named `QA Smoke <img src=x onerror=alert(1)>` (an HTML-injection check; it rendered safely as text). Keep it for retesting or delete it from the admin console.
+- BevSupply: no account was created (sign-in and sign-up were failing; see BUG-01).
 
 ## About AI assistance (be ready for this)
-Many of the 5C test files and reports were written on branches created with Claude (branch names such as `claude/...` are visible in the run records). The portfolio says you use Claude as an assistant and review the results. Make sure you can explain any test or bug on this site in your own words. The CTO may pick one at random.
+The test scripts in `qa-runs/2026-12-15` were written with help from Claude, and the portfolio says so. Before applying, **re-run the cycle yourself** and reproduce BUG-01, BUG-02 and BUG-05 by hand, so you can explain every test and bug in your own words. The CTO may pick one at random.
 
 ## Before you apply — in order
-1. Read every page of the portfolio and the work samples; reproduce 2–3 of the bugs yourself so you can explain them.
-2. Make **QAPortfolio** public (or host it on GitHub Pages / Vercel) and merge the branch `claude/beautiful-gauss-mexcqm` into `main`.
+1. Read every page of the portfolio and the work samples; reproduce 2–3 bugs yourself.
+2. Turn on the website: make **QAPortfolio** public (Settings → General → Danger Zone → Change visibility), then Settings → Pages → Source: **GitHub Actions**. The included workflow publishes the site to https://riham-awol.github.io/QAPortfolio/ on every push to `main`.
 3. Add qa-automation-learning (or remove the mention).
 4. Turn on 2FA everywhere (see 08-contractor-readiness-checklist.md).
-5. Record one phone-testing video.
+5. Test on your own phone and record one video.
 6. Practise the AI interview answers out loud (05), and do the trial-task practice once (06).
 7. Apply before **13 February 2027** with: portfolio link, CV PDF, work sample PDF.

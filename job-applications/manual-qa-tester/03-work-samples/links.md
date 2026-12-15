@@ -2,11 +2,14 @@
 
 | What | Link | Access |
 |---|---|---|
-| QA portfolio (this repository) | https://github.com/Riham-Awol/QAPortfolio | Make public before applying |
+| QA portfolio website | https://riham-awol.github.io/QAPortfolio/ | Public once GitHub Pages is on |
+| QA portfolio repository | https://github.com/Riham-Awol/QAPortfolio | Must be public for GitHub Pages on a free plan |
 | GitHub profile | https://github.com/Riham-Awol | Public |
-| 5C Mentorship — live | https://www.5c-mentorship.com/ | Public |
-| 5C Mentorship — repository (tests, workbook, CI) | https://github.com/Riham-Awol/mentee-mentor | Private — share on request |
-| Latest nightly regression run | https://github.com/Riham-Awol/mentee-mentor/actions/runs/49339890062 | Private repo — screenshot/summary in this portfolio |
+| TaskFlow — live | https://shi-task-management-system.vercel.app | Public |
+| TaskFlow — repository (Vitest tests, CI) | https://github.com/Riham-Awol/Task-Management-System | Public |
+| TaskFlow — CI run with BUG-03 | https://github.com/Riham-Awol/Task-Management-System/actions/runs/49236596441 | Public (log needs a GitHub login) |
+| BevSupply — live | https://e-commerce-frontend-eta-lac.vercel.app | Public |
+| BevSupply — repository | https://github.com/Riham-Awol/E-Commerce | Public |
 | Yora Beauty — live | https://beautylux.onrender.com/ | Public (free hosting may take ~30 s to wake up) |
 | PaySure (NehasPay) — test reports | https://github.com/Riham-Awol/NehasPay | Public |
 | qa-automation-learning (Java, Selenium, Cucumber) | _add link_ | _to add_ |

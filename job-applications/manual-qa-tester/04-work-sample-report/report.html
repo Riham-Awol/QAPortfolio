@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><title>QA Work Sample — 5C Mentorship — Riham Awol</title>
+<html lang="en"><head><meta charset="utf-8"><title>QA Work Sample — TaskFlow and BevSupply — Riham Awol</title>
 <style>
 @page{size:A4;margin:16mm 16mm 18mm}
 body{font:10.4pt/1.5 Arial,sans-serif;color:#1d2433;margin:0}
@@ -17,81 +17,45 @@ figure img{max-height:300px;max-width:100%;border:1px solid #d6dbe4}
 figcaption{font-size:8.8pt;color:#5d6778}
 .box{background:#f1f5ff;border-left:4px solid #1f5eff;padding:8px 12px;margin:10px 0}
 ul{margin:4px 0;padding-left:18px}
+td:first-child{white-space:nowrap}
 </style></head><body>
-<h1>QA Work Sample — 5C Mentorship</h1>
-<p class="sub">Riham Awol · QA & Development · Report prepared 15 December 2026 · Live product: www.5c-mentorship.com</p>
+<h1>QA Work Sample — TaskFlow and BevSupply</h1>
+<p class="sub">Riham Awol · Junior QA Engineer · Test cycle on the live production sites, 15 Dec 2026</p>
+<div class="box"><b>Summary.</b> I tested two live web applications I built, a project/task management system (TaskFlow) and a B2B e-commerce store (BevSupply), the way an outside tester would. I wrote and ran 37 UI test cases (31 passed), 11 API checks (7 passed) and a screen-size check at 6 sizes per app, and reported 5 bugs with steps and evidence. <b>Release advice:</b> BevSupply should not take orders until BUG-01 (sign-in outage) and BUG-02 (wrong price charged) are fixed and retested. TaskFlow works for users, but its CI pipeline must be fixed (BUG-03).</div>
 
-<div class="box"><b>Summary.</b> I tested a live mentorship and payments platform end to end, on desktop, mobile and several browsers. Across the first QA pass and a 43-case test workbook, I logged and retested 297 defects (15 + 282). The latest nightly regression (14 Dec 2026) passes in Chromium, Firefox and WebKit, together with the API suite.</div>
+<h2>1. Scope and environment</h2>
+<table><tr><th></th><th>TaskFlow</th><th>BevSupply</th></tr>
+<tr><td>Product</td><td>Project &amp; task management for software teams</td><td>Wholesale drinks e-commerce: catalogue, bulk pricing, cart, coupons, checkout</td></tr>
+<tr><td>URL</td><td>https://shi-task-management-system.vercel.app</td><td>https://e-commerce-frontend-eta-lac.vercel.app</td></tr>
+<tr><td>Areas tested</td><td>Registration, login, password reset, projects, tasks, Kanban/Table views, sign-out, workspace isolation, responsive</td><td>Search, filters, product page, cart totals, bulk tiers, coupons, checkout access, forms, 404, responsive</td></tr>
+<tr><td>Results</td><td class="pass">UI 19/19 · API 3/3</td><td class="fail">UI 12/18 · API 4/8</td></tr></table>
+<p>Browser: Chromium 158 (Playwright), desktop 1366×900; phones and tablets emulated. <b>Not covered:</b> Firefox, Safari, real devices, real payments. Techniques: positive/negative cases, boundary values, basic security checks, API checks, exploratory follow-up.</p>
 
-<h2>1. Project overview</h2>
-<p>5C Mentorship connects mentees with industry experts. Mentees pay for programs (PayPal), book sessions, message mentors and leave reviews; mentors earn and withdraw money; sponsors fund mentees; admins manage everything. Web app (React, Node.js, MongoDB) plus a mobile app.</p>
+<h2>2. Selected test cases</h2>
+<table><tr><th>ID</th><th>App</th><th>Scenario</th><th>Expected</th><th>Actual</th><th>Status</th></tr><tr><td>T-03</td><td>TaskFlow</td><td>Wrong credentials show a generic error</td><td>&quot;Incorrect email or password.&quot; (does not reveal whether the email exists)</td><td>&quot;Incorrect email or password.&quot;</td><td><span class='pass'>Pass</span></td></tr><tr><td>T-10</td><td>TaskFlow</td><td>Deadline earlier than start date is rejected</td><td>Validation error, project not created</td><td>URL /projects/new; Deadline must be after the start date</td><td><span class='pass'>Pass</span></td></tr><tr><td>T-12</td><td>TaskFlow</td><td>Create a valid project; HTML in the name is shown as text</td><td>Project created; name displayed literally; no script runs</td><td>URL /projects/cmxoebp98001il008ue56zbg2; heading &quot;QA Smoke &lt;img src=x onerror=alert(1)&gt;&quot;; alert fired: false</td><td><span class='pass'>Pass</span></td></tr><tr><td>T-13</td><td>TaskFlow</td><td>User cannot open another organization&#x27;s workspace</td><td>Not found / no access; no data from that org</td><td>landed /o/northwind-digital/dashboard; &quot;404  PAGE NOT FOUND This page got lost in the shuffle.  The link may be broken, the page may have moved, or your account&quot;</td><td><span class='pass'>Pass</span></td></tr><tr><td>T-19</td><td>TaskFlow</td><td>Old session cookie stops working after sign-out</td><td>Server rejects it → /login</td><td>replayed cookie → /login</td><td><span class='pass'>Pass</span></td></tr><tr><td>E-06</td><td>BevSupply</td><td>Cart shows the added item with minimum quantity and correct subtotal</td><td>Classic Cola, qty 6 (minimum), subtotal $3.00</td><td>Classic Cola ×6 at $0.50 = $3.00; tax 8% $0.24; delivery $12.50; total $15.74 (all correct)</td><td><span class='pass'>Pass</span></td></tr><tr><td>E-10</td><td>BevSupply</td><td>Sign in with wrong credentials shows an error</td><td>Clear error message, stays on /login</td><td>Stays on /login, but message is &quot;Internal server error&quot; (the API returns HTTP 500 for every sign-in attempt)</td><td><span class='fail'>Fail</span></td></tr><tr><td>E-14</td><td>BevSupply</td><td>Bulk price tier applies at the 48-unit boundary</td><td>47 → $23.50 (47×0.50); 48 → $23.04 (48×0.48)</td><td>47 → $23.50; 48 → $24.00</td><td><span class='fail'>Fail</span></td></tr><tr><td>E-16</td><td>BevSupply</td><td>Invalid discount code is rejected with a message</td><td>Error message, total unchanged</td><td>message: &quot;Invalid coupon code&quot;; total $15.74 (before $15.74)</td><td><span class='pass'>Pass</span></td></tr><tr><td>E-17</td><td>BevSupply</td><td>Valid code BEV10 reduces the order total</td><td>Discount shown, total recalculated</td><td>&quot;BEV10 applied&quot;: subtotal $3.00, coupon −$0.30, tax $0.22 (8% of $2.70), delivery $12.50, total $15.42 (correct)</td><td><span class='pass'>Pass</span></td></tr></table>
+<p style="font-size:9pt;color:#5d6778">All 37 cases with screenshots: portfolio website, Test Cases section, and test-cases.md.</p>
 
-<h2>2. Testing objectives</h2>
-<ul><li>Prove that the critical journeys (sign-up → pay → session → review → payout) work for every role.</li>
-<li>Find defects that put money, data or security at risk before real users do.</li>
-<li>Check that the app works on phones and in the main browser engines.</li>
-<li>Leave an automated regression suite so fixes stay fixed.</li></ul>
+<h2>3. Bugs reported</h2>
+<table><tr><th>ID</th><th>App</th><th>Title</th><th>Severity</th></tr><tr><td>BUG-01</td><td>BevSupply</td><td>Sign-in always fails with "Internal server error": every API call that reads the database returns HTTP 500</td><td>Critical</td></tr><tr><td>BUG-02</td><td>BevSupply</td><td>Bulk-tier prices are advertised on the product page but never charged</td><td>High</td></tr><tr><td>BUG-03</td><td>TaskFlow</td><td>CI pipeline has failed on every push since 10 Dec 2026: the test encryption key is the wrong length, so E2E and Docker checks never run</td><td>Medium</td></tr><tr><td>BUG-04</td><td>BevSupply</td><td>Two product photos are broken (Isotonic Sports Blue 500ml, Sparkling Grape 275ml)</td><td>Low</td></tr><tr><td>BUG-05</td><td>BevSupply</td><td>Home page is 4 px wider than a 390 px window, so it can be scrolled sideways</td><td>Low</td></tr></table>
 
-<h2>3. Scope</h2>
-<p><b>In:</b> registration and verification, login and sessions, profiles, programs, payments (success, failure, duplicates, delayed webhook), sessions and time zones, reviews, messaging, earnings and withdrawals, refunds, sponsorship, roles, account deletion, interrupted workflows, mobile, cross-browser.<br>
-<b>Out:</b> PayPal's own systems (sandbox only), production data.</p>
+<h2>4. Bug report example — BUG-01 (Critical)</h2>
+<p><b>Sign-in always fails with "Internal server error": every API call that reads the database returns HTTP 500</b></p>
+<table><tr><th style="width:24%">Environment</th><td>Production · https://e-commerce-frontend-eta-lac.vercel.app · API https://bevsupply-api.onrender.com · 15 Dec 2026</td></tr><tr><th>Steps</th><td><ol><li>Open /login</li><li>Enter any e-mail and password (e.g. qa.nobody@example.com / WrongPass123!)</li><li>Click <b>Sign in</b></li></ol></td></tr>
+<tr><th>Expected</th><td>Signed in, or a clear message such as "Incorrect e-mail or password" (HTTP 401)</td></tr><tr><th>Actual</th><td>Red banner "Internal server error". The API returns HTTP 500 for /api/auth/login, /api/products, /api/categories and /api/coupons/validate, while /api/health still answers 200 OK.</td></tr><tr><th>Analysis</th><td>Requests rejected <i>before</i> the database (validation → 400, missing token → 401) behave correctly, so the fault is in the database connection on the API server. The storefront hides it by falling back to its built-in catalogue, so the shop looks normal until someone tries to sign in, which means no customer can place an order. Suggest also making /api/health check the database.</td></tr></table>
+<figure><img src="../../../assets/evidence/bevsupply/E-10-login-wrong.jpg" style="max-height:230px"><figcaption>Sign-in page after submitting: "Internal server error"</figcaption></figure>
 
-<h2>4. Test environment</h2>
-<table><tr><th>Item</th><th>Detail</th></tr>
-<tr><td>Stack</td><td>React front end, Node.js/Express API, MongoDB replica set, MailDev inbox, PayPal sandbox; seeded accounts per role</td></tr>
-<tr><td>Browsers</td><td>Chromium, Firefox, WebKit (Safari engine), Microsoft Edge</td></tr>
-<tr><td>Devices (emulated)</td><td>Pixel 7, iPhone 13, Pixel 5, iPad Mini; phones 412 / 375 / 360 / 320 px</td></tr>
-<tr><td>Tools</td><td>Playwright, Selenium (Python), Postman/Newman, k6, OWASP ZAP, axe/Lighthouse, GitHub Actions</td></tr></table>
+<h2>5. Bug report example — BUG-02 (High)</h2>
+<p><b>Bulk-tier prices are advertised on the product page but never charged</b></p>
+<table><tr><th style="width:24%">Steps</th><td><ol><li>Open /product/classic-cola-330ml-can</li><li>Set quantity to 47 and note the subtotal</li><li>Set quantity to 48 and note the subtotal</li><li>Click <b>Add to cart</b> and open the cart</li></ol></td></tr>
+<tr><th>Expected</th><td>47 units = $23.50 (47 × $0.50); 48 units = $23.04 (48 × $0.48) on the product page and in the cart</td></tr><tr><th>Actual</th><td>48 units = $24.00 on the product page and $24.00 in the cart: the 48+ tier price is never applied (same for 240+).</td></tr><tr><th>Impact</th><td>Customers are shown a wholesale discount they do not get, and pay more than the price on the page. In the code the tier table is only displayed: the subtotal (ProductDetail.tsx) and the cart total (store/cart.ts) both use the base unit price.</td></tr></table>
+<div class="row"><figure><img src="../../../assets/evidence/bevsupply/E-14-bulk-tier-48.jpg" style="max-height:190px"><figcaption>Product page: 48 units, tier says $0.48, subtotal still $24.00</figcaption></figure><figure><img src="../../../assets/evidence/bevsupply/E-18-cart-48-units.jpg" style="max-height:190px"><figcaption>Cart: 48 units charged at $0.50 = $24.00</figcaption></figure></div>
 
-<h2>5. Test scenarios (selection)</h2>
-<table><tr><th>ID</th><th>Scenario</th><th>Type</th><th>As received</th><th>After fixes</th></tr>
-<tr><td>E2E-001</td><td>New mentee registration to active account</td><td>Positive + concurrency</td><td class="fail">FAIL</td><td class="pass">PASS</td></tr>
-<tr><td>E2E-006</td><td>Failed payment must not create an enrollment</td><td>Negative</td><td class="fail">FAIL</td><td class="pass">PASS</td></tr>
-<tr><td>E2E-007</td><td>Duplicate payment prevention</td><td>Negative / boundary</td><td class="fail">FAIL</td><td class="pass">PASS</td></tr>
-<tr><td>E2E-010</td><td>Time-zone integrity (incl. daylight saving)</td><td>Boundary</td><td class="fail">FAIL</td><td class="pass">PASS</td></tr>
-<tr><td>E2E-026</td><td>Role-based security</td><td>Security</td><td class="fail">FAIL</td><td class="pass">PASS</td></tr>
-<tr><td>E2E-033</td><td>Browser refresh and interrupted workflow</td><td>Exploratory</td><td class="fail">FAIL (5 defects)</td><td class="pass">PASS</td></tr>
-<tr><td>E2E-034</td><td>Mobile end-to-end journey</td><td>Responsive</td><td class="fail">FAIL (7 defects)</td><td class="pass">PASS</td></tr>
-<tr><td>E2E-035</td><td>Cross-browser end-to-end validation</td><td>Compatibility</td><td class="fail">FAIL</td><td class="pass">PASS</td> </tr></table>
-<p style="font-size:9pt;color:#5d6778">E2E-035 after fixes: Chromium, WebKit and Edge passed; Firefox was blocked in that run by an agreed decision and has passed in the nightly suite since.</p>
+<h2>6. API checks</h2>
+<table><tr><th>ID</th><th>Request</th><th>Expected</th><th>Actual</th><th>Result</th></tr><tr><td>API-01</td><td>BevSupply: GET /api/health</td><td>200</td><td>200</td><td><span class='pass'>Pass</span></td></tr><tr><td>API-02</td><td>BevSupply: GET /api/products?limit=5</td><td>200</td><td>500</td><td><span class='fail'>Fail</span></td></tr><tr><td>API-03</td><td>BevSupply: GET /api/categories</td><td>200</td><td>500</td><td><span class='fail'>Fail</span></td></tr><tr><td>API-04</td><td>BevSupply: POST /api/auth/login</td><td>401</td><td>500</td><td><span class='fail'>Fail</span></td></tr><tr><td>API-05</td><td>BevSupply: POST /api/auth/login</td><td>400</td><td>400</td><td><span class='pass'>Pass</span></td></tr><tr><td>API-06</td><td>BevSupply: GET /api/auth/me</td><td>401</td><td>401</td><td><span class='pass'>Pass</span></td></tr><tr><td>API-07</td><td>BevSupply: POST /api/payments/checkout-session</td><td>401</td><td>401</td><td><span class='pass'>Pass</span></td></tr><tr><td>API-08</td><td>BevSupply: POST /api/coupons/validate</td><td>4xx</td><td>500</td><td><span class='fail'>Fail</span></td></tr><tr><td>API-09</td><td>TaskFlow: GET /api/health</td><td>200</td><td>200</td><td><span class='pass'>Pass</span></td></tr><tr><td>API-10</td><td>TaskFlow: GET /api/search?q=test</td><td>401</td><td>401</td><td><span class='pass'>Pass</span></td></tr><tr><td>API-11</td><td>TaskFlow: GET /api/notifications</td><td>401</td><td>401</td><td><span class='pass'>Pass</span></td></tr></table>
+<p>Pattern: every BevSupply request that reaches the database fails with 500, while validation (400) and missing-token (401) answers are correct, and <code>/api/health</code> still reports OK. That points to the API's database connection (BUG-01).</p>
 
-<h2>6. Test execution</h2>
-<ul><li>Each workbook case was run on the build <b>as received</b>, defects were logged, and the case was re-run <b>after fixes</b> with four independent checks (Playwright UI, Selenium UI, Newman API, k6 concurrency) plus a database check.</li>
-<li>Final regression: 38 cases → 37/38, then <b>38/38</b> on the next build.</li>
-<li>Nightly regression, 14 Dec 2026:</li></ul>
-<table><tr><th>Suite</th><th>Result</th></tr>
-<tr><td>Unit (earnings model)</td><td class="pass">168 passed</td></tr>
-<tr><td>5C API (authorization, payments, refunds)</td><td class="pass">164 passed, 1 skipped</td></tr>
-<tr><td>5C golden-path E2E</td><td class="pass">13 passed</td></tr>
-<tr><td>Browser regression — Chromium / Firefox / WebKit</td><td class="pass">74 / 53 / 53 passed</td></tr>
-<tr><td>Postman (Newman)</td><td class="pass">29 / 29 assertions</td></tr></table>
-
-<h2>7. Bugs identified (examples)</h2>
-<table><tr><th>ID</th><th>Bug</th><th>Severity</th><th>Status</th></tr>
-<tr><td>BUG-003</td><td>Mentees locked out of paid course material right after paying</td><td>Critical</td><td class="pass">Fixed, verified</td></tr>
-<tr><td>DEF-033-01</td><td>A withdrawal resent after a lost answer was recorded twice</td><td>Critical</td><td class="pass">Fixed, retested</td></tr>
-<tr><td>DEF-033-02</td><td>Leaving checkout at PayPal locked the program on "Already Subscribed"</td><td>High</td><td class="pass">Fixed, retested</td></tr>
-<tr><td>DEF-034-03</td><td>Header wider than phones under 410 px; profile menu (logout) off-screen</td><td>High</td><td class="pass">Fixed, retested</td></tr>
-<tr><td>DEF-034-04</td><td>Top bar covered the title and close button of dialogs</td><td>Medium</td><td class="pass">Fixed, retested</td></tr>
-<tr><td>DEF-033-03</td><td>Lost server answers shown only as "Unknown error"</td><td>Medium</td><td class="pass">Fixed, retested</td></tr></table>
-<p>Defects by severity (workbook): 59 Critical · 87 High · 86 Medium · 50 Low — 281 of 282 closed after retest.</p>
-
-<h2>8. Evidence</h2>
-<div class="row">
-<figure><img src="../../../assets/evidence/5c/bugs/DEF-034-03-before-320px-header-cut.png"><figcaption>DEF-034-03 before the fix (320 px)</figcaption></figure>
-<figure><img src="../../../assets/evidence/5c/bugs/DEF-034-03-after-320px-profile-menu.png"><figcaption>After the fix — retest passed</figcaption></figure>
-<figure><img src="../../../assets/evidence/5c/bugs/E2E-033-before-checkout-after-leaving-paypal.png" style="max-height:200px"><figcaption>DEF-033-02 before the fix</figcaption></figure>
-</div>
-<div class="row">
-<figure><img src="../../../assets/evidence/5c/crossbrowser/chromium-4-paid.png" style="max-height:150px"><figcaption>E2E-035 Chromium — paid</figcaption></figure>
-<figure><img src="../../../assets/evidence/5c/crossbrowser/webkit-4-paid.png" style="max-height:150px"><figcaption>E2E-035 WebKit — paid</figcaption></figure>
-<figure><img src="../../../assets/evidence/5c/crossbrowser/edge-4-paid.png" style="max-height:150px"><figcaption>E2E-035 Edge — paid</figcaption></figure>
-</div>
-
-<h2>9. Final testing summary</h2>
-<ul><li>All critical journeys pass for every role after fixes, on desktop and on phones from 320 px up.</li>
-<li>The release-readiness review met 11 of 12 criteria; the open item (which browsers to support officially) was left to the owner.</li>
-<li>Regression is automated and runs nightly; it was green on 14 Dec 2026.</li>
-<li><b>Limitations:</b> mobile results are from emulation, not physical devices; load tests ran on a local machine (50 virtual users), so production capacity was not measured.</li></ul>
-<p style="font-size:9pt;color:#5d6778">Sources: 5C repository (private) — deliverables/06_Bug_Resolution_Report.md, 07_QA_Testing_Report.md, tests/workbook/results/*, GitHub Actions run 49339890062. I use Claude as an assistant for automation code and documentation; I reviewed all results in this report.</p>
+<h2>7. Next steps</h2>
+<ul><li>Retest BUG-01…05 after fixes, then run regression on the related areas (cart totals, coupons, checkout, sign-in flows).</li>
+<li>Extend the browser matrix to Firefox and Safari (WebKit), and test on one real Android phone and one iPhone.</li></ul>
+<p style="font-size:9pt;color:#5d6778">Scripts and raw results: github.com/Riham-Awol/QAPortfolio → qa-runs/2026-12-15. Automation scripts were written with help from Claude (AI assistant); all results and screenshots were reviewed by me.</p>
 </body></html>

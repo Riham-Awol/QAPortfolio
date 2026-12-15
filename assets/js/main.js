@@ -42,12 +42,21 @@ lbClose.addEventListener('click', closeLightbox);
 lb.addEventListener('click', (e) => { if (e.target === lb) closeLightbox(); });
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && lb.classList.contains('open')) closeLightbox(); });
 
-// Evidence gallery filters
-const filterBtns = document.querySelectorAll('.filters button');
-filterBtns.forEach((b) => b.addEventListener('click', () => {
-  filterBtns.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-  const f = b.dataset.filter;
-  document.querySelectorAll('.gallery .shot').forEach((s) => {
-    s.hidden = !(f === 'all' || s.dataset.cat.split(' ').includes(f));
-  });
-}));
+// Filters: evidence gallery (data-filter) and test-case table (data-tc)
+document.querySelectorAll('.filters').forEach((group) => {
+  const btns = group.querySelectorAll('button');
+  btns.forEach((b) => b.addEventListener('click', () => {
+    btns.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    if (b.dataset.filter) {
+      const f = b.dataset.filter;
+      document.querySelectorAll('.gallery .shot').forEach((s) => {
+        s.hidden = !(f === 'all' || s.dataset.cat.split(' ').includes(f));
+      });
+    } else if (b.dataset.tc) {
+      const f = b.dataset.tc;
+      document.querySelectorAll('.tc-table tbody tr').forEach((r) => {
+        r.hidden = !(f === 'all' || r.dataset.app === f);
+      });
+    }
+  }));
+});

@@ -12,7 +12,7 @@
 | **Professional e-mail** | A professional address you check daily (current: rihamha1920@gmail.com is fine) and a clear signature with your portfolio link | ⬜ |
 | **GitHub** | Profile photo, bio "Junior QA Engineer", pinned repos: QAPortfolio (+ qa-automation-learning when ready) | ⬜ |
 | **Portfolio access** | **QAPortfolio is currently private.** Make it public (or host it) and test the link in a private browser window | ⬜ |
-| **Private evidence** | 5C repo is private: decide whether to give a reviewer read access or rely on the evidence in the portfolio | ⬜ |
+| **Public evidence** | QAPortfolio, Task-Management-System and E-Commerce must be public so reviewers can open them | ⬜ |
 
 ## Payment (Ethiopia) — to confirm with the employer
 The posting says: *"We confirm a payment method for your country before your first task."* So **don't assume** any method is available. Before your first task, ask:
@@ -29,7 +29,7 @@ Things to check on **your side** first, so you can answer quickly: which interna
 
 ## Contractor agreement — read before signing
 - [ ] Confidentiality: what counts as confidential, and for how long
-- [ ] Intellectual property: work for clients belongs to them. Confirm you may keep showing **your own** projects (5C, Yora, this portfolio) publicly
+- [ ] Intellectual property: work for clients belongs to them. Confirm you may keep showing **your own** projects (TaskFlow, BevSupply, Yora, this portfolio) publicly
 - [ ] Payment terms: posting says paid within 3 business days after acceptance and invoice
 - [ ] What happens if a task's scope changes
 - [ ] Never put client names, data or screenshots in your public portfolio

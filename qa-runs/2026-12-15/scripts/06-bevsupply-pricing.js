@@ -1,0 +1,33 @@
+const { chromium } = require('playwright');
+const fs=require('fs'); const E='https://e-commerce-frontend-eta-lac.vercel.app';
+const R=JSON.parse(fs.readFileSync('results.json'));
+function rec(id,title,steps,expected,actual,status,shot){R.push({id,app:'BevSupply',title,steps,expected,actual,status,shot});console.log(status.padEnd(6),id,title,'::',actual)}
+const sum=t=>({sub:(t.match(/Subtotal \(\d+ items?\)\s*\$([\d.,]+)/)||[])[1],disc:(t.match(/Discount[^\n$]*\s*-?\$([\d.,]+)/i)||[])[1],tax:(t.match(/tax \(8%\)\s*\$([\d.,]+)/i)||[])[1],del:(t.match(/Delivery fee\s*\$?([\d.,]+|Free)/i)||[])[1],tot:(t.match(/\nTotal\s*\$([\d.,]+)/)||[])[1]});
+(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1366,height:900}});
+ await p.goto(E+'/product/classic-cola-330ml-can',{waitUntil:'networkidle'});
+ const q=p.locator('main input.text-center').first();
+ console.log('qty input count',await q.count());
+ await q.fill('47'); await q.press('Tab'); await p.waitForTimeout(500);
+ const s47=(await p.locator('main').innerText()).match(/Subtotal \$([\d.,]+)/)?.[1];
+ await q.fill('48'); await q.press('Tab'); await p.waitForTimeout(500);
+ const s48=(await p.locator('main').innerText()).match(/Subtotal \$([\d.,]+)/)?.[1];
+ await p.screenshot({path:'shots/E-14-bulk-tier-48.png'});
+ rec('E-14','Bulk price tier applies at the 48-unit boundary','Classic Cola: set qty 47, then 48 (tiers: 6+ $0.50, 48+ $0.48)','47 → $23.50 (47×0.50); 48 → $23.04 (48×0.48)',`47 → $${s47}; 48 → $${s48}`,s47==='23.50'&&s48==='23.04'?'PASS':'FAIL','E-14-bulk-tier-48.png');
+ await q.fill('3'); await q.press('Tab'); await p.waitForTimeout(500);
+ const v3=await q.inputValue(); const s3=(await p.locator('main').innerText()).match(/Subtotal \$([\d.,]+)/)?.[1];
+ rec('E-15','Quantity below the minimum order (6) is corrected','Type 3 in quantity, leave the field','Quantity resets to 6 or an error is shown',`field shows ${v3}, subtotal $${s3}`,v3==='6'?'PASS':'CHECK',null);
+ await p.goto(E+'/cart',{waitUntil:'networkidle'}); // clean cart: add fresh 6 units
+ await p.goto(E+'/product/classic-cola-330ml-can',{waitUntil:'networkidle'}); await p.click('main button:has-text("Add to cart")'); await p.waitForTimeout(800);
+ await p.goto(E+'/cart',{waitUntil:'networkidle'}); await p.waitForTimeout(600);
+ const base=sum(await p.locator('main').innerText());
+ const cin=p.locator('main input[placeholder*="code" i], main input[placeholder*="coupon" i], main input[placeholder*="promo" i]').first();
+ console.log('coupon input',await cin.count(), 'base',base);
+ await cin.fill('FAKECODE'); await p.click('main button:has-text("Apply")'); await p.waitForTimeout(1200);
+ const bad=(await p.locator('main').innerText()).split('\n').filter(l=>/invalid|not valid|expired|unknown|not found/i.test(l)).join(' / ')||'(no message)';
+ await p.screenshot({path:'shots/E-16-invalid-coupon.png'});
+ rec('E-16','Invalid discount code is rejected with a message','Cart → enter FAKECODE → Apply','Error message, total unchanged',`message: "${bad}"; total $${sum(await p.locator('main').innerText()).tot} (before $${base.tot})`,bad!=='(no message)'?'PASS':'FAIL','E-16-invalid-coupon.png');
+ await cin.fill('BEV10'); await p.click('main button:has-text("Apply")'); await p.waitForTimeout(1200);
+ const t=await p.locator('main').innerText(); const a=sum(t); fs.writeFileSync('cart-bev10.txt',t);
+ await p.screenshot({path:'shots/E-17-coupon-bev10.png'});
+ rec('E-17','Valid code BEV10 reduces the order total','Cart (6 × Classic Cola, $3.00) → BEV10 → Apply','Discount shown, total recalculated',`subtotal $${a.sub}, discount ${a.disc?'$'+a.disc:'(not found)'}, tax $${a.tax}, delivery ${a.del}, total $${a.tot} (before $${base.tot})`,'CHECK','E-17-coupon-bev10.png');
+ fs.writeFileSync('results.json',JSON.stringify(R,null,1)); await b.close();})();

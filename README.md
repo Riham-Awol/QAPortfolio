@@ -1,28 +1,33 @@
 # Riham Awol — QA Engineer Portfolio
 
-Junior QA Engineer · manual testing · test cases · bug reports · browser & device testing · regression · Playwright / Selenium / Postman
+Junior QA Engineer · manual testing · test cases · bug reports · responsive testing · regression · API testing · Playwright
 
-**Open `index.html`** (or the hosted site) to see the portfolio: projects, test cases with real results, bug reports with before/after screenshots, a cross-browser matrix and an evidence gallery.
+**Website:** https://riham-awol.github.io/QAPortfolio/ (GitHub Pages). You can also open `index.html` directly.
 
-## Highlights (all from real, dated test runs)
-- **5C Mentorship** (live: https://www.5c-mentorship.com/): post-development QA. 43-case end-to-end workbook run before and after fixes; **282 defects logged, 281 closed after retest**.
-- **Nightly regression, 14 Dec 2026:** browser suite passed in **Chromium (74), Firefox (53) and WebKit (53)**; Postman/Newman **29/29 assertions**; API 164 passed; unit 168 passed.
-- **Browser-specific bug:** Safari's engine (WebKit) failed on every page load because of an unsupported push-notification library (DEF-035-01); fixed and retested.
-- **Mobile bugs:** the header pushed the logout menu off-screen on phones under 410 px; dialogs were covered by the top bar. Fixed and retested at 412/375/360/320 px.
+## Highlights (all from one real test cycle on live sites, 15 Dec 2026)
+- **TaskFlow** (project & task management, https://shi-task-management-system.vercel.app): 19 UI test cases, **19/19 passed**. Covers registration, login, projects, tasks, Kanban/Table views, workspace isolation between companies, and session revocation after sign-out.
+- **BevSupply** (B2B e-commerce, https://e-commerce-frontend-eta-lac.vercel.app): 18 UI test cases, **12/18 passed**. Covers search, filters, cart totals, bulk-price tiers, coupons, checkout access and forms.
+- **11 API checks** across both back ends, 7 passed. **6 screen sizes** per app, from a 320 px phone to a 1920 px desktop.
+- **5 bugs reported** with steps and screenshots:
+  - **Critical:** no one can sign in to BevSupply, because every database call on its API returns HTTP 500.
+  - **High:** bulk-tier prices are shown but never charged.
+  - **Medium:** TaskFlow's CI has been red since 10 Dec because of a wrong-length test key.
+  - **Low (×2):** broken product photos, and a 4 px sideways scroll.
 
 ## Repository map
 ```
 index.html                         Portfolio website (static: HTML + CSS + JS, no build)
-assets/evidence/                   Real screenshots: bugs (before/after), cross-browser, mobile, Selenium, live sites
+assets/evidence/                   Screenshots taken by the test scripts (taskflow/, bevsupply/, live/)
 assets/docs/                       CV and QA work sample report (PDF)
+qa-runs/2026-12-15/                Test scripts (Playwright + Python) and raw JSON results
 job-applications/manual-qa-tester/ CV, intro, work samples, interview and trial-task prep, contractor checklist
+.github/workflows/pages.yml        Publishes the site to GitHub Pages on every push to main
 ```
 
 ## View locally
 ```bash
 npx http-server . -p 8080    # then open http://localhost:8080
 ```
-No build step: you can also open `index.html` directly.
 
 ## About the evidence
-Every screenshot comes from a real test run or the live site, and each result shows its date. The source repository for 5C is private, so the relevant evidence is copied here. I use Claude as an assistant for automation code and documentation; I review every result I publish.
+Every screenshot was taken during the dated test run on the live production sites. None are mock-ups. Results say which browser was used: Chromium only, with phones emulated. Firefox, Safari and real devices are listed as not yet tested. I use Claude as an assistant for automation code and documentation, and I review every result I publish.

@@ -143,3 +143,9 @@ footer{padding:36px 0;font-size:14px;color:var(--muted);background:var(--surface
 .contact-list{list-style:none;padding:0;margin:12px 0}
 .contact-list li{margin:6px 0}
 @media print{.site-header,.btns,.filters,.lightbox{display:none!important}section{padding:24px 0}}
+
+.link-btn{all:unset;color:var(--brand);text-decoration:underline;cursor:pointer;font-size:14px}
+.link-btn:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.bug dd .label{margin:0}
+.bug>div{min-width:0}.bug dd{overflow-wrap:anywhere}
+.tc-table{min-width:1000px}

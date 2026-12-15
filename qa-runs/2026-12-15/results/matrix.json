@@ -1,0 +1,98 @@
+[
+ {
+  "profile": "Desktop 1366×768",
+  "app": "BevSupply",
+  "pages": 5,
+  "sideScroll": [],
+  "jsErrors": 0,
+  "brokenImages": 4
+ },
+ {
+  "profile": "Desktop 1366×768",
+  "app": "TaskFlow",
+  "pages": 3,
+  "sideScroll": [],
+  "jsErrors": 0,
+  "brokenImages": 0
+ },
+ {
+  "profile": "Desktop 1920×1080",
+  "app": "BevSupply",
+  "pages": 5,
+  "sideScroll": [],
+  "jsErrors": 0,
+  "brokenImages": 4
+ },
+ {
+  "profile": "Desktop 1920×1080",
+  "app": "TaskFlow",
+  "pages": 3,
+  "sideScroll": [],
+  "jsErrors": 0,
+  "brokenImages": 0
+ },
+ {
+  "profile": "Tablet 768×1024",
+  "app": "BevSupply",
+  "pages": 5,
+  "sideScroll": [],
+  "jsErrors": 0,
+  "brokenImages": 3
+ },
+ {
+  "profile": "Tablet 768×1024",
+  "app": "TaskFlow",
+  "pages": 3,
+  "sideScroll": [],
+  "jsErrors": 0,
+  "brokenImages": 0
+ },
+ {
+  "profile": "Pixel 7 (emulated)",
+  "app": "BevSupply",
+  "pages": 5,
+  "sideScroll": [],
+  "jsErrors": 0,
+  "brokenImages": 3
+ },
+ {
+  "profile": "Pixel 7 (emulated)",
+  "app": "TaskFlow",
+  "pages": 3,
+  "sideScroll": [],
+  "jsErrors": 0,
+  "brokenImages": 0
+ },
+ {
+  "profile": "iPhone 13 (emulated in Chromium)",
+  "app": "BevSupply",
+  "pages": 5,
+  "sideScroll": [],
+  "jsErrors": 0,
+  "brokenImages": 3
+ },
+ {
+  "profile": "iPhone 13 (emulated in Chromium)",
+  "app": "TaskFlow",
+  "pages": 3,
+  "sideScroll": [],
+  "jsErrors": 0,
+  "brokenImages": 0
+ },
+ {
+  "profile": "Small phone 320×640",
+  "app": "BevSupply",
+  "pages": 5,
+  "sideScroll": [],
+  "jsErrors": 0,
+  "brokenImages": 3
+ },
+ {
+  "profile": "Small phone 320×640",
+  "app": "TaskFlow",
+  "pages": 3,
+  "sideScroll": [],
+  "jsErrors": 0,
+  "brokenImages": 0
+ }
+]
