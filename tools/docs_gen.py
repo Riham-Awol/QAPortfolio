@@ -12,7 +12,7 @@ def ul(xs): return "<ul>" + "".join(f"<li>{x}</li>" for x in xs) + "</ul>"
 
 def shell(title, docid, body):
     return f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{esc(title)} — Riham Awol</title><link rel="stylesheet" href="../assets/css/doc.css"></head><body>
+<title>{esc(title)} — Riham Awol</title><link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml"><link rel="icon" href="../assets/img/favicon-32.png" sizes="32x32" type="image/png"><link rel="stylesheet" href="../assets/css/doc.css"></head><body>
 <nav class="docnav"><a href="../docs.html">← QA documents</a><a href="../assets/docs/{docid}.pdf" target="_blank" rel="noopener">Download PDF</a></nav>
 <main class="doc">
 <header class="dochead"><p class="brand">RIHAM AWOL · QA</p><h1>{esc(title)}</h1>

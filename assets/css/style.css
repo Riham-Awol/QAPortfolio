@@ -558,9 +558,68 @@ footer .wrap span{font-size:13px}
 .grid>*,.pp-grid>*,.chart-grid>*,.kpis>*{min-width:0}
 pre,pre.tree,details.code pre{max-width:100%;overflow-x:auto}
 @media (max-width:860px){.pp-grid{grid-template-columns:minmax(0,1fr)}}
-@media (min-width:901px){.hero{min-height:calc(100svh - 68px)}}
 @media (max-width:520px){.pcard{grid-template-columns:minmax(0,1fr)}}
 .slide,.pcard>*,.skillset li>*{min-width:0}
 .skillset li{flex-wrap:wrap}
 table.mini{width:100%}table.mini td{overflow-wrap:anywhere}
 @media (max-width:420px){.slide{padding:18px}}
+
+/* v3.2 hero: edge to edge, exactly one screen tall below the header */
+.hero{padding:0;min-height:0;display:block;overflow:hidden}
+.hero>.wrap{width:100%;max-width:none;margin:0;padding:0}
+.hero-frame{border:0;border-radius:0;box-shadow:none;border-bottom:1px solid var(--line);
+  min-height:calc(100svh - 68px);display:flex;flex-direction:column;justify-content:center;
+  padding:clamp(28px,5vh,64px) clamp(20px,5vw,96px) clamp(18px,3vh,32px)}
+.hero-frame::before{left:clamp(20px,5vw,96px);top:clamp(10px,2vh,22px)}
+.hero-grid{width:100%;grid-template-columns:1.4fr .9fr;gap:clamp(24px,4vw,72px)}
+@media (min-width:901px){
+  .hero-frame{height:calc(100svh - 68px)}
+  .hero h1 .bold{font-size:clamp(56px,min(10.5vw,13vh),170px)}
+  .hero .script{font-size:clamp(40px,min(6.4vw,8.6vh),104px)}
+  .hero .role{font-size:clamp(12px,1.8vh,16px)}
+  .hero .lead{font-size:clamp(15px,2.3vh,21px);max-width:640px}
+  .hero .btn{padding:clamp(9px,1.6vh,14px) clamp(16px,1.4vw,22px);font-size:clamp(13px,1.6vh,15px)}
+  .hero .sticker{font-size:clamp(11px,1.5vh,13px)}
+  .portrait{width:min(100%,46vh,440px);justify-self:center}
+}
+@media (max-width:900px){.hero-grid{grid-template-columns:1fr auto}}
+/* v3.3: header lines up with the edge-to-edge hero; hero content scales with screen height */
+.site-header>.wrap{width:auto;max-width:none;margin:0 clamp(20px,5vw,96px)}
+@media (min-width:901px){
+  .hero h1 .bold{font-size:clamp(56px,min(10.8vw,16.5vh),210px)}
+  .hero .script{font-size:clamp(40px,min(6.8vw,10vh),128px)}
+  .hero .role{font-size:clamp(12px,2vh,20px)}
+  .hero .lead{font-size:clamp(15px,2.6vh,26px);max-width:min(760px,48vw)}
+  .hero .btns{margin-top:clamp(10px,3vh,40px);gap:clamp(8px,1.2vh,14px)}
+  .hero .btn{padding:clamp(9px,1.8vh,18px) clamp(16px,1.6vw,28px);font-size:clamp(13px,1.8vh,18px)}
+  .hero .sticker{font-size:clamp(11px,1.7vh,16px)}
+  .hero .quick{margin-top:clamp(14px,3.5vh,44px);font-size:clamp(13px,1.7vh,17px)}
+  .portrait{width:min(100%,64vh,640px)}
+}
+@media (min-width:901px){.hero-frame{height:auto;min-height:calc(100svh - 68px)}}
+@media (min-width:901px) and (max-width:1240px){
+  .hero h1 .bold{font-size:min(9.6vw,13vh)}
+  .hero .script{font-size:min(6vw,8.4vh)}
+  .hero .lead{font-size:clamp(14px,2.1vh,18px)}
+  .hero .role{font-size:clamp(11px,1.6vh,14px)}
+  .hero .btn{padding:clamp(8px,1.3vh,12px) 14px;font-size:13px}
+  .hero .quick{margin-top:clamp(10px,2vh,24px)}
+}
+/* v3.4: hero scale factor --k is set by main.js so the content fills the screen exactly */
+@media (min-width:901px){
+  .hero{--k:1}
+  .hero-frame{height:calc(100svh - 68px);min-height:0;padding:calc(30px*var(--k)) clamp(20px,5vw,96px) calc(22px*var(--k))}
+  .hero .sticker{font-size:calc(12px*var(--k))}
+  .hero h1{margin:calc(10px*var(--k)) 0 calc(4px*var(--k))}
+  .hero h1 .bold{font-size:calc(104px*var(--k))}
+  .hero .script{font-size:calc(66px*var(--k));margin-bottom:calc(12px*var(--k))}
+  .hero .role{font-size:calc(13.5px*var(--k))}
+  .hero .lead{font-size:calc(17.5px*var(--k));max-width:calc(620px*var(--k))}
+  .hero .btns{margin-top:calc(20px*var(--k));gap:calc(10px*var(--k))}
+  .hero .btn{padding:calc(11px*var(--k)) calc(18px*var(--k));font-size:calc(13.5px*var(--k))}
+  .hero .quick{margin-top:calc(22px*var(--k));padding-top:calc(12px*var(--k));font-size:calc(13.5px*var(--k))}
+  .portrait{width:min(100%,calc(360px*var(--k)))}
+  .hero .pill-tag{font-size:calc(14px*var(--k))}
+}
+.doc-teaser .label,.case-teaser .label{max-width:100%;white-space:normal}
+.label{max-width:100%;white-space:normal}

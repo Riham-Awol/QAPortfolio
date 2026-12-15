@@ -60,3 +60,25 @@ document.querySelectorAll('.filters').forEach((group) => {
     }
   }));
 });
+
+/* Hero fit: scale the hero content (CSS var --k) so it fills one screen without spilling below it */
+(function () {
+  var hero = document.querySelector('.hero'), frame = hero && hero.querySelector('.hero-frame');
+  if (!frame) return;
+  var inner = frame.querySelector('.hero-grid'), quick = frame.querySelector('.quick');
+  function fits() {
+    var need = inner.offsetHeight + (quick ? quick.offsetHeight + parseFloat(getComputedStyle(quick).marginTop) : 0);
+    var cs = getComputedStyle(frame);
+    var room = frame.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+    return need <= room && frame.scrollWidth <= frame.clientWidth + 1;
+  }
+  function fit() {
+    if (!matchMedia('(min-width:901px)').matches) { hero.style.removeProperty('--k'); return; }
+    var lo = 0.6, hi = 2.4;
+    for (var i = 0; i < 14; i++) { var mid = (lo + hi) / 2; hero.style.setProperty('--k', mid); if (fits()) lo = mid; else hi = mid; }
+    hero.style.setProperty('--k', lo);
+  }
+  var t; addEventListener('resize', function () { clearTimeout(t); t = setTimeout(fit, 80); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+  fit();
+})();

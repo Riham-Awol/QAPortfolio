@@ -60,6 +60,10 @@ def page(rel, title, desc, body, current, scripts=("main.js",), data=False):
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
 {FONTS}
+<link rel="icon" href="{pre}assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="{pre}assets/img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="{pre}assets/img/apple-touch-icon.png">
+<meta name="theme-color" content="#232f4b">
 <link rel="stylesheet" href="{pre}assets/css/style.css">
 </head>
 <body>
