@@ -3,7 +3,7 @@
 ## A. Reusable regression checklist (web app release)
 > A template I apply to any web project. The items come from the TaskFlow and BevSupply test cases (IDs in brackets).
 
-**Build:** ______ **Environment:** ______ **Browser/device:** ______ **Tester:** ______ **Date:** ______
+**Build:** ______ **Environment:** ______ **Browser/device:** ______ **Tester:** Riham  **Date:** ______
 
 **1. Smoke (stop and report the build as blocked if any of these fail)**
 - [ ] Home / landing page loads with no console errors (T-01, E-01)
