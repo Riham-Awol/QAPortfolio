@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PaySure — QA project report — Riham Awol</title>
+<meta name="description" content="QA project report for PaySure: scope, method, results, defects and evidence.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Space+Mono:wght@400;700&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+  <a class="logo" href="../index.html">Riham <span>· QA</span></a>
+  <button class="nav-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav class="nav" id="nav" aria-label="Main"><ul><li><a href="../index.html">Home</a></li><li><a href="../dashboard.html">Dashboard</a></li><li><a href="../test-cases.html">Test cases</a></li><li><a href="../defects.html">Defects</a></li><li><a href="../index.html#projects" aria-current=page class=active>Projects</a></li><li><a href="../case-studies.html">Case studies</a></li><li><a href="../automation.html">Automation & API</a></li><li><a href="../docs.html">QA docs</a></li><li><a href="../skills.html">Skills</a></li><li><a href="../approach.html">Approach</a></li><li><a href="../index.html#contact">Contact</a></li><li class="nav-cv"><a href="../assets/docs/Riham-Awol-QA-CV.pdf" download>CV ↓</a></li></ul></nav>
+</div></header>
+<main id="main">
+<section class="page-head"><div class="wrap"><p class="eyebrow"><a href="../index.html#projects">Projects</a> / PaySure</p><h1 class="ph">PaySure</h1>
+<p class="lead">Payment verification SaaS (repository: NehasPay) · Next.js · PostgreSQL · Redis · Vitest · Playwright</p>
+<div class="btns"> <a href="https://github.com/Riham-Awol/NehasPay" target="_blank" rel="noopener">GitHub repository ↗</a></div></div></section>
+<section class="pp"><div class="wrap pp-grid">
+<aside class="pp-side"><div class="panel"><b>At a glance</b><dl class="kv">
+<dt>Cases (15 Dec)</dt><dd>—</dd><dt>Passed</dt><dd>—</dd><dt>Failed</dt><dd>—</dd>
+<dt>Defects</dt><dd>None</dd><dt>Requirements</dt><dd>0</dd></dl></div>
+<nav class="panel toc-side" aria-label="Sections"><a href="#s1">Overview</a><a href="#s2">Objectives</a><a href="#s3">Scope</a><a href="#s4">Method</a><a href="#s5">Test types</a><a href="#s6">Test cases</a><a href="#s7">Results</a><a href="#s8">Defects</a><a href="#s9">Evidence</a><a href="#s10">Automation</a><a href="#s11">Tools</a><a href="#s12">Challenges</a><a href="#s13">Findings</a><a href="#s14">Recommendations</a><a href="#s15">Repository</a><a href="#s16">Lessons</a></nav></aside>
+<div class="pp-main">
+<section class='pp-sec' id='s1'><h2 class='h3'><span>01</span>Application overview</h2><p>Businesses verify customer payments and receipts; every build phase ends with a written test report.</p><p class='small'>URL: not publicly hosted</p></section>
+<section class='pp-sec' id='s2'><h2 class='h3'><span>02</span>Testing objectives</h2><ul><li>Verify each phase before the next starts</li><li>Prove tenant isolation</li><li>Test receipt upload, scanning and OCR with real tools</li></ul></section>
+<section class='pp-sec' id='s3'><h2 class='h3'><span>03</span>Testing scope</h2><p><b>In scope:</b> Routes, browser checks, tenant isolation, verification engine, receipt upload/scan/OCR (Phases 1–5).</p><p><b>Out of scope:</b> Live payment providers (not integrated; a sandbox provider was used and labelled as test data).</p></section>
+<section class='pp-sec' id='s4'><h2 class='h3'><span>04</span>Testing methodology</h2><p>Phase-gated testing: integration tests on a real PostgreSQL, E2E suites run several times in a row to catch flakiness.</p></section>
+<section class='pp-sec' id='s5'><h2 class='h3'><span>05</span>Test types</h2><p>See automation coverage.</p></section>
+<section class='pp-sec' id='s6'><h2 class='h3'><span>06</span>Test cases</h2><p>No test cases recorded in the 15 Dec run.</p></section>
+<section class='pp-sec' id='s7'><h2 class='h3'><span>07</span>Execution results</h2><p>No cases from the 15 Dec run.</p><p class='small'>Documented in the repository / CI:</p><ul><li>HTTP route checks: 9/9 (2026-12-02, PHASE_1_TEST_REPORT.md)</li><li>Browser checks (desktop + mobile): 20/20 (2026-12-02, PHASE_1_TEST_REPORT.md)</li><li>Integration, tenant isolation (Vitest): 64/64 (2026-12-02, PHASE_2_TEST_REPORT.md)</li><li>Auth / tenancy E2E: 35/35 (2026-12-02, PHASE_2_TEST_REPORT.md)</li><li>Integration (Vitest): 108/108 (2026-12-02, PHASE_4_TEST_REPORT.md)</li><li>Verification E2E (5 runs): 30/30 (2026-12-02, PHASE_4_TEST_REPORT.md)</li><li>Integration (Vitest): 145/145 (2026-12-02, PHASE_5_TEST_REPORT.md)</li><li>Receipts E2E, file upload + scan: 24/24 (2026-12-02, PHASE_5_TEST_REPORT.md)</li></ul></section>
+<section class='pp-sec' id='s8'><h2 class='h3'><span>08</span>Defects discovered</h2><p>None in the 15 Dec run.</p></section>
+<section class='pp-sec' id='s9'><h2 class='h3'><span>09</span>Screenshots & evidence</h2><p>No screenshots for this project; evidence is in the repository test reports.</p></section>
+<section class='pp-sec' id='s10'><h2 class='h3'><span>10</span>Automation coverage</h2><p>Vitest integration and Playwright E2E, documented in PHASE_1/2/4/5 test reports. Not re-run in the 15 Dec cycle.</p><p class='small'><b>Manual vs automated:</b> the 15 Dec cases were executed by Playwright scripts and every result was reviewed by hand; exploratory checks and the investigation of failures were manual.</p></section>
+<section class='pp-sec' id='s11'><h2 class='h3'><span>11</span>Tools used</h2><p>Next.js · PostgreSQL · Redis · Vitest · Playwright · Playwright · Chrome DevTools</p></section>
+<section class='pp-sec' id='s12'><h2 class='h3'><span>12</span>Testing challenges</h2><ul><li>No live provider available, so results are from a sandbox provider and labelled as such</li></ul></section>
+<section class='pp-sec' id='s13'><h2 class='h3'><span>13</span>Key findings</h2><ul><li>Phase 5 (2 Dec 2026): integration 145/145, receipts E2E 24/24, regression suites still green</li><li>Found a sub-cent amount (1500.001) that crashed verification</li><li>Found a chart that drew no lines (CSS variable in an SVG attribute)</li></ul></section>
+<section class='pp-sec' id='s14'><h2 class='h3'><span>14</span>Recommendations</h2><ul><li>Integrate a real provider in a staging environment before launch</li></ul></section>
+<section class='pp-sec' id='s15'><h2 class='h3'><span>15</span>GitHub repository</h2><p><a href="https://github.com/Riham-Awol/NehasPay" target="_blank" rel="noopener">https://github.com/Riham-Awol/NehasPay ↗</a></p></section>
+<section class='pp-sec' id='s16'><h2 class='h3'><span>16</span>Lessons learned</h2><p>Running an E2E suite five times in a row is a cheap flakiness check.</p></section>
+</div></div></section>
+</main>
+<footer><div class="wrap"><span>© 2026 Riham Awol · QA Engineer · Ethiopia, open to remote work</span>
+<span><a href="mailto:rihamha1920@gmail.com">rihamha1920@gmail.com</a> · <a href="https://github.com/Riham-Awol" target="_blank" rel="noopener">GitHub ↗</a> · <a href="https://linkedin.com/in/riham-awol" target="_blank" rel="noopener">LinkedIn ↗</a></span>
+<span>All results and screenshots come from real test runs. Dates are shown with each record.</span></div></footer>
+<div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Enlarged screenshot">
+  <button class="close">Close ✕</button><figure><img alt=""><figcaption></figcaption></figure></div>
+<div class="tip" id="tip" role="status" aria-live="polite" hidden></div>
+<script src="../assets/js/main.js"></script>
+</body>
+</html>

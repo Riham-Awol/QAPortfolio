@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QA dashboard — Riham Awol</title>
+<meta name="description" content="Test execution and defect dashboard calculated from real test records.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Space+Mono:wght@400;700&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+  <a class="logo" href="index.html">Riham <span>· QA</span></a>
+  <button class="nav-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav class="nav" id="nav" aria-label="Main"><ul><li><a href="index.html">Home</a></li><li><a href="dashboard.html" aria-current=page class=active>Dashboard</a></li><li><a href="test-cases.html">Test cases</a></li><li><a href="defects.html">Defects</a></li><li><a href="index.html#projects">Projects</a></li><li><a href="case-studies.html">Case studies</a></li><li><a href="automation.html">Automation & API</a></li><li><a href="docs.html">QA docs</a></li><li><a href="skills.html">Skills</a></li><li><a href="approach.html">Approach</a></li><li><a href="index.html#contact">Contact</a></li><li class="nav-cv"><a href="assets/docs/Riham-Awol-QA-CV.pdf" download>CV ↓</a></li></ul></nav>
+</div></header>
+<main id="main">
+<section class="page-head"><div class="wrap"><p class="eyebrow">Test management dashboard</p><h1 class="ph">QA dashboard</h1><p class="lead">Every figure is calculated in your browser from the recorded test cases and defects. Use the filters; a metric that the records cannot support shows as unavailable.</p></div></section>
+<section class="dash"><div class="wrap">
+  <form class="filterbar" id="dash-filters" aria-label="Dashboard filters">
+    <label>Project<select name="project"><option value="">All projects</option><option>TaskFlow</option><option>BevSupply</option><option>BrandAI</option><option>CineVault</option><option>Her Solution</option></select></label>
+    <label>Testing type<select name="type"><option value="">All types</option><option>Smoke</option><option>Functional</option><option>Negative</option><option>Boundary</option><option>Validation</option><option>Security</option><option>Responsive</option><option>UI</option><option>API / Integration</option><option>Calculation</option></select></label>
+    <label>Execution status<select name="status"><option value="">All</option><option>Passed</option><option>Failed</option><option>Blocked</option><option>Not executed</option></select></label>
+    <label>Date<select name="date"><option value="">All dates</option><option value="2026-12-15">15 Dec 2026</option></select></label>
+    <label>Bug severity<select name="severity"><option value="">All</option><option>Critical</option><option>Major</option><option>Medium</option><option>Minor</option><option>Trivial</option></select></label>
+    <label>Bug priority<select name="priority"><option value="">All</option><option>P0</option><option>P1</option><option>P2</option><option>P3</option></select></label>
+    <label>Defect status<select name="bstatus"><option value="">All</option><option>New</option><option>Assigned</option><option>In Progress</option><option>Fixed</option><option>Retest</option><option>Verified</option><option>Closed</option><option>Reopened</option><option>Rejected</option><option>Duplicate</option><option>Deferred</option></select></label>
+    <button type="reset" class="btn sm">Reset</button>
+  </form>
+  <p class="filter-note" id="dash-note" aria-live="polite"></p>
+  <div class="kpis" id="kpis"></div>
+  <div class="chart-grid">
+    <figure class="panel" id="ch-exec"><figcaption>Test execution summary</figcaption><div class="chart"></div></figure>
+    <figure class="panel" id="ch-proj"><figcaption>Pass / fail by project</figcaption><div class="chart"></div></figure>
+    <figure class="panel" id="ch-sev"><figcaption>Defects by severity</figcaption><div class="chart"></div></figure>
+    <figure class="panel" id="ch-status"><figcaption>Defect status (lifecycle)</figcaption><div class="chart"></div></figure>
+    <figure class="panel" id="ch-cmp"><figcaption>Project comparison</figcaption><div class="chart"></div></figure>
+    <figure class="panel" id="ch-act"><figcaption>Testing activity history</figcaption><div class="chart"></div></figure>
+  </div>
+  <section class="panel project-report" aria-labelledby="pr-title">
+    <div class="pr-head"><h2 id="pr-title" class="h3">Project report</h2>
+      <label>Select project<select id="pr-select"><option>TaskFlow</option><option>BevSupply</option><option>BrandAI</option><option>CineVault</option><option>Her Solution</option><option>PaySure</option><option>Yora Beauty</option></select></label></div>
+    <div id="pr-body"></div>
+  </section>
+  <section class="panel"><h2 class="h3">Results documented in project repositories</h2>
+    <p class="small muted">Not part of the 15 Dec run and not counted above. Copied from each repository's own test report or CI log.</p>
+    <div class="table-wrap"><table><thead><tr><th>Project</th><th>Date</th><th>Suite</th><th>Result</th><th>Source</th></tr></thead><tbody>
+    <tr><td>PaySure</td><td>2026-12-02</td><td>HTTP route checks</td><td>9/9</td><td>PHASE_1_TEST_REPORT.md</td></tr><tr><td>PaySure</td><td>2026-12-02</td><td>Browser checks (desktop + mobile)</td><td>20/20</td><td>PHASE_1_TEST_REPORT.md</td></tr><tr><td>PaySure</td><td>2026-12-02</td><td>Integration, tenant isolation (Vitest)</td><td>64/64</td><td>PHASE_2_TEST_REPORT.md</td></tr><tr><td>PaySure</td><td>2026-12-02</td><td>Auth / tenancy E2E</td><td>35/35</td><td>PHASE_2_TEST_REPORT.md</td></tr><tr><td>PaySure</td><td>2026-12-02</td><td>Integration (Vitest)</td><td>108/108</td><td>PHASE_4_TEST_REPORT.md</td></tr><tr><td>PaySure</td><td>2026-12-02</td><td>Verification E2E (5 runs)</td><td>30/30</td><td>PHASE_4_TEST_REPORT.md</td></tr><tr><td>PaySure</td><td>2026-12-02</td><td>Integration (Vitest)</td><td>145/145</td><td>PHASE_5_TEST_REPORT.md</td></tr><tr><td>PaySure</td><td>2026-12-02</td><td>Receipts E2E, file upload + scan</td><td>24/24</td><td>PHASE_5_TEST_REPORT.md</td></tr><tr><td>BrandAI</td><td>2026-12-14</td><td>Unit (Vitest)</td><td>193/193</td><td>GitHub Actions run 49236481626</td></tr><tr><td>BrandAI</td><td>2026-12-14</td><td>Integration (Vitest)</td><td>150/150</td><td>GitHub Actions run 49236481626</td></tr><tr><td>BrandAI</td><td>2026-12-14</td><td>Playwright E2E (passed count; total not shown in log summary)</td><td>47 passed</td><td>GitHub Actions run 49236481626</td></tr><tr><td>TaskFlow</td><td>2026-12-14</td><td>Unit + integration (Vitest)</td><td>161/165</td><td>GitHub Actions run 49236596441</td></tr>
+    </tbody></table></div></section>
+</div></section>
+</main>
+<footer><div class="wrap"><span>© 2026 Riham Awol · QA Engineer · Ethiopia, open to remote work</span>
+<span><a href="mailto:rihamha1920@gmail.com">rihamha1920@gmail.com</a> · <a href="https://github.com/Riham-Awol" target="_blank" rel="noopener">GitHub ↗</a> · <a href="https://linkedin.com/in/riham-awol" target="_blank" rel="noopener">LinkedIn ↗</a></span>
+<span>All results and screenshots come from real test runs. Dates are shown with each record.</span></div></footer>
+<div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Enlarged screenshot">
+  <button class="close">Close ✕</button><figure><img alt=""><figcaption></figcaption></figure></div>
+<div class="tip" id="tip" role="status" aria-live="polite" hidden></div>
+<script src="assets/data/qa-data.js"></script><script src="assets/js/main.js"></script><script src="assets/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Defect reports — Riham Awol</title>
+<meta name="description" content="Seven defects with severity, priority, reproduction steps, evidence and lifecycle state.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Space+Mono:wght@400;700&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+  <a class="logo" href="index.html">Riham <span>· QA</span></a>
+  <button class="nav-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav class="nav" id="nav" aria-label="Main"><ul><li><a href="index.html">Home</a></li><li><a href="dashboard.html">Dashboard</a></li><li><a href="test-cases.html">Test cases</a></li><li><a href="defects.html" aria-current=page class=active>Defects</a></li><li><a href="index.html#projects">Projects</a></li><li><a href="case-studies.html">Case studies</a></li><li><a href="automation.html">Automation & API</a></li><li><a href="docs.html">QA docs</a></li><li><a href="skills.html">Skills</a></li><li><a href="approach.html">Approach</a></li><li><a href="index.html#contact">Contact</a></li><li class="nav-cv"><a href="assets/docs/Riham-Awol-QA-CV.pdf" download>CV ↓</a></li></ul></nav>
+</div></header>
+<main id="main">
+<section class="page-head"><div class="wrap"><p class="eyebrow">Defect management</p><h1 class="ph">Defect reports</h1><p class="lead">7 defects from the 15 Dec 2026 cycle. All are New: reported, with no fix deployed yet, so none has a retest result.</p></div></section>
+<section class="lib"><div class="wrap">
+  <div class="panel"><h2 class="h3">Defect lifecycle</h2>
+    <ol class="lifecycle" id="lifecycle"><li class=on><b>New</b><span data-state='New'></span></li><li><b>Assigned</b><span data-state='Assigned'></span></li><li><b>In Progress</b><span data-state='In Progress'></span></li><li><b>Fixed</b><span data-state='Fixed'></span></li><li><b>Retest</b><span data-state='Retest'></span></li><li><b>Verified</b><span data-state='Verified'></span></li><li><b>Closed</b><span data-state='Closed'></span></li></ol>
+    <p class="small muted">Side states: Reopened, Rejected, Duplicate, Deferred. Counts come from the records; no status is changed without a retest.</p></div>
+  <div class="grid g2 defs">
+    <div class="panel"><h3>Severity: impact</h3><dl class="kv"><dt>Critical</dt><dd>Core flow impossible for everyone (sign-in, payment, data loss)</dd><dt>Major</dt><dd>Core flow gives wrong results, e.g. wrong price charged</dd><dt>Medium</dt><dd>Feature or process broken, workaround exists</dd><dt>Minor</dt><dd>Cosmetic or small, user can continue</dd><dt>Trivial</dt><dd>No user impact (typos in logs)</dd></dl></div>
+    <div class="panel"><h3>Priority: urgency</h3><dl class="kv"><dt>P0</dt><dd>Immediate: stop and fix</dd><dt>P1</dt><dd>High: fix in this release</dd><dt>P2</dt><dd>Medium: schedule soon</dd><dt>P3</dt><dd>Low: when convenient</dd></dl>
+    <p class="small muted">Original reports used a P1–P4 scale; values were shifted one-to-one onto P0–P3.</p></div>
+  </div>
+  <form class="filterbar" id="bug-filters" aria-label="Filter defects">
+    <label>Project<select name="project"><option value="">All</option><option>BevSupply</option><option>BrandAI</option><option>CineVault</option><option>TaskFlow</option></select></label>
+    <label>Severity<select name="severity"><option value="">All</option><option>Critical</option><option>Major</option><option>Medium</option><option>Minor</option><option>Trivial</option></select></label>
+    <label>Priority<select name="priority"><option value="">All</option><option>P0</option><option>P1</option><option>P2</option><option>P3</option></select></label>
+    <label>Status<select name="status"><option value="">All</option><option>New</option><option>Assigned</option><option>In Progress</option><option>Fixed</option><option>Retest</option><option>Verified</option><option>Closed</option><option>Reopened</option><option>Rejected</option><option>Duplicate</option><option>Deferred</option></select></label>
+    <label>Date<select name="date"><option value="">All</option><option value="2026-12-15">15 Dec 2026</option></select></label>
+    <button type="reset" class="btn sm">Reset</button>
+  </form>
+  <div class="lib-bar"><p id="bug-count" aria-live="polite"></p><div class="exports"><button class="btn sm" id="bug-csv">Export (CSV)</button><a class="btn sm" href="assets/docs/defects.xlsx" download>Excel</a></div></div>
+  <div id="bug-list"></div>
+</div></section>
+</main>
+<footer><div class="wrap"><span>© 2026 Riham Awol · QA Engineer · Ethiopia, open to remote work</span>
+<span><a href="mailto:rihamha1920@gmail.com">rihamha1920@gmail.com</a> · <a href="https://github.com/Riham-Awol" target="_blank" rel="noopener">GitHub ↗</a> · <a href="https://linkedin.com/in/riham-awol" target="_blank" rel="noopener">LinkedIn ↗</a></span>
+<span>All results and screenshots come from real test runs. Dates are shown with each record.</span></div></footer>
+<div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Enlarged screenshot">
+  <button class="close">Close ✕</button><figure><img alt=""><figcaption></figcaption></figure></div>
+<div class="tip" id="tip" role="status" aria-live="polite" hidden></div>
+<script src="assets/data/qa-data.js"></script><script src="assets/js/main.js"></script><script src="assets/js/app.js"></script>
+</body>
+</html>

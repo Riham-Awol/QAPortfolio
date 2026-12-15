@@ -10,10 +10,10 @@ nav?.addEventListener('click', (e) => {
 });
 
 // Highlight the current section in the nav
-const links = [...document.querySelectorAll('.nav a[href^="#"]')];
+const links = [...document.querySelectorAll('.nav a[href*="#"]')].filter((a) => a.pathname === location.pathname);
 const io = new IntersectionObserver((entries) => {
   entries.forEach((en) => {
-    if (en.isIntersecting) links.forEach((a) => a.classList.toggle('active', a.getAttribute('href') === '#' + en.target.id));
+    if (en.isIntersecting && links.length) links.forEach((a) => a.classList.toggle('active', a.hash === '#' + en.target.id));
   });
 }, { rootMargin: '-45% 0px -50% 0px' });
 document.querySelectorAll('main section[id]').forEach((s) => io.observe(s));
@@ -50,7 +50,7 @@ document.querySelectorAll('.filters').forEach((group) => {
     if (b.dataset.filter) {
       const f = b.dataset.filter;
       document.querySelectorAll('.gallery .shot').forEach((s) => {
-        s.hidden = !(f === 'all' || s.dataset.cat.split(' ').includes(f));
+        s.hidden = !(f === 'all' || s.dataset.cat === f || s.dataset.cat.split(' ').includes(f));
       });
     } else if (b.dataset.tc) {
       const f = b.dataset.tc;

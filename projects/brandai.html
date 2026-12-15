@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BrandAI — QA project report — Riham Awol</title>
+<meta name="description" content="QA project report for BrandAI: scope, method, results, defects and evidence.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Space+Mono:wght@400;700&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+  <a class="logo" href="../index.html">Riham <span>· QA</span></a>
+  <button class="nav-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav class="nav" id="nav" aria-label="Main"><ul><li><a href="../index.html">Home</a></li><li><a href="../dashboard.html">Dashboard</a></li><li><a href="../test-cases.html">Test cases</a></li><li><a href="../defects.html">Defects</a></li><li><a href="../index.html#projects" aria-current=page class=active>Projects</a></li><li><a href="../case-studies.html">Case studies</a></li><li><a href="../automation.html">Automation & API</a></li><li><a href="../docs.html">QA docs</a></li><li><a href="../skills.html">Skills</a></li><li><a href="../approach.html">Approach</a></li><li><a href="../index.html#contact">Contact</a></li><li class="nav-cv"><a href="../assets/docs/Riham-Awol-QA-CV.pdf" download>CV ↓</a></li></ul></nav>
+</div></header>
+<main id="main">
+<section class="page-head"><div class="wrap"><p class="eyebrow"><a href="../index.html#projects">Projects</a> / BrandAI</p><h1 class="ph">BrandAI</h1>
+<p class="lead">AI marketing platform · Next.js · Prisma · PostgreSQL · Claude API</p>
+<div class="btns"><a href="https://brandai-app.vercel.app" target="_blank" rel="noopener">Open live site ↗</a> <a href="https://github.com/Riham-Awol/BrandAI" target="_blank" rel="noopener">GitHub repository ↗</a></div></div></section>
+<section class="pp"><div class="wrap pp-grid">
+<aside class="pp-side"><div class="panel"><b>At a glance</b><dl class="kv">
+<dt>Cases (15 Dec)</dt><dd>5</dd><dt>Passed</dt><dd>5</dd><dt>Failed</dt><dd>0</dd>
+<dt>Defects</dt><dd><a href='../defects.html#BUG-06'>BUG-06</a></dd><dt>Requirements</dt><dd>4</dd></dl></div>
+<nav class="panel toc-side" aria-label="Sections"><a href="#s1">Overview</a><a href="#s2">Objectives</a><a href="#s3">Scope</a><a href="#s4">Method</a><a href="#s5">Test types</a><a href="#s6">Test cases</a><a href="#s7">Results</a><a href="#s8">Defects</a><a href="#s9">Evidence</a><a href="#s10">Automation</a><a href="#s11">Tools</a><a href="#s12">Challenges</a><a href="#s13">Findings</a><a href="#s14">Recommendations</a><a href="#s15">Repository</a><a href="#s16">Lessons</a></nav></aside>
+<div class="pp-main">
+<section class='pp-sec' id='s1'><h2 class='h3'><span>01</span>Application overview</h2><p>A business is described once, and ten AI studios reuse that context for branding, strategy and content.</p><p class='small'>URL: <a href="https://brandai-app.vercel.app" target="_blank" rel="noopener">https://brandai-app.vercel.app ↗</a></p></section>
+<section class='pp-sec' id='s2'><h2 class='h3'><span>02</span>Testing objectives</h2><ul><li>Smoke-test the live site</li><li>Check that studios are protected</li><li>Review CI results for the automated suites</li></ul></section>
+<section class='pp-sec' id='s3'><h2 class='h3'><span>03</span>Testing scope</h2><p><b>In scope:</b> Landing page, sign-in validation, wrong credentials, protected studio route, 390 px layout, CI run of 14 Dec.</p><p><b>Out of scope:</b> Signed-in studio flows and AI output quality (no test account in this cycle).</p></section>
+<section class='pp-sec' id='s4'><h2 class='h3'><span>04</span>Testing methodology</h2><p>Smoke and negative checks on production; CI log analysis to separate test results from build failures.</p></section>
+<section class='pp-sec' id='s5'><h2 class='h3'><span>05</span>Test types</h2><ul class="tags"><li>Negative</li><li>Responsive</li><li>Security</li><li>Smoke</li><li>Validation</li></ul></section>
+<section class='pp-sec' id='s6'><h2 class='h3'><span>06</span>Test cases</h2><div class='table-wrap'><table><thead><tr><th>ID</th><th>Scenario</th><th>Type</th><th>Result</th></tr></thead><tbody><tr><td><a href='../test-cases.html#B-01'>B-01</a></td><td>Landing page loads</td><td>Smoke</td><td><span class='label pass'>✓ Passed</span></td></tr><tr><td><a href='../test-cases.html#B-02'>B-02</a></td><td>Sign in with empty form is blocked</td><td>Validation</td><td><span class='label pass'>✓ Passed</span></td></tr><tr><td><a href='../test-cases.html#B-03'>B-03</a></td><td>Wrong credentials show a generic error</td><td>Negative / security</td><td><span class='label pass'>✓ Passed</span></td></tr><tr><td><a href='../test-cases.html#B-04'>B-04</a></td><td>Studio page requires sign-in</td><td>Security / access</td><td><span class='label pass'>✓ Passed</span></td></tr><tr><td><a href='../test-cases.html#B-05'>B-05</a></td><td>Landing page at 390 px</td><td>Responsive</td><td><span class='label pass'>✓ Passed</span></td></tr></tbody></table></div></section>
+<section class='pp-sec' id='s7'><h2 class='h3'><span>07</span>Execution results</h2><p><b>5/5</b> passed on 15 Dec 2026 (100%), 0 failed.</p><p class='small'>Documented in the repository / CI:</p><ul><li>Unit (Vitest): 193/193 (2026-12-14, GitHub Actions run 49236481626)</li><li>Integration (Vitest): 150/150 (2026-12-14, GitHub Actions run 49236481626)</li><li>Playwright E2E (passed count; total not shown in log summary): 47 passed (2026-12-14, GitHub Actions run 49236481626)</li></ul></section>
+<section class='pp-sec' id='s8'><h2 class='h3'><span>08</span>Defects discovered</h2><p><a href='../defects.html#BUG-06'>BUG-06</a> <span class='label block'>Medium</span> P2: CI is red although all 390 tests pass: the Docker build copies a public/ folder that does not exist</p></section>
+<section class='pp-sec' id='s9'><h2 class='h3'><span>09</span>Screenshots & evidence</h2><p class='small muted'>Manual review of automated captures from 15 Dec 2026. Click to enlarge.</p><div class='ev-grid'><button class="tile" data-full="../assets/evidence/brandai/B-01-landing.jpg" data-caption="B-01 — Landing page loads (Passed)"><img src="../assets/evidence/brandai/B-01-landing.jpg" width="1366" height="900" alt="B-01 — Landing page loads (Passed)" loading="lazy"><span class="cap">B-01</span></button><button class="tile" data-full="../assets/evidence/brandai/B-03-login-wrong.jpg" data-caption="B-03 — Wrong credentials show a generic error (Passed)"><img src="../assets/evidence/brandai/B-03-login-wrong.jpg" width="1366" height="900" alt="B-03 — Wrong credentials show a generic error (Passed)" loading="lazy"><span class="cap">B-03</span></button><button class="tile" data-full="../assets/evidence/brandai/B-05-mobile.jpg" data-caption="B-05 — Landing page at 390 px (Passed)"><img src="../assets/evidence/brandai/B-05-mobile.jpg" width="390" height="844" alt="B-05 — Landing page at 390 px (Passed)" loading="lazy"><span class="cap">B-05</span></button></div></section>
+<section class='pp-sec' id='s10'><h2 class='h3'><span>10</span>Automation coverage</h2><p>Repository suites in CI (Vitest + Playwright). Live smoke scripted in Playwright (script 09).</p><p class='small'><b>Manual vs automated:</b> the 15 Dec cases were executed by Playwright scripts and every result was reviewed by hand; exploratory checks and the investigation of failures were manual.</p></section>
+<section class='pp-sec' id='s11'><h2 class='h3'><span>11</span>Tools used</h2><p>Next.js · Prisma · PostgreSQL · Claude API · Playwright · Chrome DevTools</p></section>
+<section class='pp-sec' id='s12'><h2 class='h3'><span>12</span>Testing challenges</h2><ul><li>Without a test account, signed-in flows could not be covered</li></ul></section>
+<section class='pp-sec' id='s13'><h2 class='h3'><span>13</span>Key findings</h2><ul><li>5/5 live checks passed</li><li>CI: unit 193/193, integration 150/150 and Playwright E2E 47 passed</li><li>BUG-06: the Docker step fails (missing public/ folder), so every run shows red even though tests pass</li></ul></section>
+<section class='pp-sec' id='s14'><h2 class='h3'><span>14</span>Recommendations</h2><ul><li>Add public/.gitkeep or drop the COPY line so CI turns green</li><li>Create a test account and cover studio flows</li></ul></section>
+<section class='pp-sec' id='s15'><h2 class='h3'><span>15</span>GitHub repository</h2><p><a href="https://github.com/Riham-Awol/BrandAI" target="_blank" rel="noopener">https://github.com/Riham-Awol/BrandAI ↗</a></p></section>
+<section class='pp-sec' id='s16'><h2 class='h3'><span>16</span>Lessons learned</h2><p>A red pipeline with green tests trains a team to ignore red. Read which step failed.</p></section>
+</div></div></section>
+</main>
+<footer><div class="wrap"><span>© 2026 Riham Awol · QA Engineer · Ethiopia, open to remote work</span>
+<span><a href="mailto:rihamha1920@gmail.com">rihamha1920@gmail.com</a> · <a href="https://github.com/Riham-Awol" target="_blank" rel="noopener">GitHub ↗</a> · <a href="https://linkedin.com/in/riham-awol" target="_blank" rel="noopener">LinkedIn ↗</a></span>
+<span>All results and screenshots come from real test runs. Dates are shown with each record.</span></div></footer>
+<div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Enlarged screenshot">
+  <button class="close">Close ✕</button><figure><img alt=""><figcaption></figcaption></figure></div>
+<div class="tip" id="tip" role="status" aria-live="polite" hidden></div>
+<script src="../assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,278 @@
+{
+ "info": {
+  "name": "QA portfolio \u2014 API checks (15 Dec 2026)",
+  "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+  "description": "Generated from qa-runs/2026-12-15/scripts/08-api-checks.py. Results in the portfolio come from the Python run."
+ },
+ "item": [
+  {
+   "name": "API-01 \u00b7 BevSupply \u00b7 Service is up",
+   "request": {
+    "method": "GET",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": "https://bevsupply-api.onrender.com/api/health"
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "exec": [
+       "pm.test('API-01 Service is up', () => pm.response.to.have.status(200));"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "API-02 \u00b7 BevSupply \u00b7 Product list returned",
+   "request": {
+    "method": "GET",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": "https://bevsupply-api.onrender.com/api/products?limit=5"
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "exec": [
+       "pm.test('API-02 Product list returned', () => pm.response.to.have.status(200));"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "API-03 \u00b7 BevSupply \u00b7 Category list returned",
+   "request": {
+    "method": "GET",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": "https://bevsupply-api.onrender.com/api/categories"
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "exec": [
+       "pm.test('API-03 Category list returned', () => pm.response.to.have.status(200));"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "API-04 \u00b7 BevSupply \u00b7 Wrong credentials rejected with 401 and a clear message",
+   "request": {
+    "method": "POST",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": "https://bevsupply-api.onrender.com/api/auth/login",
+    "body": {
+     "mode": "raw",
+     "raw": "{\"email\": \"qa.nobody@example.com\", \"password\": \"WrongPass123!\"}"
+    }
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "exec": [
+       "pm.test('API-04 Wrong credentials rejected with 401 and a clear message', () => pm.response.to.have.status(401));"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "API-05 \u00b7 BevSupply \u00b7 Invalid body rejected with 400 validation error",
+   "request": {
+    "method": "POST",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": "https://bevsupply-api.onrender.com/api/auth/login",
+    "body": {
+     "mode": "raw",
+     "raw": "{\"email\": \"not-an-email\"}"
+    }
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "exec": [
+       "pm.test('API-05 Invalid body rejected with 400 validation error', () => pm.response.to.have.status(400));"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "API-06 \u00b7 BevSupply \u00b7 No token \u2192 401",
+   "request": {
+    "method": "GET",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": "https://bevsupply-api.onrender.com/api/auth/me"
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "exec": [
+       "pm.test('API-06 No token \u2192 401', () => pm.response.to.have.status(401));"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "API-07 \u00b7 BevSupply \u00b7 Payment session without login \u2192 401",
+   "request": {
+    "method": "POST",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": "https://bevsupply-api.onrender.com/api/payments/checkout-session",
+    "body": {
+     "mode": "raw",
+     "raw": "{}"
+    }
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "exec": [
+       "pm.test('API-07 Payment session without login \u2192 401', () => pm.response.to.have.status(401));"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "API-08 \u00b7 BevSupply \u00b7 Unknown coupon rejected",
+   "request": {
+    "method": "POST",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": "https://bevsupply-api.onrender.com/api/coupons/validate",
+    "body": {
+     "mode": "raw",
+     "raw": "{\"code\": \"FAKECODE\", \"subtotal\": 3}"
+    }
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "exec": [
+       "pm.test('API-08 Unknown coupon rejected', () => pm.expect(pm.response.code).to.be.within(400, 499));"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "API-09 \u00b7 TaskFlow \u00b7 Service and database are up",
+   "request": {
+    "method": "GET",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": "https://shi-task-management-system.vercel.app/api/health"
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "exec": [
+       "pm.test('API-09 Service and database are up', () => pm.response.to.have.status(200));"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "API-10 \u00b7 TaskFlow \u00b7 Search without a session \u2192 401",
+   "request": {
+    "method": "GET",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": "https://shi-task-management-system.vercel.app/api/search?q=test"
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "exec": [
+       "pm.test('API-10 Search without a session \u2192 401', () => pm.response.to.have.status(401));"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "API-11 \u00b7 TaskFlow \u00b7 Notifications without a session \u2192 401",
+   "request": {
+    "method": "GET",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": "https://shi-task-management-system.vercel.app/api/notifications"
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "exec": [
+       "pm.test('API-11 Notifications without a session \u2192 401', () => pm.response.to.have.status(401));"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

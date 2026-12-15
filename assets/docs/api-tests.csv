@@ -1,0 +1,12 @@
+﻿ID,Project,Method,Endpoint,Check,Expected,Actual,Response body (truncated),Result,Date,Related bug
+API-01,BevSupply,GET,/api/health,Service is up,200,200,"{""success"":true,""service"":""bevsupply-api"",""time"":""2026-12-15T07:50:59.843Z""}",Passed,2026-12-15,
+API-02,BevSupply,GET,/api/products?limit=5,Product list returned,200,500,"{""success"":false,""message"":""Internal server error""}",Failed,2026-12-15,BUG-01
+API-03,BevSupply,GET,/api/categories,Category list returned,200,500,"{""success"":false,""message"":""Internal server error""}",Failed,2026-12-15,BUG-01
+API-04,BevSupply,POST,/api/auth/login,Wrong credentials rejected with 401 and a clear message,401,500,"{""success"":false,""message"":""Internal server error""}",Failed,2026-12-15,BUG-01
+API-05,BevSupply,POST,/api/auth/login,Invalid body rejected with 400 validation error,400,400,"{""success"":false,""message"":""Validation failed"",""details"":{""email"":[""Invalid email""],""password"":[""Required""]}}",Passed,2026-12-15,
+API-06,BevSupply,GET,/api/auth/me,No token → 401,401,401,"{""success"":false,""message"":""Missing access token""}",Passed,2026-12-15,
+API-07,BevSupply,POST,/api/payments/checkout-session,Payment session without login → 401,401,401,"{""success"":false,""message"":""Missing access token""}",Passed,2026-12-15,
+API-08,BevSupply,POST,/api/coupons/validate,Unknown coupon rejected,4xx,500,"{""success"":false,""message"":""Internal server error""}",Failed,2026-12-15,BUG-01
+API-09,TaskFlow,GET,/api/health,Service and database are up,200,200,"{""status"":""ok""}",Passed,2026-12-15,
+API-10,TaskFlow,GET,/api/search?q=test,Search without a session → 401,401,401,"{""error"":""Unauthorized""}",Passed,2026-12-15,
+API-11,TaskFlow,GET,/api/notifications,Notifications without a session → 401,401,401,"{""error"":""Unauthorized""}",Passed,2026-12-15,

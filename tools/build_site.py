@@ -1,0 +1,656 @@
+"""Builds the whole static site from the real run records.
+
+    python3 tools/build_site.py      # pages + data + CSV/XLSX/Postman + document HTML
+    node tools/make_pdfs.js          # document HTML -> PDF (needs Playwright)
+
+Sources of truth: qa-runs/2026-12-15/results/*.json (via qa_data.py) and qa_meta.py.
+"""
+import csv, html, io, json, os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from PIL import Image
+import qa_data as D
+import qa_meta as M
+import content as C
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+GH = "https://github.com/Riham-Awol/QAPortfolio"
+RUNS = GH + "/tree/main/qa-runs/2026-12-15"
+CV = "assets/docs/Riham-Awol-QA-CV.pdf"
+E = "assets/evidence/"
+
+TCS = M.tc_records(); BUGS = M.bug_records(); API = M.api_records()
+N = len(TCS); P = sum(t["status"] == "Passed" for t in TCS); F = sum(t["status"] == "Failed" for t in TCS)
+API_P = sum(a["status"] == "Passed" for a in API)
+APPS = D.APPS
+
+def esc(s): return html.escape(str(s), quote=True)
+def dims(path):
+    w, h = Image.open(os.path.join(ROOT, path)).size
+    return f' width="{w}" height="{h}"'
+def tile(path, cap, short=None, pre=""):
+    c = f'<span class="cap">{esc(short)}</span>' if short else ""
+    return f'<button class="tile" data-full="{pre}{E}{path}" data-caption="{esc(cap)}"><img src="{pre}{E}{path}"{dims(E + path)} alt="{esc(cap)}" loading="lazy">{c}</button>'
+def label(status):
+    cls = {"Passed": "pass", "Failed": "fail", "PASS": "pass", "FAIL": "fail"}.get(status, "block")
+    icon = {"pass": "✓ ", "fail": "✕ "}.get(cls, "")
+    return f"<span class='label {cls}'>{icon}{esc(status)}</span>"
+SEV_CLS = {"Critical": "fail", "Major": "fail", "Medium": "block", "Minor": "muted-l", "Trivial": "muted-l"}
+def sev(s): return f"<span class='label {SEV_CLS[s]}'>{s}</span>"
+def ext(url, text): return f'<a href="{url}" target="_blank" rel="noopener">{text} ↗</a>'
+def write(rel, text):
+    p = os.path.join(ROOT, rel); os.makedirs(os.path.dirname(p), exist_ok=True)
+    open(p, "w", encoding="utf-8").write(text)
+
+# ======================================================================== layout
+NAV = [("index.html", "Home"), ("dashboard.html", "Dashboard"), ("test-cases.html", "Test cases"), ("defects.html", "Defects"),
+       ("index.html#projects", "Projects"), ("case-studies.html", "Case studies"), ("automation.html", "Automation & API"),
+       ("docs.html", "QA docs"), ("skills.html", "Skills"), ("approach.html", "Approach"), ("index.html#contact", "Contact")]
+FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
+         '<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Space+Mono:wght@400;700&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">')
+
+def page(rel, title, desc, body, current, scripts=("main.js",), data=False):
+    pre = "../" * rel.count("/")
+    nav = "".join(f'<li><a href="{pre}{h}"{" aria-current=page class=active" if h == current else ""}>{t}</a></li>' for h, t in NAV)
+    js = (f'<script src="{pre}assets/data/qa-data.js"></script>' if data else "") + "".join(f'<script src="{pre}assets/js/{s}"></script>' for s in scripts)
+    write(rel, f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{esc(title)}</title>
+<meta name="description" content="{esc(desc)}">
+{FONTS}
+<link rel="stylesheet" href="{pre}assets/css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+  <a class="logo" href="{pre}index.html">Riham <span>· QA</span></a>
+  <button class="nav-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav class="nav" id="nav" aria-label="Main"><ul>{nav}<li class="nav-cv"><a href="{pre}{CV}" download>CV ↓</a></li></ul></nav>
+</div></header>
+<main id="main">
+{body.replace("{PRE}", pre)}
+</main>
+<footer><div class="wrap"><span>© 2026 Riham Awol · QA Engineer · Ethiopia, open to remote work</span>
+<span><a href="mailto:{C.EMAIL}">{C.EMAIL}</a> · {ext(C.GITHUB, "GitHub")} · {ext(C.LINKEDIN, "LinkedIn")}</span>
+<span>All results and screenshots come from real test runs. Dates are shown with each record.</span></div></footer>
+<div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Enlarged screenshot">
+  <button class="close">Close ✕</button><figure><img alt=""><figcaption></figcaption></figure></div>
+<div class="tip" id="tip" role="status" aria-live="polite" hidden></div>
+{js}
+</body>
+</html>
+""")
+
+def head(eyebrow, h2, lead="", id_=None):
+    return f'<div class="section-head"><p class="eyebrow">{eyebrow}</p><h2>{h2}</h2>{f"<p class=lead>{lead}</p>" if lead else ""}</div>'
+def page_head(eyebrow, h1, lead):
+    return f'<section class="page-head"><div class="wrap"><p class="eyebrow">{eyebrow}</p><h1 class="ph">{h1}</h1><p class="lead">{lead}</p></div></section>'
+
+# ======================================================================== shared data
+def project_meta():
+    out = []
+    for p in C.PROJECTS:
+        tcs = [t for t in TCS if t["project"] == p["name"]]
+        out.append(dict(name=p["name"], slug=p["slug"], kind=p["kind"], live=p["live"], repo=p["repo"],
+                        executed=len(tcs), passed=sum(t["status"] == "Passed" for t in tcs),
+                        failed=sum(t["status"] == "Failed" for t in tcs),
+                        bugs=[b["id"] for b in BUGS if b["project"] == p["name"]],
+                        reqs=[r[0] for r in M.REQS if r[1] == p["name"]],
+                        reqs_covered=[r[0] for r in M.REQS if r[1] == p["name"] and (r[4] or r[5])],
+                        evidence=[t["evidence"] for t in tcs if t["evidence"]][:6]))
+    return out
+PM = project_meta()
+
+def write_data():
+    data = dict(generated=M.EXEC_DATE, tcs=TCS, bugs=BUGS, api=API, projects=PM, documented=M.DOCUMENTED,
+                reqs=[dict(id=r[0], project=r[1], module=r[2], desc=r[3], tcs=r[4], bugs=r[5], note=r[6]) for r in M.REQS],
+                lifecycle=M.LIFECYCLE, side=M.SIDE_STATES, types=M.TYPE_GROUPS,
+                activity=[dict(date="2026-12-02", what="PaySure phase test reports (documented in the repository)", n=sum(d["total"] or 0 for d in M.DOCUMENTED if d["project"] == "PaySure"), kind="documented"),
+                          dict(date="2026-12-14", what="CI runs reviewed: BrandAI (390 tests) and TaskFlow (165 tests)", n=193 + 150 + 47 + 165, kind="ci"),
+                          dict(date="2026-12-15", what=f"Live test cycle: {N} UI cases, {len(API)} API checks, {len(D.matrix)} screen-size runs", n=N + len(API) + len(D.matrix), kind="run")])
+    write("assets/data/qa-data.js", "/* Generated by tools/build_site.py from qa-runs/2026-12-15 — do not edit by hand */\nwindow.QA = " + json.dumps(data, ensure_ascii=False) + ";\n")
+
+# ======================================================================== home
+def home():
+    sev_counts = {s: sum(b["severity"] == s for b in BUGS) for s in ["Critical", "Major", "Medium", "Minor"]}
+    comp = [("Test design", "Positive, negative and boundary cases, written before execution and traced to requirements.", "test-cases.html"),
+            ("Manual & exploratory", "Functional, UI, responsive and security-oriented checks on live production apps.", "test-cases.html"),
+            ("Defect management", "Reproducible reports with severity, priority, evidence and a retest plan.", "defects.html"),
+            ("Automation", "Playwright scripts that drive live sites and save evidence; CI log analysis.", "automation.html"),
+            ("API testing", "Status codes, validation, auth and negative requests, used to isolate failing layers.", "automation.html#api"),
+            ("QA documentation", "Test plan, RTM, execution report, regression checklist, API and automation reports.", "docs.html")]
+    exp = "".join(f"""<article class="slide exp"><div class="slide-top"><span class="dots">•••</span><span>{esc(x['when'])}</span></div>
+<span class="kind">{esc(x['kind'])}</span><h3 class="deck-h">{esc(x['org'])}</h3><p class="role-line">{esc(x['role'])}</p>
+{('<div class="navy-box"><b>Testing work</b><ul>' + ''.join(f'<li>{esc(q)}</li>' for q in x['qa']) + '</ul></div>') if x['qa'] else ''}
+{('<div class="dev-box"><b>Development work</b><ul>' + ''.join(f'<li>{esc(q)}</li>' for q in x['dev']) + '</ul></div>') if x['dev'] else ''}
+<ul class="tags">{''.join(f'<li>{esc(t)}</li>' for t in x['tech'])}</ul></article>""" for x in C.EXPERIENCE)
+    cards = []
+    for p, m in zip(C.PROJECTS, PM):
+        ev = m["evidence"][:1] or {"PaySure": [], "Yora Beauty": ["live/yora-desktop.png"]}.get(p["name"], [])
+        thumb = tile(ev[0], p["name"] + " — evidence", "Evidence") if ev else '<div class="stat-tiles one"><div><b>145/145</b><span>integration, Phase 5 (documented)</span></div></div>'
+        if m["executed"]:
+            res = f"<span class='label {'pass' if not m['failed'] else 'fail'}'>{m['passed']}/{m['executed']} passed · 15 Dec</span>"
+        elif p["name"] == "PaySure":
+            res = "<span class='label block'>Documented phase reports · 2 Dec</span>"
+        else:
+            res = "<span class='label block'>Suite written · no published run</span>"
+        cards.append(f"""<article class="slide pcard"><div class="pcard-media">{thumb}</div><div class="pcard-body">
+<span class="kind">{esc(p['kind'])}</span><h3 class="deck-h">{p['name']}</h3><p>{esc(p['overview'])}</p>
+<p class="small">{res} {' '.join(f"<a class='bug-chip' href='defects.html#{b}'>{b}</a>" for b in m['bugs'])}</p>
+<div class="links"><a class="btn sm primary" href="projects/{p['slug']}.html">Project report →</a>{(' ' + ext(p['live'], 'Live')) if p['live'] else ''}{(' ' + ext(p['repo'], 'Repo')) if p['repo'] else ''}</div></div></article>""")
+    cases = "".join(f'<a class="slide case-teaser" href="case-studies.html#{c["id"]}"><span class="kind">{c["project"]}{" · " + c["bug"] if c["bug"] else " · no defect"}</span><h3>{esc(c["title"])}</h3><span class="more">Read the case study →</span></a>' for c in C.CASES)
+    docs = [("Test plan", "20-section plan for the 15 Dec cycle", "PDF"), ("Requirements traceability", "Requirements → cases → bugs", "XLSX · CSV · PDF"),
+            ("Test execution report", "Totals, pass rate, defects, limits", "PDF"), ("Regression checklist", "9 reusable module checklists", "PDF"),
+            ("API test report", "11 requests with payloads", "PDF · Postman"), ("Automation report", "Frameworks, scripts, CI runs", "PDF")]
+    body = f"""
+<section class="hero" id="home"><div class="wrap">
+ <div class="hero-frame">
+  <div class="hero-grid">
+   <div>
+    <span class="sticker lav">QA Engineer · Ethiopia · open to international remote roles</span>
+    <h1><span class="bold">Hey, it’s</span> <span class="bold">Riham</span></h1>
+    <span class="script" aria-hidden="true">quality assurance</span>
+    <p class="role">QA Engineer | Manual Testing | Playwright Automation | API Testing | Selenium | Software Quality Assurance</p>
+    <p class="lead">I plan, design and run tests on real web applications, report defects that developers can act on, and automate the checks that must not break. Every number on this site comes from a dated test run.</p>
+    <div class="btns">
+      <a class="btn primary" href="#projects">View My Projects</a>
+      <a class="btn" href="dashboard.html">View Test Reports</a>
+      <a class="btn" href="{C.GITHUB}" target="_blank" rel="noopener">View GitHub</a>
+      <a class="btn" href="{CV}" download><span class="dot"></span>Download CV</a>
+      <a class="btn" href="#contact">Contact Me</a>
+    </div>
+   </div>
+   <div class="portrait">
+    <div class="back"></div>
+    <div class="photo"><img src="assets/img/riham.jpg"{dims("assets/img/riham.jpg")} alt="Portrait of Riham Awol"></div>
+    <span class="pill-tag t1">QA tester</span>
+    <span class="sticker pink t2">open to QA roles</span>
+    <span class="sticker sage t3">{P}/{N} cases passed</span>
+   </div>
+  </div>
+  <nav class="quick" aria-label="Recruiter shortcuts"><span>In 30 seconds:</span>
+   <a href="{CV}" download>CV</a><a href="#projects">Best projects</a><a href="test-cases.html">Test cases</a><a href="defects.html">Bug reports</a>
+   <a href="dashboard.html">Dashboard</a><a href="docs.html">QA docs</a><a href="automation.html">Automation</a><a href="#contact">Contact</a></nav>
+ </div>
+</div></section>
+
+<section class="stats-band" aria-label="Key numbers"><div class="wrap">
+  <div class="stats">
+    <div class="stat"><b>{N}</b><span>UI test cases executed on 5 live apps: {P} passed, {F} failed ({round(100 * P / N)}%)</span></div>
+    <div class="stat"><b>{len(BUGS)}</b><span>defects reported: {sev_counts['Critical']} critical, {sev_counts['Major']} major, {sev_counts['Medium']} medium, {sev_counts['Minor']} minor</span></div>
+    <div class="stat"><b>{len(API)}</b><span>API checks on two back ends: {API_P} passed</span></div>
+    <div class="stat"><b>{len(M.REQS)}</b><span>requirements traced to test cases and defects</span></div>
+  </div>
+  <p class="source">Test cycle on the live production sites, 15 Dec 2026. Scripts and raw results: <a href="{RUNS}" target="_blank" rel="noopener">qa-runs/2026-12-15</a>. <a href="dashboard.html">Open the dashboard →</a></p>
+</div></section>
+
+<section id="competencies"><div class="wrap">
+  {head("Core competencies", "What I bring to a <em>QA team</em>")}
+  <div class="grid g3 comp">{''.join(f'<a class="slide comp-card" href="{h}"><span class="num">0{i}</span><h3>{t}</h3><p>{d}</p></a>' for i, (t, d, h) in enumerate(comp, 1))}</div>
+  <p class="more-link"><a href="skills.html">Full skills matrix, by proficiency level →</a></p>
+</div></section>
+
+<section id="experience" class="band"><div class="wrap">
+  {head("Professional experience", "Experience <em>so far</em>", "Testing work and development work are listed separately. Dates are shown only where verified.")}
+  <div class="grid g2">{exp}</div>
+  <p class="small muted">{esc(C.EDUCATION)}</p>
+</div></section>
+
+<section id="projects"><div class="wrap">
+  {head("QA projects", "Projects <em>tested</em>", "Seven applications. Each has a full project report: scope, method, results, defects, evidence and lessons.")}
+  <div class="pgrid">{''.join(cards)}</div>
+</div></section>
+
+<section id="case-studies" class="band"><div class="wrap">
+  {head("Case studies", "How I <em>investigate</em>", "Five problems, each told the same way: requirement, approach, findings, impact, recommendation, retest.")}
+  <div class="grid g3">{cases}</div>
+</div></section>
+
+<section id="automation"><div class="wrap">
+  {head("Automation highlights", "Automation <em>in practice</em>")}
+  <div class="grid g3">
+    <div class="slide"><h3>Playwright on live sites</h3><p>{N} UI cases scripted in JavaScript; each check saves a screenshot and a JSON result.</p><a href="automation.html#playwright">See the scripts →</a></div>
+    <div class="slide"><h3>CI results reviewed</h3><p>BrandAI: unit 193/193, integration 150/150, E2E 47 passed, with a red Docker step diagnosed (BUG-06).</p><a href="automation.html#ci">CI/CD section →</a></div>
+    <div class="slide"><h3>API checks in Python</h3><p>{len(API)} requests; the failures isolated BevSupply's outage to the database layer.</p><a href="automation.html#api">API testing →</a></div>
+  </div>
+</div></section>
+
+<section id="docs" class="band"><div class="wrap">
+  {head("QA documentation", "Documents a team <em>can use</em>")}
+  <div class="grid g3">{''.join(f'<a class="slide doc-teaser" href="docs.html"><h3>{t}</h3><p>{d}</p><span class="label block">{f}</span></a>' for t, d, f in docs)}</div>
+</div></section>
+
+<section class="contact" id="contact"><div class="wrap">
+  <p class="eyebrow">Contact</p>
+  <h2>What’s <em>next?</em></h2>
+  <p class="lead">Based in Ethiopia (UTC+3) and open to international remote QA roles and contracts.</p>
+  <ol class="steps">
+    <li>{ic("send")}<b>1 · Send the task</b><small>App link, scope and deadline</small></li>
+    <li>{ic("search")}<b>2 · I test</b><small>Test cases, exploratory checks, evidence</small></li>
+    <li>{ic("doc")}<b>3 · You get the report</b><small>Clear bug reports and a summary</small></li>
+    <li>{ic("redo")}<b>4 · Retest</b><small>Fixes verified, regression checked</small></li>
+  </ol>
+  <div class="contact-cards">
+    <div class="contact-card">{ic("mail")}<div><b>E-mail</b><a href="mailto:{C.EMAIL}">{C.EMAIL}</a></div></div>
+    <div class="contact-card">{ic("in")}<div><b>LinkedIn</b><a href="{C.LINKEDIN}" target="_blank" rel="noopener">linkedin.com/in/riham-awol</a></div></div>
+    <div class="contact-card">{ic("code")}<div><b>GitHub</b><a href="{C.GITHUB}" target="_blank" rel="noopener">github.com/Riham-Awol</a></div></div>
+  </div>
+  <div class="btns"><a class="btn primary" href="mailto:{C.EMAIL}">Hire me</a><a class="btn" href="{CV}" download>Download CV</a><a class="btn" href="docs.html">QA documents</a></div>
+</div></section>"""
+    page("index.html", "Riham Awol — QA Engineer Portfolio",
+         "Riham Awol, QA Engineer: manual testing, test case design, defect reporting, Playwright automation and API testing, with real results from live applications.",
+         body, "index.html")
+
+ICON = {
+ "send": '<path d="M4 12 20 4l-4 16-4-7-8-1z"/>', "search": '<circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/>',
+ "doc": '<path d="M6 3h8l4 4v14H6z"/><path d="M9 12h6M9 16h6M14 3v4h4"/>', "redo": '<path d="M19 12a7 7 0 1 1-2.1-5"/><path d="M19 4v5h-5"/>',
+ "mail": '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>', "code": '<path d="m8 7-5 5 5 5M16 7l5 5-5 5"/>',
+ "in": '<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/>',
+}
+def ic(n): return f'<span class="circle" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">{ICON[n]}</svg></span>'
+
+# ======================================================================== dashboard
+def dashboard():
+    opts = lambda vals: "".join(f"<option>{esc(v)}</option>" for v in vals)
+    body = page_head("Test management dashboard", "QA dashboard", "Every figure is calculated in your browser from the recorded test cases and defects. Use the filters; a metric that the records cannot support shows as unavailable.") + f"""
+<section class="dash"><div class="wrap">
+  <form class="filterbar" id="dash-filters" aria-label="Dashboard filters">
+    <label>Project<select name="project"><option value="">All projects</option>{opts(APPS)}</select></label>
+    <label>Testing type<select name="type"><option value="">All types</option>{opts(M.TYPE_GROUPS)}</select></label>
+    <label>Execution status<select name="status"><option value="">All</option><option>Passed</option><option>Failed</option><option>Blocked</option><option>Not executed</option></select></label>
+    <label>Date<select name="date"><option value="">All dates</option><option value="2026-12-15">15 Dec 2026</option></select></label>
+    <label>Bug severity<select name="severity"><option value="">All</option>{opts(["Critical", "Major", "Medium", "Minor", "Trivial"])}</select></label>
+    <label>Bug priority<select name="priority"><option value="">All</option>{opts(["P0", "P1", "P2", "P3"])}</select></label>
+    <label>Defect status<select name="bstatus"><option value="">All</option>{opts(M.LIFECYCLE + M.SIDE_STATES)}</select></label>
+    <button type="reset" class="btn sm">Reset</button>
+  </form>
+  <p class="filter-note" id="dash-note" aria-live="polite"></p>
+  <div class="kpis" id="kpis"></div>
+  <div class="chart-grid">
+    <figure class="panel" id="ch-exec"><figcaption>Test execution summary</figcaption><div class="chart"></div></figure>
+    <figure class="panel" id="ch-proj"><figcaption>Pass / fail by project</figcaption><div class="chart"></div></figure>
+    <figure class="panel" id="ch-sev"><figcaption>Defects by severity</figcaption><div class="chart"></div></figure>
+    <figure class="panel" id="ch-status"><figcaption>Defect status (lifecycle)</figcaption><div class="chart"></div></figure>
+    <figure class="panel" id="ch-cmp"><figcaption>Project comparison</figcaption><div class="chart"></div></figure>
+    <figure class="panel" id="ch-act"><figcaption>Testing activity history</figcaption><div class="chart"></div></figure>
+  </div>
+  <section class="panel project-report" aria-labelledby="pr-title">
+    <div class="pr-head"><h2 id="pr-title" class="h3">Project report</h2>
+      <label>Select project<select id="pr-select">{opts([p['name'] for p in C.PROJECTS])}</select></label></div>
+    <div id="pr-body"></div>
+  </section>
+  <section class="panel"><h2 class="h3">Results documented in project repositories</h2>
+    <p class="small muted">Not part of the 15 Dec run and not counted above. Copied from each repository's own test report or CI log.</p>
+    <div class="table-wrap"><table><thead><tr><th>Project</th><th>Date</th><th>Suite</th><th>Result</th><th>Source</th></tr></thead><tbody>
+    {''.join(f"<tr><td>{d['project']}</td><td>{d['date']}</td><td>{esc(d['suite'])}</td><td>{d['passed']}{'/' + str(d['total']) if d['total'] else ' passed'}</td><td>{esc(d['source'])}</td></tr>" for d in M.DOCUMENTED)}
+    </tbody></table></div></section>
+</div></section>"""
+    page("dashboard.html", "QA dashboard — Riham Awol", "Test execution and defect dashboard calculated from real test records.", body, "dashboard.html", ("main.js", "app.js"), data=True)
+
+# ======================================================================== test cases
+CATEGORIES = [
+ ("Login & authentication", ["T-02", "T-03", "E-09", "E-10", "B-02", "B-03", "C-06"]), ("Registration", ["T-06", "T-08", "E-11"]),
+ ("Password reset", ["T-05"]), ("Form validation", ["T-09", "T-10", "T-11", "T-14", "T-15"]), ("Search", ["E-02", "C-02"]),
+ ("Filtering & sorting", ["E-03"]), ("Shopping cart", ["E-05", "E-06", "E-07", "E-15", "E-18"]), ("Checkout", ["E-08"]),
+ ("Payment / price validation", ["E-14", "E-16", "E-17", "API-07"]), ("API requests", [a["id"] for a in API]),
+ ("Role-based access", ["T-04", "B-04", "C-05"]), ("Data validation", ["T-12", "E-06", "E-17"]), ("File uploads", []),
+ ("Responsive behaviour", ["T-07", "E-13", "B-05", "C-07", "H-05"]), ("Boundary conditions", ["E-14", "E-15", "T-10", "T-11", "T-14", "T-15"]),
+ ("Negative scenarios", ["T-03", "E-10", "E-12", "E-16", "H-03"]), ("Session management", ["T-18", "T-19"]), ("Multi-tenant access", ["T-13"]),
+]
+def test_cases():
+    cat_rows = "".join(f"<tr><td>{c}</td><td>{', '.join(ids) if ids else '—'}</td><td>{'<span class="label pass">Covered</span>' if ids else '<span class=\"label block\">Not covered in the 15 Dec run</span>'}</td></tr>" for c, ids in CATEGORIES)
+    gallery = []
+    for t in TCS:
+        if t["evidence"]:
+            gallery.append(f'<figure class="shot" data-cat="{t["project"]}">{tile(t["evidence"], t["id"] + " · " + t["project"] + " — " + t["scenario"])}<figcaption>{t["id"]} · {esc(t["scenario"])} {label(t["status"])}</figcaption></figure>')
+    body = page_head("Test case library", "Test cases", f"{N} executed test cases from the 15 Dec 2026 run on five live apps, each traced to a requirement. Search, filter, sort, open a case for full detail, or export.") + f"""
+<section class="lib"><div class="wrap">
+  <form class="filterbar" id="tc-filters" role="search" aria-label="Search and filter test cases">
+    <label class="grow">Search<input type="search" name="q" placeholder="ID or keyword, e.g. T-13 or coupon"></label>
+    <label>Project<select name="project"><option value="">All</option>{''.join(f'<option>{a}</option>' for a in APPS)}</select></label>
+    <label>Type<select name="type"><option value="">All</option>{''.join(f'<option>{t}</option>' for t in M.TYPE_GROUPS)}</select></label>
+    <label>Priority<select name="priority"><option value="">All</option><option>High</option><option>Medium</option><option>Low</option></select></label>
+    <label>Status<select name="status"><option value="">All</option><option>Passed</option><option>Failed</option></select></label>
+    <label>Sort<select name="sort"><option value="id">ID</option><option value="project">Project</option><option value="priority">Priority</option><option value="status">Status (failed first)</option></select></label>
+    <button type="reset" class="btn sm">Reset</button>
+  </form>
+  <div class="lib-bar"><p id="tc-count" aria-live="polite"></p>
+    <div class="exports"><button class="btn sm" id="tc-csv">Export filtered view (CSV)</button>
+    <a class="btn sm" href="assets/docs/test-cases.xlsx" download>Excel</a><a class="btn sm" href="assets/docs/Test-Execution-Report.pdf" target="_blank" rel="noopener">PDF report</a></div></div>
+  <div class="tc-list" id="tc-list"></div>
+  <noscript><p>The interactive library needs JavaScript. Download <a href="assets/docs/test-cases.csv">test-cases.csv</a> instead.</p></noscript>
+  <h2 class="subhead">Coverage by category</h2>
+  <p class="small muted">Where a category has no recorded case, it is shown as not covered rather than filled with examples.</p>
+  <div class="table-wrap"><table><thead><tr><th>Category</th><th>Cases</th><th>Coverage</th></tr></thead><tbody>{cat_rows}</tbody></table></div>
+  <p class="small muted">PaySure's receipt-upload E2E suite (24/24, 2 Dec 2026) covers file uploads, but it is documented in that repository and not part of this run.</p>
+  <h2 class="subhead" id="evidence">Evidence gallery</h2>
+  <div class="filters" role="group" aria-label="Filter screenshots by project"><button data-filter="all" aria-pressed="true">All</button>{''.join(f'<button data-filter="{a}" aria-pressed="false">{a}</button>' for a in APPS)}</div>
+  <div class="gallery">{''.join(gallery)}</div>
+</div></section>"""
+    page("test-cases.html", "Test case library — Riham Awol", "Searchable library of executed test cases with requirements, steps, results and evidence.", body, "test-cases.html", ("main.js", "app.js"), data=True)
+
+# ======================================================================== defects
+def defects():
+    life = "".join(f"<li{' class=on' if s == 'New' else ''}><b>{s}</b><span data-state='{s}'></span></li>" for s in M.LIFECYCLE)
+    body = page_head("Defect management", "Defect reports", f"{len(BUGS)} defects from the 15 Dec 2026 cycle. All are New: reported, with no fix deployed yet, so none has a retest result.") + f"""
+<section class="lib"><div class="wrap">
+  <div class="panel"><h2 class="h3">Defect lifecycle</h2>
+    <ol class="lifecycle" id="lifecycle">{life}</ol>
+    <p class="small muted">Side states: {', '.join(M.SIDE_STATES)}. Counts come from the records; no status is changed without a retest.</p></div>
+  <div class="grid g2 defs">
+    <div class="panel"><h3>Severity: impact</h3><dl class="kv"><dt>Critical</dt><dd>Core flow impossible for everyone (sign-in, payment, data loss)</dd><dt>Major</dt><dd>Core flow gives wrong results, e.g. wrong price charged</dd><dt>Medium</dt><dd>Feature or process broken, workaround exists</dd><dt>Minor</dt><dd>Cosmetic or small, user can continue</dd><dt>Trivial</dt><dd>No user impact (typos in logs)</dd></dl></div>
+    <div class="panel"><h3>Priority: urgency</h3><dl class="kv"><dt>P0</dt><dd>Immediate: stop and fix</dd><dt>P1</dt><dd>High: fix in this release</dd><dt>P2</dt><dd>Medium: schedule soon</dd><dt>P3</dt><dd>Low: when convenient</dd></dl>
+    <p class="small muted">Original reports used a P1–P4 scale; values were shifted one-to-one onto P0–P3.</p></div>
+  </div>
+  <form class="filterbar" id="bug-filters" aria-label="Filter defects">
+    <label>Project<select name="project"><option value="">All</option>{''.join(f'<option>{a}</option>' for a in sorted(set(b["project"] for b in BUGS)))}</select></label>
+    <label>Severity<select name="severity"><option value="">All</option>{''.join(f'<option>{s}</option>' for s in ["Critical", "Major", "Medium", "Minor", "Trivial"])}</select></label>
+    <label>Priority<select name="priority"><option value="">All</option>{''.join(f'<option>{s}</option>' for s in ["P0", "P1", "P2", "P3"])}</select></label>
+    <label>Status<select name="status"><option value="">All</option>{''.join(f'<option>{s}</option>' for s in M.LIFECYCLE + M.SIDE_STATES)}</select></label>
+    <label>Date<select name="date"><option value="">All</option><option value="2026-12-15">15 Dec 2026</option></select></label>
+    <button type="reset" class="btn sm">Reset</button>
+  </form>
+  <div class="lib-bar"><p id="bug-count" aria-live="polite"></p><div class="exports"><button class="btn sm" id="bug-csv">Export (CSV)</button><a class="btn sm" href="assets/docs/defects.xlsx" download>Excel</a></div></div>
+  <div id="bug-list"></div>
+</div></section>"""
+    page("defects.html", "Defect reports — Riham Awol", "Seven defects with severity, priority, reproduction steps, evidence and lifecycle state.", body, "defects.html", ("main.js", "app.js"), data=True)
+
+# ======================================================================== case studies
+def case_studies():
+    parts = []
+    heads = [("background", "Background"), ("requirement", "Requirement"), ("objective", "Testing objective"), ("approach", "Test approach"),
+             ("scenarios", "Test scenarios"), ("findings", "Findings"), ("defect", "Defect details"), ("evidence", "Evidence"),
+             ("impact", "Impact"), ("recommendation", "Recommendation"), ("retest", "Retesting strategy"), ("lessons", "Lessons learned")]
+    for c in C.CASES:
+        b = next((x for x in BUGS if x["id"] == c["bug"]), None)
+        rows = []
+        for k, h in heads:
+            if k == "scenarios": v = "<ul>" + "".join(f"<li>{esc(s)}</li>" for s in c["scenarios"]) + "</ul>"
+            elif k == "defect":
+                v = (f"<a href='defects.html#{b['id']}'>{b['id']}</a> · {sev(b['severity'])} · {b['priority']} · status {b['status']} · reproducibility: {esc(b['repro'])}<br><b>{b['cause_label']}:</b> {esc(b['cause'])}") if b else "No defect: all checks passed."
+            elif k == "evidence":
+                shots = b["shots"] if b else [("taskflow/T-13-other-tenant.jpg", "T-13: another organization's dashboard returns not found"), ("taskflow/T-18-after-logout.jpg", "T-18: dashboard after sign-out")]
+                v = ("<div class='ev-row'>" + "".join(tile(p, cap, cap.split(":")[0][:28]) for p, cap in shots) + "</div>") if shots else ""
+                if b and b.get("log"): v += f"<p>{ext(b['log'], 'GitHub Actions run log')}</p>"
+                if c["id"] == "api-500": v += "<p>API responses: <a href='automation.html#api'>API-02, -03, -04, -08 returned 500</a>.</p>"
+            else: v = esc(c[k])
+            rows.append(f"<div class='cs-row'><h3>{h}</h3><div>{v}</div></div>")
+        parts.append(f"<article class='slide cs' id='{c['id']}'><div class='slide-top'><span class='dots'>•••</span><span>{c['project']}</span></div><h2 class='cs-title'>{esc(c['title'])}</h2>{''.join(rows)}</article>")
+    nav = "".join(f"<a href='#{c['id']}'>{esc(c['title'].split(':')[0])}: {esc(c['title'].split(':')[1].strip())}</a>" for c in C.CASES)
+    body = page_head("QA case studies", "Case studies", "Each one follows the same 12-part structure and uses evidence from the real run. Where a cause is not confirmed, it is labelled suspected.") + f"""
+<section><div class="wrap"><nav class="toc" aria-label="Case studies">{nav}</nav>{''.join(parts)}</div></section>"""
+    page("case-studies.html", "QA case studies — Riham Awol", "Five QA case studies: pricing boundary defect, API outage, intermittent hydration error, multi-tenant access control, CI pipeline failure.", body, "case-studies.html")
+
+# ======================================================================== automation & API
+def read(rel, a=None, b=None):
+    lines = open(os.path.join(ROOT, rel), encoding="utf-8").read().splitlines()
+    return "\n".join(lines[a:b])
+def automation():
+    tree = """qa-runs/2026-12-15/
+├── README.md                     how to re-run, what is covered
+├── scripts/
+│   ├── 01-smoke-and-functional.js   TaskFlow + BevSupply smoke and functional
+│   ├── 02-taskflow-register.js      creates the test account (once)
+│   ├── 03-taskflow-projects.js      project form: validation, boundaries, XSS
+│   ├── 04-taskflow-tasks.js         task form, Kanban and Table views
+│   ├── 05-taskflow-signout.js       sign-out and session-cookie replay
+│   ├── 06-bevsupply-pricing.js      tier boundaries 47/48, cart, coupons
+│   ├── 07-screen-size-matrix.js     6 sizes × key pages
+│   ├── 08-api-checks.py             11 API requests
+│   └── 09-brandai-cinevault-hersolution-smoke.js
+└── results/                      results.json, results-other-apps.json, api.json, matrix.json"""
+    pricing = esc(read("qa-runs/2026-12-15/scripts/06-bevsupply-pricing.js", 0, 40))
+    signout = esc(read("qa-runs/2026-12-15/scripts/05-taskflow-signout.js", 0, 40))
+    apipy = esc(read("qa-runs/2026-12-15/scripts/08-api-checks.py", 4, 17))
+    api_rows = "".join(f"<tr><td>{a['id']}</td><td>{a['project']}</td><td><code>{a['method']} {esc(a['path'])}</code></td><td>{esc(a['check'])}</td><td>{a['expected']}</td><td>{a['actual']}</td><td>{label(a['status'])}</td></tr>" for a in API)
+    methods = [("GET", "Tested", "API-01, -02, -03, -06, -09, -10, -11"), ("POST", "Tested", "API-04, -05, -07, -08"), ("PUT / PATCH / DELETE", "Not tested", "No safe target on production"),
+               ("Status codes", "Tested", "200, 400, 401, 500 observed"), ("Auth (no token)", "Tested", "API-06, -07, -10, -11 → 401"), ("Validation / missing fields", "Tested", "API-05 → 400 with field details"),
+               ("JSON body", "Checked", "success flag and message read in each response"), ("Schema validation", "Not done", "Learning: JSON Schema with Ajv"), ("Response time", "Not measured", "Unavailable in the records")]
+    body = page_head("Automation & API testing", "Automation", "What is automated, how, and what the runs actually showed. Work still in progress is labelled.") + f"""
+<section id="playwright"><div class="wrap">
+  {head("A · Playwright", "Playwright <em>on live sites</em>", "JavaScript scripts that drive production sites, assert results, save a screenshot per check and write JSON results.")}
+  <div class="grid g2">
+    <div class="slide"><h3>Architecture</h3><pre class="tree">{esc(tree)}</pre>
+      <p class="small">Each script records <code>{{id, app, title, steps, expected, actual, status, shot}}</code>. Sign-in state is saved once (<code>storageState</code>) and reused, which works like a fixture. Credentials come from environment variables, never the code.</p>
+      <p>{ext(RUNS, 'Open the scripts on GitHub')}</p></div>
+    <div class="slide"><h3>What it covers</h3><ul>
+      <li>Positive and negative flows, boundary values (47/48 units, dates, negative numbers)</li>
+      <li>Security checks: cross-organization URL, cookie replay after sign-out, HTML in names</li>
+      <li>Screenshots as evidence on every check, including failures</li>
+      <li>Six screen sizes; phones emulated in Chromium</li></ul>
+      <h3>Honest limits</h3><ul>
+      <li>Scripts are exploratory-session scripts, not yet a Page Object framework</li>
+      <li>Chromium only: Firefox and WebKit not run</li>
+      <li>No video or trace files were kept for this run</li></ul></div>
+  </div>
+  <details class="code"><summary>Real code: BevSupply tier boundary (06-bevsupply-pricing.js)</summary><pre>{pricing}</pre></details>
+  <details class="code"><summary>Real code: TaskFlow session replay after sign-out (05-taskflow-signout.js)</summary><pre>{signout}</pre></details>
+  <div class="grid g2" style="margin-top:20px">
+    <div class="slide"><h3>Yora Beauty suite</h3><p>61 Playwright tests in 25 spec files (booking, billing, roles, accessibility, responsive). <span class="label block">No published run yet</span></p></div>
+    <div class="slide"><h3>Page Object Model</h3><p>Used in my learning project (below). The next step for these live-site scripts is to move selectors into page objects, so one change in the UI means one change in the tests.</p></div>
+  </div>
+</div></section>
+
+<section id="selenium" class="band"><div class="wrap">
+  {head("B · Selenium", "Selenium, Java <em>& Cucumber</em>")}
+  <div class="grid g2">
+    <div class="slide"><h3>Status</h3><table class="mini"><tbody>
+      <tr><td>Selenium WebDriver (Python)</td><td><span class="label pass">Working knowledge</span></td></tr>
+      <tr><td>Java + Selenium + Maven</td><td><span class="label block">In progress</span></td></tr>
+      <tr><td>Cucumber, Gherkin, step definitions, hooks</td><td><span class="label block">In progress</span></td></tr>
+      <tr><td>Page Object Model</td><td><span class="label block">In progress</span></td></tr>
+      <tr><td>Published repository and run report</td><td><span class="label fail">Not yet</span></td></tr></tbody></table>
+      <p class="small muted">The learning project (practice site) is not on GitHub yet, so no results are shown. This section will link to it with a run report once it is published.</p></div>
+    <div class="slide"><h3>Structure I am building</h3><pre class="tree">{esc('''src/test/java/
+├── pages/        LoginPage, InventoryPage, CartPage   (Page Object Model)
+├── steps/        LoginSteps, CartSteps                (step definitions)
+├── hooks/        Hooks: driver setup, screenshot on failure
+└── runners/      TestRunner (Cucumber + JUnit)
+src/test/resources/features/
+└── login.feature, cart.feature                       (Gherkin)''')}</pre>
+      <p class="small muted">Shown as a plan. Nothing here is claimed as executed.</p></div>
+  </div>
+</div></section>
+
+<section id="ci"><div class="wrap">
+  {head("C · CI/CD", "Pipelines I <em>reviewed</em>", "Real GitHub Actions runs, including the red ones. No result here is made green.")}
+  <div class="table-wrap"><table><thead><tr><th>Repository / run</th><th>Date</th><th>Tests</th><th>Pipeline</th><th>Finding</th></tr></thead><tbody>
+    <tr><td>{ext("https://github.com/Riham-Awol/BrandAI/actions/runs/49236481626", "BrandAI #49236481626")}</td><td>2026-12-14</td><td>Unit 193/193 · Integration 150/150 · E2E 47 passed</td><td>{label("Failed")}</td><td>Docker step: missing <code>public/</code> (BUG-06)</td></tr>
+    <tr><td>{ext(D.TF_CI_RUN, "TaskFlow #49236596441")}</td><td>2026-12-14</td><td>161/165 (4 failed)</td><td>{label("Failed")}</td><td>30-byte test key; E2E and Docker skipped (BUG-03)</td></tr>
+    <tr><td>{ext(GH + "/actions", "QAPortfolio: Pages deploy")}</td><td>2026-12</td><td>—</td><td>{label("Passed")}</td><td>Publishes this site on every push to main</td></tr>
+  </tbody></table></div>
+  <p class="small muted">The live-site Playwright scripts are not in CI: they run against production with a real test account, so they are run by hand and reviewed. Adding them to CI needs a staging environment and stored secrets.</p>
+</div></section>
+
+<section id="api" class="band"><div class="wrap">
+  {head("API testing", "API tests <em>with results</em>", f"{len(API)} requests against two live back ends on 15 Dec 2026: {API_P} passed. The four failures are all BUG-01.")}
+  <div class="grid g2">
+    <div class="slide"><h3>How the failures isolated the cause</h3><p>Requests rejected <i>before</i> the database (400 validation, 401 missing token) answered correctly. Every request that needed the database returned 500, and <code>/api/health</code> said OK because it doesn't check the database. That points at the API's database access (suspected, not confirmed).</p></div>
+    <div class="slide"><h3>Coverage</h3><table class="mini"><tbody>{''.join(f"<tr><td>{m}</td><td>{label(s) if s in ('Tested','Checked') else '<span class=\"label block\">' + s + '</span>'}</td><td class='small'>{d}</td></tr>" for m, s, d in methods)}</tbody></table></div>
+  </div>
+  <div class="table-wrap"><table><thead><tr><th>ID</th><th>App</th><th>Request</th><th>Check</th><th>Expected</th><th>Actual</th><th>Result</th></tr></thead><tbody>{api_rows}</tbody></table></div>
+  <details class="code"><summary>Real code: request definitions (08-api-checks.py)</summary><pre>{apipy}</pre></details>
+  <div class="btns"><a class="btn" href="assets/docs/API-Test-Report.pdf" target="_blank" rel="noopener">API test report (PDF)</a><a class="btn" href="assets/docs/qa-api-checks.postman_collection.json" download>Postman collection</a><a class="btn" href="assets/docs/api-tests.csv" download>CSV</a></div>
+  <p class="small muted">The Postman collection was generated from the same 11 requests so they can be re-run in Postman. The results above come from the Python run.</p>
+</div></section>"""
+    page("automation.html", "Automation & API testing — Riham Awol", "Playwright scripts, Selenium learning status, CI/CD runs and API test results.", body, "automation.html")
+
+# ======================================================================== docs
+DOCS = [
+ ("Test-Plan", "Test plan", "Scope, strategy, environments, entry/exit criteria, risks, defect process and sign-off for the 15 Dec cycle.", [("PDF", "assets/docs/Test-Plan.pdf")]),
+ ("RTM", "Requirements traceability matrix", f"{len(M.REQS)} derived requirements linked to test cases, execution status and defects.", [("PDF", "assets/docs/RTM.pdf"), ("Excel", "assets/docs/rtm.xlsx"), ("CSV", "assets/docs/rtm.csv")]),
+ ("Test-Execution-Report", "Test execution report", "Totals, pass rate, defects found, limitations and the final assessment.", [("PDF", "assets/docs/Test-Execution-Report.pdf"), ("Excel (cases)", "assets/docs/test-cases.xlsx"), ("CSV", "assets/docs/test-cases.csv")]),
+ ("Regression-Checklist", "Regression testing checklist", "Reusable checklists for authentication, users, dashboard, forms, search, payments, inventory, API and permissions.", [("PDF", "assets/docs/Regression-Checklist.pdf")]),
+ ("API-Test-Report", "API test report", "Endpoints, methods, payloads, expected vs actual, auth and negative checks.", [("PDF", "assets/docs/API-Test-Report.pdf"), ("Postman", "assets/docs/qa-api-checks.postman_collection.json"), ("CSV", "assets/docs/api-tests.csv")]),
+ ("Automation-Report", "Automation testing report", "Frameworks, scripts, execution summary, CI runs, failures and known limits.", [("PDF", "assets/docs/Automation-Report.pdf")]),
+]
+def docs_page():
+    cards = "".join(f"""<article class="slide doc"><div class="slide-top"><span class="dots">•••</span><span>DOC {i:02d}</span></div><h3 class="deck-h">{t}</h3><p>{d}</p>
+<div class="links"><a class="btn sm primary" href="docs/{k}.html">Read online</a>{''.join(f'<a class="btn sm" href="{h}" {"download" if not h.endswith(".pdf") else "target=_blank rel=noopener"}>{f}</a>' for f, h in fs)}</div></article>""" for i, (k, t, d, fs) in enumerate(DOCS, 1))
+    body = page_head("QA documentation center", "QA documents", "Formal documents for the 15 Dec 2026 cycle. Data is real; the requirements are derived from each app's UI and README because no formal specification exists.") + f"""
+<section><div class="wrap"><div class="grid g3">{cards}</div>
+<h2 class="subhead">Also available</h2><ul class="plain">
+<li><a href="assets/docs/QA-Work-Sample-Report.pdf" target="_blank" rel="noopener">QA work sample report (PDF, 4 pages)</a>: TaskFlow and BevSupply summary</li>
+<li><a href="assets/docs/defects.xlsx" download>Defect log (Excel)</a> · <a href="assets/docs/defects.csv" download>CSV</a></li>
+<li><a href="{CV}" download>CV (PDF)</a></li></ul></div></section>"""
+    page("docs.html", "QA documentation — Riham Awol", "Test plan, RTM, execution report, regression checklist, API and automation reports with PDF, Excel and CSV downloads.", body, "docs.html")
+
+# ======================================================================== skills
+def skills():
+    legend = "".join(f"<span class='lvl-chip {k}'>{v}</span>" for k, v in C.LEVELS.items())
+    cols = "".join(f"<div class='slide skillset'><h3>{cat}</h3><ul>{''.join(f'<li><span>{esc(n)}</span><span class=\"lvl-chip {l}\">{C.LEVELS[l]}</span></li>' for n, l in items)}</ul></div>" for cat, items in C.SKILLS.items())
+    body = page_head("Skills matrix", "QA skills", "Grouped by area and rated honestly. <b>Practical experience</b> means used in the recorded work; <b>working knowledge</b> means used, but not yet shown here; <b>currently learning</b> means in progress.") + f"""
+<section><div class="wrap"><p class="legend">{legend}</p><div class="skills-grid">{cols}</div></div></section>"""
+    page("skills.html", "QA skills — Riham Awol", "QA skills by proficiency: fundamentals, manual testing, test design, defects, automation, API and tools.", body, "skills.html")
+
+# ======================================================================== approach (analysis, communication, detail, knowledge)
+def approach():
+    rb = C.REQUIREMENT_BREAKDOWN
+    analysis = "".join(f"<div class='slide'><h3>{esc(t)}</h3><p>{esc(d)}</p></div>" for t, d in C.ANALYSIS)
+    comms = "".join(f"<div class='slide msg'><h3>{esc(t)}</h3><pre class='mail'>{esc(m)}</pre></div>" for t, m in C.COMMS)
+    detail = "".join(f"<tr><td>{esc(a)}</td><td>{esc(b)}</td><td>{esc(c)}</td></tr>" for a, b, c in C.DETAIL)
+    know = "".join(f"<details class='kn'><summary>{esc(t)}</summary><p>{esc(d)}</p><p class='ex'><b>Example:</b> {esc(e)}</p></details>" for t, d, e in C.KNOWLEDGE)
+    body = page_head("How I work", "Approach", "How I think about a testing problem, how I communicate the result, and the details I check.") + f"""
+<section id="analysis"><div class="wrap">
+  {head("Analytical thinking", "One requirement, <em>many tests</em>")}
+  <div class="grid g2">
+    <div class="slide"><h3>Requirement</h3><p class="quote">{esc(rb['req'])}</p><h3>Questions before testing</h3><ul>{''.join(f'<li>{esc(q)}</li>' for q in rb['questions'])}</ul></div>
+    <div class="slide"><h3>Test conditions</h3><table class="mini"><thead><tr><th>Kind</th><th>Input</th><th>Expected</th></tr></thead><tbody>{''.join(f'<tr><td>{a}</td><td>{esc(b)}</td><td>{esc(c)}</td></tr>' for a, b, c in rb['rows'])}</tbody></table>
+    <p class="small">Running the boundary rows found <a href="defects.html#BUG-02">BUG-02</a>.</p></div>
+  </div>
+  <div class="grid g3" style="margin-top:20px">{analysis}</div>
+</div></section>
+<section id="communication" class="band"><div class="wrap">
+  {head("Communication & collaboration", "Clear, short, <em>actionable</em>")}
+  <p class="small muted">{esc(C.COMMS_NOTE)}</p>
+  <div class="grid g2">{comms}</div>
+</div></section>
+<section id="detail"><div class="wrap">
+  {head("Attention to detail", "Checks that <em>matter</em>")}
+  <div class="table-wrap"><table><thead><tr><th>Check</th><th>Real example</th><th>Why it matters</th></tr></thead><tbody>{detail}</tbody></table></div>
+</div></section>
+<section id="knowledge" class="band"><div class="wrap">
+  {head("Knowledge center", "QA concepts, <em>applied</em>", "Short explanations, each tied to an example from the projects on this site.")}
+  <div class="kn-list">{know}</div>
+</div></section>"""
+    page("approach.html", "QA approach — Riham Awol", "Analytical thinking, communication examples, attention to detail and a QA knowledge center with practical examples.", body, "approach.html")
+
+# ======================================================================== project pages
+def project_pages():
+    for p, m in zip(C.PROJECTS, PM):
+        tcs = [t for t in TCS if t["project"] == p["name"]]
+        bugs = [b for b in BUGS if b["project"] == p["name"]]
+        doc = [d for d in M.DOCUMENTED if d["project"] == p["name"]]
+        types = sorted({tag for t in tcs for tag in t["tags"]})
+        ev = [(t["evidence"], f"{t['id']} — {t['scenario']} ({t['status']})", t["id"]) for t in tcs if t["evidence"]]
+        if p["name"] == "Yora Beauty": ev = [("live/yora-desktop.png", "Yora Beauty — desktop", "Desktop"), ("live/yora-tablet.png", "Yora Beauty — tablet", "Tablet"), ("live/yora-mobile.png", "Yora Beauty — phone", "Phone")]
+        rows = "".join(f"<tr><td><a href='../test-cases.html#{t['id']}'>{t['id']}</a></td><td>{esc(t['scenario'])}</td><td>{esc(t['type'])}</td><td>{label(t['status'])}{(' ' + t['bug']) if t['bug'] else ''}</td></tr>" for t in tcs)
+        results = (f"<p><b>{m['passed']}/{m['executed']}</b> passed on 15 Dec 2026 ({round(100 * m['passed'] / m['executed'])}%), {m['failed']} failed.</p>" if tcs else "<p>No cases from the 15 Dec run.</p>")
+        if doc: results += "<p class='small'>Documented in the repository / CI:</p><ul>" + "".join(f"<li>{esc(d['suite'])}: {d['passed']}{'/' + str(d['total']) if d['total'] else ' passed'} ({d['date']}, {esc(d['source'])})</li>" for d in doc) + "</ul>"
+        sec = lambda n, t, c: f"<section class='pp-sec' id='s{n}'><h2 class='h3'><span>{n:02d}</span>{t}</h2>{c}</section>"
+        lst = lambda xs: "<ul>" + "".join(f"<li>{esc(x)}</li>" for x in xs) + "</ul>"
+        body = f"""<section class="page-head"><div class="wrap"><p class="eyebrow"><a href="../index.html#projects">Projects</a> / {p['name']}</p><h1 class="ph">{p['name']}</h1>
+<p class="lead">{esc(p['kind'])} · {esc(p['stack'])}</p>
+<div class="btns">{ext(p['live'], 'Open live site') if p['live'] else ''}{(' ' + ext(p['repo'], 'GitHub repository')) if p['repo'] else ''}</div></div></section>
+<section class="pp"><div class="wrap pp-grid">
+<aside class="pp-side"><div class="panel"><b>At a glance</b><dl class="kv">
+<dt>Cases (15 Dec)</dt><dd>{m['executed'] or '—'}</dd><dt>Passed</dt><dd>{m['passed'] if m['executed'] else '—'}</dd><dt>Failed</dt><dd>{m['failed'] if m['executed'] else '—'}</dd>
+<dt>Defects</dt><dd>{', '.join(f"<a href='../defects.html#{b['id']}'>{b['id']}</a>" for b in bugs) or 'None'}</dd><dt>Requirements</dt><dd>{len(m['reqs'])}</dd></dl></div>
+<nav class="panel toc-side" aria-label="Sections">{''.join(f'<a href="#s{i}">{t}</a>' for i, t in enumerate(["Overview","Objectives","Scope","Method","Test types","Test cases","Results","Defects","Evidence","Automation","Tools","Challenges","Findings","Recommendations","Repository","Lessons"],1))}</nav></aside>
+<div class="pp-main">
+{sec(1, "Application overview", f"<p>{esc(p['overview'])}</p><p class='small'>URL: {ext(p['live'], p['live']) if p['live'] else 'not publicly hosted'}</p>")}
+{sec(2, "Testing objectives", lst(p['objectives']))}
+{sec(3, "Testing scope", f"<p><b>In scope:</b> {esc(p['scope'])}</p><p><b>Out of scope:</b> {esc(p['out'])}</p>")}
+{sec(4, "Testing methodology", f"<p>{esc(p['method'])}</p>")}
+{sec(5, "Test types", '<ul class="tags">' + ''.join(f'<li>{t}</li>' for t in types) + '</ul>' if types else '<p>See automation coverage.</p>')}
+{sec(6, "Test cases", f"<div class='table-wrap'><table><thead><tr><th>ID</th><th>Scenario</th><th>Type</th><th>Result</th></tr></thead><tbody>{rows}</tbody></table></div>" if rows else '<p>No test cases recorded in the 15 Dec run.</p>')}
+{sec(7, "Execution results", results)}
+{sec(8, "Defects discovered", ''.join(f"<p><a href='../defects.html#{b['id']}'>{b['id']}</a> {sev(b['severity'])} {b['priority']}: {esc(b['title'])}</p>" for b in bugs) or '<p>None in the 15 Dec run.</p>')}
+{sec(9, "Screenshots & evidence", ("<p class='small muted'>Manual review of automated captures from 15 Dec 2026. Click to enlarge.</p><div class='ev-grid'>" + ''.join(tile(a, c, s, '../') for a, c, s in ev) + "</div>") if ev else '<p>No screenshots for this project; evidence is in the repository test reports.</p>')}
+{sec(10, "Automation coverage", f"<p>{esc(p['automation'])}</p><p class='small'><b>Manual vs automated:</b> the 15 Dec cases were executed by Playwright scripts and every result was reviewed by hand; exploratory checks and the investigation of failures were manual.</p>")}
+{sec(11, "Tools used", f"<p>{esc(p['stack'])} · Playwright · Chrome DevTools{' · Python API checks' if p['name'] in ('BevSupply','TaskFlow') else ''}</p>")}
+{sec(12, "Testing challenges", lst(p['challenges']))}
+{sec(13, "Key findings", lst(p['findings']))}
+{sec(14, "Recommendations", lst(p['recs']))}
+{sec(15, "GitHub repository", f"<p>{ext(p['repo'], p['repo'])}</p>" if p['repo'] else '<p>Repository not public.</p>')}
+{sec(16, "Lessons learned", f"<p>{esc(p['lessons'])}</p>")}
+</div></div></section>"""
+        page(f"projects/{p['slug']}.html", f"{p['name']} — QA project report — Riham Awol", f"QA project report for {p['name']}: scope, method, results, defects and evidence.", body, "index.html#projects")
+
+# ======================================================================== exports
+def exports():
+    os.makedirs(os.path.join(ROOT, "assets/docs"), exist_ok=True)
+    tc_cols = [("Test Case ID", "id"), ("Project", "project"), ("Test Scenario", "scenario"), ("Requirement", "req"), ("Module", "module"), ("Testing Type", "type"),
+               ("Preconditions", "pre"), ("Test Steps", "steps"), ("Test Data", "data"), ("Expected Result", "expected"), ("Actual Result", "actual"),
+               ("Status", "status"), ("Priority", "priority"), ("Execution Date", "date"), ("Related Bug", "bug"), ("Evidence", "evidence")]
+    bug_cols = [("Bug ID", "id"), ("Title", "title"), ("Project", "project"), ("Module", "module"), ("Severity", "severity"), ("Priority", "priority"),
+                ("Status", "status"), ("Date Reported", "date"), ("Reproducibility", "repro"), ("Environment", "env"), ("Browser / Device", "device"),
+                ("Preconditions", "pre"), ("Steps", "steps"), ("Expected", "expected"), ("Actual", "actual"), ("Cause", "cause"), ("Cause status", "cause_label"),
+                ("Related Test Cases", "related"), ("Retest Result", "retest"), ("Evidence", "shots"), ("Log", "log")]
+    import re
+    def flat(v):
+        if isinstance(v, list): v = " | ".join(x[0] if isinstance(x, (list, tuple)) else str(x) for x in v)
+        return re.sub(r"<[^>]+>", "", str(v or "")).replace("&amp;", "&")
+    rtm = [dict(id=r[0], project=r[1], module=r[2], desc=r[3], tcs=", ".join(r[4]), status=rtm_status(r), bugs=", ".join(r[5]), coverage=rtm_cov(r), note=r[6]) for r in M.REQS]
+    rtm_cols = [("Requirement ID", "id"), ("Project", "project"), ("Module", "module"), ("Requirement", "desc"), ("Test Case IDs", "tcs"),
+                ("Execution Status", "status"), ("Related Bugs", "bugs"), ("Coverage", "coverage"), ("Note", "note")]
+    api_cols = [("ID", "id"), ("Project", "project"), ("Method", "method"), ("Endpoint", "path"), ("Check", "check"), ("Expected", "expected"),
+                ("Actual", "actual"), ("Response body (truncated)", "body"), ("Result", "status"), ("Date", "date"), ("Related bug", "bug")]
+    sets = {"test-cases": (TCS, tc_cols), "defects": (BUGS, bug_cols), "rtm": (rtm, rtm_cols), "api-tests": (API, api_cols)}
+    from openpyxl import Workbook
+    from openpyxl.styles import Font, PatternFill, Alignment
+    for name, (rows, cols) in sets.items():
+        with open(os.path.join(ROOT, f"assets/docs/{name}.csv"), "w", newline="", encoding="utf-8-sig") as f:
+            w = csv.writer(f); w.writerow([c for c, _ in cols]); [w.writerow([flat(r[k]) for _, k in cols]) for r in rows]
+        if name in ("test-cases", "defects", "rtm"):
+            wb = Workbook(); ws = wb.active; ws.title = name.replace("-", " ").title()
+            ws.append([c for c, _ in cols])
+            for c in ws[1]: c.font = Font(bold=True, color="FFFFFF"); c.fill = PatternFill("solid", fgColor="232F4B"); c.alignment = Alignment(wrap_text=True, vertical="top")
+            for r in rows: ws.append([flat(r[k]) for _, k in cols])
+            for i, (c, _) in enumerate(cols, 1):
+                ws.column_dimensions[ws.cell(1, i).column_letter].width = 14 if len(c) < 14 else 28
+            for row in ws.iter_rows(min_row=2):
+                for c in row: c.alignment = Alignment(wrap_text=True, vertical="top")
+            ws.freeze_panes = "B2"; ws.auto_filter.ref = ws.dimensions
+            info = wb.create_sheet("About")
+            for line in [f"Riham Awol — QA portfolio export ({name})", "Source: qa-runs/2026-12-15/results (live production run, 15 Dec 2026)",
+                         "Requirements are derived from each application's UI and README (no formal specification).", GH]:
+                info.append([line])
+            wb.save(os.path.join(ROOT, f"assets/docs/{name}.xlsx"))
+    # Postman collection from the same API checks
+    import importlib.util
+    items = []
+    base = {"BevSupply": D.BS_API, "TaskFlow": D.TF_URL}
+    bodies = {"API-04": {"email": "qa.nobody@example.com", "password": "WrongPass123!"}, "API-05": {"email": "not-an-email"}, "API-07": {}, "API-08": {"code": "FAKECODE", "subtotal": 3}}
+    for a in API:
+        exp = a["expected"]
+        test = (f"pm.test('{a['id']} {a['check']}', () => pm.expect(pm.response.code).to.be.within(400, 499));" if exp == "4xx"
+                else f"pm.test('{a['id']} {a['check']}', () => pm.response.to.have.status({exp}));")
+        req = {"method": a["method"], "header": [{"key": "Content-Type", "value": "application/json"}], "url": base[a["project"]] + a["path"]}
+        if a["method"] == "POST": req["body"] = {"mode": "raw", "raw": json.dumps(bodies.get(a["id"], {}))}
+        items.append({"name": f"{a['id']} · {a['project']} · {a['check']}", "request": req, "event": [{"listen": "test", "script": {"exec": [test]}}]})
+    coll = {"info": {"name": "QA portfolio — API checks (15 Dec 2026)", "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+                     "description": "Generated from qa-runs/2026-12-15/scripts/08-api-checks.py. Results in the portfolio come from the Python run."}, "item": items}
+    write("assets/docs/qa-api-checks.postman_collection.json", json.dumps(coll, indent=1))
+    return rtm
+
+def rtm_status(r):
+    st = []
+    for t in r[4]:
+        rec = next((x for x in TCS if x["id"] == t), None) or next((x for x in API if x["id"] == t), None)
+        st.append(rec["status"])
+    if not r[4]: return "Reviewed via CI log" if r[5] else "Not executed"
+    return "Failed" if "Failed" in st else "Passed"
+def rtm_cov(r):
+    if r[4]: return "Covered"
+    if r[5]: return "Covered (CI log review)"
+    return "Not covered"
+
+import docs_gen
+if __name__ == "__main__":
+    write_data(); home(); dashboard(); test_cases(); defects(); case_studies(); automation(); docs_page(); skills(); approach(); project_pages()
+    rtm = exports()
+    docs_gen.build(ROOT, TCS, BUGS, API, rtm, PM, write)
+    print("pages built:", N, "cases,", len(BUGS), "bugs,", len(API), "api")

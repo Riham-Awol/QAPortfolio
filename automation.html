@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Automation &amp; API testing — Riham Awol</title>
+<meta name="description" content="Playwright scripts, Selenium learning status, CI/CD runs and API test results.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Space+Mono:wght@400;700&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+  <a class="logo" href="index.html">Riham <span>· QA</span></a>
+  <button class="nav-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav class="nav" id="nav" aria-label="Main"><ul><li><a href="index.html">Home</a></li><li><a href="dashboard.html">Dashboard</a></li><li><a href="test-cases.html">Test cases</a></li><li><a href="defects.html">Defects</a></li><li><a href="index.html#projects">Projects</a></li><li><a href="case-studies.html">Case studies</a></li><li><a href="automation.html" aria-current=page class=active>Automation & API</a></li><li><a href="docs.html">QA docs</a></li><li><a href="skills.html">Skills</a></li><li><a href="approach.html">Approach</a></li><li><a href="index.html#contact">Contact</a></li><li class="nav-cv"><a href="assets/docs/Riham-Awol-QA-CV.pdf" download>CV ↓</a></li></ul></nav>
+</div></header>
+<main id="main">
+<section class="page-head"><div class="wrap"><p class="eyebrow">Automation & API testing</p><h1 class="ph">Automation</h1><p class="lead">What is automated, how, and what the runs actually showed. Work still in progress is labelled.</p></div></section>
+<section id="playwright"><div class="wrap">
+  <div class="section-head"><p class="eyebrow">A · Playwright</p><h2>Playwright <em>on live sites</em></h2><p class=lead>JavaScript scripts that drive production sites, assert results, save a screenshot per check and write JSON results.</p></div>
+  <div class="grid g2">
+    <div class="slide"><h3>Architecture</h3><pre class="tree">qa-runs/2026-12-15/
+├── README.md                     how to re-run, what is covered
+├── scripts/
+│   ├── 01-smoke-and-functional.js   TaskFlow + BevSupply smoke and functional
+│   ├── 02-taskflow-register.js      creates the test account (once)
+│   ├── 03-taskflow-projects.js      project form: validation, boundaries, XSS
+│   ├── 04-taskflow-tasks.js         task form, Kanban and Table views
+│   ├── 05-taskflow-signout.js       sign-out and session-cookie replay
+│   ├── 06-bevsupply-pricing.js      tier boundaries 47/48, cart, coupons
+│   ├── 07-screen-size-matrix.js     6 sizes × key pages
+│   ├── 08-api-checks.py             11 API requests
+│   └── 09-brandai-cinevault-hersolution-smoke.js
+└── results/                      results.json, results-other-apps.json, api.json, matrix.json</pre>
+      <p class="small">Each script records <code>{id, app, title, steps, expected, actual, status, shot}</code>. Sign-in state is saved once (<code>storageState</code>) and reused, which works like a fixture. Credentials come from environment variables, never the code.</p>
+      <p><a href="https://github.com/Riham-Awol/QAPortfolio/tree/main/qa-runs/2026-12-15" target="_blank" rel="noopener">Open the scripts on GitHub ↗</a></p></div>
+    <div class="slide"><h3>What it covers</h3><ul>
+      <li>Positive and negative flows, boundary values (47/48 units, dates, negative numbers)</li>
+      <li>Security checks: cross-organization URL, cookie replay after sign-out, HTML in names</li>
+      <li>Screenshots as evidence on every check, including failures</li>
+      <li>Six screen sizes; phones emulated in Chromium</li></ul>
+      <h3>Honest limits</h3><ul>
+      <li>Scripts are exploratory-session scripts, not yet a Page Object framework</li>
+      <li>Chromium only: Firefox and WebKit not run</li>
+      <li>No video or trace files were kept for this run</li></ul></div>
+  </div>
+  <details class="code"><summary>Real code: BevSupply tier boundary (06-bevsupply-pricing.js)</summary><pre>const { chromium } = require(&#x27;playwright&#x27;);
+const fs=require(&#x27;fs&#x27;); const E=&#x27;https://e-commerce-frontend-eta-lac.vercel.app&#x27;;
+const R=JSON.parse(fs.readFileSync(&#x27;results.json&#x27;));
+function rec(id,title,steps,expected,actual,status,shot){R.push({id,app:&#x27;BevSupply&#x27;,title,steps,expected,actual,status,shot});console.log(status.padEnd(6),id,title,&#x27;::&#x27;,actual)}
+const sum=t=&gt;({sub:(t.match(/Subtotal \(\d+ items?\)\s*\$([\d.,]+)/)||[])[1],disc:(t.match(/Discount[^\n$]*\s*-?\$([\d.,]+)/i)||[])[1],tax:(t.match(/tax \(8%\)\s*\$([\d.,]+)/i)||[])[1],del:(t.match(/Delivery fee\s*\$?([\d.,]+|Free)/i)||[])[1],tot:(t.match(/\nTotal\s*\$([\d.,]+)/)||[])[1]});
+(async()=&gt;{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1366,height:900}});
+ await p.goto(E+&#x27;/product/classic-cola-330ml-can&#x27;,{waitUntil:&#x27;networkidle&#x27;});
+ const q=p.locator(&#x27;main input.text-center&#x27;).first();
+ console.log(&#x27;qty input count&#x27;,await q.count());
+ await q.fill(&#x27;47&#x27;); await q.press(&#x27;Tab&#x27;); await p.waitForTimeout(500);
+ const s47=(await p.locator(&#x27;main&#x27;).innerText()).match(/Subtotal \$([\d.,]+)/)?.[1];
+ await q.fill(&#x27;48&#x27;); await q.press(&#x27;Tab&#x27;); await p.waitForTimeout(500);
+ const s48=(await p.locator(&#x27;main&#x27;).innerText()).match(/Subtotal \$([\d.,]+)/)?.[1];
+ await p.screenshot({path:&#x27;shots/E-14-bulk-tier-48.png&#x27;});
+ rec(&#x27;E-14&#x27;,&#x27;Bulk price tier applies at the 48-unit boundary&#x27;,&#x27;Classic Cola: set qty 47, then 48 (tiers: 6+ $0.50, 48+ $0.48)&#x27;,&#x27;47 → $23.50 (47×0.50); 48 → $23.04 (48×0.48)&#x27;,`47 → $${s47}; 48 → $${s48}`,s47===&#x27;23.50&#x27;&amp;&amp;s48===&#x27;23.04&#x27;?&#x27;PASS&#x27;:&#x27;FAIL&#x27;,&#x27;E-14-bulk-tier-48.png&#x27;);
+ await q.fill(&#x27;3&#x27;); await q.press(&#x27;Tab&#x27;); await p.waitForTimeout(500);
+ const v3=await q.inputValue(); const s3=(await p.locator(&#x27;main&#x27;).innerText()).match(/Subtotal \$([\d.,]+)/)?.[1];
+ rec(&#x27;E-15&#x27;,&#x27;Quantity below the minimum order (6) is corrected&#x27;,&#x27;Type 3 in quantity, leave the field&#x27;,&#x27;Quantity resets to 6 or an error is shown&#x27;,`field shows ${v3}, subtotal $${s3}`,v3===&#x27;6&#x27;?&#x27;PASS&#x27;:&#x27;CHECK&#x27;,null);
+ await p.goto(E+&#x27;/cart&#x27;,{waitUntil:&#x27;networkidle&#x27;}); // clean cart: add fresh 6 units
+ await p.goto(E+&#x27;/product/classic-cola-330ml-can&#x27;,{waitUntil:&#x27;networkidle&#x27;}); await p.click(&#x27;main button:has-text(&quot;Add to cart&quot;)&#x27;); await p.waitForTimeout(800);
+ await p.goto(E+&#x27;/cart&#x27;,{waitUntil:&#x27;networkidle&#x27;}); await p.waitForTimeout(600);
+ const base=sum(await p.locator(&#x27;main&#x27;).innerText());
+ const cin=p.locator(&#x27;main input[placeholder*=&quot;code&quot; i], main input[placeholder*=&quot;coupon&quot; i], main input[placeholder*=&quot;promo&quot; i]&#x27;).first();
+ console.log(&#x27;coupon input&#x27;,await cin.count(), &#x27;base&#x27;,base);
+ await cin.fill(&#x27;FAKECODE&#x27;); await p.click(&#x27;main button:has-text(&quot;Apply&quot;)&#x27;); await p.waitForTimeout(1200);
+ const bad=(await p.locator(&#x27;main&#x27;).innerText()).split(&#x27;\n&#x27;).filter(l=&gt;/invalid|not valid|expired|unknown|not found/i.test(l)).join(&#x27; / &#x27;)||&#x27;(no message)&#x27;;
+ await p.screenshot({path:&#x27;shots/E-16-invalid-coupon.png&#x27;});
+ rec(&#x27;E-16&#x27;,&#x27;Invalid discount code is rejected with a message&#x27;,&#x27;Cart → enter FAKECODE → Apply&#x27;,&#x27;Error message, total unchanged&#x27;,`message: &quot;${bad}&quot;; total $${sum(await p.locator(&#x27;main&#x27;).innerText()).tot} (before $${base.tot})`,bad!==&#x27;(no message)&#x27;?&#x27;PASS&#x27;:&#x27;FAIL&#x27;,&#x27;E-16-invalid-coupon.png&#x27;);
+ await cin.fill(&#x27;BEV10&#x27;); await p.click(&#x27;main button:has-text(&quot;Apply&quot;)&#x27;); await p.waitForTimeout(1200);
+ const t=await p.locator(&#x27;main&#x27;).innerText(); const a=sum(t); fs.writeFileSync(&#x27;cart-bev10.txt&#x27;,t);
+ await p.screenshot({path:&#x27;shots/E-17-coupon-bev10.png&#x27;});
+ rec(&#x27;E-17&#x27;,&#x27;Valid code BEV10 reduces the order total&#x27;,&#x27;Cart (6 × Classic Cola, $3.00) → BEV10 → Apply&#x27;,&#x27;Discount shown, total recalculated&#x27;,`subtotal $${a.sub}, discount ${a.disc?&#x27;$&#x27;+a.disc:&#x27;(not found)&#x27;}, tax $${a.tax}, delivery ${a.del}, total $${a.tot} (before $${base.tot})`,&#x27;CHECK&#x27;,&#x27;E-17-coupon-bev10.png&#x27;);
+ fs.writeFileSync(&#x27;results.json&#x27;,JSON.stringify(R,null,1)); await b.close();})();</pre></details>
+  <details class="code"><summary>Real code: TaskFlow session replay after sign-out (05-taskflow-signout.js)</summary><pre>const { chromium } = require(&#x27;playwright&#x27;);
+const fs=require(&#x27;fs&#x27;);
+const T=&#x27;https://shi-task-management-system.vercel.app&#x27;, O=T+&#x27;/o/qa-test-workspace&#x27;;
+const R=JSON.parse(fs.readFileSync(&#x27;results.json&#x27;)).filter(r=&gt;r.id!==&#x27;T-18&#x27;);
+function rec(id,title,steps,expected,actual,status,shot){R.push({id,app:&#x27;TaskFlow&#x27;,title,steps,expected,actual,status,shot});console.log(status.padEnd(6),id,title,&#x27;::&#x27;,actual)}
+(async () =&gt; {
+  const b = await chromium.launch(); const c=await b.newContext({viewport:{width:1366,height:900}}); const p=await c.newPage();
+  await p.goto(T+&#x27;/login&#x27;); await p.fill(&#x27;input[name=email]&#x27;,process.env.TF_EMAIL); await p.fill(&#x27;input[name=password]&#x27;,process.env.TF_PASSWORD);
+  await p.click(&#x27;button:has-text(&quot;Log in&quot;)&#x27;); await p.waitForURL(/\/o\//,{timeout:20000});
+  const old=(await c.cookies()).find(k=&gt;k.name===&#x27;tf_session&#x27;);
+  await p.locator(&#x27;button:has-text(&quot;QA Tester&quot;)&#x27;).first().click(); await p.waitForTimeout(800);
+  await p.getByText(&#x27;Sign out&#x27;,{exact:true}).click(); await p.waitForTimeout(4000);
+  const afterUrl=p.url();
+  await p.goto(O+&#x27;/dashboard&#x27;,{waitUntil:&#x27;networkidle&#x27;}); const u1=p.url();
+  await p.screenshot({path:&#x27;shots/T-18-after-logout.png&#x27;});
+  rec(&#x27;T-18&#x27;,&#x27;After signing out, the dashboard is no longer reachable&#x27;,&#x27;User menu → Sign out, then open the dashboard URL&#x27;,&#x27;Redirected to /login&#x27;,`after sign-out: ${afterUrl.replace(T,&#x27;&#x27;)}; dashboard URL → ${u1.replace(T,&#x27;&#x27;)}`,/login/.test(u1)?&#x27;PASS&#x27;:&#x27;FAIL&#x27;,&#x27;T-18-after-logout.png&#x27;);
+  const c2=await b.newContext(); await c2.addCookies([old]); const p2=await c2.newPage();
+  await p2.goto(O+&#x27;/dashboard&#x27;,{waitUntil:&#x27;networkidle&#x27;}); const u2=p2.url();
+  rec(&#x27;T-19&#x27;,&#x27;Old session cookie stops working after sign-out&#x27;,&#x27;Copy tf_session before sign-out, replay it afterwards in a fresh browser&#x27;,&#x27;Server rejects it → /login&#x27;,`replayed cookie → ${u2.replace(T,&#x27;&#x27;)}`,/login/.test(u2)?&#x27;PASS&#x27;:&#x27;FAIL&#x27;,null);
+  fs.writeFileSync(&#x27;results.json&#x27;,JSON.stringify(R,null,1));
+  await b.close();
+})();</pre></details>
+  <div class="grid g2" style="margin-top:20px">
+    <div class="slide"><h3>Yora Beauty suite</h3><p>61 Playwright tests in 25 spec files (booking, billing, roles, accessibility, responsive). <span class="label block">No published run yet</span></p></div>
+    <div class="slide"><h3>Page Object Model</h3><p>Used in my learning project (below). The next step for these live-site scripts is to move selectors into page objects, so one change in the UI means one change in the tests.</p></div>
+  </div>
+</div></section>
+
+<section id="selenium" class="band"><div class="wrap">
+  <div class="section-head"><p class="eyebrow">B · Selenium</p><h2>Selenium, Java <em>& Cucumber</em></h2></div>
+  <div class="grid g2">
+    <div class="slide"><h3>Status</h3><table class="mini"><tbody>
+      <tr><td>Selenium WebDriver (Python)</td><td><span class="label pass">Working knowledge</span></td></tr>
+      <tr><td>Java + Selenium + Maven</td><td><span class="label block">In progress</span></td></tr>
+      <tr><td>Cucumber, Gherkin, step definitions, hooks</td><td><span class="label block">In progress</span></td></tr>
+      <tr><td>Page Object Model</td><td><span class="label block">In progress</span></td></tr>
+      <tr><td>Published repository and run report</td><td><span class="label fail">Not yet</span></td></tr></tbody></table>
+      <p class="small muted">The learning project (practice site) is not on GitHub yet, so no results are shown. This section will link to it with a run report once it is published.</p></div>
+    <div class="slide"><h3>Structure I am building</h3><pre class="tree">src/test/java/
+├── pages/        LoginPage, InventoryPage, CartPage   (Page Object Model)
+├── steps/        LoginSteps, CartSteps                (step definitions)
+├── hooks/        Hooks: driver setup, screenshot on failure
+└── runners/      TestRunner (Cucumber + JUnit)
+src/test/resources/features/
+└── login.feature, cart.feature                       (Gherkin)</pre>
+      <p class="small muted">Shown as a plan. Nothing here is claimed as executed.</p></div>
+  </div>
+</div></section>
+
+<section id="ci"><div class="wrap">
+  <div class="section-head"><p class="eyebrow">C · CI/CD</p><h2>Pipelines I <em>reviewed</em></h2><p class=lead>Real GitHub Actions runs, including the red ones. No result here is made green.</p></div>
+  <div class="table-wrap"><table><thead><tr><th>Repository / run</th><th>Date</th><th>Tests</th><th>Pipeline</th><th>Finding</th></tr></thead><tbody>
+    <tr><td><a href="https://github.com/Riham-Awol/BrandAI/actions/runs/49236481626" target="_blank" rel="noopener">BrandAI #49236481626 ↗</a></td><td>2026-12-14</td><td>Unit 193/193 · Integration 150/150 · E2E 47 passed</td><td><span class='label fail'>✕ Failed</span></td><td>Docker step: missing <code>public/</code> (BUG-06)</td></tr>
+    <tr><td><a href="https://github.com/Riham-Awol/Task-Management-System/actions/runs/49236596441" target="_blank" rel="noopener">TaskFlow #49236596441 ↗</a></td><td>2026-12-14</td><td>161/165 (4 failed)</td><td><span class='label fail'>✕ Failed</span></td><td>30-byte test key; E2E and Docker skipped (BUG-03)</td></tr>
+    <tr><td><a href="https://github.com/Riham-Awol/QAPortfolio/actions" target="_blank" rel="noopener">QAPortfolio: Pages deploy ↗</a></td><td>2026-12</td><td>—</td><td><span class='label pass'>✓ Passed</span></td><td>Publishes this site on every push to main</td></tr>
+  </tbody></table></div>
+  <p class="small muted">The live-site Playwright scripts are not in CI: they run against production with a real test account, so they are run by hand and reviewed. Adding them to CI needs a staging environment and stored secrets.</p>
+</div></section>
+
+<section id="api" class="band"><div class="wrap">
+  <div class="section-head"><p class="eyebrow">API testing</p><h2>API tests <em>with results</em></h2><p class=lead>11 requests against two live back ends on 15 Dec 2026: 7 passed. The four failures are all BUG-01.</p></div>
+  <div class="grid g2">
+    <div class="slide"><h3>How the failures isolated the cause</h3><p>Requests rejected <i>before</i> the database (400 validation, 401 missing token) answered correctly. Every request that needed the database returned 500, and <code>/api/health</code> said OK because it doesn't check the database. That points at the API's database access (suspected, not confirmed).</p></div>
+    <div class="slide"><h3>Coverage</h3><table class="mini"><tbody><tr><td>GET</td><td><span class='label block'>Tested</span></td><td class='small'>API-01, -02, -03, -06, -09, -10, -11</td></tr><tr><td>POST</td><td><span class='label block'>Tested</span></td><td class='small'>API-04, -05, -07, -08</td></tr><tr><td>PUT / PATCH / DELETE</td><td><span class="label block">Not tested</span></td><td class='small'>No safe target on production</td></tr><tr><td>Status codes</td><td><span class='label block'>Tested</span></td><td class='small'>200, 400, 401, 500 observed</td></tr><tr><td>Auth (no token)</td><td><span class='label block'>Tested</span></td><td class='small'>API-06, -07, -10, -11 → 401</td></tr><tr><td>Validation / missing fields</td><td><span class='label block'>Tested</span></td><td class='small'>API-05 → 400 with field details</td></tr><tr><td>JSON body</td><td><span class='label block'>Checked</span></td><td class='small'>success flag and message read in each response</td></tr><tr><td>Schema validation</td><td><span class="label block">Not done</span></td><td class='small'>Learning: JSON Schema with Ajv</td></tr><tr><td>Response time</td><td><span class="label block">Not measured</span></td><td class='small'>Unavailable in the records</td></tr></tbody></table></div>
+  </div>
+  <div class="table-wrap"><table><thead><tr><th>ID</th><th>App</th><th>Request</th><th>Check</th><th>Expected</th><th>Actual</th><th>Result</th></tr></thead><tbody><tr><td>API-01</td><td>BevSupply</td><td><code>GET /api/health</code></td><td>Service is up</td><td>200</td><td>200</td><td><span class='label pass'>✓ Passed</span></td></tr><tr><td>API-02</td><td>BevSupply</td><td><code>GET /api/products?limit=5</code></td><td>Product list returned</td><td>200</td><td>500</td><td><span class='label fail'>✕ Failed</span></td></tr><tr><td>API-03</td><td>BevSupply</td><td><code>GET /api/categories</code></td><td>Category list returned</td><td>200</td><td>500</td><td><span class='label fail'>✕ Failed</span></td></tr><tr><td>API-04</td><td>BevSupply</td><td><code>POST /api/auth/login</code></td><td>Wrong credentials rejected with 401 and a clear message</td><td>401</td><td>500</td><td><span class='label fail'>✕ Failed</span></td></tr><tr><td>API-05</td><td>BevSupply</td><td><code>POST /api/auth/login</code></td><td>Invalid body rejected with 400 validation error</td><td>400</td><td>400</td><td><span class='label pass'>✓ Passed</span></td></tr><tr><td>API-06</td><td>BevSupply</td><td><code>GET /api/auth/me</code></td><td>No token → 401</td><td>401</td><td>401</td><td><span class='label pass'>✓ Passed</span></td></tr><tr><td>API-07</td><td>BevSupply</td><td><code>POST /api/payments/checkout-session</code></td><td>Payment session without login → 401</td><td>401</td><td>401</td><td><span class='label pass'>✓ Passed</span></td></tr><tr><td>API-08</td><td>BevSupply</td><td><code>POST /api/coupons/validate</code></td><td>Unknown coupon rejected</td><td>4xx</td><td>500</td><td><span class='label fail'>✕ Failed</span></td></tr><tr><td>API-09</td><td>TaskFlow</td><td><code>GET /api/health</code></td><td>Service and database are up</td><td>200</td><td>200</td><td><span class='label pass'>✓ Passed</span></td></tr><tr><td>API-10</td><td>TaskFlow</td><td><code>GET /api/search?q=test</code></td><td>Search without a session → 401</td><td>401</td><td>401</td><td><span class='label pass'>✓ Passed</span></td></tr><tr><td>API-11</td><td>TaskFlow</td><td><code>GET /api/notifications</code></td><td>Notifications without a session → 401</td><td>401</td><td>401</td><td><span class='label pass'>✓ Passed</span></td></tr></tbody></table></div>
+  <details class="code"><summary>Real code: request definitions (08-api-checks.py)</summary><pre>cases=[
+ (&#x27;API-01&#x27;,&#x27;BevSupply&#x27;,&#x27;GET&#x27;,&#x27;/api/health&#x27;,None,200,&#x27;Service is up&#x27;),
+ (&#x27;API-02&#x27;,&#x27;BevSupply&#x27;,&#x27;GET&#x27;,&#x27;/api/products?limit=5&#x27;,None,200,&#x27;Product list returned&#x27;),
+ (&#x27;API-03&#x27;,&#x27;BevSupply&#x27;,&#x27;GET&#x27;,&#x27;/api/categories&#x27;,None,200,&#x27;Category list returned&#x27;),
+ (&#x27;API-04&#x27;,&#x27;BevSupply&#x27;,&#x27;POST&#x27;,&#x27;/api/auth/login&#x27;,{&#x27;email&#x27;:&#x27;qa.nobody@example.com&#x27;,&#x27;password&#x27;:&#x27;WrongPass123!&#x27;},401,&#x27;Wrong credentials rejected with 401 and a clear message&#x27;),
+ (&#x27;API-05&#x27;,&#x27;BevSupply&#x27;,&#x27;POST&#x27;,&#x27;/api/auth/login&#x27;,{&#x27;email&#x27;:&#x27;not-an-email&#x27;},400,&#x27;Invalid body rejected with 400 validation error&#x27;),
+ (&#x27;API-06&#x27;,&#x27;BevSupply&#x27;,&#x27;GET&#x27;,&#x27;/api/auth/me&#x27;,None,401,&#x27;No token → 401&#x27;),
+ (&#x27;API-07&#x27;,&#x27;BevSupply&#x27;,&#x27;POST&#x27;,&#x27;/api/payments/checkout-session&#x27;,{},401,&#x27;Payment session without login → 401&#x27;),
+ (&#x27;API-08&#x27;,&#x27;BevSupply&#x27;,&#x27;POST&#x27;,&#x27;/api/coupons/validate&#x27;,{&#x27;code&#x27;:&#x27;FAKECODE&#x27;,&#x27;subtotal&#x27;:3},&#x27;4xx&#x27;,&#x27;Unknown coupon rejected&#x27;),
+ (&#x27;API-09&#x27;,&#x27;TaskFlow&#x27;,&#x27;GET&#x27;,&#x27;/api/health&#x27;,None,200,&#x27;Service and database are up&#x27;),
+ (&#x27;API-10&#x27;,&#x27;TaskFlow&#x27;,&#x27;GET&#x27;,&#x27;/api/search?q=test&#x27;,None,401,&#x27;Search without a session → 401&#x27;),
+ (&#x27;API-11&#x27;,&#x27;TaskFlow&#x27;,&#x27;GET&#x27;,&#x27;/api/notifications&#x27;,None,401,&#x27;Notifications without a session → 401&#x27;),
+]</pre></details>
+  <div class="btns"><a class="btn" href="assets/docs/API-Test-Report.pdf" target="_blank" rel="noopener">API test report (PDF)</a><a class="btn" href="assets/docs/qa-api-checks.postman_collection.json" download>Postman collection</a><a class="btn" href="assets/docs/api-tests.csv" download>CSV</a></div>
+  <p class="small muted">The Postman collection was generated from the same 11 requests so they can be re-run in Postman. The results above come from the Python run.</p>
+</div></section>
+</main>
+<footer><div class="wrap"><span>© 2026 Riham Awol · QA Engineer · Ethiopia, open to remote work</span>
+<span><a href="mailto:rihamha1920@gmail.com">rihamha1920@gmail.com</a> · <a href="https://github.com/Riham-Awol" target="_blank" rel="noopener">GitHub ↗</a> · <a href="https://linkedin.com/in/riham-awol" target="_blank" rel="noopener">LinkedIn ↗</a></span>
+<span>All results and screenshots come from real test runs. Dates are shown with each record.</span></div></footer>
+<div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Enlarged screenshot">
+  <button class="close">Close ✕</button><figure><img alt=""><figcaption></figcaption></figure></div>
+<div class="tip" id="tip" role="status" aria-live="polite" hidden></div>
+<script src="assets/js/main.js"></script>
+</body>
+</html>
