@@ -44,7 +44,7 @@ def write(rel, text):
 # ======================================================================== layout
 NAV = [("index.html", "Home"), ("dashboard.html", "Dashboard"), ("test-cases.html", "Test cases"), ("defects.html", "Defects"),
        ("index.html#projects", "Projects"), ("case-studies.html", "Case studies"), ("automation.html", "Automation & API"),
-       ("docs.html", "QA docs"), ("skills.html", "Skills"), ("approach.html", "Approach"), ("index.html#contact", "Contact")]
+       ("docs.html", "QA docs"), ("skills.html", "Skills"), ("approach.html", "Approach"), ("contact.html", "Contact")]
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
          '<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Space+Mono:wght@400;700&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">')
 
@@ -76,9 +76,7 @@ def page(rel, title, desc, body, current, scripts=("main.js",), data=False):
 <main id="main">
 {body.replace("{PRE}", pre)}
 </main>
-<footer><div class="wrap"><span>© 2026 Riham Awol · QA Engineer · Ethiopia, open to remote work</span>
-<span><a href="mailto:{C.EMAIL}">{C.EMAIL}</a> · {ext(C.GITHUB, "GitHub")} · {ext(C.LINKEDIN, "LinkedIn")}</span>
-<span>All results and screenshots come from real test runs. Dates are shown with each record.</span></div></footer>
+{footer(pre)}
 <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Enlarged screenshot">
   <button class="close">Close ✕</button><figure><img alt=""><figcaption></figcaption></figure></div>
 <div class="tip" id="tip" role="status" aria-live="polite" hidden></div>
@@ -160,9 +158,6 @@ def home():
     <p class="lead">I plan, design and run tests on real web applications, report defects that developers can act on, and automate the checks that must not break. Every number on this site comes from a dated test run.</p>
     <div class="btns">
       <a class="btn primary" href="#projects">View My Projects</a>
-      <a class="btn" href="dashboard.html">View Test Reports</a>
-      <a class="btn" href="{C.GITHUB}" target="_blank" rel="noopener">View GitHub</a>
-      <a class="btn" href="{CV}" download><span class="dot"></span>Download CV</a>
       <a class="btn" href="#contact">Contact Me</a>
     </div>
    </div>
@@ -241,7 +236,7 @@ def home():
     <div class="contact-card">{ic("in")}<div><b>LinkedIn</b><a href="{C.LINKEDIN}" target="_blank" rel="noopener">linkedin.com/in/riham-awol</a></div></div>
     <div class="contact-card">{ic("code")}<div><b>GitHub</b><a href="{C.GITHUB}" target="_blank" rel="noopener">github.com/Riham-Awol</a></div></div>
   </div>
-  <div class="btns"><a class="btn primary" href="mailto:{C.EMAIL}">Hire me</a><a class="btn" href="{CV}" download>Download CV</a><a class="btn" href="docs.html">QA documents</a></div>
+  <div class="btns"><a class="btn primary" href="contact.html">Hire me</a><a class="btn" href="{CV}" download>Download CV</a><a class="btn" href="docs.html">QA documents</a></div>
 </div></section>"""
     page("index.html", "Riham Awol — QA Engineer Portfolio",
          "Riham Awol, QA Engineer: manual testing, test case design, defect reporting, Playwright automation and API testing, with real results from live applications.",
@@ -254,6 +249,90 @@ ICON = {
  "in": '<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/>',
 }
 def ic(n): return f'<span class="circle" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">{ICON[n]}</svg></span>'
+
+ICON.update({
+ "read": '<path d="M3 5.5C5.5 4 8.5 4 12 6c3.5-2 6.5-2 9-.5V19c-2.5-1.5-5.5-1.5-9 .5-3.5-2-6.5-2-9-.5z"/><path d="M12 6v13.5"/>',
+ "pdf": '<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 13h1.5a1.5 1.5 0 0 1 0 3H9v-3zm0 3v2"/>',
+ "xlsx": '<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 9.5h16M4 15h16M10 4v16"/>',
+ "csv": '<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 11h6M9 14.5h6M9 18h4"/>',
+ "postman": '<circle cx="12" cy="12" r="8.5"/><path d="m8.5 15.5 7-7M11 8.5h4.5V13"/>',
+ "download": '<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>',
+ "pin": '<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
+ "globe": '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/>',
+})
+FMT_ICON = {"Read online": "read", "PDF": "pdf", "Excel": "xlsx", "Excel (cases)": "xlsx", "CSV": "csv", "Postman": "postman"}
+def svg(n): return f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ICON[n]}</svg>'
+def fmt_btn(name, href, primary=False):
+    """Round icon button with a visible caption; the full action is in aria-label and title."""
+    kind = "Open" if href.endswith((".html", ".pdf")) else "Download"
+    what = {"Read online": "read online", "Excel (cases)": "Excel test cases", "Postman": "Postman collection"}.get(name, name)
+    lbl = f"{kind} {what}" if name != "Read online" else "Read online"
+    attr = 'target="_blank" rel="noopener"' if href.endswith(".pdf") else ("" if href.endswith(".html") else "download")
+    return (f'<a class="icon-btn{" primary" if primary else ""}" href="{href}" {attr} aria-label="{lbl}" title="{lbl}">'
+            f'<span class="ib">{svg(FMT_ICON.get(name, "download"))}</span><span class="ib-cap">{esc(name.replace(" (cases)", ""))}</span></a>')
+
+def social(pre):
+    return (f'<div class="social"><a href="mailto:{C.EMAIL}" aria-label="E-mail" title="E-mail">{svg("mail")}</a>'
+            f'<a href="{C.LINKEDIN}" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn">{svg("in")}</a>'
+            f'<a href="{C.GITHUB}" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub">{svg("code")}</a>'
+            f'<a href="{pre}{CV}" download aria-label="Download CV" title="Download CV">{svg("download")}</a></div>')
+
+def footer(pre):
+    col = lambda title, links: f'<div class="fcol"><h3>{title}</h3><ul>' + "".join(f'<li><a href="{h if h.startswith(("http", "mailto")) else pre + h}"{" target=_blank rel=noopener" if h.startswith("http") else ""}>{t}</a></li>' for t, h in links) + '</ul></div>'
+    return f"""<footer class="site-footer">
+ <div class="wrap fgrid">
+  <div class="fbrand"><a class="logo" href="{pre}index.html">Riham <span>· QA</span></a>
+   <p>QA Engineer in Ethiopia (UTC+3). Manual testing, test design, defect reporting, Playwright automation and API testing.</p>
+   <a class="btn sm" href="{pre}contact.html">Send a message</a></div>
+  {col("Test work", [("Dashboard", "dashboard.html"), ("Test cases", "test-cases.html"), ("Defects", "defects.html"), ("Projects", "index.html#projects")])}
+  {col("More", [("Case studies", "case-studies.html"), ("Automation & API", "automation.html"), ("QA documents", "docs.html"), ("Skills", "skills.html"), ("Approach", "approach.html")])}
+  {col("Get in touch", [("Contact page", "contact.html"), ("E-mail", "mailto:" + C.EMAIL), ("LinkedIn", C.LINKEDIN), ("GitHub", C.GITHUB), ("Download CV", CV)])}
+ </div>
+ <div class="fstrip"><div class="wrap">
+  <div><b>Always happy to talk about QA work</b><span>Open to international remote roles and contracts.</span></div>
+  <div><b>E-mail</b><a href="mailto:{C.EMAIL}">{C.EMAIL}</a></div>
+  <div><b>Connect</b>{social(pre)}</div>
+ </div>
+ <div class="wrap fcopy">© 2026 Riham Awol · All results and screenshots come from real test runs; dates are shown with each record.</div></div>
+</footer>"""
+
+def contact():
+    body = page_head("Contact", "Contact me", "Questions about my work, a QA role or a test task? Send a message and I will reply by e-mail.") + f"""
+<section class="contact-page"><div class="wrap cp-grid">
+ <div class="slide cp-form">
+  <h2 class="cp-h">Send me a message</h2>
+  <p class="muted">Tell me about the role, project or test task. Fields marked * are required.</p>
+  <form id="contact-form" novalidate data-to="{C.EMAIL}">
+   <div class="frow">
+    <label>First name *<input name="first" autocomplete="given-name" required placeholder="Your first name"></label>
+    <label>Last name<input name="last" autocomplete="family-name" placeholder="Your last name"></label>
+   </div>
+   <div class="frow">
+    <label>E-mail *<input name="email" type="email" autocomplete="email" required placeholder="you@company.com"></label>
+    <label>Company<input name="company" autocomplete="organization" placeholder="Company or team (optional)"></label>
+   </div>
+   <label>Subject *<select name="subject" required>
+     <option value="">Choose a topic</option><option>QA role</option><option>Contract or freelance testing</option>
+     <option>Test task</option><option>Question about my portfolio</option><option>Other</option></select></label>
+   <label>Message *<textarea name="message" rows="6" required minlength="10" placeholder="Your message"></textarea></label>
+   <p class="form-error" role="alert" hidden></p>
+   <div class="form-foot"><p class="small muted">Sending opens your e-mail app with the message filled in. Nothing is stored on this site.</p>
+    <button class="btn primary" type="submit">{svg("send")} Send message</button></div>
+  </form>
+ </div>
+ <aside class="cp-card">
+  <h2>Hi! I’m happy to help with your <em>testing</em>.</h2>
+  <ul class="cp-items">
+   <li><span class="ib">{svg("mail")}</span><div><b>E-mail</b><a href="mailto:{C.EMAIL}">{C.EMAIL}</a></div></li>
+   <li><span class="ib">{svg("in")}</span><div><b>LinkedIn</b><a href="{C.LINKEDIN}" target="_blank" rel="noopener">linkedin.com/in/riham-awol</a></div></li>
+   <li><span class="ib">{svg("code")}</span><div><b>GitHub</b><a href="{C.GITHUB}" target="_blank" rel="noopener">github.com/Riham-Awol</a></div></li>
+   <li><span class="ib">{svg("pin")}</span><div><b>Location</b><span>Ethiopia (UTC+3)</span></div></li>
+   <li><span class="ib">{svg("globe")}</span><div><b>Availability</b><span>Open to international remote opportunities</span></div></li>
+  </ul>
+  <div class="cp-connect"><b>Connect with me</b>{social("")}</div>
+ </aside>
+</div></section>"""
+    page("contact.html", "Contact — Riham Awol, QA Engineer", "Contact Riham Awol, QA Engineer based in Ethiopia and open to international remote roles.", body, "contact.html", scripts=("main.js", "contact.js"))
 
 # ======================================================================== dashboard
 def dashboard():
@@ -492,7 +571,7 @@ DOCS = [
 ]
 def docs_page():
     cards = "".join(f"""<article class="slide doc"><div class="slide-top"><span class="dots">•••</span><span>DOC {i:02d}</span></div><h3 class="deck-h">{t}</h3><p>{d}</p>
-<div class="links"><a class="btn sm primary" href="docs/{k}.html">Read online</a>{''.join(f'<a class="btn sm" href="{h}" {"download" if not h.endswith(".pdf") else "target=_blank rel=noopener"}>{f}</a>' for f, h in fs)}</div></article>""" for i, (k, t, d, fs) in enumerate(DOCS, 1))
+<div class="icon-links">{fmt_btn("Read online", f"docs/{k}.html", primary=True)}{''.join(fmt_btn(f, h) for f, h in fs)}</div></article>""" for i, (k, t, d, fs) in enumerate(DOCS, 1))
     body = page_head("QA documentation center", "QA documents", "Formal documents for the 15 Dec 2026 cycle. Data is real; the requirements are derived from each app's UI and README because no formal specification exists.") + f"""
 <section><div class="wrap"><div class="grid g3">{cards}</div>
 <h2 class="subhead">Also available</h2><ul class="plain">
@@ -654,7 +733,7 @@ def rtm_cov(r):
 
 import docs_gen
 if __name__ == "__main__":
-    write_data(); home(); dashboard(); test_cases(); defects(); case_studies(); automation(); docs_page(); skills(); approach(); project_pages()
+    write_data(); home(); dashboard(); test_cases(); defects(); case_studies(); automation(); docs_page(); skills(); approach(); contact(); project_pages()
     rtm = exports()
     docs_gen.build(ROOT, TCS, BUGS, API, rtm, PM, write)
     print("pages built:", N, "cases,", len(BUGS), "bugs,", len(API), "api")
