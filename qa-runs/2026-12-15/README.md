@@ -29,6 +29,23 @@ BUG-03 (TaskFlow CI) and BUG-06 (BrandAI CI Docker step) were found by reading G
 
 Raw results: [`results/results.json`](results/results.json) (TaskFlow and BevSupply UI cases), [`results/results-other-apps.json`](results/results-other-apps.json) (BrandAI, CineVault, Her Solution), [`results/api.json`](results/api.json), [`results/matrix.json`](results/matrix.json).
 
+## Follow-up session, same day: roles, accessibility, DevTools, exploratory (scripts 10–14)
+
+| Script | What it does | Results |
+|---|---|---|
+| `10-taskflow-rbac.js` | Five test users (Admin, Project Manager, Developer, Viewer, Client) invited into the QA Test Workspace with `example.com` addresses. Direct-URL access to 9 pages per role, the "New project" control, another organization's URL, role change on a live session, sign-out and reuse of an old session cookie | `results/rbac.json`, `results/rbac-role-change.json` |
+| `11-taskflow-expenses-investigation.js` | Reproduces and isolates the error found by script 10 (BUG-08): 3 attempts × 2 URLs × 4 roles, with document status, failed requests and console errors | `results/expenses-investigation.json` |
+| `12-accessibility.js` | axe-core 4.14 (WCAG 2.0/2.1/2.2 A and AA rules) on six home or login pages, keyboard Tab order and visible focus, heading outline, form error identification, modal keyboard behaviour | `results/accessibility.json` |
+| `13-taskflow-exploratory.js` | Time-boxed exploratory session on "create project": unusual input, boundaries, double-click, refresh, session loss, two tabs, Back button (found BUG-09) | `results/exploratory-taskflow.json` |
+| `14-devtools-capture.js` | What DevTools shows: console errors, failed requests and status codes, the BUG-01 sign-in request and response, cookie flags, storage, load timing | `results/devtools.json` |
+
+Notes:
+- The demo accounts in the TaskFlow README (`*@northwind.test`) are rejected on production with "Incorrect email or password": they exist only in a locally seeded database. This was classified as an **access blocker**, not a defect, and roles were tested with invited test users instead.
+- The automatic classifier in script 10 first counted pages as denied when the word "permission" appeared in the menu. Every result was checked against its screenshot; the classifier now looks for TaskFlow's own message "You don't have access".
+- Accessibility results come from automated rules plus scripted keyboard checks. They are **not** a WCAG audit and do not claim conformance.
+- Yora Beauty's Content-Security-Policy blocks the injected axe script; the test browser bypassed CSP for that check only. CineVault loads some posters from archive.org, which this test network blocks; those failed requests are an environment limitation of the test machine, not an app defect.
+- Passwords for the test users are kept out of this repository (`RBAC_PASSWORD` environment variable).
+
 ## Re-running
 
 ```bash

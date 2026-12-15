@@ -1,0 +1,38 @@
+[
+ {
+  "check": "Developer session before role change: dashboard",
+  "observed": "Allowed"
+ },
+ {
+  "check": "Owner changed qa.rbac.dev to Viewer",
+  "observed": "Role shows Viewer"
+ },
+ {
+  "check": "Existing session after change: projects list",
+  "observed": "Allowed"
+ },
+ {
+  "check": "Existing session after change: QA project (Viewer has view-all, Developer did not)",
+  "observed": "Allowed"
+ },
+ {
+  "check": "Sign out",
+  "observed": "landed on /login"
+ },
+ {
+  "check": "Back button after sign out",
+  "observed": "URL /login"
+ },
+ {
+  "check": "Direct URL after sign out",
+  "observed": "Redirected to login"
+ },
+ {
+  "check": "Session cookie saved before sign-out, reused after sign-out",
+  "observed": "Rejected: redirected to login"
+ },
+ {
+  "check": "Role restored to Developer",
+  "observed": "done"
+ }
+]

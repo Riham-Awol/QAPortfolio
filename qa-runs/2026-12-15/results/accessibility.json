@@ -1,0 +1,1285 @@
+[
+ {
+  "app": "TaskFlow",
+  "page": "Login",
+  "url": "https://shi-task-management-system.vercel.app/login",
+  "date": "2026-12-15",
+  "browser": "Chromium 158 (Playwright), desktop 1366×900",
+  "note": "CSP bypassed in the test browser so axe-core could be injected",
+  "axe": {
+   "violations": [],
+   "needsReview": [
+    {
+     "id": "color-contrast",
+     "nodes": 3
+    }
+   ]
+  },
+  "headings": [
+   {
+    "level": 2,
+    "text": "Simplify project delivery with one workspace"
+   },
+   {
+    "level": 1,
+    "text": "Welcome back"
+   }
+  ],
+  "headingCheck": {
+   "h1Count": 1,
+   "skippedLevels": false
+  },
+  "images": {
+   "total": 2,
+   "missingAlt": 0
+  },
+  "lang": "en",
+  "keyboard": [
+   {
+    "tag": "a",
+    "name": "TaskFlow home",
+    "visibleFocus": true,
+    "focusVisible": true
+   },
+   {
+    "tag": "input",
+    "name": "Email",
+    "visibleFocus": true,
+    "focusVisible": true
+   },
+   {
+    "tag": "input",
+    "name": "Password",
+    "visibleFocus": true,
+    "focusVisible": true
+   },
+   {
+    "tag": "button",
+    "name": "Show password",
+    "visibleFocus": true,
+    "focusVisible": true
+   },
+   {
+    "tag": "a",
+    "name": "Forgot password?",
+    "visibleFocus": true,
+    "focusVisible": true
+   },
+   {
+    "tag": "button",
+    "name": "Log in",
+    "visibleFocus": true,
+    "focusVisible": true
+   },
+   {
+    "tag": "a",
+    "name": "Create an account",
+    "visibleFocus": true,
+    "focusVisible": true
+   },
+   {
+    "tag": "a",
+    "name": "TaskFlow home",
+    "visibleFocus": true,
+    "focusVisible": true
+   },
+   {
+    "tag": "input",
+    "name": "Email",
+    "visibleFocus": true,
+    "focusVisible": true
+   },
+   {
+    "tag": "input",
+    "name": "Password",
+    "visibleFocus": true,
+    "focusVisible": true
+   },
+   {
+    "tag": "button",
+    "name": "Show password",
+    "visibleFocus": true,
+    "focusVisible": true
+   },
+   {
+    "tag": "a",
+    "name": "Forgot password?",
+    "visibleFocus": true,
+    "focusVisible": true
+   },
+   {
+    "tag": "button",
+    "name": "Log in",
+    "visibleFocus": true,
+    "focusVisible": true
+   },
+   {
+    "tag": "a",
+    "name": "Create an account",
+    "visibleFocus": true,
+    "focusVisible": true
+   },
+   {
+    "tag": "a",
+    "name": "TaskFlow home",
+    "visibleFocus": true,
+    "focusVisible": true
+   },
+   {
+    "tag": "input",
+    "name": "Email",
+    "visibleFocus": true,
+    "focusVisible": true
+   },
+   {
+    "tag": "input",
+    "name": "Password",
+    "visibleFocus": true,
+    "focusVisible": true
+   },
+   {
+    "tag": "button",
+    "name": "Show password",
+    "visibleFocus": true,
+    "focusVisible": true
+   }
+  ],
+  "keyboardSummary": {
+   "stopsReached": 18,
+   "withVisibleFocus": 18,
+   "unnamed": 0
+  }
+ },
+ {
+  "app": "BevSupply",
+  "page": "Home",
+  "url": "https://e-commerce-frontend-eta-lac.vercel.app/",
+  "date": "2026-12-15",
+  "browser": "Chromium 158 (Playwright), desktop 1366×900",
+  "note": "CSP bypassed in the test browser so axe-core could be injected",
+  "axe": {
+   "violations": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "help": "Elements must meet minimum color contrast ratio thresholds",
+     "nodes": 22,
+     "wcag": [
+      "wcag2aa",
+      "wcag143"
+     ],
+     "sample": ".ml-2"
+    },
+    {
+     "id": "link-name",
+     "impact": "serious",
+     "help": "Links must have discernible text",
+     "nodes": 2,
+     "wcag": [
+      "wcag2a",
+      "wcag244",
+      "wcag412"
+     ],
+     "sample": "a[href$=\"wishlist\"]"
+    }
+   ],
+   "needsReview": [
+    {
+     "id": "color-contrast",
+     "nodes": 7
+    }
+   ]
+  },
+  "headings": [
+   {
+    "level": 1,
+    "text": "Every drink your business needs — delivered."
+   },
+   {
+    "level": 2,
+    "text": "Browse our range"
+   },
+   {
+    "level": 2,
+    "text": "Featured drinks"
+   },
+   {
+    "level": 2,
+    "text": "Popular brands"
+   },
+   {
+    "level": 2,
+    "text": "Up to 22% off bulk crates"
+   },
+   {
+    "level": 2,
+    "text": "Today's offers"
+   },
+   {
+    "level": 2,
+    "text": "Best sellers"
+   },
+   {
+    "level": 2,
+    "text": "Featured suppliers"
+   },
+   {
+    "level": 2,
+    "text": "Wholesale deals"
+   },
+   {
+    "level": 2,
+    "text": "How it works"
+   },
+   {
+    "level": 3,
+    "text": "Browse & compare"
+   },
+   {
+    "level": 3,
+    "text": "Order in bulk"
+   },
+   {
+    "level": 3,
+    "text": "Pay your way"
+   },
+   {
+    "level": 3,
+    "text": "Track delivery"
+   },
+   {
+    "level": 2,
+    "text": "Trusted by businesses"
+   },
+   {
+    "level": 2,
+    "text": "Delivery coverage & routes"
+   },
+   {
+    "level": 3,
+    "text": "Stay in the loop"
+   },
+   {
+    "level": 4,
+    "text": "Shop"
+   },
+   {
+    "level": 4,
+    "text": "Business"
+   },
+   {
+    "level": 4,
+    "text": "Support"
+   }
+  ],
+  "headingCheck": {
+   "h1Count": 1,
+   "skippedLevels": false
+  },
+  "images": {
+   "total": 25,
+   "missingAlt": 0
+  },
+  "lang": "en",
+  "keyboard": [
+   {
+    "tag": "a",
+    "name": "B\nBevSupply",
+    "visibleFocus": true,
+    "focusVisible": true
+   },
+   {
+    "tag": "button",
+    "name": "Categories",
+    "visibleFocus": true,
+    "focusVisible": true
+   },
+   {
+    "tag": "input",
+    "name": "Search drinks, brands, suppliers, barcod",
+    "visibleFocus": true,
+    "focusVisible": true
+   },
+   {
+    "tag": "a",
+    "name": "",
+    "visibleFocus": true,
+    "focusVisible": true
+   },
+   {
+    "tag": "a",
+    "name": "My account",
+    "visibleFocus": true,
+    "focusVisible": true
+   },
+   {
+    "tag": "a",
+    "name": "",
+    "visibleFocus": true,
+    "focusVisible": true
+   },
+   {
+    "tag": "a",
+    "name": "Sign in",
+    "visibleFocus": true,
+    "focusVisible": true
+   },
+   {
+    "tag": "a",
+    "name": "All Products",
+    "visibleFocus": true,
+    "focusVisible": true
+   },
+   {
+    "tag": "a",
+    "name": "Today's Offers",
+    "visibleFocus": true,
+    "focusVisible": true
+   },
+   {
+    "tag": "a",
+    "name": "Best Sellers",
+    "visibleFocus": true,
+    "focusVisible": true
+   },
+   {
+    "tag": "a",
+    "name": "Wholesale Deals",
+    "visibleFocus": true,
+    "focusVisible": true
+   },
+   {
+    "tag": "a",
+    "name": "Suppliers",
+    "visibleFocus": true,
+    "focusVisible": true
+   },
+   {
+    "tag": "a",
+    "name": "How It Works",
+    "visibleFocus": true,
+    "focusVisible": true
+   },
+   {
+    "tag": "a",
+    "name": "Contact",
+    "visibleFocus": true,
+    "focusVisible": true
+   },
+   {
+    "tag": "a",
+    "name": "Browse products",
+    "visibleFocus": true,
+    "focusVisible": true
+   },
+   {
+    "tag": "a",
+    "name": "Open a trade account",
+    "visibleFocus": true,
+    "focusVisible": true
+   },
+   {
+    "tag": "a",
+    "name": "View all",
+    "visibleFocus": true,
+    "focusVisible": true
+   },
+   {
+    "tag": "a",
+    "name": "🥤\nSoft Drinks\n128 items",
+    "visibleFocus": true,
+    "focusVisible": true
+   },
+   {
+    "tag": "a",
+    "name": "⚡\nEnergy Drinks\n64 items",
+    "visibleFocus": true,
+    "focusVisible": true
+   },
+   {
+    "tag": "a",
+    "name": "💧\nWater\n42 items",
+    "visibleFocus": true,
+    "focusVisible": true
+   }
+  ],
+  "keyboardSummary": {
+   "stopsReached": 20,
+   "withVisibleFocus": 20,
+   "unnamed": 2
+  }
+ },
+ {
+  "app": "BrandAI",
+  "page": "Home",
+  "url": "https://brandai-app.vercel.app/",
+  "date": "2026-12-15",
+  "browser": "Chromium 158 (Playwright), desktop 1366×900",
+  "note": "CSP bypassed in the test browser so axe-core could be injected",
+  "axe": {
+   "violations": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "help": "Elements must meet minimum color contrast ratio thresholds",
+     "nodes": 1,
+     "wcag": [
+      "wcag2aa",
+      "wcag143"
+     ],
+     "sample": ".italic"
+    }
+   ],
+   "needsReview": [
+    {
+     "id": "color-contrast",
+     "nodes": 1
+    }
+   ]
+  },
+  "headings": [
+   {
+    "level": 1,
+    "text": "Your Business. Your Brand. Your AI Marketing Team."
+   },
+   {
+    "level": 2,
+    "text": "One connected platform, ten studios"
+   }
+  ],
+  "headingCheck": {
+   "h1Count": 1,
+   "skippedLevels": false
+  },
+  "images": {
+   "total": 0,
+   "missingAlt": 0
+  },
+  "lang": "en",
+  "keyboard": [
+   {
+    "tag": "a",
+    "name": "Brand AI",
+    "visibleFocus": true,
+    "focusVisible": true
+   },
+   {
+    "tag": "button",
+    "name": "Toggle color theme",
+    "visibleFocus": true,
+    "focusVisible": true
+   },
+   {
+    "tag": "a",
+    "name": "Sign in",
+    "visibleFocus": true,
+    "focusVisible": true
+   },
+   {
+    "tag": "a",
+    "name": "Get started",
+    "visibleFocus": true,
+    "focusVisible": true
+   },
+   {
+    "tag": "a",
+    "name": "Create your workspace",
+    "visibleFocus": true,
+    "focusVisible": true
+   },
+   {
+    "tag": "a",
+    "name": "Sign in",
+    "visibleFocus": true,
+    "focusVisible": true
+   },
+   {
+    "tag": "a",
+    "name": "Brand AI",
+    "visibleFocus": true,
+    "focusVisible": true
+   },
+   {
+    "tag": "button",
+    "name": "Toggle color theme",
+    "visibleFocus": true,
+    "focusVisible": true
+   },
+   {
+    "tag": "a",
+    "name": "Sign in",
+    "visibleFocus": true,
+    "focusVisible": true
+   },
+   {
+    "tag": "a",
+    "name": "Get started",
+    "visibleFocus": true,
+    "focusVisible": true
+   },
+   {
+    "tag": "a",
+    "name": "Create your workspace",
+    "visibleFocus": true,
+    "focusVisible": true
+   },
+   {
+    "tag": "a",
+    "name": "Sign in",
+    "visibleFocus": true,
+    "focusVisible": true
+   },
+   {
+    "tag": "a",
+    "name": "Brand AI",
+    "visibleFocus": true,
+    "focusVisible": true
+   },
+   {
+    "tag": "button",
+    "name": "Toggle color theme",
+    "visibleFocus": true,
+    "focusVisible": true
+   },
+   {
+    "tag": "a",
+    "name": "Sign in",
+    "visibleFocus": true,
+    "focusVisible": true
+   },
+   {
+    "tag": "a",
+    "name": "Get started",
+    "visibleFocus": true,
+    "focusVisible": true
+   },
+   {
+    "tag": "a",
+    "name": "Create your workspace",
+    "visibleFocus": true,
+    "focusVisible": true
+   },
+   {
+    "tag": "a",
+    "name": "Sign in",
+    "visibleFocus": true,
+    "focusVisible": true
+   }
+  ],
+  "keyboardSummary": {
+   "stopsReached": 18,
+   "withVisibleFocus": 18,
+   "unnamed": 0
+  }
+ },
+ {
+  "app": "CineVault",
+  "page": "Home",
+  "url": "https://cinevault-sigma-gold.vercel.app/",
+  "date": "2026-12-15",
+  "browser": "Chromium 158 (Playwright), desktop 1366×900",
+  "note": "CSP bypassed in the test browser so axe-core could be injected",
+  "axe": {
+   "violations": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "help": "Elements must meet minimum color contrast ratio thresholds",
+     "nodes": 1,
+     "wcag": [
+      "wcag2aa",
+      "wcag143"
+     ],
+     "sample": ".mt-10"
+    },
+    {
+     "id": "label-content-name-mismatch",
+     "impact": "serious",
+     "help": "Elements must have their visible text as part of their accessible name",
+     "nodes": 18,
+     "wcag": [
+      "wcag21a",
+      "wcag253"
+     ],
+     "sample": ".focus-visible\\:outline-none.w-\\[62vw\\].sm\\:w-\\[38vw\\]:nth-child(1)"
+    },
+    {
+     "id": "link-in-text-block",
+     "impact": "serious",
+     "help": "Links must be distinguishable without relying on color",
+     "nodes": 7,
+     "wcag": [
+      "wcag2a",
+      "wcag141"
+     ],
+     "sample": "a[href$=\"register\"]"
+    },
+    {
+     "id": "target-size",
+     "impact": "serious",
+     "help": "All touch targets must be 24px large, or leave sufficient space",
+     "nodes": 5,
+     "wcag": [
+      "wcag22aa",
+      "wcag258"
+     ],
+     "sample": "button[aria-label=\"Show Dune: Part Three\"]"
+    }
+   ],
+   "needsReview": [
+    {
+     "id": "color-contrast",
+     "nodes": 298
+    }
+   ]
+  },
+  "headings": [
+   {
+    "level": 1,
+    "text": "Avengers: Doomsday"
+   },
+   {
+    "level": 2,
+    "text": "Trending Now"
+   },
+   {
+    "level": 2,
+    "text": "Free to Watch"
+   },
+   {
+    "level": 2,
+    "text": "Popular Movies"
+   },
+   {
+    "level": 2,
+    "text": "Recommended for You"
+   },
+   {
+    "level": 2,
+    "text": "Top Rated"
+   },
+   {
+    "level": 2,
+    "text": "Recently Released"
+   },
+   {
+    "level": 2,
+    "text": "Upcoming Movies"
+   },
+   {
+    "level": 2,
+    "text": "Popular TV Shows"
+   },
+   {
+    "level": 2,
+    "text": "Browse by Genre"
+   },
+   {
+    "level": 2,
+    "text": "Top Rated Series"
+   },
+   {
+    "level": 2,
+    "text": "EXPLORE"
+   },
+   {
+    "level": 2,
+    "text": "DATA SOURCES"
+   }
+  ],
+  "headingCheck": {
+   "h1Count": 1,
+   "skippedLevels": false
+  },
+  "images": {
+   "total": 175,
+   "missingAlt": 0
+  },
+  "lang": "en",
+  "keyboard": [
+   {
+    "tag": "a",
+    "name": "Skip to content",
+    "visibleFocus": true,
+    "focusVisible": true
+   },
+   {
+    "tag": "a",
+    "name": "CineVault home",
+    "visibleFocus": true,
+    "focusVisible": true
+   },
+   {
+    "tag": "a",
+    "name": "Home",
+    "visibleFocus": true,
+    "focusVisible": true
+   },
+   {
+    "tag": "a",
+    "name": "Movies",
+    "visibleFocus": true,
+    "focusVisible": true
+   },
+   {
+    "tag": "a",
+    "name": "TV Shows",
+    "visibleFocus": true,
+    "focusVisible": true
+   },
+   {
+    "tag": "a",
+    "name": "Genres",
+    "visibleFocus": true,
+    "focusVisible": true
+   },
+   {
+    "tag": "a",
+    "name": "Trending",
+    "visibleFocus": true,
+    "focusVisible": true
+   },
+   {
+    "tag": "a",
+    "name": "Free Movies",
+    "visibleFocus": true,
+    "focusVisible": true
+   },
+   {
+    "tag": "a",
+    "name": "My Watchlist",
+    "visibleFocus": true,
+    "focusVisible": true
+   },
+   {
+    "tag": "input",
+    "name": "Titles, people, genres",
+    "visibleFocus": true,
+    "focusVisible": true
+   },
+   {
+    "tag": "a",
+    "name": "Sign In",
+    "visibleFocus": true,
+    "focusVisible": true
+   },
+   {
+    "tag": "button",
+    "name": "Watch Trailer",
+    "visibleFocus": true,
+    "focusVisible": true
+   },
+   {
+    "tag": "a",
+    "name": "More Info",
+    "visibleFocus": true,
+    "focusVisible": true
+   },
+   {
+    "tag": "button",
+    "name": "Add to watchlist",
+    "visibleFocus": true,
+    "focusVisible": true
+   },
+   {
+    "tag": "button",
+    "name": "Show Avengers: Doomsday",
+    "visibleFocus": true,
+    "focusVisible": true
+   },
+   {
+    "tag": "button",
+    "name": "Show Dune: Part Three",
+    "visibleFocus": true,
+    "focusVisible": true
+   },
+   {
+    "tag": "button",
+    "name": "Show Bad Day",
+    "visibleFocus": true,
+    "focusVisible": true
+   },
+   {
+    "tag": "button",
+    "name": "Show Proxies",
+    "visibleFocus": true,
+    "focusVisible": true
+   },
+   {
+    "tag": "button",
+    "name": "Show I Play Rocky",
+    "visibleFocus": true,
+    "focusVisible": true
+   },
+   {
+    "tag": "button",
+    "name": "Show The Odyssey",
+    "visibleFocus": true,
+    "focusVisible": true
+   }
+  ],
+  "keyboardSummary": {
+   "stopsReached": 20,
+   "withVisibleFocus": 20,
+   "unnamed": 0
+  }
+ },
+ {
+  "app": "Her Solution",
+  "page": "Home",
+  "url": "https://hersolution.vercel.app/",
+  "date": "2026-12-15",
+  "browser": "Chromium 158 (Playwright), desktop 1366×900",
+  "note": "CSP bypassed in the test browser so axe-core could be injected",
+  "axe": {
+   "violations": [],
+   "needsReview": [
+    {
+     "id": "bypass",
+     "nodes": 1
+    },
+    {
+     "id": "color-contrast",
+     "nodes": 3
+    }
+   ]
+  },
+  "headings": [
+   {
+    "level": 1,
+    "text": "You are not alone."
+   },
+   {
+    "level": 3,
+    "text": "My healing journey"
+   },
+   {
+    "level": 3,
+    "text": "🌷 Calm corner"
+   },
+   {
+    "level": 3,
+    "text": "Where can I get help?"
+   },
+   {
+    "level": 3,
+    "text": "Report confidentially"
+   },
+   {
+    "level": 3,
+    "text": "My cases"
+   },
+   {
+    "level": 4,
+    "text": "Federal Police emergency line verified"
+   },
+   {
+    "level": 4,
+    "text": "Ambulance verified"
+   },
+   {
+    "level": 4,
+    "text": "[Sample] Hospital one-stop centre for GBV survivor"
+   },
+   {
+    "level": 4,
+    "text": "[Sample] Free legal aid for women sample"
+   },
+   {
+    "level": 4,
+    "text": "[Sample] Trauma counselling service sample"
+   },
+   {
+    "level": 4,
+    "text": "[Sample] Safe house / women's shelter sample"
+   },
+   {
+    "level": 4,
+    "text": "[Sample] Woreda Women & Social Affairs office samp"
+   },
+   {
+    "level": 3,
+    "text": "🚶‍♀️ Safe walk"
+   },
+   {
+    "level": 3,
+    "text": "Alert history"
+   },
+   {
+    "level": 3,
+    "text": "🔒 Evidence vault"
+   },
+   {
+    "level": 3,
+    "text": "🔍 Pattern Lens: is this abuse?"
+   },
+   {
+    "level": 4,
+    "text": "📈 Is it getting worse?"
+   },
+   {
+    "level": 3,
+    "text": "✍️ Tell it once"
+   },
+   {
+    "level": 3,
+    "text": "Trusted contacts"
+   },
+   {
+    "level": 3,
+    "text": "Learn"
+   },
+   {
+    "level": 3,
+    "text": "Settings"
+   },
+   {
+    "level": 3,
+    "text": "🤫 Silent alarm"
+   },
+   {
+    "level": 2,
+    "text": "Alert ready"
+   }
+  ],
+  "headingCheck": {
+   "h1Count": 1,
+   "skippedLevels": true
+  },
+  "images": {
+   "total": 0,
+   "missingAlt": 0
+  },
+  "lang": "en",
+  "keyboard": [
+   {
+    "tag": "button",
+    "name": "7",
+    "visibleFocus": true,
+    "focusVisible": true
+   },
+   {
+    "tag": "button",
+    "name": "8",
+    "visibleFocus": true,
+    "focusVisible": true
+   },
+   {
+    "tag": "button",
+    "name": "9",
+    "visibleFocus": true,
+    "focusVisible": true
+   },
+   {
+    "tag": "button",
+    "name": "÷",
+    "visibleFocus": true,
+    "focusVisible": true
+   },
+   {
+    "tag": "button",
+    "name": "4",
+    "visibleFocus": true,
+    "focusVisible": true
+   },
+   {
+    "tag": "button",
+    "name": "5",
+    "visibleFocus": true,
+    "focusVisible": true
+   },
+   {
+    "tag": "button",
+    "name": "6",
+    "visibleFocus": true,
+    "focusVisible": true
+   },
+   {
+    "tag": "button",
+    "name": "×",
+    "visibleFocus": true,
+    "focusVisible": true
+   },
+   {
+    "tag": "button",
+    "name": "1",
+    "visibleFocus": true,
+    "focusVisible": true
+   },
+   {
+    "tag": "button",
+    "name": "2",
+    "visibleFocus": true,
+    "focusVisible": true
+   },
+   {
+    "tag": "button",
+    "name": "3",
+    "visibleFocus": true,
+    "focusVisible": true
+   },
+   {
+    "tag": "button",
+    "name": "−",
+    "visibleFocus": true,
+    "focusVisible": true
+   },
+   {
+    "tag": "button",
+    "name": "C",
+    "visibleFocus": true,
+    "focusVisible": true
+   },
+   {
+    "tag": "button",
+    "name": "0",
+    "visibleFocus": true,
+    "focusVisible": true
+   },
+   {
+    "tag": "button",
+    "name": "=",
+    "visibleFocus": true,
+    "focusVisible": true
+   },
+   {
+    "tag": "button",
+    "name": "+",
+    "visibleFocus": true,
+    "focusVisible": true
+   },
+   {
+    "tag": "button",
+    "name": "7",
+    "visibleFocus": true,
+    "focusVisible": true
+   },
+   {
+    "tag": "button",
+    "name": "8",
+    "visibleFocus": true,
+    "focusVisible": true
+   },
+   {
+    "tag": "button",
+    "name": "9",
+    "visibleFocus": true,
+    "focusVisible": true
+   }
+  ],
+  "keyboardSummary": {
+   "stopsReached": 19,
+   "withVisibleFocus": 19,
+   "unnamed": 0
+  }
+ },
+ {
+  "app": "Yora Beauty",
+  "page": "Home",
+  "url": "https://beautylux.onrender.com/",
+  "date": "2026-12-15",
+  "browser": "Chromium 158 (Playwright), desktop 1366×900",
+  "note": "CSP bypassed in the test browser so axe-core could be injected",
+  "axe": {
+   "violations": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "help": "Elements must meet minimum color contrast ratio thresholds",
+     "nodes": 3,
+     "wcag": [
+      "wcag2aa",
+      "wcag143"
+     ],
+     "sample": ".is-on"
+    },
+    {
+     "id": "label-content-name-mismatch",
+     "impact": "serious",
+     "help": "Elements must have their visible text as part of their accessible name",
+     "nodes": 1,
+     "wcag": [
+      "wcag21a",
+      "wcag253"
+     ],
+     "sample": ".ys-logo"
+    }
+   ],
+   "needsReview": [
+    {
+     "id": "color-contrast",
+     "nodes": 3
+    }
+   ]
+  },
+  "headings": [
+   {
+    "level": 1,
+    "text": "Create your account"
+   }
+  ],
+  "headingCheck": {
+   "h1Count": 1,
+   "skippedLevels": false
+  },
+  "images": {
+   "total": 1,
+   "missingAlt": 0
+  },
+  "lang": "en",
+  "keyboard": [
+   {
+    "tag": "button",
+    "name": "Back",
+    "visibleFocus": true,
+    "focusVisible": true
+   },
+   {
+    "tag": "a",
+    "name": "Yora Beauty",
+    "visibleFocus": false,
+    "focusVisible": true
+   },
+   {
+    "tag": "button",
+    "name": "I want to book",
+    "visibleFocus": true,
+    "focusVisible": true
+   },
+   {
+    "tag": "button",
+    "name": "I own a salon",
+    "visibleFocus": true,
+    "focusVisible": true
+   },
+   {
+    "tag": "input",
+    "name": "Enter full name",
+    "visibleFocus": true,
+    "focusVisible": true
+   },
+   {
+    "tag": "input",
+    "name": "Enter phone number (09…)",
+    "visibleFocus": true,
+    "focusVisible": true
+   },
+   {
+    "tag": "input",
+    "name": "Enter password (6+ characters)",
+    "visibleFocus": true,
+    "focusVisible": true
+   },
+   {
+    "tag": "button",
+    "name": "Show",
+    "visibleFocus": true,
+    "focusVisible": true
+   },
+   {
+    "tag": "input",
+    "name": "Confirm password",
+    "visibleFocus": true,
+    "focusVisible": true
+   },
+   {
+    "tag": "button",
+    "name": "Show",
+    "visibleFocus": true,
+    "focusVisible": true
+   },
+   {
+    "tag": "input",
+    "name": "on",
+    "visibleFocus": true,
+    "focusVisible": true
+   },
+   {
+    "tag": "a",
+    "name": "Terms and Conditions",
+    "visibleFocus": false,
+    "focusVisible": true
+   },
+   {
+    "tag": "button",
+    "name": "Create account",
+    "visibleFocus": true,
+    "focusVisible": true
+   },
+   {
+    "tag": "a",
+    "name": "Sign in",
+    "visibleFocus": false,
+    "focusVisible": true
+   },
+   {
+    "tag": "button",
+    "name": "Back",
+    "visibleFocus": true,
+    "focusVisible": true
+   },
+   {
+    "tag": "a",
+    "name": "Yora Beauty",
+    "visibleFocus": false,
+    "focusVisible": true
+   },
+   {
+    "tag": "button",
+    "name": "I want to book",
+    "visibleFocus": true,
+    "focusVisible": true
+   },
+   {
+    "tag": "button",
+    "name": "I own a salon",
+    "visibleFocus": true,
+    "focusVisible": true
+   },
+   {
+    "tag": "input",
+    "name": "Enter full name",
+    "visibleFocus": true,
+    "focusVisible": true
+   }
+  ],
+  "keyboardSummary": {
+   "stopsReached": 19,
+   "withVisibleFocus": 15,
+   "unnamed": 0
+  }
+ },
+ {
+  "app": "TaskFlow",
+  "page": "Login: empty submit (form error identification)",
+  "formErrors": [
+   {
+    "field": "email",
+    "ariaInvalid": "true",
+    "describedBy": [],
+    "label": "Email",
+    "focused": true
+   },
+   {
+    "field": "password",
+    "ariaInvalid": "true",
+    "describedBy": [],
+    "label": "Password",
+    "focused": false
+   }
+  ]
+ },
+ {
+  "app": "TaskFlow",
+  "page": "Invite member dialog (modal keyboard behaviour)",
+  "modal": {
+   "opensWithKeyboard": true,
+   "focusMovesIntoDialog": true,
+   "focusTrappedWhileOpen": true,
+   "escapeCloses": true,
+   "focusReturnsToTrigger": true,
+   "ariaModal": null,
+   "labelled": true
+  }
+ }
+]

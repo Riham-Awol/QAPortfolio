@@ -1,0 +1,305 @@
+[
+ {
+  "role": "dev",
+  "check": "Finance",
+  "attempts": [
+   {
+    "attempt": 1,
+    "final": "/o/qa-test-workspace/finance/expenses",
+    "outcome": "Error page (reference 2226891792)",
+    "documents": [
+     "200 /o/qa-test-workspace/finance",
+     "200 /o/qa-test-workspace/finance/expenses"
+    ],
+    "failedRequests": [],
+    "consoleErrors": [
+     "Error: Minified React error #441; visit https://react.dev/errors/441 for the full message or use the non-minified dev environment for full errors and additional helpful warnings."
+    ]
+   },
+   {
+    "attempt": 2,
+    "final": "/o/qa-test-workspace/finance/expenses",
+    "outcome": "Error page (reference 2226891792)",
+    "documents": [
+     "200 /o/qa-test-workspace/finance",
+     "200 /o/qa-test-workspace/finance/expenses"
+    ],
+    "failedRequests": [],
+    "consoleErrors": [
+     "Error: Minified React error #441; visit https://react.dev/errors/441 for the full message or use the non-minified dev environment for full errors and additional helpful warnings."
+    ]
+   },
+   {
+    "attempt": 3,
+    "final": "/o/qa-test-workspace/finance/expenses",
+    "outcome": "Error page (reference 2226891792)",
+    "documents": [
+     "200 /o/qa-test-workspace/finance",
+     "200 /o/qa-test-workspace/finance/expenses"
+    ],
+    "failedRequests": [],
+    "consoleErrors": [
+     "Error: Minified React error #441; visit https://react.dev/errors/441 for the full message or use the non-minified dev environment for full errors and additional helpful warnings."
+    ]
+   }
+  ]
+ },
+ {
+  "role": "dev",
+  "check": "Expenses (direct URL)",
+  "attempts": [
+   {
+    "attempt": 1,
+    "final": "/o/qa-test-workspace/finance/expenses",
+    "outcome": "Error page (reference 2226891792)",
+    "documents": [
+     "200 /o/qa-test-workspace/finance/expenses"
+    ],
+    "failedRequests": [],
+    "consoleErrors": [
+     "Error: Minified React error #441; visit https://react.dev/errors/441 for the full message or use the non-minified dev environment for full errors and additional helpful warnings."
+    ]
+   },
+   {
+    "attempt": 2,
+    "final": "/o/qa-test-workspace/finance/expenses",
+    "outcome": "Error page (reference 2226891792)",
+    "documents": [
+     "200 /o/qa-test-workspace/finance/expenses"
+    ],
+    "failedRequests": [],
+    "consoleErrors": [
+     "Error: Minified React error #441; visit https://react.dev/errors/441 for the full message or use the non-minified dev environment for full errors and additional helpful warnings."
+    ]
+   },
+   {
+    "attempt": 3,
+    "final": "/o/qa-test-workspace/finance/expenses",
+    "outcome": "Error page (reference 2226891792)",
+    "documents": [
+     "200 /o/qa-test-workspace/finance/expenses"
+    ],
+    "failedRequests": [],
+    "consoleErrors": [
+     "Error: Minified React error #441; visit https://react.dev/errors/441 for the full message or use the non-minified dev environment for full errors and additional helpful warnings."
+    ]
+   }
+  ]
+ },
+ {
+  "role": "owner",
+  "check": "Finance",
+  "attempts": [
+   {
+    "attempt": 1,
+    "final": "/o/qa-test-workspace/finance",
+    "outcome": "Page rendered",
+    "documents": [
+     "200 /o/qa-test-workspace/finance"
+    ],
+    "failedRequests": [],
+    "consoleErrors": []
+   },
+   {
+    "attempt": 2,
+    "final": "/o/qa-test-workspace/finance",
+    "outcome": "Page rendered",
+    "documents": [
+     "200 /o/qa-test-workspace/finance"
+    ],
+    "failedRequests": [],
+    "consoleErrors": []
+   },
+   {
+    "attempt": 3,
+    "final": "/o/qa-test-workspace/finance",
+    "outcome": "Page rendered",
+    "documents": [
+     "200 /o/qa-test-workspace/finance"
+    ],
+    "failedRequests": [],
+    "consoleErrors": []
+   }
+  ]
+ },
+ {
+  "role": "owner",
+  "check": "Expenses (direct URL)",
+  "attempts": [
+   {
+    "attempt": 1,
+    "final": "/o/qa-test-workspace/finance/expenses",
+    "outcome": "Page rendered",
+    "documents": [
+     "200 /o/qa-test-workspace/finance/expenses"
+    ],
+    "failedRequests": [],
+    "consoleErrors": []
+   },
+   {
+    "attempt": 2,
+    "final": "/o/qa-test-workspace/finance/expenses",
+    "outcome": "Page rendered",
+    "documents": [
+     "200 /o/qa-test-workspace/finance/expenses"
+    ],
+    "failedRequests": [],
+    "consoleErrors": []
+   },
+   {
+    "attempt": 3,
+    "final": "/o/qa-test-workspace/finance/expenses",
+    "outcome": "Page rendered",
+    "documents": [
+     "200 /o/qa-test-workspace/finance/expenses"
+    ],
+    "failedRequests": [],
+    "consoleErrors": []
+   }
+  ]
+ },
+ {
+  "role": "pm",
+  "check": "Finance",
+  "attempts": [
+   {
+    "attempt": 1,
+    "final": "/o/qa-test-workspace/finance",
+    "outcome": "Page rendered",
+    "documents": [
+     "200 /o/qa-test-workspace/finance"
+    ],
+    "failedRequests": [],
+    "consoleErrors": []
+   },
+   {
+    "attempt": 2,
+    "final": "/o/qa-test-workspace/finance",
+    "outcome": "Page rendered",
+    "documents": [
+     "200 /o/qa-test-workspace/finance"
+    ],
+    "failedRequests": [],
+    "consoleErrors": []
+   },
+   {
+    "attempt": 3,
+    "final": "/o/qa-test-workspace/finance",
+    "outcome": "Page rendered",
+    "documents": [
+     "200 /o/qa-test-workspace/finance"
+    ],
+    "failedRequests": [],
+    "consoleErrors": []
+   }
+  ]
+ },
+ {
+  "role": "pm",
+  "check": "Expenses (direct URL)",
+  "attempts": [
+   {
+    "attempt": 1,
+    "final": "/o/qa-test-workspace/finance/expenses",
+    "outcome": "Page rendered",
+    "documents": [
+     "200 /o/qa-test-workspace/finance/expenses"
+    ],
+    "failedRequests": [],
+    "consoleErrors": []
+   },
+   {
+    "attempt": 2,
+    "final": "/o/qa-test-workspace/finance/expenses",
+    "outcome": "Page rendered",
+    "documents": [
+     "200 /o/qa-test-workspace/finance/expenses"
+    ],
+    "failedRequests": [],
+    "consoleErrors": []
+   },
+   {
+    "attempt": 3,
+    "final": "/o/qa-test-workspace/finance/expenses",
+    "outcome": "Page rendered",
+    "documents": [
+     "200 /o/qa-test-workspace/finance/expenses"
+    ],
+    "failedRequests": [],
+    "consoleErrors": []
+   }
+  ]
+ },
+ {
+  "role": "viewer",
+  "check": "Finance",
+  "attempts": [
+   {
+    "attempt": 1,
+    "final": "/o/qa-test-workspace/finance",
+    "outcome": "Access denied message",
+    "documents": [
+     "200 /o/qa-test-workspace/finance"
+    ],
+    "failedRequests": [],
+    "consoleErrors": []
+   },
+   {
+    "attempt": 2,
+    "final": "/o/qa-test-workspace/finance",
+    "outcome": "Access denied message",
+    "documents": [
+     "200 /o/qa-test-workspace/finance"
+    ],
+    "failedRequests": [],
+    "consoleErrors": []
+   },
+   {
+    "attempt": 3,
+    "final": "/o/qa-test-workspace/finance",
+    "outcome": "Access denied message",
+    "documents": [
+     "200 /o/qa-test-workspace/finance"
+    ],
+    "failedRequests": [],
+    "consoleErrors": []
+   }
+  ]
+ },
+ {
+  "role": "viewer",
+  "check": "Expenses (direct URL)",
+  "attempts": [
+   {
+    "attempt": 1,
+    "final": "/o/qa-test-workspace/finance/expenses",
+    "outcome": "Access denied message",
+    "documents": [
+     "200 /o/qa-test-workspace/finance/expenses"
+    ],
+    "failedRequests": [],
+    "consoleErrors": []
+   },
+   {
+    "attempt": 2,
+    "final": "/o/qa-test-workspace/finance/expenses",
+    "outcome": "Access denied message",
+    "documents": [
+     "200 /o/qa-test-workspace/finance/expenses"
+    ],
+    "failedRequests": [],
+    "consoleErrors": []
+   },
+   {
+    "attempt": 3,
+    "final": "/o/qa-test-workspace/finance/expenses",
+    "outcome": "Access denied message",
+    "documents": [
+     "200 /o/qa-test-workspace/finance/expenses"
+    ],
+    "failedRequests": [],
+    "consoleErrors": []
+   }
+  ]
+ }
+]

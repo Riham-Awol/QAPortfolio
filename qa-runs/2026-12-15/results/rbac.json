@@ -1,0 +1,692 @@
+[
+ {
+  "role": "owner",
+  "page": "Dashboard",
+  "path": "/o/qa-test-workspace/dashboard",
+  "permission": null,
+  "expected": "Allowed",
+  "observed": "Allowed",
+  "http": 200,
+  "final": "/o/qa-test-workspace/dashboard"
+ },
+ {
+  "role": "owner",
+  "page": "Projects list",
+  "path": "/o/qa-test-workspace/projects",
+  "permission": "project.view",
+  "expected": "Allowed",
+  "observed": "Allowed",
+  "http": 200,
+  "final": "/o/qa-test-workspace/projects"
+ },
+ {
+  "role": "owner",
+  "page": "QA project (not a member)",
+  "path": "/o/qa-test-workspace/projects/cmxoebp98001il008ue56zbg2",
+  "permission": "project.view_all",
+  "expected": "Allowed",
+  "observed": "Allowed",
+  "http": 200,
+  "final": "/o/qa-test-workspace/projects/cmxoebp98001il008ue56zbg2"
+ },
+ {
+  "role": "owner",
+  "page": "Create project",
+  "path": "/o/qa-test-workspace/projects/new",
+  "permission": "project.create",
+  "expected": "Allowed",
+  "observed": "Allowed",
+  "http": 200,
+  "final": "/o/qa-test-workspace/projects/new"
+ },
+ {
+  "role": "owner",
+  "page": "Members & invitations",
+  "path": "/o/qa-test-workspace/settings/members",
+  "permission": "member.manage",
+  "expected": "Allowed",
+  "observed": "Allowed",
+  "http": 200,
+  "final": "/o/qa-test-workspace/settings/members"
+ },
+ {
+  "role": "owner",
+  "page": "Roles & permissions",
+  "path": "/o/qa-test-workspace/settings/roles",
+  "permission": "role.manage",
+  "expected": "Allowed",
+  "observed": "Allowed",
+  "http": 200,
+  "final": "/o/qa-test-workspace/settings/roles"
+ },
+ {
+  "role": "owner",
+  "page": "Finance",
+  "path": "/o/qa-test-workspace/finance",
+  "permission": "finance.view",
+  "expected": "Allowed",
+  "observed": "Allowed",
+  "http": 200,
+  "final": "/o/qa-test-workspace/finance"
+ },
+ {
+  "role": "owner",
+  "page": "Executive dashboard",
+  "path": "/o/qa-test-workspace/executive",
+  "permission": "executive.view",
+  "expected": "Allowed",
+  "observed": "Allowed",
+  "http": 200,
+  "final": "/o/qa-test-workspace/executive"
+ },
+ {
+  "role": "owner",
+  "page": "Audit trail",
+  "path": "/o/qa-test-workspace/audit",
+  "permission": "audit.view",
+  "expected": "Allowed",
+  "observed": "Allowed",
+  "http": 200,
+  "final": "/o/qa-test-workspace/audit"
+ },
+ {
+  "role": "owner",
+  "page": "Projects list: \"New project\" control",
+  "path": "/o/qa-test-workspace/projects",
+  "permission": "project.create",
+  "expected": "Visible",
+  "observed": "Visible",
+  "http": null,
+  "final": "/o/qa-test-workspace/projects"
+ },
+ {
+  "role": "owner",
+  "page": "Other organization (isolation)",
+  "path": "/o/northwind-digital/projects",
+  "permission": "membership",
+  "expected": "Denied",
+  "observed": "Denied (404 page)",
+  "http": 404,
+  "final": "/o/northwind-digital/projects"
+ },
+ {
+  "role": "admin",
+  "page": "Dashboard",
+  "path": "/o/qa-test-workspace/dashboard",
+  "permission": null,
+  "expected": "Allowed",
+  "observed": "Allowed",
+  "http": 200,
+  "final": "/o/qa-test-workspace/dashboard"
+ },
+ {
+  "role": "admin",
+  "page": "Projects list",
+  "path": "/o/qa-test-workspace/projects",
+  "permission": "project.view",
+  "expected": "Allowed",
+  "observed": "Allowed",
+  "http": 200,
+  "final": "/o/qa-test-workspace/projects"
+ },
+ {
+  "role": "admin",
+  "page": "QA project (not a member)",
+  "path": "/o/qa-test-workspace/projects/cmxoebp98001il008ue56zbg2",
+  "permission": "project.view_all",
+  "expected": "Allowed",
+  "observed": "Allowed",
+  "http": 200,
+  "final": "/o/qa-test-workspace/projects/cmxoebp98001il008ue56zbg2"
+ },
+ {
+  "role": "admin",
+  "page": "Create project",
+  "path": "/o/qa-test-workspace/projects/new",
+  "permission": "project.create",
+  "expected": "Allowed",
+  "observed": "Allowed",
+  "http": 200,
+  "final": "/o/qa-test-workspace/projects/new"
+ },
+ {
+  "role": "admin",
+  "page": "Members & invitations",
+  "path": "/o/qa-test-workspace/settings/members",
+  "permission": "member.manage",
+  "expected": "Allowed",
+  "observed": "Allowed",
+  "http": 200,
+  "final": "/o/qa-test-workspace/settings/members"
+ },
+ {
+  "role": "admin",
+  "page": "Roles & permissions",
+  "path": "/o/qa-test-workspace/settings/roles",
+  "permission": "role.manage",
+  "expected": "Allowed",
+  "observed": "Allowed",
+  "http": 200,
+  "final": "/o/qa-test-workspace/settings/roles"
+ },
+ {
+  "role": "admin",
+  "page": "Finance",
+  "path": "/o/qa-test-workspace/finance",
+  "permission": "finance.view",
+  "expected": "Allowed",
+  "observed": "Allowed",
+  "http": 200,
+  "final": "/o/qa-test-workspace/finance"
+ },
+ {
+  "role": "admin",
+  "page": "Executive dashboard",
+  "path": "/o/qa-test-workspace/executive",
+  "permission": "executive.view",
+  "expected": "Allowed",
+  "observed": "Allowed",
+  "http": 200,
+  "final": "/o/qa-test-workspace/executive"
+ },
+ {
+  "role": "admin",
+  "page": "Audit trail",
+  "path": "/o/qa-test-workspace/audit",
+  "permission": "audit.view",
+  "expected": "Allowed",
+  "observed": "Allowed",
+  "http": 200,
+  "final": "/o/qa-test-workspace/audit"
+ },
+ {
+  "role": "admin",
+  "page": "Projects list: \"New project\" control",
+  "path": "/o/qa-test-workspace/projects",
+  "permission": "project.create",
+  "expected": "Visible",
+  "observed": "Visible",
+  "http": null,
+  "final": "/o/qa-test-workspace/projects"
+ },
+ {
+  "role": "admin",
+  "page": "Other organization (isolation)",
+  "path": "/o/northwind-digital/projects",
+  "permission": "membership",
+  "expected": "Denied",
+  "observed": "Denied (404 page)",
+  "http": 404,
+  "final": "/o/northwind-digital/projects"
+ },
+ {
+  "role": "pm",
+  "page": "Dashboard",
+  "path": "/o/qa-test-workspace/dashboard",
+  "permission": null,
+  "expected": "Allowed",
+  "observed": "Allowed",
+  "http": 200,
+  "final": "/o/qa-test-workspace/dashboard"
+ },
+ {
+  "role": "pm",
+  "page": "Projects list",
+  "path": "/o/qa-test-workspace/projects",
+  "permission": "project.view",
+  "expected": "Allowed",
+  "observed": "Allowed",
+  "http": 200,
+  "final": "/o/qa-test-workspace/projects"
+ },
+ {
+  "role": "pm",
+  "page": "QA project (not a member)",
+  "path": "/o/qa-test-workspace/projects/cmxoebp98001il008ue56zbg2",
+  "permission": "project.view_all",
+  "expected": "Allowed",
+  "observed": "Allowed",
+  "http": 200,
+  "final": "/o/qa-test-workspace/projects/cmxoebp98001il008ue56zbg2"
+ },
+ {
+  "role": "pm",
+  "page": "Create project",
+  "path": "/o/qa-test-workspace/projects/new",
+  "permission": "project.create",
+  "expected": "Allowed",
+  "observed": "Allowed",
+  "http": 200,
+  "final": "/o/qa-test-workspace/projects/new"
+ },
+ {
+  "role": "pm",
+  "page": "Members & invitations",
+  "path": "/o/qa-test-workspace/settings/members",
+  "permission": "member.manage",
+  "expected": "Denied",
+  "observed": "Denied (\"You don't have access\")",
+  "http": 200,
+  "final": "/o/qa-test-workspace/settings/members"
+ },
+ {
+  "role": "pm",
+  "page": "Roles & permissions",
+  "path": "/o/qa-test-workspace/settings/roles",
+  "permission": "role.manage",
+  "expected": "Denied",
+  "observed": "Denied (\"You don't have access\")",
+  "http": 200,
+  "final": "/o/qa-test-workspace/settings/roles"
+ },
+ {
+  "role": "pm",
+  "page": "Finance",
+  "path": "/o/qa-test-workspace/finance",
+  "permission": "finance.view",
+  "expected": "Allowed",
+  "observed": "Allowed",
+  "http": 200,
+  "final": "/o/qa-test-workspace/finance"
+ },
+ {
+  "role": "pm",
+  "page": "Executive dashboard",
+  "path": "/o/qa-test-workspace/executive",
+  "permission": "executive.view",
+  "expected": "Allowed",
+  "observed": "Allowed",
+  "http": 200,
+  "final": "/o/qa-test-workspace/executive"
+ },
+ {
+  "role": "pm",
+  "page": "Audit trail",
+  "path": "/o/qa-test-workspace/audit",
+  "permission": "audit.view",
+  "expected": "Denied",
+  "observed": "Denied (\"You don't have access\")",
+  "http": 200,
+  "final": "/o/qa-test-workspace/audit"
+ },
+ {
+  "role": "pm",
+  "page": "Projects list: \"New project\" control",
+  "path": "/o/qa-test-workspace/projects",
+  "permission": "project.create",
+  "expected": "Visible",
+  "observed": "Visible",
+  "http": null,
+  "final": "/o/qa-test-workspace/projects"
+ },
+ {
+  "role": "pm",
+  "page": "Other organization (isolation)",
+  "path": "/o/northwind-digital/projects",
+  "permission": "membership",
+  "expected": "Denied",
+  "observed": "Denied (404 page)",
+  "http": 404,
+  "final": "/o/northwind-digital/projects"
+ },
+ {
+  "role": "dev",
+  "page": "Dashboard",
+  "path": "/o/qa-test-workspace/dashboard",
+  "permission": null,
+  "expected": "Allowed",
+  "observed": "Allowed",
+  "http": 200,
+  "final": "/o/qa-test-workspace/dashboard"
+ },
+ {
+  "role": "dev",
+  "page": "Projects list",
+  "path": "/o/qa-test-workspace/projects",
+  "permission": "project.view",
+  "expected": "Allowed",
+  "observed": "Allowed",
+  "http": 200,
+  "final": "/o/qa-test-workspace/projects"
+ },
+ {
+  "role": "dev",
+  "page": "QA project (not a member)",
+  "path": "/o/qa-test-workspace/projects/cmxoebp98001il008ue56zbg2",
+  "permission": "project.view_all",
+  "expected": "Denied",
+  "observed": "Denied (404 page)",
+  "http": 200,
+  "final": "/o/qa-test-workspace/projects/cmxoebp98001il008ue56zbg2"
+ },
+ {
+  "role": "dev",
+  "page": "Create project",
+  "path": "/o/qa-test-workspace/projects/new",
+  "permission": "project.create",
+  "expected": "Denied",
+  "observed": "Denied (\"You don't have access\")",
+  "http": 200,
+  "final": "/o/qa-test-workspace/projects/new"
+ },
+ {
+  "role": "dev",
+  "page": "Members & invitations",
+  "path": "/o/qa-test-workspace/settings/members",
+  "permission": "member.manage",
+  "expected": "Denied",
+  "observed": "Denied (\"You don't have access\")",
+  "http": 200,
+  "final": "/o/qa-test-workspace/settings/members"
+ },
+ {
+  "role": "dev",
+  "page": "Roles & permissions",
+  "path": "/o/qa-test-workspace/settings/roles",
+  "permission": "role.manage",
+  "expected": "Denied",
+  "observed": "Denied (\"You don't have access\")",
+  "http": 200,
+  "final": "/o/qa-test-workspace/settings/roles"
+ },
+ {
+  "role": "dev",
+  "page": "Finance",
+  "path": "/o/qa-test-workspace/finance",
+  "permission": "finance.view",
+  "expected": "Denied",
+  "observed": "Redirected to /o/qa-test-workspace/finance/expenses",
+  "http": 200,
+  "final": "/o/qa-test-workspace/finance/expenses"
+ },
+ {
+  "role": "dev",
+  "page": "Executive dashboard",
+  "path": "/o/qa-test-workspace/executive",
+  "permission": "executive.view",
+  "expected": "Denied",
+  "observed": "Denied (\"You don't have access\")",
+  "http": 200,
+  "final": "/o/qa-test-workspace/executive"
+ },
+ {
+  "role": "dev",
+  "page": "Audit trail",
+  "path": "/o/qa-test-workspace/audit",
+  "permission": "audit.view",
+  "expected": "Denied",
+  "observed": "Denied (\"You don't have access\")",
+  "http": 200,
+  "final": "/o/qa-test-workspace/audit"
+ },
+ {
+  "role": "dev",
+  "page": "Projects list: \"New project\" control",
+  "path": "/o/qa-test-workspace/projects",
+  "permission": "project.create",
+  "expected": "Hidden",
+  "observed": "Hidden",
+  "http": null,
+  "final": "/o/qa-test-workspace/projects"
+ },
+ {
+  "role": "dev",
+  "page": "Other organization (isolation)",
+  "path": "/o/northwind-digital/projects",
+  "permission": "membership",
+  "expected": "Denied",
+  "observed": "Denied (404 page)",
+  "http": 404,
+  "final": "/o/northwind-digital/projects"
+ },
+ {
+  "role": "viewer",
+  "page": "Dashboard",
+  "path": "/o/qa-test-workspace/dashboard",
+  "permission": null,
+  "expected": "Allowed",
+  "observed": "Allowed",
+  "http": 200,
+  "final": "/o/qa-test-workspace/dashboard"
+ },
+ {
+  "role": "viewer",
+  "page": "Projects list",
+  "path": "/o/qa-test-workspace/projects",
+  "permission": "project.view",
+  "expected": "Allowed",
+  "observed": "Allowed",
+  "http": 200,
+  "final": "/o/qa-test-workspace/projects"
+ },
+ {
+  "role": "viewer",
+  "page": "QA project (not a member)",
+  "path": "/o/qa-test-workspace/projects/cmxoebp98001il008ue56zbg2",
+  "permission": "project.view_all",
+  "expected": "Allowed",
+  "observed": "Allowed",
+  "http": 200,
+  "final": "/o/qa-test-workspace/projects/cmxoebp98001il008ue56zbg2"
+ },
+ {
+  "role": "viewer",
+  "page": "Create project",
+  "path": "/o/qa-test-workspace/projects/new",
+  "permission": "project.create",
+  "expected": "Denied",
+  "observed": "Denied (\"You don't have access\")",
+  "http": 200,
+  "final": "/o/qa-test-workspace/projects/new"
+ },
+ {
+  "role": "viewer",
+  "page": "Members & invitations",
+  "path": "/o/qa-test-workspace/settings/members",
+  "permission": "member.manage",
+  "expected": "Denied",
+  "observed": "Denied (\"You don't have access\")",
+  "http": 200,
+  "final": "/o/qa-test-workspace/settings/members"
+ },
+ {
+  "role": "viewer",
+  "page": "Roles & permissions",
+  "path": "/o/qa-test-workspace/settings/roles",
+  "permission": "role.manage",
+  "expected": "Denied",
+  "observed": "Denied (\"You don't have access\")",
+  "http": 200,
+  "final": "/o/qa-test-workspace/settings/roles"
+ },
+ {
+  "role": "viewer",
+  "page": "Finance",
+  "path": "/o/qa-test-workspace/finance",
+  "permission": "finance.view",
+  "expected": "Denied",
+  "observed": "Denied (\"You don't have access\")",
+  "http": 200,
+  "final": "/o/qa-test-workspace/finance"
+ },
+ {
+  "role": "viewer",
+  "page": "Executive dashboard",
+  "path": "/o/qa-test-workspace/executive",
+  "permission": "executive.view",
+  "expected": "Denied",
+  "observed": "Denied (\"You don't have access\")",
+  "http": 200,
+  "final": "/o/qa-test-workspace/executive"
+ },
+ {
+  "role": "viewer",
+  "page": "Audit trail",
+  "path": "/o/qa-test-workspace/audit",
+  "permission": "audit.view",
+  "expected": "Denied",
+  "observed": "Denied (\"You don't have access\")",
+  "http": 200,
+  "final": "/o/qa-test-workspace/audit"
+ },
+ {
+  "role": "viewer",
+  "page": "Projects list: \"New project\" control",
+  "path": "/o/qa-test-workspace/projects",
+  "permission": "project.create",
+  "expected": "Hidden",
+  "observed": "Hidden",
+  "http": null,
+  "final": "/o/qa-test-workspace/projects"
+ },
+ {
+  "role": "viewer",
+  "page": "Other organization (isolation)",
+  "path": "/o/northwind-digital/projects",
+  "permission": "membership",
+  "expected": "Denied",
+  "observed": "Denied (404 page)",
+  "http": 404,
+  "final": "/o/northwind-digital/projects"
+ },
+ {
+  "role": "client",
+  "page": "Dashboard",
+  "path": "/o/qa-test-workspace/dashboard",
+  "permission": null,
+  "expected": "Redirected to client portal",
+  "observed": "Redirected to client portal",
+  "http": 200,
+  "final": "/portal/qa-test-workspace"
+ },
+ {
+  "role": "client",
+  "page": "Projects list",
+  "path": "/o/qa-test-workspace/projects",
+  "permission": "project.view",
+  "expected": "Redirected to client portal",
+  "observed": "Redirected to client portal",
+  "http": 200,
+  "final": "/portal/qa-test-workspace"
+ },
+ {
+  "role": "client",
+  "page": "QA project (not a member)",
+  "path": "/o/qa-test-workspace/projects/cmxoebp98001il008ue56zbg2",
+  "permission": "project.view_all",
+  "expected": "Redirected to client portal",
+  "observed": "Redirected to client portal",
+  "http": 200,
+  "final": "/portal/qa-test-workspace"
+ },
+ {
+  "role": "client",
+  "page": "Create project",
+  "path": "/o/qa-test-workspace/projects/new",
+  "permission": "project.create",
+  "expected": "Redirected to client portal",
+  "observed": "Redirected to client portal",
+  "http": 200,
+  "final": "/portal/qa-test-workspace"
+ },
+ {
+  "role": "client",
+  "page": "Members & invitations",
+  "path": "/o/qa-test-workspace/settings/members",
+  "permission": "member.manage",
+  "expected": "Redirected to client portal",
+  "observed": "Redirected to client portal",
+  "http": 200,
+  "final": "/portal/qa-test-workspace"
+ },
+ {
+  "role": "client",
+  "page": "Roles & permissions",
+  "path": "/o/qa-test-workspace/settings/roles",
+  "permission": "role.manage",
+  "expected": "Redirected to client portal",
+  "observed": "Redirected to client portal",
+  "http": 200,
+  "final": "/portal/qa-test-workspace"
+ },
+ {
+  "role": "client",
+  "page": "Finance",
+  "path": "/o/qa-test-workspace/finance",
+  "permission": "finance.view",
+  "expected": "Redirected to client portal",
+  "observed": "Redirected to client portal",
+  "http": 200,
+  "final": "/portal/qa-test-workspace"
+ },
+ {
+  "role": "client",
+  "page": "Executive dashboard",
+  "path": "/o/qa-test-workspace/executive",
+  "permission": "executive.view",
+  "expected": "Redirected to client portal",
+  "observed": "Redirected to client portal",
+  "http": 200,
+  "final": "/portal/qa-test-workspace"
+ },
+ {
+  "role": "client",
+  "page": "Audit trail",
+  "path": "/o/qa-test-workspace/audit",
+  "permission": "audit.view",
+  "expected": "Redirected to client portal",
+  "observed": "Redirected to client portal",
+  "http": 200,
+  "final": "/portal/qa-test-workspace"
+ },
+ {
+  "role": "client",
+  "page": "Projects list: \"New project\" control",
+  "path": "/o/qa-test-workspace/projects",
+  "permission": "project.create",
+  "expected": "Hidden",
+  "observed": "n/a (redirected to portal)",
+  "http": null,
+  "final": "/portal/qa-test-workspace"
+ },
+ {
+  "role": "client",
+  "page": "Other organization (isolation)",
+  "path": "/o/northwind-digital/projects",
+  "permission": "membership",
+  "expected": "Denied",
+  "observed": "Denied (404 page)",
+  "http": 404,
+  "final": "/o/northwind-digital/projects"
+ },
+ {
+  "role": "client",
+  "page": "Client portal",
+  "path": "/portal/qa-test-workspace",
+  "permission": "client role",
+  "expected": "Allowed",
+  "observed": "Allowed",
+  "http": 200,
+  "final": "/portal/qa-test-workspace"
+ },
+ {
+  "role": "signed out",
+  "page": "Dashboard",
+  "path": "/o/qa-test-workspace/dashboard",
+  "permission": "session",
+  "expected": "Redirected to login",
+  "observed": "Redirected to login",
+  "http": 200,
+  "final": "/login"
+ },
+ {
+  "role": "signed out",
+  "page": "Members & invitations",
+  "path": "/o/qa-test-workspace/settings/members",
+  "permission": "session",
+  "expected": "Redirected to login",
+  "observed": "Redirected to login",
+  "http": 200,
+  "final": "/login"
+ }
+]

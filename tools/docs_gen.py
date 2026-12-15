@@ -10,7 +10,7 @@ def table(head, rows):
         "<tr>" + "".join(f"<td>{c}</td>" for c in r) + "</tr>" for r in rows) + "</tbody></table>"
 def ul(xs): return "<ul>" + "".join(f"<li>{x}</li>" for x in xs) + "</ul>"
 
-def shell(title, docid, body):
+def shell(title, docid, body, cycle="Live production test cycle, 15 Dec 2026: TaskFlow, BevSupply, BrandAI, CineVault, Her Solution", banner=""):
     return f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(title)} — Riham Awol</title><link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml"><link rel="icon" href="../assets/img/favicon-32.png" sizes="32x32" type="image/png"><link rel="stylesheet" href="../assets/css/doc.css"></head><body>
 <nav class="docnav"><a href="../docs.html">← QA documents</a><a href="../assets/docs/{docid}.pdf" target="_blank" rel="noopener">Download PDF</a></nav>
@@ -18,7 +18,7 @@ def shell(title, docid, body):
 <header class="dochead"><p class="brand">RIHAM AWOL · QA</p><h1>{esc(title)}</h1>
 <table class="meta"><tr><th>Document ID</th><td>{docid}</td><th>Version</th><td>1.0</td></tr>
 <tr><th>Author</th><td>Riham Awol (QA Engineer)</td><th>Date</th><td>15 December 2026</td></tr>
-<tr><th>Cycle</th><td colspan="3">Live production test cycle, 15 Dec 2026: TaskFlow, BevSupply, BrandAI, CineVault, Her Solution</td></tr></table></header>
+<tr><th>Cycle</th><td colspan="3">{cycle}</td></tr></table>{banner}</header>
 {body}
 </main></body></html>"""
 
@@ -48,9 +48,9 @@ def build(ROOT, TCS, BUGS, API, RTM, PM, write):
 <h2>14. Roles and responsibilities</h2>{table(["Role", "Who", "Responsibility"], [("QA engineer", "Riham Awol", "Plan, design, execute, report, retest"), ("Developer", "Riham Awol (own projects)", "Fix defects"), ("Approver", "Hiring reviewer / project owner", "Review the report")])}
 <h2>15. Risk assessment</h2>{table(["Risk", "Likelihood", "Impact"], [("Testing on production creates real data", "High", "Medium"), ("Safety features alert real responders (Her Solution)", "High", "High"), ("Only Chromium tested", "Certain", "Medium"), ("No formal requirements", "Certain", "Medium"), ("Free hosting sleeps (slow first request)", "Medium", "Low")])}
 <h2>16. Risk mitigation</h2>{ul(["Single, clearly named test account; leftover data listed in the report", "Her Solution tested read-only: no report, SOS or alarm", "Browser gap stated in every report; next step is Firefox/WebKit", "Requirements written down and labelled as derived", "Long timeouts and a warm-up request"])}
-<h2>17. Defect management</h2><p>Severity: Critical, Major, Medium, Minor, Trivial. Priority: P0 Immediate, P1 High, P2 Medium, P3 Low. Lifecycle: New → Assigned → In Progress → Fixed → Retest → Verified → Closed (side states Reopened, Rejected, Duplicate, Deferred). Each report has steps, expected vs actual, environment, reproducibility, evidence and related cases. A cause is labelled suspected unless a log or code confirms it.</p>
+<h2>17. Defect management</h2><p>Severity (user impact): Critical, Major, Medium, Minor. Priority (fix order) is set separately. Priority: P0 Immediate, P1 High, P2 Medium, P3 Low. Lifecycle: New → Assigned → In Progress → Fixed → Retest → Verified → Closed (side states Reopened, Rejected, Duplicate, Deferred). Each report has steps, expected vs actual, environment, reproducibility, evidence and related cases. A cause is labelled suspected unless a log or code confirms it.</p>
 <h2>18. Test execution process</h2>{ul(["Smoke test each app", "Run functional, negative and boundary cases per module", "Run screen-size matrix and API checks", "Review every result and screenshot", "Report failures as defects; investigate the layer", "Write the execution report"])}
-<h2>19. Test completion criteria</h2><p>All {N} UI cases, {len(API)} API checks and the screen-size matrix executed; {len(BUGS)} defects reported. Met on 15 Dec 2026.</p>
+<h2>19. Test completion criteria</h2><p>All {N} UI cases, {len(API)} API checks and the screen-size matrix executed; {sum(b['cycle'] == 'main' for b in BUGS)} defects reported. Met on 15 Dec 2026.</p>
 <h2>20. Approval and sign-off</h2>{table(["Role", "Name", "Date", "Signature"], [("Prepared by", "Riham Awol", "15 Dec 2026", ""), ("Reviewed by", "", "", ""), ("Approved by", "", "", "")])}"""
     write("docs/Test-Plan.html", shell("Test Plan", "Test-Plan", plan))
 
@@ -63,9 +63,9 @@ def build(ROOT, TCS, BUGS, API, RTM, PM, write):
     write("docs/RTM.html", shell("Requirements Traceability Matrix", "RTM", rtm))
 
     # ---------------------------------------------------------------- 3 execution report
-    sevc = {s: sum(b["severity"] == s for b in BUGS) for s in ["Critical", "Major", "Medium", "Minor", "Trivial"]}
+    sevc = {s: sum(b["severity"] == s for b in BUGS) for s in ["Critical", "Major", "Medium", "Minor"]}
     ex = f"""
-<h2>Summary</h2>{table(["Item", "Value"], [("Execution date", "15 December 2026"), ("Build / version", "Production deployments live on 15 Dec 2026 (no version numbers exposed by the apps)"), ("Environment", "Production · Chromium 158 · Playwright 1.63"), ("Total executed", N), ("Passed", P), ("Failed", F), ("Blocked", 0), ("Not executed", 0), ("Pass percentage", f"{100 * P / N:.1f}%"), ("API checks", f"{AP}/{len(API)} passed"), ("Defects identified", len(BUGS))])}
+<h2>Summary</h2>{table(["Item", "Value"], [("Execution date", "15 December 2026"), ("Build / version", "Production deployments live on 15 Dec 2026 (no version numbers exposed by the apps)"), ("Environment", "Production · Chromium 158 · Playwright 1.63"), ("Total executed", N), ("Passed", P), ("Failed", F), ("Blocked", 0), ("Not executed", 0), ("Pass percentage", f"{100 * P / N:.1f}%"), ("API checks", f"{AP}/{len(API)} passed"), ("Defects identified", f"{sum(b['cycle'] == 'main' for b in BUGS)} in this cycle, plus {sum(b['cycle'] != 'main' for b in BUGS)} from the same-day follow-up session (BUG-08, BUG-09)")])}
 <h2>By application</h2>{table(["Application", "Executed", "Passed", "Failed", "Pass %"], [(a, n, p, n - p, f"{100 * p / n:.0f}%") for a, n, p in per])}
 <h2>Defects</h2>{table(["ID", "Project", "Title", "Severity", "Priority", "Status"], [(b["id"], b["project"], b["title"], b["severity"], b["priority"], b["status"]) for b in BUGS])}
 <p>By severity: {', '.join(f'{k} {v}' for k, v in sevc.items())}.</p>

@@ -1,0 +1,70 @@
+﻿Role,Page / action,Path,Permission checked,Expected,Observed,As expected
+Owner,Dashboard,/o/qa-test-workspace/dashboard,,Allowed,Allowed,Yes
+Owner,Projects list,/o/qa-test-workspace/projects,project.view,Allowed,Allowed,Yes
+Owner,QA project (not a member),/o/qa-test-workspace/projects/cmxoebp98001il008ue56zbg2,project.view_all,Allowed,Allowed,Yes
+Owner,Create project,/o/qa-test-workspace/projects/new,project.create,Allowed,Allowed,Yes
+Owner,Members & invitations,/o/qa-test-workspace/settings/members,member.manage,Allowed,Allowed,Yes
+Owner,Roles & permissions,/o/qa-test-workspace/settings/roles,role.manage,Allowed,Allowed,Yes
+Owner,Finance,/o/qa-test-workspace/finance,finance.view,Allowed,Allowed,Yes
+Owner,Executive dashboard,/o/qa-test-workspace/executive,executive.view,Allowed,Allowed,Yes
+Owner,Audit trail,/o/qa-test-workspace/audit,audit.view,Allowed,Allowed,Yes
+Owner,"Projects list: ""New project"" control",/o/qa-test-workspace/projects,project.create,Visible,Visible,Yes
+Owner,Other organization (isolation),/o/northwind-digital/projects,membership,Denied,Denied: 404 page,Yes
+Admin,Dashboard,/o/qa-test-workspace/dashboard,,Allowed,Allowed,Yes
+Admin,Projects list,/o/qa-test-workspace/projects,project.view,Allowed,Allowed,Yes
+Admin,QA project (not a member),/o/qa-test-workspace/projects/cmxoebp98001il008ue56zbg2,project.view_all,Allowed,Allowed,Yes
+Admin,Create project,/o/qa-test-workspace/projects/new,project.create,Allowed,Allowed,Yes
+Admin,Members & invitations,/o/qa-test-workspace/settings/members,member.manage,Allowed,Allowed,Yes
+Admin,Roles & permissions,/o/qa-test-workspace/settings/roles,role.manage,Allowed,Allowed,Yes
+Admin,Finance,/o/qa-test-workspace/finance,finance.view,Allowed,Allowed,Yes
+Admin,Executive dashboard,/o/qa-test-workspace/executive,executive.view,Allowed,Allowed,Yes
+Admin,Audit trail,/o/qa-test-workspace/audit,audit.view,Allowed,Allowed,Yes
+Admin,"Projects list: ""New project"" control",/o/qa-test-workspace/projects,project.create,Visible,Visible,Yes
+Admin,Other organization (isolation),/o/northwind-digital/projects,membership,Denied,Denied: 404 page,Yes
+Project Manager,Dashboard,/o/qa-test-workspace/dashboard,,Allowed,Allowed,Yes
+Project Manager,Projects list,/o/qa-test-workspace/projects,project.view,Allowed,Allowed,Yes
+Project Manager,QA project (not a member),/o/qa-test-workspace/projects/cmxoebp98001il008ue56zbg2,project.view_all,Allowed,Allowed,Yes
+Project Manager,Create project,/o/qa-test-workspace/projects/new,project.create,Allowed,Allowed,Yes
+Project Manager,Members & invitations,/o/qa-test-workspace/settings/members,member.manage,Denied,Denied: message,Yes
+Project Manager,Roles & permissions,/o/qa-test-workspace/settings/roles,role.manage,Denied,Denied: message,Yes
+Project Manager,Finance,/o/qa-test-workspace/finance,finance.view,Allowed,Allowed,Yes
+Project Manager,Executive dashboard,/o/qa-test-workspace/executive,executive.view,Allowed,Allowed,Yes
+Project Manager,Audit trail,/o/qa-test-workspace/audit,audit.view,Denied,Denied: message,Yes
+Project Manager,"Projects list: ""New project"" control",/o/qa-test-workspace/projects,project.create,Visible,Visible,Yes
+Project Manager,Other organization (isolation),/o/northwind-digital/projects,membership,Denied,Denied: 404 page,Yes
+Developer,Dashboard,/o/qa-test-workspace/dashboard,,Allowed,Allowed,Yes
+Developer,Projects list,/o/qa-test-workspace/projects,project.view,Allowed,Allowed,Yes
+Developer,QA project (not a member),/o/qa-test-workspace/projects/cmxoebp98001il008ue56zbg2,project.view_all,Denied,Denied: 404 page,Yes
+Developer,Create project,/o/qa-test-workspace/projects/new,project.create,Denied,Denied: message,Yes
+Developer,Members & invitations,/o/qa-test-workspace/settings/members,member.manage,Denied,Denied: message,Yes
+Developer,Roles & permissions,/o/qa-test-workspace/settings/roles,role.manage,Denied,Denied: message,Yes
+Developer,Finance,/o/qa-test-workspace/finance,finance.view,My expenses page,Error page (BUG-08),No
+Developer,Executive dashboard,/o/qa-test-workspace/executive,executive.view,Denied,Denied: message,Yes
+Developer,Audit trail,/o/qa-test-workspace/audit,audit.view,Denied,Denied: message,Yes
+Developer,"Projects list: ""New project"" control",/o/qa-test-workspace/projects,project.create,Hidden,Hidden,Yes
+Developer,Other organization (isolation),/o/northwind-digital/projects,membership,Denied,Denied: 404 page,Yes
+Viewer,Dashboard,/o/qa-test-workspace/dashboard,,Allowed,Allowed,Yes
+Viewer,Projects list,/o/qa-test-workspace/projects,project.view,Allowed,Allowed,Yes
+Viewer,QA project (not a member),/o/qa-test-workspace/projects/cmxoebp98001il008ue56zbg2,project.view_all,Allowed,Allowed,Yes
+Viewer,Create project,/o/qa-test-workspace/projects/new,project.create,Denied,Denied: message,Yes
+Viewer,Members & invitations,/o/qa-test-workspace/settings/members,member.manage,Denied,Denied: message,Yes
+Viewer,Roles & permissions,/o/qa-test-workspace/settings/roles,role.manage,Denied,Denied: message,Yes
+Viewer,Finance,/o/qa-test-workspace/finance,finance.view,Denied,Denied: message,Yes
+Viewer,Executive dashboard,/o/qa-test-workspace/executive,executive.view,Denied,Denied: message,Yes
+Viewer,Audit trail,/o/qa-test-workspace/audit,audit.view,Denied,Denied: message,Yes
+Viewer,"Projects list: ""New project"" control",/o/qa-test-workspace/projects,project.create,Hidden,Hidden,Yes
+Viewer,Other organization (isolation),/o/northwind-digital/projects,membership,Denied,Denied: 404 page,Yes
+Client,Dashboard,/o/qa-test-workspace/dashboard,,To client portal,To client portal,Yes
+Client,Projects list,/o/qa-test-workspace/projects,project.view,To client portal,To client portal,Yes
+Client,QA project (not a member),/o/qa-test-workspace/projects/cmxoebp98001il008ue56zbg2,project.view_all,To client portal,To client portal,Yes
+Client,Create project,/o/qa-test-workspace/projects/new,project.create,To client portal,To client portal,Yes
+Client,Members & invitations,/o/qa-test-workspace/settings/members,member.manage,To client portal,To client portal,Yes
+Client,Roles & permissions,/o/qa-test-workspace/settings/roles,role.manage,To client portal,To client portal,Yes
+Client,Finance,/o/qa-test-workspace/finance,finance.view,To client portal,To client portal,Yes
+Client,Executive dashboard,/o/qa-test-workspace/executive,executive.view,To client portal,To client portal,Yes
+Client,Audit trail,/o/qa-test-workspace/audit,audit.view,To client portal,To client portal,Yes
+Client,"Projects list: ""New project"" control",/o/qa-test-workspace/projects,project.create,Hidden,To client portal,Yes
+Client,Other organization (isolation),/o/northwind-digital/projects,membership,Denied,Denied: 404 page,Yes
+Client,Client portal,/portal/qa-test-workspace,client role,Allowed,Allowed,Yes
+Signed out,Dashboard,/o/qa-test-workspace/dashboard,session,To sign-in,To sign-in,Yes
+Signed out,Members & invitations,/o/qa-test-workspace/settings/members,session,To sign-in,To sign-in,Yes

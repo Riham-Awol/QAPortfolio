@@ -1,0 +1,159 @@
+[
+ {
+  "app": "BevSupply",
+  "page": "Home",
+  "url": "https://e-commerce-frontend-eta-lac.vercel.app/",
+  "date": "2026-12-15",
+  "browser": "Chromium 158 (Playwright), desktop 1366×900",
+  "timing": {
+   "ttfbMs": 206,
+   "domContentLoadedMs": 401,
+   "loadMs": 718,
+   "transferKB": 18
+  },
+  "wallClockLoadMs": 721,
+  "consoleErrors": [
+   "Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ],
+  "failedResponses": [
+   {
+    "status": 404,
+    "type": "image",
+    "url": "https://e-commerce-frontend-eta-lac.vercel.app/_next/image?url=https%3A%2F%2Fimages.unsplash.com%2Fphoto-1596803244897-4e3f4b6f4f4c%3Fauto%3"
+   }
+  ],
+  "failedRequests": [],
+  "storage": {
+   "localStorage": [],
+   "sessionStorage": []
+  }
+ },
+ {
+  "app": "CineVault",
+  "page": "Home",
+  "url": "https://cinevault-sigma-gold.vercel.app/",
+  "date": "2026-12-15",
+  "browser": "Chromium 158 (Playwright), desktop 1366×900",
+  "timing": {
+   "ttfbMs": 568,
+   "domContentLoadedMs": 897,
+   "loadMs": 1263,
+   "transferKB": 50
+  },
+  "wallClockLoadMs": 1266,
+  "consoleErrors": [
+   "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
+   "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
+   "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
+   "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
+   "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
+   "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
+   "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
+   "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
+   "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
+   "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
+   "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
+   "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+  ],
+  "failedResponses": [],
+  "failedRequests": [
+   {
+    "url": "https://archive.org/services/img/charlie_chaplin_film_fest",
+    "error": "net::ERR_TUNNEL_CONNECTION_FAILED"
+   },
+   {
+    "url": "https://archive.org/services/img/his_girl_friday",
+    "error": "net::ERR_TUNNEL_CONNECTION_FAILED"
+   },
+   {
+    "url": "https://archive.org/services/img/VoyagetothePlanetofPrehistoricWomen",
+    "error": "net::ERR_TUNNEL_CONNECTION_FAILED"
+   },
+   {
+    "url": "https://archive.org/services/img/house_on_haunted_hill_ipod",
+    "error": "net::ERR_TUNNEL_CONNECTION_FAILED"
+   },
+   {
+    "url": "https://archive.org/services/img/JungleBook",
+    "error": "net::ERR_TUNNEL_CONNECTION_FAILED"
+   },
+   {
+    "url": "https://archive.org/services/img/Sita_Sings_the_Blues",
+    "error": "net::ERR_TUNNEL_CONNECTION_FAILED"
+   },
+   {
+    "url": "https://archive.org/services/img/The_Pied_Piper_of_Hamelin",
+    "error": "net::ERR_TUNNEL_CONNECTION_FAILED"
+   },
+   {
+    "url": "https://archive.org/services/img/nazi_concentration_camps",
+    "error": "net::ERR_TUNNEL_CONNECTION_FAILED"
+   },
+   {
+    "url": "https://archive.org/services/img/BloodyPitOfHorror",
+    "error": "net::ERR_TUNNEL_CONNECTION_FAILED"
+   },
+   {
+    "url": "https://archive.org/services/img/abraham_lincoln",
+    "error": "net::ERR_TUNNEL_CONNECTION_FAILED"
+   },
+   {
+    "url": "https://archive.org/services/img/dressed_to_kill",
+    "error": "net::ERR_TUNNEL_CONNECTION_FAILED"
+   },
+   {
+    "url": "https://archive.org/services/img/suddenly",
+    "error": "net::ERR_TUNNEL_CONNECTION_FAILED"
+   }
+  ],
+  "storage": {
+   "localStorage": [],
+   "sessionStorage": []
+  }
+ },
+ {
+  "app": "TaskFlow",
+  "page": "Login",
+  "url": "https://shi-task-management-system.vercel.app/login",
+  "date": "2026-12-15",
+  "browser": "Chromium 158 (Playwright), desktop 1366×900",
+  "timing": {
+   "ttfbMs": 193,
+   "domContentLoadedMs": 382,
+   "loadMs": 788,
+   "transferKB": 8
+  },
+  "wallClockLoadMs": 790,
+  "consoleErrors": [],
+  "failedResponses": [],
+  "failedRequests": [],
+  "storage": {
+   "localStorage": [],
+   "sessionStorage": []
+  }
+ },
+ {
+  "app": "BevSupply",
+  "page": "Sign-in request (Network panel)",
+  "request": {
+   "method": "POST",
+   "url": "https://e-commerce-frontend-eta-lac.vercel.app/api/auth/login",
+   "status": 500,
+   "requestBody": "{\"email\":\"qa.nobody@example.com\",\"password\":\"(hidden)\"}",
+   "responseBody": "{\"success\":false,\"message\":\"Internal server error\"}"
+  }
+ },
+ {
+  "app": "TaskFlow",
+  "page": "Cookies (Application panel)",
+  "cookies": [
+   {
+    "name": "tf_session",
+    "httpOnly": true,
+    "secure": true,
+    "sameSite": "Lax",
+    "session": false
+   }
+  ]
+ }
+]

@@ -12,6 +12,7 @@ EXPERIENCE = [
       qa=["Wrote and ran 55 UI test cases on TaskFlow, BevSupply, BrandAI, CineVault and Her Solution: 48 passed, 7 failed",
           "Ran 11 API checks on two back ends (7 passed) and a screen-size check at 6 sizes on TaskFlow and BevSupply",
           "Reported 7 defects with steps, expected and actual results, severity, priority and evidence",
+          "Same-day follow-up session: 69 role-based access checks across 6 TaskFlow roles, a 12-probe exploratory session on TaskFlow, accessibility checks on six apps and DevTools captures on three; 2 more defects reported (BUG-08, BUG-09)",
           "Tested Her Solution read-only, so no alert reached real responders"],
       dev=[], deliver=["Test plan", "Test cases", "Bug reports", "Execution scripts and raw JSON results", "QA work-sample report (PDF)"],
       proof="qa-runs/2026-12-15"),
@@ -296,5 +297,65 @@ KNOWLEDGE = [
  ("API testing basics", "Send requests directly and check the status code, body, headers and auth, without the UI.", "API-04 showed a 500 where a 401 was expected."),
  ("Automation principles", "Automate stable, repeated, high-value checks. Keep exploratory and one-off checks manual.", "Login and pricing go into the regression suite; the hydration investigation stayed manual."),
  ("Agile testing", "Testing happens inside each sprint: clarify acceptance criteria early, test as stories finish, automate regression.", "PaySure's phase gates: no next phase until the current one's report was green."),
- ("Defect lifecycle", "New → Assigned → In Progress → Fixed → Retest → Verified → Closed, with Reopened, Rejected, Duplicate and Deferred as side paths.", "All 7 defects here are New: reported, not yet fixed."),
+ ("Defect lifecycle", "New → Assigned → In Progress → Fixed → Retest → Verified → Closed, with Reopened, Rejected, Duplicate and Deferred as side paths.", "All 9 defects here are New: reported, not yet fixed."),
 ]
+
+# ------------------------------------------------------------------ project report additions (purpose, environment, limitations)
+# Environment fields follow one record format; values come from the run scripts and READMEs. Credentials are never listed.
+_PW = "Chromium 158 via Playwright 1.63, headless"
+_OS = "Linux (headless test runner)"
+_NET = "Test network through an allow-list proxy (hosts outside the list are refused)"
+PROJECT_EXTRA = {
+ "TaskFlow": dict(
+   purpose="TaskFlow keeps several companies' projects, money and people in one system. A mistake in roles or organization isolation would show one company's data to another, so the testing concentrates on who can see and change what.",
+   focus="Multi-user, roles, organization isolation and workflows",
+   env=dict(url="https://shi-task-management-system.vercel.app", date="15 Dec 2026 (main cycle and same-day follow-up session)", type="Production", browser=_PW, os=_OS,
+            res="1366×900 desktop; 6 sizes from 320×640 to 1920×1080 in the screen-size check", device="Desktop; phones and tablet emulated in Chromium",
+            role="Organization Owner (main cycle); Admin, Project Manager, Developer, Viewer and Client (follow-up)",
+            account="One self-registered workspace (\"QA Test Workspace\") plus five invited test users, all with example.com addresses", net=_NET,
+            limits="The README's demo accounts exist only in a locally seeded database, so they could not be used (access blocker). Team Lead, QA Tester and Finance Manager roles not tested. Chromium only."),
+   limitations=["Only six of the nine organization roles were tested", "Edit and delete permissions per role were not tested", "No access to server logs, so causes found by code review are labelled suspected", "Chromium only"]),
+ "BevSupply": dict(
+   purpose="BevSupply sells drinks in bulk to businesses. Its value depends on correct tier prices, discounts and a working sign-in and checkout, so pricing boundaries and validation get the most attention.",
+   focus="E-commerce: cart, checkout, discounts, pricing and validation",
+   env=dict(url="https://e-commerce-frontend-eta-lac.vercel.app (API https://bevsupply-api.onrender.com)", date="15 Dec 2026", type="Production", browser=_PW, os=_OS,
+            res="1366×900 desktop; 6 sizes in the screen-size check; 390×844 window", device="Desktop; phones and tablet emulated",
+            role="Signed-out shopper; sign-in attempts with an unregistered address", account="No account: sign-in fails for everyone (BUG-01), so signed-in flows could not be reached", net=_NET,
+            limits="Checkout and order history are behind sign-in and could not be tested. API on free hosting sleeps when idle."),
+   limitations=["Checkout, order history and account pages blocked by BUG-01", "No real payment", "Chromium only"]),
+ "BrandAI": dict(
+   purpose="BrandAI generates brand content with AI. Before trusting the AI output, the public pages, sign-in validation, protected routes and the CI pipeline have to work.",
+   focus="SaaS: AI content, error handling and integrations",
+   env=dict(url="https://brandai-app.vercel.app", date="15 Dec 2026 (live checks); 14 Dec 2026 (CI run reviewed)", type="Production; GitHub Actions CI", browser=_PW, os=_OS,
+            res="1366×900 desktop; 390×844 window", device="Desktop", role="Signed out", account="None (signed-out checks only)", net=_NET,
+            limits="AI generation is behind sign-in and was not exercised; no AI output was evaluated."),
+   limitations=["AI content generation not tested (signed-out checks only)", "Integrations (AI provider) not tested", "E2E total not shown in the CI log summary, so only the passed count is reported"]),
+ "CineVault": dict(
+   purpose="CineVault is a movie catalogue fed by an external movie API. Search, navigation and how it behaves while loading or when the API fails decide whether it is usable.",
+   focus="Search, navigation, API data, loading and error states",
+   env=dict(url="https://cinevault-sigma-gold.vercel.app", date="15 Dec 2026", type="Production", browser=_PW, os=_OS,
+            res="1366×900 desktop; 390×844 window", device="Desktop", role="Signed out", account="None", net=_NET + "; archive.org is not on the list, so posters from it fail in the test browser",
+            limits="Signed-in watchlist not tested. Poster requests to archive.org were blocked by the test network (environment blocker, not an app defect)."),
+   limitations=["API failure states could not be forced on production", "Watchlist behind sign-in not tested", "archive.org posters blocked by the test network"]),
+ "Her Solution": dict(
+   purpose="Her Solution is a safety app with a disguised entry. Its features can alert real responders, so the purpose was to confirm the disguise, PIN, quick exit and validation without triggering any real alert.",
+   focus="Validation, privacy, safe testing and read-only limits",
+   env=dict(url="https://hersolution.vercel.app", date="15 Dec 2026", type="Production (read-only testing)", browser=_PW, os=_OS,
+            res="1366×900 desktop; 390 px window", device="Desktop", role="Anonymous visitor", account="Demo PIN from the project README; no personal data entered", net=_NET,
+            limits="No report submitted, SOS and silent alarm not triggered: they alert real responders. Needs a test environment for those paths."),
+   limitations=["Reporting, SOS and silent alarm excluded on purpose", "No test environment available for the alerting paths"]),
+ "PaySure": dict(
+   purpose="PaySure verifies customer payments and receipts for businesses. Wrong verification means accepting fake payments, so each build phase ended with integration and end-to-end tests.",
+   focus="Payment verification, receipt upload, boundaries, integration and API",
+   env=dict(url="Not publicly hosted", date="2 Dec 2026 (Phase 5 report)", type="Developer environment with a real PostgreSQL database and a sandbox payment provider", browser="As recorded in the repository's phase reports (Playwright)", os="As recorded in the phase reports",
+            res="Desktop and mobile checks (Phase 1 report)", device="Desktop and mobile (as in the reports)", role="Tenant users created by the tests", account="Test tenants created by the test suites", net="Local development environment",
+            limits="Not re-run in the 15 Dec cycle and not hosted, so no live check and no screenshots here. Results are copied from the repository's own reports."),
+   limitations=["No live deployment to test", "Sandbox provider only", "Results documented in the repository, not re-executed for this portfolio"]),
+ "Yora Beauty": dict(
+   purpose="Yora Beauty lets customers book salons and lets salon staff manage bookings. Booking, roles, accessibility and phone layouts matter most for that audience.",
+   focus="Booking, roles, accessibility and responsive behaviour",
+   env=dict(url="https://beautylux.onrender.com/", date="15 Dec 2026 (live smoke, accessibility and keyboard checks)", type="Production", browser=_PW, os=_OS,
+            res="Desktop, tablet and phone screenshots; 1366×900 for the accessibility check", device="Desktop; tablet and phone emulated", role="Signed out", account="None", net=_NET,
+            limits="The 61-test Playwright suite is written but has not been executed with a published report, so it has no results. CSP blocks injected scripts; the accessibility check bypassed CSP in the test browser only."),
+   limitations=["61 automated tests written, not executed: no pass rate exists", "Booking and staff roles not tested live", "Free hosting sleeps (slow first request)"]),
+}

@@ -1,0 +1,92 @@
+{
+ "date": "2026-12-15",
+ "charter": "Create project: unusual input, interrupted workflows, duplicate submission, session loss, concurrency",
+ "app": "TaskFlow",
+ "env": "Production, QA Test Workspace, Organization Owner, Chromium 158 desktop 1366×900",
+ "notes": [
+  {
+   "id": "X-01",
+   "area": "Unusual input",
+   "action": "Submit the form with every field empty",
+   "observed": "Stayed on /o/qa-test-workspace/projects/new; Required",
+   "shot": "X-01-empty.png"
+  },
+  {
+   "id": "X-02",
+   "area": "Unusual input",
+   "action": "Project name of spaces only",
+   "observed": "URL /o/qa-test-workspace/projects/new; Required",
+   "shot": null
+  },
+  {
+   "id": "X-03",
+   "area": "Boundary",
+   "action": "Project name of 302 characters",
+   "observed": "URL /o/qa-test-workspace/projects/new; Required",
+   "shot": null
+  },
+  {
+   "id": "X-03-150",
+   "area": "Boundary",
+   "action": "Project name of exactly 150 characters",
+   "observed": "URL /o/qa-test-workspace/projects/cmxopyuvr000hkx07wlgvug49; project created",
+   "shot": null
+  },
+  {
+   "id": "X-03-151",
+   "area": "Boundary",
+   "action": "Project name of exactly 151 characters",
+   "observed": "URL /o/qa-test-workspace/projects/new; Required",
+   "shot": "X-03-151-chars.png"
+  },
+  {
+   "id": "X-04",
+   "area": "Boundary",
+   "action": "Deadline (1 Mar 2027) earlier than start date (10 Mar 2027)",
+   "observed": "URL /o/qa-test-workspace/projects/new; Deadline must be after the start date",
+   "shot": "X-04-dates.png"
+  },
+  {
+   "id": "X-05",
+   "area": "Duplicate submission",
+   "action": "Double-click \"Create project\"",
+   "observed": "Projects named \"QA-EXP double click\": 1",
+   "shot": null
+  },
+  {
+   "id": "X-06",
+   "area": "Interrupted workflow",
+   "action": "Type a name, then refresh the page before saving",
+   "observed": "Name field after refresh: \"\"; no leave-page warning was shown",
+   "shot": null
+  },
+  {
+   "id": "X-07",
+   "area": "Session expiration",
+   "action": "Fill the form, delete the session cookie (simulates expiry), then submit",
+   "observed": "URL /login; Please log in to your account / Log in / Network error. Please try again.",
+   "shot": "X-07-session-lost.png"
+  },
+  {
+   "id": "X-07b",
+   "area": "Session expiration",
+   "action": "Check whether the project was created anyway",
+   "observed": "Projects named \"QA-EXP session lost\": 0",
+   "shot": null
+  },
+  {
+   "id": "X-08",
+   "area": "Concurrent actions",
+   "action": "Submit the same project name and code \"QAX2\" from two tabs at the same moment",
+   "observed": "Tab 1: /o/qa-test-workspace/projects/cmxopxyl9000lia0809eqza3v (no message); Tab 2: /o/qa-test-workspace/projects/new (no message); projects named \"QA-EXP two tabs\": 1",
+   "shot": null
+  },
+  {
+   "id": "X-09",
+   "area": "Navigation & state",
+   "action": "Create a project, then press Back",
+   "observed": "After create: /o/qa-test-workspace/projects/cmxopy6zk000fjq08kwcxaz3t; after Back: /o/qa-test-workspace/projects/new, name field \"\"",
+   "shot": null
+  }
+ ]
+}

@@ -34,7 +34,7 @@ def label(status):
     cls = {"Passed": "pass", "Failed": "fail", "PASS": "pass", "FAIL": "fail"}.get(status, "block")
     icon = {"pass": "✓ ", "fail": "✕ "}.get(cls, "")
     return f"<span class='label {cls}'>{icon}{esc(status)}</span>"
-SEV_CLS = {"Critical": "fail", "Major": "fail", "Medium": "block", "Minor": "muted-l", "Trivial": "muted-l"}
+SEV_CLS = {"Critical": "fail", "Major": "fail", "Medium": "block", "Minor": "muted-l"}
 def sev(s): return f"<span class='label {SEV_CLS[s]}'>{s}</span>"
 def ext(url, text): return f'<a href="{url}" target="_blank" rel="noopener">{text} ↗</a>'
 def write(rel, text):
@@ -43,8 +43,8 @@ def write(rel, text):
 
 # ======================================================================== layout
 NAV = [("index.html", "Home"), ("dashboard.html", "Dashboard"), ("test-cases.html", "Test cases"), ("defects.html", "Defects"),
-       ("index.html#projects", "Projects"), ("case-studies.html", "Case studies"), ("automation.html", "Automation & API"),
-       ("docs.html", "QA docs"), ("skills.html", "Skills"), ("approach.html", "Approach"), ("contact.html", "Contact")]
+       ("index.html#projects", "Projects"), ("qa-practice.html", "QA in practice"), ("case-studies.html", "Case studies"),
+       ("automation.html", "Automation & API"), ("docs.html", "QA docs"), ("services.html", "Services"), ("contact.html", "Contact")]
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
          '<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Space+Mono:wght@400;700&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">')
 
@@ -113,25 +113,53 @@ def project_meta():
                         evidence=[t["evidence"] for t in tcs if t["evidence"]][:6]))
     return out
 PM = project_meta()
+import practice
+RBAC = practice.rbac_rows(ROOT)
+RB_OK = sum(r["match"] for r in RBAC)
+MAIN_BUGS = [b for b in BUGS if b["cycle"] == "main"]; FU_BUGS = [b for b in BUGS if b["cycle"] != "main"]
+V_ = '<span class="label pass">Verified</span>'
+FIX_ = '<span class="label block">Corrected</span>'
+LAB_ = '<span class="label block">Labelled</span>'
+AUDIT = [
+ (f"{N} UI cases: {P} passed, {F} failed", "Home, dashboard, test cases, reports", "results.json, results-other-apps.json", V_),
+ (f"{len(API)} API checks: {API_P} passed", "Home, automation, API report", "api.json", V_),
+ (f"{len(D.matrix)} screen-size runs", "Automation, project reports", "matrix.json; kept apart from the UI cases", V_),
+ (f"{len(BUGS)} defects", "Home, defects, dashboard", f"Bug list: {len(MAIN_BUGS)} from the main cycle + {len(FU_BUGS)} from the follow-up session", FIX_ + " Was 7; the 2 new defects are shown separately"),
+ (f"{F} failed cases vs {len({t['bug'] for t in TCS if t['status'] == 'Failed'})} defects", "Dashboard", "Failed-case mapping above", FIX_ + " Failed cases are no longer read as defect counts"),
+ (f"{RB_OK}/{len(RBAC)} role checks", "Home, QA in practice", "rbac.json; a separate session, not added to the UI cases", V_),
+ ("12 exploratory probes", "QA in practice", "exploratory-taskflow.json; session notes, not test cases", V_),
+ (f"{len(M.REQS)} requirements", "Home, RTM", "Derived from each app's UI and README", LAB_ + " Not a formal specification"),
+ ("PaySure 145/145 integration, 24/24 receipts E2E", "PaySure report, dashboard", "Repository phase reports, 2 Dec 2026", LAB_ + " Documented, not re-run by me; earlier snapshots (64, 108) never added"),
+ ("Activity chart totals (435 PaySure, 555 CI)", "Dashboard (removed)", "Added several phases and runs together", FIX_ + " Removed: replaced by the timeline"),
+ ("BrandAI E2E", "Automation, BUG-06", "CI log shows 47 passed but no total", FIX_ + " No “all tests pass” claim; total shown as unknown"),
+ ("Yora Beauty 61 tests", "Automation, Yora report", "Spec files in the project", LAB_ + " Written, not executed: no pass rate"),
+ ("Accessibility results", "QA in practice", "accessibility.json (axe-core + keyboard script)", LAB_ + " Not a WCAG audit; no compliance claim"),
+]
+# Separate runs are listed one by one and never added together (phase snapshots of one suite would double-count).
+TIMELINE = [
+ dict(date="2026-12-02", what="PaySure Phase 5 report (repository)", result="Integration 145/145 · receipts E2E 24/24", by="Documented in the repository, earlier phases listed separately"),
+ dict(date="2026-12-14", what="BrandAI CI run 49236481626", result="Unit 193/193 · integration 150/150 · E2E 47 passed (total not in the log)", by="CI log reviewed"),
+ dict(date="2026-12-14", what="TaskFlow CI run 49236596441", result="161/165 (4 failed: test setup, BUG-03)", by="CI log reviewed"),
+ dict(date="2026-12-15", what="Main test cycle, five live apps", result=f"UI {P}/{N} · API {API_P}/{len(API)} · screen sizes {sum(not m['sideScroll'] and not m['jsErrors'] and not m['brokenImages'] for m in D.matrix)}/{len(D.matrix)}", by="Executed by me"),
+ dict(date="2026-12-15", what="Follow-up session: roles, exploratory, accessibility, DevTools", result=f"Role checks {RB_OK}/{len(RBAC)} as expected · 12 exploratory probes · 6 pages checked for accessibility", by="Executed by me"),
+]
 
 def write_data():
     data = dict(generated=M.EXEC_DATE, tcs=TCS, bugs=BUGS, api=API, projects=PM, documented=M.DOCUMENTED,
                 reqs=[dict(id=r[0], project=r[1], module=r[2], desc=r[3], tcs=r[4], bugs=r[5], note=r[6]) for r in M.REQS],
                 lifecycle=M.LIFECYCLE, side=M.SIDE_STATES, types=M.TYPE_GROUPS,
-                activity=[dict(date="2026-12-02", what="PaySure phase test reports (documented in the repository)", n=sum(d["total"] or 0 for d in M.DOCUMENTED if d["project"] == "PaySure"), kind="documented"),
-                          dict(date="2026-12-14", what="CI runs reviewed: BrandAI (390 tests) and TaskFlow (165 tests)", n=193 + 150 + 47 + 165, kind="ci"),
-                          dict(date="2026-12-15", what=f"Live test cycle: {N} UI cases, {len(API)} API checks, {len(D.matrix)} screen-size runs", n=N + len(API) + len(D.matrix), kind="run")])
+                timeline=TIMELINE, rbac=[dict(role=r["role_name"], page=r["page"], expected=r["expected"], observed=r["observed"], match=r["match"]) for r in RBAC])
     write("assets/data/qa-data.js", "/* Generated by tools/build_site.py from qa-runs/2026-12-15 — do not edit by hand */\nwindow.QA = " + json.dumps(data, ensure_ascii=False) + ";\n")
 
 # ======================================================================== home
 def home():
     sev_counts = {s: sum(b["severity"] == s for b in BUGS) for s in ["Critical", "Major", "Medium", "Minor"]}
-    comp = [("Test design", "Positive, negative and boundary cases, written before execution and traced to requirements.", "test-cases.html"),
-            ("Manual & exploratory", "Functional, UI, responsive and security-oriented checks on live production apps.", "test-cases.html"),
-            ("Defect management", "Reproducible reports with severity, priority, evidence and a retest plan.", "defects.html"),
-            ("Automation", "Playwright scripts that drive live sites and save evidence; CI log analysis.", "automation.html"),
-            ("API testing", "Status codes, validation, auth and negative requests, used to isolate failing layers.", "automation.html#api"),
-            ("QA documentation", "Test plan, RTM, execution report, regression checklist, API and automation reports.", "docs.html")]
+    comp = [("Manual & functional testing", "Positive, negative and boundary test cases on live apps, traced to requirements.", "test-cases.html"),
+            ("Exploratory testing", "Charter-based sessions with notes, like the TaskFlow session that found BUG-09.", "qa-practice.html#exploratory"),
+            ("Bug investigation", "Reproduce, isolate the layer, separate real defects from environment and access blockers.", "qa-practice.html#triage"),
+            ("Roles & permissions", f"{len(RBAC)} role-based access checks on TaskFlow, expected vs observed, per role.", "qa-practice.html#rbac"),
+            ("API & DevTools", "Status codes, payloads, console and network evidence to find which layer failed.", "qa-practice.html#devtools"),
+            ("Playwright automation", "An extra skill: scripts that repeat checks on live sites and save evidence.", "automation.html")]
     exp = "".join(f"""<article class="slide exp"><div class="slide-top"><span class="dots">•••</span><span>{esc(x['when'])}</span></div>
 <span class="kind">{esc(x['kind'])}</span><h3 class="deck-h">{esc(x['org'])}</h3><p class="role-line">{esc(x['role'])}</p>
 {('<div class="navy-box"><b>Testing work</b><ul>' + ''.join(f'<li>{esc(q)}</li>' for q in x['qa']) + '</ul></div>') if x['qa'] else ''}
@@ -160,11 +188,11 @@ def home():
  <div class="hero-frame">
   <div class="hero-grid">
    <div>
-    <span class="sticker lav">QA Engineer · Ethiopia · open to international remote roles</span>
+    <span class="sticker lav">Junior QA Engineer · Based in Ethiopia · Remote, international</span>
     <h1><span class="bold">Hey, it’s</span> <span class="bold">Riham</span></h1>
     <span class="script" aria-hidden="true">quality assurance</span>
-    <p class="role">QA Engineer | Manual Testing | Playwright Automation | API Testing | Selenium | Software Quality Assurance</p>
-    <p class="lead">I plan, design and run tests on real web applications, report defects that developers can act on, and automate the checks that must not break. Every number on this site comes from a dated test run.</p>
+    <p class="role">Junior QA Engineer | Manual Testing | SaaS Testing | Exploratory Testing | API Testing | Playwright Automation</p>
+    <p class="lead">I help businesses identify bugs, verify functionality, and improve the quality of their web applications through structured manual and exploratory testing.</p>
     <div class="btns">
       <a class="btn primary" href="#projects">View My Projects</a>
       <a class="btn" href="#contact">Contact Me</a>
@@ -174,30 +202,30 @@ def home():
     <div class="back"></div>
     <div class="photo"><img src="assets/img/riham.jpg"{dims("assets/img/riham.jpg")} alt="Portrait of Riham Awol"></div>
     <span class="pill-tag t1">QA tester</span>
-    <span class="sticker pink t2">open to QA roles</span>
+    <span class="sticker pink t2">available for QA work</span>
     <span class="sticker sage t3">{P}/{N} cases passed</span>
    </div>
   </div>
-  <nav class="quick" aria-label="Recruiter shortcuts"><span>In 30 seconds:</span>
-   <a href="{CV}" download>CV</a><a href="#projects">Best projects</a><a href="test-cases.html">Test cases</a><a href="defects.html">Bug reports</a>
-   <a href="dashboard.html">Dashboard</a><a href="docs.html">QA docs</a><a href="automation.html">Automation</a><a href="#contact">Contact</a></nav>
+  <nav class="quick" aria-label="Quick links"><span>Start here:</span>
+   <a href="services.html">Hire me for QA testing</a><a href="docs.html">View my test reports</a><a href="defects.html">View bug reports</a><a href="{CV}" download>Download my CV</a>
+   <a href="mailto:{C.EMAIL}">{C.EMAIL}</a><a href="{C.LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a></nav>
  </div>
 </div></section>
 
 <section class="stats-band" aria-label="Key numbers"><div class="wrap">
   <div class="stats">
     <div class="stat"><b>{N}</b><span>UI test cases executed on 5 live apps: {P} passed, {F} failed ({round(100 * P / N)}%)</span></div>
-    <div class="stat"><b>{len(BUGS)}</b><span>defects reported: {sev_counts['Critical']} critical, {sev_counts['Major']} major, {sev_counts['Medium']} medium, {sev_counts['Minor']} minor</span></div>
+    <div class="stat"><b>{len(BUGS)}</b><span>defects reported: {len(MAIN_BUGS)} in the main cycle, {len(FU_BUGS)} in the follow-up session ({sev_counts['Critical']} critical, {sev_counts['Major']} major, {sev_counts['Medium']} medium, {sev_counts['Minor']} minor)</span></div>
     <div class="stat"><b>{len(API)}</b><span>API checks on two back ends: {API_P} passed</span></div>
-    <div class="stat"><b>{len(M.REQS)}</b><span>requirements traced to test cases and defects</span></div>
+    <div class="stat"><b>{RB_OK}/{len(RBAC)}</b><span>role-based access checks on TaskFlow matched the expected access (follow-up session)</span></div>
   </div>
-  <p class="source">Test cycle on the live production sites, 15 Dec 2026. Scripts and raw results: <a href="{RUNS}" target="_blank" rel="noopener">qa-runs/2026-12-15</a>. <a href="dashboard.html">Open the dashboard →</a></p>
+  <p class="source">Main cycle and same-day follow-up session on the live production sites, 15 Dec 2026, counted separately. Scripts and raw results: <a href="{RUNS}" target="_blank" rel="noopener">qa-runs/2026-12-15</a>. <a href="dashboard.html">Open the dashboard →</a></p>
 </div></section>
 
 <section id="competencies"><div class="wrap">
-  {head("Core competencies", "What I bring to a <em>QA team</em>")}
+  {head("What I do", "How I can help <em>your team</em>", "You don't need an automation engineer to get value from testing. I can take your app, test it on my own, find and reproduce problems, judge how serious they are and report them with evidence.")}
   <div class="grid g3 comp">{''.join(f'<a class="slide comp-card" href="{h}"><span class="num">0{i}</span><h3>{t}</h3><p>{d}</p></a>' for i, (t, d, h) in enumerate(comp, 1))}</div>
-  <p class="more-link"><a href="skills.html">Full skills matrix, by proficiency level →</a></p>
+  <p class="more-link"><a href="services.html">Freelance QA services and packages →</a> · <a href="skills.html">Skills matrix →</a></p>
 </div></section>
 
 <section id="experience" class="band"><div class="wrap">
@@ -233,7 +261,7 @@ def home():
 <section class="contact" id="contact"><div class="wrap">
   <p class="eyebrow">Contact</p>
   <h2>What’s <em>next?</em></h2>
-  <p class="lead">Based in Ethiopia (UTC+3) and open to international remote QA roles and contracts.</p>
+  <p class="lead">Based in Ethiopia (UTC+3), working remotely with international clients: one-time projects, short-term contracts or ongoing freelance QA.</p>
   <ol class="steps">
     <li>{ic("send")}<b>1 · Send the task</b><small>App link, scope and deadline</small></li>
     <li>{ic("search")}<b>2 · I test</b><small>Test cases, exploratory checks, evidence</small></li>
@@ -245,10 +273,10 @@ def home():
     <div class="contact-card">{ic("in")}<div><b>LinkedIn</b><a href="{C.LINKEDIN}" target="_blank" rel="noopener">linkedin.com/in/riham-awol</a></div></div>
     <div class="contact-card">{ic("code")}<div><b>GitHub</b><a href="{C.GITHUB}" target="_blank" rel="noopener">github.com/Riham-Awol</a></div></div>
   </div>
-  <div class="btns"><a class="btn primary" href="contact.html">Hire me</a><a class="btn" href="{CV}" download>Download CV</a><a class="btn" href="docs.html">QA documents</a></div>
+  <div class="btns"><a class="btn primary" href="services.html">Hire me for QA testing</a><a class="btn" href="contact.html">Contact me</a><a class="btn" href="{CV}" download>Download CV</a></div>
 </div></section>"""
-    page("index.html", "Riham Awol — QA Engineer Portfolio",
-         "Riham Awol, QA Engineer: manual testing, test case design, defect reporting, Playwright automation and API testing, with real results from live applications.",
+    page("index.html", "Riham Awol — Junior QA Engineer, freelance manual & exploratory testing",
+         "Riham Awol, Junior QA Engineer in Ethiopia: manual, exploratory, SaaS and API testing for web applications, with Playwright automation. Real results from live applications.",
          body, "index.html")
 
 ICON = {
@@ -291,14 +319,14 @@ def footer(pre):
     return f"""<footer class="site-footer">
  <div class="wrap fgrid">
   <div class="fbrand"><a class="logo" href="{pre}index.html">Riham <span>· QA</span></a>
-   <p>QA Engineer in Ethiopia (UTC+3). Manual testing, test design, defect reporting, Playwright automation and API testing.</p>
+   <p>Junior QA Engineer based in Ethiopia (UTC+3). Manual, exploratory and API testing of web apps and SaaS, with Playwright automation.</p>
    <a class="btn sm" href="{pre}contact.html">Send a message</a></div>
-  {col("Test work", [("Dashboard", "dashboard.html"), ("Test cases", "test-cases.html"), ("Defects", "defects.html"), ("Projects", "index.html#projects")])}
-  {col("More", [("Case studies", "case-studies.html"), ("Automation & API", "automation.html"), ("QA documents", "docs.html"), ("Skills", "skills.html"), ("Approach", "approach.html")])}
+  {col("Test work", [("Dashboard", "dashboard.html"), ("Test cases", "test-cases.html"), ("Defects", "defects.html"), ("Projects", "index.html#projects"), ("QA in practice", "qa-practice.html")])}
+  {col("More", [("Services", "services.html"), ("Case studies", "case-studies.html"), ("Automation & API", "automation.html"), ("QA documents", "docs.html"), ("Skills", "skills.html"), ("Approach", "approach.html")])}
   {col("Get in touch", [("Contact page", "contact.html"), ("E-mail", "mailto:" + C.EMAIL), ("LinkedIn", C.LINKEDIN), ("GitHub", C.GITHUB), ("Download CV", CV)])}
  </div>
  <div class="fstrip"><div class="wrap">
-  <div><b>Always happy to talk about QA work</b><span>Open to international remote roles and contracts.</span></div>
+  <div><b>Available for freelance QA work</b><span>One-time projects, short-term contracts and ongoing support, remote.</span></div>
   <div><b>E-mail</b><a href="mailto:{C.EMAIL}">{C.EMAIL}</a></div>
   <div><b>Connect</b>{social(pre)}</div>
  </div>
@@ -364,7 +392,7 @@ def dashboard():
     <label>Testing type<select name="type"><option value="">All types</option>{opts(M.TYPE_GROUPS)}</select></label>
     <label>Execution status<select name="status"><option value="">All</option><option>Passed</option><option>Failed</option><option>Blocked</option><option>Not executed</option></select></label>
     <label>Date<select name="date"><option value="">All dates</option><option value="2026-12-15">15 Dec 2026</option></select></label>
-    <label>Bug severity<select name="severity"><option value="">All</option>{opts(["Critical", "Major", "Medium", "Minor", "Trivial"])}</select></label>
+    <label>Bug severity<select name="severity"><option value="">All</option>{opts(["Critical", "Major", "Medium", "Minor"])}</select></label>
     <label>Bug priority<select name="priority"><option value="">All</option>{opts(["P0", "P1", "P2", "P3"])}</select></label>
     <label>Defect status<select name="bstatus"><option value="">All</option>{opts(M.LIFECYCLE + M.SIDE_STATES)}</select></label>
     <button type="reset" class="btn sm">Reset</button>
@@ -377,7 +405,7 @@ def dashboard():
     <figure class="panel" id="ch-sev"><figcaption>Defects by severity</figcaption><div class="chart"></div></figure>
     <figure class="panel" id="ch-status"><figcaption>Defect status (lifecycle)</figcaption><div class="chart"></div></figure>
     <figure class="panel" id="ch-cmp"><figcaption>Project comparison</figcaption><div class="chart"></div></figure>
-    <figure class="panel" id="ch-act"><figcaption>Testing activity history</figcaption><div class="chart"></div></figure>
+    <figure class="panel" id="ch-rbac"><figcaption>Role-based access checks (TaskFlow, follow-up session)</figcaption><div class="chart"></div></figure>
   </div>
   <section class="panel project-report" aria-labelledby="pr-title">
     <div class="pr-head"><h2 id="pr-title" class="h3">Project report</h2>
@@ -387,7 +415,23 @@ def dashboard():
   <section class="panel"><h2 class="h3">Results documented in project repositories</h2>
     <p class="small muted">Not part of the 15 Dec run and not counted above. Copied from each repository's own test report or CI log.</p>
     <div class="table-wrap"><table><thead><tr><th>Project</th><th>Date</th><th>Suite</th><th>Result</th><th>Source</th></tr></thead><tbody>
-    {''.join(f"<tr><td>{d['project']}</td><td>{d['date']}</td><td>{esc(d['suite'])}</td><td>{d['passed']}{'/' + str(d['total']) if d['total'] else ' passed'}</td><td>{esc(d['source'])}</td></tr>" for d in M.DOCUMENTED)}
+    {''.join(f"<tr{' class=muted-row' if d.get('superseded') else ''}><td>{d['project']}</td><td>{d['date']}</td><td>{esc(d['suite'])}</td><td>{d['passed']}{'/' + str(d['total']) if d['total'] else ' passed'}</td><td>{esc(d['source'])}</td></tr>" for d in M.DOCUMENTED)}
+    </tbody></table></div>
+    <p class="small muted">Rows marked “earlier phase snapshot” are the same PaySure integration suite at an earlier phase. They are shown for history and must not be added to the latest result.</p></section>
+  <section class="panel" id="timeline"><h2 class="h3">Testing timeline</h2>
+    <p class="small muted">Each run is listed on its own. Results from different runs, projects or phases are never added into one total.</p>
+    <div class="table-wrap"><table><thead><tr><th>Date</th><th>Run</th><th>Result</th><th>Who ran it</th></tr></thead><tbody>
+    {''.join(f"<tr><td class=nw>{t['date']}</td><td>{esc(t['what'])}</td><td>{esc(t['result'])}</td><td>{esc(t['by'])}</td></tr>" for t in TIMELINE)}
+    </tbody></table></div></section>
+  <section class="panel" id="failed-vs-defects"><h2 class="h3">Failed test cases are not the same as defects</h2>
+    <p class="small muted">{F} UI cases failed in the main cycle, caused by {len({t['bug'] for t in TCS if t['status'] == 'Failed'})} distinct defects. Some defects failed more than one case; others were found outside the test cases.</p>
+    <div class="table-wrap"><table><thead><tr><th>Defect</th><th>Failed UI cases</th><th>Failed API checks</th><th>Found by</th></tr></thead><tbody>
+    {''.join(f"<tr><td><a href='defects.html#{b['id']}'>{b['id']}</a> {sev(b['severity'])}</td><td>{', '.join(t['id'] for t in TCS if t['bug'] == b['id'] and t['status'] == 'Failed') or '—'}</td><td>{', '.join(a['id'] for a in API if a.get('bug') == b['id'] and a['status'] == 'Failed') or '—'}</td><td>{esc(b['found'])}</td></tr>" for b in BUGS)}
+    </tbody></table></div></section>
+  <section class="panel" id="audit"><h2 class="h3">Data audit: where each number comes from</h2>
+    <p class="small muted">Checked on 15 Dec 2026 before publishing. Every figure on this site is recalculated from these sources when the site is built.</p>
+    <div class="table-wrap"><table><thead><tr><th>Figure</th><th>Shown on</th><th>Source</th><th>Status</th></tr></thead><tbody>
+    {''.join(f"<tr><td>{a}</td><td>{b}</td><td>{c}</td><td>{d}</td></tr>" for a, b, c, d in AUDIT)}
     </tbody></table></div></section>
 </div></section>"""
     page("dashboard.html", "QA dashboard — Riham Awol", "Test execution and defect dashboard calculated from real test records.", body, "dashboard.html", ("main.js", "app.js"), data=True)
@@ -437,19 +481,24 @@ def test_cases():
 # ======================================================================== defects
 def defects():
     life = "".join(f"<li{' class=on' if s == 'New' else ''}><b>{s}</b><span data-state='{s}'></span></li>" for s in M.LIFECYCLE)
-    body = page_head("Defect management", "Defect reports", f"{len(BUGS)} defects from the 15 Dec 2026 cycle. All are New: reported, with no fix deployed yet, so none has a retest result.") + f"""
+    body = page_head("Defect management", "Defect reports", f"{len(BUGS)} defects found on 15 Dec 2026: {len(MAIN_BUGS)} in the main test cycle and {len(FU_BUGS)} in the same-day follow-up session ({', '.join(b['id'] for b in FU_BUGS)}). All are New: reported, with no fix deployed yet, so none has a retest result.") + f"""
 <section class="lib"><div class="wrap">
   <div class="panel"><h2 class="h3">Defect lifecycle</h2>
     <ol class="lifecycle" id="lifecycle">{life}</ol>
     <p class="small muted">Side states: {', '.join(M.SIDE_STATES)}. Counts come from the records; no status is changed without a retest.</p></div>
   <div class="grid g2 defs">
-    <div class="panel"><h3>Severity: impact</h3><dl class="kv"><dt>Critical</dt><dd>Core flow impossible for everyone (sign-in, payment, data loss)</dd><dt>Major</dt><dd>Core flow gives wrong results, e.g. wrong price charged</dd><dt>Medium</dt><dd>Feature or process broken, workaround exists</dd><dt>Minor</dt><dd>Cosmetic or small, user can continue</dd><dt>Trivial</dt><dd>No user impact (typos in logs)</dd></dl></div>
-    <div class="panel"><h3>Priority: urgency</h3><dl class="kv"><dt>P0</dt><dd>Immediate: stop and fix</dd><dt>P1</dt><dd>High: fix in this release</dd><dt>P2</dt><dd>Medium: schedule soon</dd><dt>P3</dt><dd>Low: when convenient</dd></dl>
-    <p class="small muted">Original reports used a P1–P4 scale; values were shifted one-to-one onto P0–P3.</p></div>
+    <div class="panel"><h3>Severity: how badly users are hurt</h3><dl class="kv">
+      <dt>Critical</dt><dd>The application fails as a whole, data is seriously lost, or security is seriously broken. Example: BUG-01, nobody can sign in to BevSupply.</dd>
+      <dt>Major</dt><dd>Important functionality is broken and many users are affected. Example: BUG-08, developers cannot open their expenses page.</dd>
+      <dt>Medium</dt><dd>A feature is partly broken or a workaround exists. Example: BUG-03, CI is red but the app works.</dd>
+      <dt>Minor</dt><dd>A small visual or usability problem with limited impact. Example: BUG-09, a misleading message on very long names.</dd></dl></div>
+    <div class="panel"><h3>Priority: how soon to fix</h3><dl class="kv"><dt>P0</dt><dd>Immediate: stop and fix</dd><dt>P1</dt><dd>High: fix in this release</dd><dt>P2</dt><dd>Medium: schedule soon</dd><dt>P3</dt><dd>Low: when convenient</dd></dl>
+    <p class="small"><b>Severity and priority are separate.</b> Severity describes the damage to users; priority is the business decision on fix order. BUG-03 is only Medium (users are not affected) but P1, because a red pipeline hides every future failure.</p>
+    <p class="small muted">Original reports used a P1–P4 scale and a High/Low severity wording; values were mapped one-to-one onto P0–P3 and Critical/Major/Medium/Minor.</p></div>
   </div>
   <form class="filterbar" id="bug-filters" aria-label="Filter defects">
     <label>Project<select name="project"><option value="">All</option>{''.join(f'<option>{a}</option>' for a in sorted(set(b["project"] for b in BUGS)))}</select></label>
-    <label>Severity<select name="severity"><option value="">All</option>{''.join(f'<option>{s}</option>' for s in ["Critical", "Major", "Medium", "Minor", "Trivial"])}</select></label>
+    <label>Severity<select name="severity"><option value="">All</option>{''.join(f'<option>{s}</option>' for s in ["Critical", "Major", "Medium", "Minor"])}</select></label>
     <label>Priority<select name="priority"><option value="">All</option>{''.join(f'<option>{s}</option>' for s in ["P0", "P1", "P2", "P3"])}</select></label>
     <label>Status<select name="status"><option value="">All</option>{''.join(f'<option>{s}</option>' for s in M.LIFECYCLE + M.SIDE_STATES)}</select></label>
     <label>Date<select name="date"><option value="">All</option><option value="2026-12-15">15 Dec 2026</option></select></label>
@@ -458,7 +507,7 @@ def defects():
   <div class="lib-bar"><p id="bug-count" aria-live="polite"></p><div class="exports"><button class="btn sm" id="bug-csv">Export (CSV)</button><a class="btn sm" href="assets/docs/defects.xlsx" download>Excel</a></div></div>
   <div id="bug-list"></div>
 </div></section>"""
-    page("defects.html", "Defect reports — Riham Awol", "Seven defects with severity, priority, reproduction steps, evidence and lifecycle state.", body, "defects.html", ("main.js", "app.js"), data=True)
+    page("defects.html", "Defect reports — Riham Awol", f"{len(BUGS)} defects with severity, priority, user impact, reproduction steps, evidence, suggested resolution and retest status.", body, "defects.html", ("main.js", "app.js"), data=True)
 
 # ======================================================================== case studies
 def case_studies():
@@ -588,11 +637,17 @@ DOCS = [
  ("Regression-Checklist", "Regression testing checklist", "Reusable checklists for authentication, users, dashboard, forms, search, payments, inventory, API and permissions.", [("PDF", "assets/docs/Regression-Checklist.pdf")]),
  ("API-Test-Report", "API test report", "Endpoints, methods, payloads, expected vs actual, auth and negative checks.", [("PDF", "assets/docs/API-Test-Report.pdf"), ("Postman", "assets/docs/qa-api-checks.postman_collection.json"), ("CSV", "assets/docs/api-tests.csv")]),
  ("Automation-Report", "Automation testing report", "Frameworks, scripts, execution summary, CI runs, failures and known limits.", [("PDF", "assets/docs/Automation-Report.pdf")]),
+ ("Bug-Report", "Bug report", "Two real defect reports in full: environment, steps, expected vs actual, severity, impact, evidence, suggested fix and retest status.", [("PDF", "assets/docs/Bug-Report.pdf"), ("Excel", "assets/docs/defects.xlsx"), ("CSV", "assets/docs/defects.csv")]),
+ ("Exploratory-Session-Report", "Exploratory session report", "TaskFlow “Create project” session: charter, notes, issues, evidence and recommendations.", [("PDF", "assets/docs/Exploratory-Session-Report.pdf"), ("CSV", "assets/docs/exploratory-session-taskflow.csv")]),
+ ("RBAC-Test-Report", "Role-based access report", "TaskFlow permission matrix, expected vs observed for 6 roles, role change and session checks.", [("PDF", "assets/docs/RBAC-Test-Report.pdf"), ("Excel", "assets/docs/rbac-matrix.xlsx"), ("CSV", "assets/docs/rbac-matrix.csv")]),
+ ("Accessibility-Checklist", "Accessibility checklist", "Results on six pages plus a reusable WCAG 2.2 AA checklist. Not a compliance audit.", [("PDF", "assets/docs/Accessibility-Checklist.pdf"), ("CSV", "assets/docs/accessibility-checklist.csv")]),
+ ("QA-Templates", "QA templates", "Blank bug report, test case, exploratory session and environment record forms.", [("PDF", "assets/docs/QA-Templates.pdf"), ("Excel", "assets/docs/qa-templates.xlsx")]),
 ]
+DOC_KIND = {"QA-Templates": ("Template", "block")}
 def docs_page():
-    cards = "".join(f"""<article class="slide doc"><div class="slide-top"><span class="dots">•••</span><span>DOC {i:02d}</span></div><h3 class="deck-h">{t}</h3><p>{d}</p>
+    cards = "".join(f"""<article class="slide doc"><div class="slide-top"><span class="label {DOC_KIND.get(k, ('Real data', 'pass'))[1]}">{DOC_KIND.get(k, ('Real data', 'pass'))[0]}</span><span>DOC {i:02d}</span></div><h3 class="deck-h">{t}</h3><p>{d}</p>
 <div class="icon-links">{fmt_btn("Read online", f"docs/{k}.html", primary=True)}{''.join(fmt_btn(f, h) for f, h in fs)}</div></article>""" for i, (k, t, d, fs) in enumerate(DOCS, 1))
-    body = page_head("QA documentation center", "QA documents", "Formal documents for the 15 Dec 2026 cycle. Data is real; the requirements are derived from each app's UI and README because no formal specification exists.") + f"""
+    body = page_head("QA documentation center", "QA documents", "Reports and work samples from the 15 Dec 2026 main cycle and follow-up session, plus blank templates. Reports marked “Real data” contain only recorded results; the template contains none. Requirements are derived from each app's UI and README because no formal specification exists.") + f"""
 <section><div class="wrap"><div class="grid g3">{cards}</div>
 <h2 class="subhead">Also available</h2><ul class="plain">
 <li><a href="assets/docs/QA-Work-Sample-Report.pdf" target="_blank" rel="noopener">QA work sample report (PDF, 4 pages)</a>: TaskFlow and BevSupply summary</li>
@@ -642,45 +697,68 @@ def approach():
 
 # ======================================================================== project pages
 def project_pages():
+    AXP = {a["app"]: a for a in json.load(open(os.path.join(ROOT, "qa-runs/2026-12-15/results/accessibility.json"), encoding="utf-8")) if "axe" in a}
+    ENVF = [("Application URL", "url"), ("Test date", "date"), ("Environment type", "type"), ("Browser and version", "browser"), ("Operating system", "os"),
+            ("Screen resolution", "res"), ("Device type", "device"), ("User role", "role"), ("Test account type", "account"), ("Network", "net"), ("Dependencies and limitations", "limits")]
+    TITLES = ["Overview", "Purpose", "Objectives", "Scope", "Environment", "Methodology", "Test cases", "Results", "Bugs found", "Severity & impact", "Evidence", "Limitations", "Lessons learned"]
     for p, m in zip(C.PROJECTS, PM):
+        X = C.PROJECT_EXTRA[p["name"]]
         tcs = [t for t in TCS if t["project"] == p["name"]]
         bugs = [b for b in BUGS if b["project"] == p["name"]]
         doc = [d for d in M.DOCUMENTED if d["project"] == p["name"]]
         types = sorted({tag for t in tcs for tag in t["tags"]})
         ev = [(t["evidence"], f"{t['id']} — {t['scenario']} ({t['status']})", t["id"]) for t in tcs if t["evidence"]]
-        if p["name"] == "Yora Beauty": ev = [("live/yora-desktop.png", "Yora Beauty — desktop", "Desktop"), ("live/yora-tablet.png", "Yora Beauty — tablet", "Tablet"), ("live/yora-mobile.png", "Yora Beauty — phone", "Phone")]
+        if p["name"] == "Yora Beauty": ev = [("live/yora-desktop.png", "Yora Beauty — desktop", "Desktop"), ("live/yora-tablet.png", "Yora Beauty — tablet", "Tablet"), ("live/yora-mobile.png", "Yora Beauty — phone", "Phone"), ("a11y/A11Y-Yora-signin-focused.jpg", "Yora Beauty — “Sign in” link focused by keyboard: no visible focus ring", "Focus")]
+        for b in bugs:
+            for sp, cap in b["shots"]:
+                if sp not in [e[0] for e in ev]: ev.append((sp, f"{b['id']} — {cap}", b["id"]))
         rows = "".join(f"<tr><td><a href='../test-cases.html#{t['id']}'>{t['id']}</a></td><td>{esc(t['scenario'])}</td><td>{esc(t['type'])}</td><td>{label(t['status'])}{(' ' + t['bug']) if t['bug'] else ''}</td></tr>" for t in tcs)
-        results = (f"<p><b>{m['passed']}/{m['executed']}</b> passed on 15 Dec 2026 ({round(100 * m['passed'] / m['executed'])}%), {m['failed']} failed.</p>" if tcs else "<p>No cases from the 15 Dec run.</p>")
-        if doc: results += "<p class='small'>Documented in the repository / CI:</p><ul>" + "".join(f"<li>{esc(d['suite'])}: {d['passed']}{'/' + str(d['total']) if d['total'] else ' passed'} ({d['date']}, {esc(d['source'])})</li>" for d in doc) + "</ul>"
+        results = (f"<p><b>{m['passed']}/{m['executed']}</b> UI cases passed in the main cycle on 15 Dec 2026 ({round(100 * m['passed'] / m['executed'])}%), {m['failed']} failed.</p>" if tcs else "<p>No UI test cases from the 15 Dec main cycle.</p>")
+        if doc: results += "<p class='small'>Documented in the repository or CI (not executed by me in this cycle; each run listed separately, never added together):</p><ul>" + "".join(f"<li>{esc(d['suite'])}: {d['passed']}{'/' + str(d['total']) if d['total'] else ' passed'} ({d['date']}, {esc(d['source'])})</li>" for d in doc) + "</ul>"
+        if p["name"] == "TaskFlow":
+            results += (f"<p><b>Follow-up session (same day):</b> {RB_OK} of {len(RBAC)} role-based access checks matched the expected access; the difference is BUG-08. "
+                        "A 12-probe exploratory session on “Create project” found BUG-09 and two items that need further investigation. "
+                        "<a href='../qa-practice.html#rbac'>Permission matrix</a> · <a href='../qa-practice.html#exploratory'>Session report</a></p>")
+        if p["name"] == "Yora Beauty":
+            results += "<p><span class='label block'>Not executed</span> The 61-test Playwright suite (25 spec files) is written but has not been run with a published report, so there is no pass rate.</p>"
+        if p["name"] in AXP:
+            a = AXP[p["name"]]; k = a["keyboardSummary"]
+            results += (f"<p><b>Basic accessibility (15 Dec, {esc(a['page'])} page):</b> axe violations: {', '.join(v['id'] + ' (' + str(v['nodes']) + ')' for v in a['axe']['violations']) or 'none'}; "
+                        f"visible keyboard focus on {k['withVisibleFocus']} of {k['stopsReached']} Tab stops; {'skipped heading levels' if a['headingCheck']['skippedLevels'] else 'heading order fine'}. "
+                        "Automated rules and a keyboard script only, not a WCAG audit. <a href='../qa-practice.html#accessibility'>Details</a></p>")
+        if p["name"] in ("BevSupply", "CineVault"):
+            results += {"BevSupply": "<p><b>DevTools:</b> the sign-in request <code>POST /api/auth/login</code> returns 500 (BUG-01, still reproducing on 15 Dec); one product image returns 404 (BUG-04). <a href='../qa-practice.html#devtools'>Details</a></p>",
+                        "CineVault": "<p><b>DevTools:</b> poster requests to archive.org failed in the test browser because the test network blocks that host: classified as an environment blocker, not an app defect. <a href='../qa-practice.html#tri-archive'>Investigation</a></p>"}[p["name"]]
+        results += "<h3>Key findings</h3>" + "<ul>" + "".join(f"<li>{esc(x)}</li>" for x in p["findings"]) + "</ul>"
+        sev_rows = "".join(f"<tr><td><a href='../defects.html#{b['id']}'>{b['id']}</a></td><td>{sev(b['severity'])} {b['priority']}</td><td>{esc(b['impact'])}</td><td>{esc(b['why'])}</td></tr>" for b in bugs)
         sec = lambda n, t, c: f"<section class='pp-sec' id='s{n}'><h2 class='h3'><span>{n:02d}</span>{t}</h2>{c}</section>"
         lst = lambda xs: "<ul>" + "".join(f"<li>{esc(x)}</li>" for x in xs) + "</ul>"
+        envt = "<div class='table-wrap'><table class='mini env'><tbody>" + "".join(f"<tr><th scope='row'>{a}</th><td>{esc(X['env'][k])}</td></tr>" for a, k in ENVF) + "</tbody></table></div>"
         body = f"""<section class="page-head"><div class="wrap"><p class="eyebrow"><a href="../index.html#projects">Projects</a> / {p['name']}</p><h1 class="ph">{p['name']}</h1>
 <p class="lead">{esc(p['kind'])} · {esc(p['stack'])}</p>
 <div class="btns">{ext(p['live'], 'Open live site') if p['live'] else ''}{(' ' + ext(p['repo'], 'GitHub repository')) if p['repo'] else ''}</div></div></section>
 <section class="pp"><div class="wrap pp-grid">
 <aside class="pp-side"><div class="panel"><b>At a glance</b><dl class="kv">
+<dt>Focus</dt><dd>{esc(X['focus'])}</dd>
 <dt>Cases (15 Dec)</dt><dd>{m['executed'] or '—'}</dd><dt>Passed</dt><dd>{m['passed'] if m['executed'] else '—'}</dd><dt>Failed</dt><dd>{m['failed'] if m['executed'] else '—'}</dd>
 <dt>Defects</dt><dd>{', '.join(f"<a href='../defects.html#{b['id']}'>{b['id']}</a>" for b in bugs) or 'None'}</dd><dt>Requirements</dt><dd>{len(m['reqs'])}</dd></dl></div>
-<nav class="panel toc-side" aria-label="Sections">{''.join(f'<a href="#s{i}">{t}</a>' for i, t in enumerate(["Overview","Objectives","Scope","Method","Test types","Test cases","Results","Defects","Evidence","Automation","Tools","Challenges","Findings","Recommendations","Repository","Lessons"],1))}</nav></aside>
+<nav class="panel toc-side" aria-label="Sections">{''.join(f'<a href="#s{i}">{t}</a>' for i, t in enumerate(TITLES, 1))}</nav></aside>
 <div class="pp-main">
-{sec(1, "Application overview", f"<p>{esc(p['overview'])}</p><p class='small'>URL: {ext(p['live'], p['live']) if p['live'] else 'not publicly hosted'}</p>")}
-{sec(2, "Testing objectives", lst(p['objectives']))}
-{sec(3, "Testing scope", f"<p><b>In scope:</b> {esc(p['scope'])}</p><p><b>Out of scope:</b> {esc(p['out'])}</p>")}
-{sec(4, "Testing methodology", f"<p>{esc(p['method'])}</p>")}
-{sec(5, "Test types", '<ul class="tags">' + ''.join(f'<li>{t}</li>' for t in types) + '</ul>' if types else '<p>See automation coverage.</p>')}
-{sec(6, "Test cases", f"<div class='table-wrap'><table><thead><tr><th>ID</th><th>Scenario</th><th>Type</th><th>Result</th></tr></thead><tbody>{rows}</tbody></table></div>" if rows else '<p>No test cases recorded in the 15 Dec run.</p>')}
-{sec(7, "Execution results", results)}
-{sec(8, "Defects discovered", ''.join(f"<p><a href='../defects.html#{b['id']}'>{b['id']}</a> {sev(b['severity'])} {b['priority']}: {esc(b['title'])}</p>" for b in bugs) or '<p>None in the 15 Dec run.</p>')}
-{sec(9, "Screenshots & evidence", ("<p class='small muted'>Manual review of automated captures from 15 Dec 2026. Click to enlarge.</p><div class='ev-grid'>" + ''.join(tile(a, c, s, '../') for a, c, s in ev) + "</div>") if ev else '<p>No screenshots for this project; evidence is in the repository test reports.</p>')}
-{sec(10, "Automation coverage", f"<p>{esc(p['automation'])}</p><p class='small'><b>Manual vs automated:</b> the 15 Dec cases were executed by Playwright scripts and every result was reviewed by hand; exploratory checks and the investigation of failures were manual.</p>")}
-{sec(11, "Tools used", f"<p>{esc(p['stack'])} · Playwright · Chrome DevTools{' · Python API checks' if p['name'] in ('BevSupply','TaskFlow') else ''}</p>")}
-{sec(12, "Testing challenges", lst(p['challenges']))}
-{sec(13, "Key findings", lst(p['findings']))}
-{sec(14, "Recommendations", lst(p['recs']))}
-{sec(15, "GitHub repository", f"<p>{ext(p['repo'], p['repo'])}</p>" if p['repo'] else '<p>Repository not public.</p>')}
-{sec(16, "Lessons learned", f"<p>{esc(p['lessons'])}</p>")}
+{sec(1, "Project overview", f"<p>{esc(p['overview'])}</p><p class='small'>URL: {ext(p['live'], p['live']) if p['live'] else 'not publicly hosted'}{(' · Repository: ' + ext(p['repo'], p['repo'].replace('https://github.com/', ''))) if p['repo'] else ''}</p>")}
+{sec(2, "Testing purpose", f"<p>{esc(X['purpose'])}</p><p class='small'><b>Emphasis:</b> {esc(X['focus'])}.</p>")}
+{sec(3, "Testing objectives", lst(p['objectives']))}
+{sec(4, "Scope", f"<p><b>In scope:</b> {esc(p['scope'])}</p><p><b>Out of scope:</b> {esc(p['out'])}</p>")}
+{sec(5, "Test environment", envt + "<p class='small muted'>Passwords and tokens are never recorded; only the type of account.</p>")}
+{sec(6, "Testing methodology", f"<p>{esc(p['method'])}</p>" + ('<ul class="tags">' + ''.join(f'<li>{t}</li>' for t in types) + '</ul>' if types else '') + f"<p class='small'><b>Automation:</b> {esc(p['automation'])}</p><p class='small'><b>Manual vs automated:</b> the 15 Dec cases were executed by Playwright scripts and every result was reviewed by hand; exploratory checks and the investigation of failures were manual.</p>")}
+{sec(7, "Test cases", f"<div class='table-wrap'><table><thead><tr><th>ID</th><th>Scenario</th><th>Type</th><th>Result</th></tr></thead><tbody>{rows}</tbody></table></div>" if rows else '<p>No UI test cases recorded in the 15 Dec main cycle.</p>')}
+{sec(8, "Execution results", results)}
+{sec(9, "Bugs found", ''.join(f"<p><a href='../defects.html#{b['id']}'>{b['id']}</a> {sev(b['severity'])} {b['priority']}: {esc(b['title'])} <small class='muted'>({esc(b['cycle_label'])})</small></p>" for b in bugs) or '<p>No defects reported for this project.</p>')}
+{sec(10, "Severity and impact", f"<div class='table-wrap'><table><thead><tr><th>Bug</th><th>Severity / priority</th><th>User impact</th><th>Why this severity</th></tr></thead><tbody>{sev_rows}</tbody></table></div>" if sev_rows else '<p>No defects, so no severity assessment.</p>')}
+{sec(11, "Evidence", ("<p class='small muted'>Screenshots from the 15 Dec 2026 runs, each reviewed by hand. Click to enlarge.</p><div class='ev-grid'>" + ''.join(tile(a, c, s, '../') for a, c, s in ev) + "</div>") if ev else '<p>No screenshots for this project; the evidence is the repository test reports listed above.</p>')}
+{sec(12, "Limitations", lst(X['limitations'] + p['challenges']))}
+{sec(13, "Lessons learned", f"<p>{esc(p['lessons'])}</p><h3>Recommendations</h3>" + lst(p['recs']))}
 </div></div></section>"""
-        page(f"projects/{p['slug']}.html", f"{p['name']} — QA project report — Riham Awol", f"QA project report for {p['name']}: scope, method, results, defects and evidence.", body, "index.html#projects")
+        page(f"projects/{p['slug']}.html", f"{p['name']} — QA project report — Riham Awol", f"QA project report for {p['name']}: purpose, scope, environment, method, results, defects, evidence and limitations.", body, "index.html#projects")
 
 # ======================================================================== exports
 def exports():
@@ -690,8 +768,9 @@ def exports():
                ("Status", "status"), ("Priority", "priority"), ("Execution Date", "date"), ("Related Bug", "bug"), ("Evidence", "evidence")]
     bug_cols = [("Bug ID", "id"), ("Title", "title"), ("Project", "project"), ("Module", "module"), ("Severity", "severity"), ("Priority", "priority"),
                 ("Status", "status"), ("Date Reported", "date"), ("Reproducibility", "repro"), ("Environment", "env"), ("Browser / Device", "device"),
-                ("Preconditions", "pre"), ("Steps", "steps"), ("Expected", "expected"), ("Actual", "actual"), ("Cause", "cause"), ("Cause status", "cause_label"),
-                ("Related Test Cases", "related"), ("Retest Result", "retest"), ("Evidence", "shots"), ("Log", "log")]
+                ("Preconditions", "pre"), ("Steps", "steps"), ("Expected", "expected"), ("Actual", "actual"), ("User Impact", "impact"), ("Why This Severity", "why"),
+                ("Cause", "cause"), ("Cause status", "cause_label"), ("Suggested Resolution", "fix"), ("Found In", "cycle_label"), ("Found By", "found"),
+                ("Related Test Cases", "related"), ("Retest Status", "retest"), ("Evidence", "shots"), ("Log", "log")]
     import re
     def flat(v):
         if isinstance(v, list): v = " | ".join(x[0] if isinstance(x, (list, tuple)) else str(x) for x in v)
@@ -754,6 +833,8 @@ def rtm_cov(r):
 import docs_gen
 if __name__ == "__main__":
     write_data(); home(); dashboard(); test_cases(); defects(); case_studies(); automation(); docs_page(); skills(); approach(); contact(); project_pages()
+    ctx = practice.build(sys.modules[__name__], ROOT)
     rtm = exports()
     docs_gen.build(ROOT, TCS, BUGS, API, rtm, PM, write)
+    practice.docs(sys.modules[__name__], ROOT, ctx, docs_gen.shell, write)
     print("pages built:", N, "cases,", len(BUGS), "bugs,", len(API), "api")

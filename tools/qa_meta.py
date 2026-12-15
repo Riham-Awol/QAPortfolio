@@ -149,20 +149,71 @@ BUGX = {
                 tcs=["E-01"], cause=("Observed", "The two image URLs return HTTP 404 from images.unsplash.com.")),
  "BUG-05": dict(module="Responsive layout", repro="Always in a 390 px desktop window; not reproduced in emulated Pixel 7 / iPhone 13",
                 tcs=["E-13"], cause=("Observed", "The Zone A/B/C cards end at 394 px.")),
+ "BUG-08": dict(module="Finance / Expenses (role permissions)", repro="Always: 6 of 6 attempts for the Developer role; 0 of 12 for Owner, Project Manager and Viewer",
+                tcs=["RBAC Developer → Finance"], cause=("Suspected", "Code review: for roles without project.view_all the finance filter adds projectId: null, but PaymentSchedule.projectId is a required column. Not confirmed: no access to server logs.")),
+ "BUG-09": dict(module="Projects / form validation", repro="Always: 151 and 302 characters rejected, 150 accepted",
+                tcs=["X-03", "X-03-150", "X-03-151"], cause=("Suspected", "Code review: str() in src/lib/validation.js sets \"Required\" as the error for every issue on the field, including the maximum length.")),
+}
+
+# Where each defect was found, what it does to users, why it has its severity, and a suggested fix.
+# Severity scale (Phase 4): Critical = application-wide failure, serious data loss or major security failure;
+# Major = important functionality broken for users; Medium = partly broken or has a workaround;
+# Minor = small visual or usability issue with limited impact. Priority (P0–P3) is about fix order, set separately.
+IMPACT = {
+ "BUG-01": dict(found="15 Dec cycle: UI script + API checks",
+                impact="No customer can sign in or register, so nobody can place an order. The shop still looks normal because the storefront falls back to a built-in catalogue, which hides the outage.",
+                why="Critical: the core purchase flow fails for every user, every time, with no workaround.",
+                fix="Restore the API's database connection (check the connection string and database availability), and make /api/health check the database so monitoring catches this."),
+ "BUG-02": dict(found="15 Dec cycle: UI script (boundary values 47 / 48)",
+                impact="Wholesale customers pay the base price although a lower bulk price is advertised; on 240+ units the overcharge grows. Risk of complaints and refunds.",
+                why="Major: money is calculated wrongly for an advertised feature; there is a workaround only in the sense of not buying in bulk.",
+                fix="Use the matching tier price in the product-page subtotal and in the cart total (one shared price function), and add a unit test at each tier boundary."),
+ "BUG-03": dict(found="CI log review (GitHub Actions), 14 Dec",
+                impact="No direct user impact today, but E2E and Docker checks have not run since 10 Dec, so regressions can reach production unnoticed.",
+                why="Medium: a safety net is broken; the product works and tests can still be run by hand.",
+                fix="Generate a valid 32-byte test key (openssl rand -base64 32) for ci.yml and re-run the pipeline."),
+ "BUG-06": dict(found="CI log review (GitHub Actions), 14 Dec",
+                impact="No user impact. Every run is red, so a real test failure would not stand out and the production image is never built in CI.",
+                why="Medium: the release check is broken but the tests themselves pass and a workaround exists.",
+                fix="Add public/.gitkeep or remove the COPY line from the Dockerfile."),
+ "BUG-08": dict(found="Role-based access session (script 10), investigated with script 11",
+                impact="Developers, QA testers and team leads cannot submit or track their own expenses: the page they are sent to crashes. Owners and managers are not affected, so the team may not notice.",
+                why="Major: an important workflow is completely broken for three default roles, with no workaround inside their role.",
+                fix="Build the finance project filter per model (do not add projectId: null for PaymentSchedule), or skip loading payment schedules when the user cannot view finance; add a test that opens /finance/expenses as each default role."),
+ "BUG-09": dict(found="Exploratory session (script 13), confirmed at the 150 / 151 boundary",
+                impact="A user who types a long name is told the field is \"Required\" while it is full, and has to guess what is wrong.",
+                why="Minor: misleading message with limited impact; the user can recover by shortening the name.",
+                fix="Only use the custom \"Required\" message for the empty case (min), and let max() report \"150 characters or fewer\"; show a character counter."),
+ "BUG-07": dict(found="15 Dec cycle: console during smoke test (2 of 8 loads)",
+                impact="Users see a normal page; React discards the server HTML and re-renders, which slows the first load.",
+                why="Minor: intermittent, invisible to users, small performance cost.",
+                fix="Render time- or random-dependent values only in the browser (useEffect), or pass the same value from server to client."),
+ "BUG-04": dict(found="15 Dec cycle: UI script and screen-size matrix",
+                impact="Two products show an empty image box, which looks unprofessional and may reduce sales of those items.",
+                why="Minor: visual issue on two products; buying still works.",
+                fix="Replace the two image URLs and add a placeholder image for any image that fails to load."),
+ "BUG-05": dict(found="15 Dec cycle: screen-size matrix",
+                impact="On a narrow window the page can be nudged 4 px sideways, which feels loose on touch screens.",
+                why="Minor: cosmetic, no function affected.",
+                fix="Let the Zone cards shrink (min-width: 0 / max-width: 100%) or reduce their gap on narrow screens."),
 }
 LIFECYCLE = ["New", "Assigned", "In Progress", "Fixed", "Retest", "Verified", "Closed"]
 SIDE_STATES = ["Reopened", "Rejected", "Duplicate", "Deferred"]
 
+FOLLOW_UP = {"BUG-08", "BUG-09"}  # found in the same-day follow-up session (scripts 10–14), kept apart from the main-cycle totals
 def bug_records():
     out = []
     for b in D.bugs:
         x = BUGX[b["id"]]
         out.append(dict(id=b["id"], project=b["app"], title=b["title"], module=x["module"],
                         severity=SEV[b["sev"]], severity_original=b["sev"], priority=PRI[b["pri"]], priority_original=b["pri"],
-                        status="New", status_note="Reported; no fix deployed yet", retest="Not retested (no fix deployed)",
+                        status="New", status_note="No fix deployed yet", retest="Not retested (no fix deployed)",
                         date=BUG_DATE, env=b["env"], device=b["dev"], pre=b["pre"], steps=b["steps"], expected=b["exp"], actual=b["act"],
                         notes=b["notes"], repro=x["repro"], related=x["tcs"], cause_label=x["cause"][0], cause=x["cause"][1],
-                        shots=b["shots"], log=b.get("link")))
+                        shots=b["shots"], log=b.get("link"), found=IMPACT[b["id"]]["found"], impact=IMPACT[b["id"]]["impact"],
+                        why=IMPACT[b["id"]]["why"], fix=IMPACT[b["id"]]["fix"], report_status=b["status"],
+                        cycle="follow-up" if b["id"] in FOLLOW_UP else "main",
+                        cycle_label="Follow-up session, 15 Dec 2026" if b["id"] in FOLLOW_UP else "Main test cycle, 15 Dec 2026"))
     return out
 
 def tc_records():
@@ -186,11 +237,11 @@ def api_records():
 DOCUMENTED = [
  dict(project="PaySure", date="2026-12-02", source="PHASE_1_TEST_REPORT.md", suite="HTTP route checks", passed=9, total=9),
  dict(project="PaySure", date="2026-12-02", source="PHASE_1_TEST_REPORT.md", suite="Browser checks (desktop + mobile)", passed=20, total=20),
- dict(project="PaySure", date="2026-12-02", source="PHASE_2_TEST_REPORT.md", suite="Integration, tenant isolation (Vitest)", passed=64, total=64),
+ dict(project="PaySure", date="2026-12-02", source="PHASE_2_TEST_REPORT.md", suite="Integration, tenant isolation (Vitest) — earlier phase snapshot", passed=64, total=64, superseded=True),
  dict(project="PaySure", date="2026-12-02", source="PHASE_2_TEST_REPORT.md", suite="Auth / tenancy E2E", passed=35, total=35),
- dict(project="PaySure", date="2026-12-02", source="PHASE_4_TEST_REPORT.md", suite="Integration (Vitest)", passed=108, total=108),
+ dict(project="PaySure", date="2026-12-02", source="PHASE_4_TEST_REPORT.md", suite="Integration (Vitest) — earlier phase snapshot", passed=108, total=108, superseded=True),
  dict(project="PaySure", date="2026-12-02", source="PHASE_4_TEST_REPORT.md", suite="Verification E2E (5 runs)", passed=30, total=30),
- dict(project="PaySure", date="2026-12-02", source="PHASE_5_TEST_REPORT.md", suite="Integration (Vitest)", passed=145, total=145),
+ dict(project="PaySure", date="2026-12-02", source="PHASE_5_TEST_REPORT.md", suite="Integration (Vitest), latest phase", passed=145, total=145),
  dict(project="PaySure", date="2026-12-02", source="PHASE_5_TEST_REPORT.md", suite="Receipts E2E, file upload + scan", passed=24, total=24),
  dict(project="BrandAI", date="2026-12-14", source="GitHub Actions run 49236481626", suite="Unit (Vitest)", passed=193, total=193),
  dict(project="BrandAI", date="2026-12-14", source="GitHub Actions run 49236481626", suite="Integration (Vitest)", passed=150, total=150),

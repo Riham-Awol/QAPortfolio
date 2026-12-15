@@ -729,3 +729,45 @@ table.mini{width:100%}table.mini td{overflow-wrap:anywhere}
 .send-opts .btn{border-radius:999px;cursor:pointer;font-family:inherit}
 .linkish{background:none;border:0;padding:0;margin-top:6px;color:var(--navy);font:inherit;font-weight:700;cursor:pointer;text-decoration:underline}
 [hidden]{display:none!important}
+/* ---------- QA in practice, services, project environment */
+.toc-band{padding:18px 0 0}
+.tagline{font-family:var(--mono);font-size:11.5px;font-weight:700;letter-spacing:.04em;padding:3px 9px;border-radius:3px;text-transform:none}
+.tagline.real{background:var(--pass-bg);color:var(--pass)}
+.tagline.sample{background:var(--warn-bg);color:var(--warn)}
+.tight{margin:6px 0 0;padding-left:20px}.tight li{margin:3px 0}
+table.mini td,table.mini th{padding:8px 10px;font-size:13.5px}
+.report{margin-top:24px}
+.rep-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 28px}
+.rep-grid>div{border-top:1px solid var(--line);padding:12px 0}
+.rep-grid h4{margin:0 0 6px;font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--wine)}
+.rep-grid p{margin:0 0 6px;font-size:14.5px}
+@media (max-width:760px){.rep-grid{grid-template-columns:1fr}}
+.tri-grid{align-items:start}
+.tri h3{margin:0 0 10px;color:var(--navy)}
+.tri .kv{font-size:14px}
+.cls-chip{font-family:var(--mono);font-size:11.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;background:var(--navy);color:#fff;padding:3px 9px;border-radius:3px}
+.mini-stats{margin:0 0 24px}
+.mini-stats .stat b{font-size:44px}
+.matrix{font-size:12.5px;min-width:860px}
+.matrix th small,.matrix td small{display:block;font-family:var(--mono);font-size:10.5px;text-transform:none;letter-spacing:0;font-weight:400;opacity:.8}
+.matrix tbody th{position:static;background:var(--mist);color:var(--navy);font-family:var(--sans);font-size:13px;text-transform:none;letter-spacing:0;font-weight:700;min-width:170px}
+.matrix tbody th small{color:var(--muted)}
+.matrix td{padding:8px 9px}
+.matrix td .exp{display:block;color:var(--muted);font-size:11.5px}
+.matrix td .exp::before{content:"Exp: "}
+.matrix td .obs{display:block;font-weight:700}
+.matrix td.ok .obs{color:var(--pass)}
+.matrix td.bad{background:var(--fail-bg)}.matrix td.bad .obs{color:var(--fail)}
+.ev-grid.sm{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.pkg{display:flex;flex-direction:column}
+.pkg ul{flex:1;padding-left:20px}.pkg li{margin:5px 0;font-size:14.5px}
+.pkg .btn{align-self:flex-start}
+.process{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.process li{display:flex;gap:14px;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:var(--shadow)}
+.process .pn{flex:none;width:38px;height:38px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:900;font-family:var(--sans)}
+.process b{color:var(--navy)}.process p{margin:4px 0 0;font-size:14.5px;color:var(--ink-2)}
+.muted-row td{color:var(--muted)}
+table.env th{position:static;width:34%;background:var(--mist);color:var(--navy)}
+.comp-card .more{display:block;margin-top:10px;font-weight:700;color:var(--lav-ink);font-size:14px}
+.table-wrap td small{display:block;color:var(--muted);font-size:12px}
+.nw{white-space:nowrap}

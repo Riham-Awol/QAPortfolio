@@ -1,0 +1,13 @@
+﻿ID,Area,Action,Observed,Evidence
+X-01,Unusual input,Submit the form with every field empty,Stayed on /o/qa-test-workspace/projects/new; Required,X-01-empty.png
+X-02,Unusual input,Project name of spaces only,URL /o/qa-test-workspace/projects/new; Required,
+X-03,Boundary,Project name of 302 characters,URL /o/qa-test-workspace/projects/new; Required,
+X-03-150,Boundary,Project name of exactly 150 characters,URL /o/qa-test-workspace/projects/cmxopyuvr000hkx07wlgvug49; project created,
+X-03-151,Boundary,Project name of exactly 151 characters,URL /o/qa-test-workspace/projects/new; Required,X-03-151-chars.png
+X-04,Boundary,Deadline (1 Mar 2027) earlier than start date (10 Mar 2027),URL /o/qa-test-workspace/projects/new; Deadline must be after the start date,X-04-dates.png
+X-05,Duplicate submission,"Double-click ""Create project""","Projects named ""QA-EXP double click"": 1",
+X-06,Interrupted workflow,"Type a name, then refresh the page before saving","Name field after refresh: """"; no leave-page warning was shown",
+X-07,Session expiration,"Fill the form, delete the session cookie (simulates expiry), then submit",URL /login; Please log in to your account / Log in / Network error. Please try again.,X-07-session-lost.png
+X-07b,Session expiration,Check whether the project was created anyway,"Projects named ""QA-EXP session lost"": 0",
+X-08,Concurrent actions,"Submit the same project name and code ""QAX2"" from two tabs at the same moment","Tab 1: /o/qa-test-workspace/projects/cmxopxyl9000lia0809eqza3v (no message); Tab 2: /o/qa-test-workspace/projects/new (no message); projects named ""QA-EXP two tabs"": 1",
+X-09,Navigation & state,"Create a project, then press Back","After create: /o/qa-test-workspace/projects/cmxopy6zk000fjq08kwcxaz3t; after Back: /o/qa-test-workspace/projects/new, name field """"",

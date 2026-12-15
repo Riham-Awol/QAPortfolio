@@ -7,7 +7,7 @@
   const strip = (s) => String(s ?? '').replace(/<[^>]+>/g, '');
   const pct = (a, b) => (b ? Math.round((1000 * a) / b) / 10 + '%' : 'Unavailable');
   const label = (s) => `<span class="label ${s === 'Passed' ? 'pass' : s === 'Failed' ? 'fail' : 'block'}">${s === 'Passed' ? '✓ ' : s === 'Failed' ? '✕ ' : ''}${esc(s)}</span>`;
-  const sevCls = { Critical: 'fail', Major: 'fail', Medium: 'block', Minor: 'muted-l', Trivial: 'muted-l' };
+  const sevCls = { Critical: 'fail', Major: 'fail', Medium: 'block', Minor: 'muted-l' };
   const PRE = document.querySelector('link[href*="assets/css/style.css"]').getAttribute('href').replace(/assets\/css\/style.css.*$/, '');
   const OPEN = ['New', 'Assigned', 'In Progress', 'Reopened', 'Deferred', 'Retest'];
   const FIXED = ['Fixed', 'Retest', 'Verified', 'Closed'];
@@ -65,7 +65,7 @@
         : '<p class="empty">No test cases match these filters.</p>';
 
       // 3 severity
-      const sevs = ['Critical', 'Major', 'Medium', 'Minor', 'Trivial'].map((s) => [s, sev(s)]);
+      const sevs = ['Critical', 'Major', 'Medium', 'Minor'].map((s) => [s, sev(s)]);
       const smax = Math.max(1, ...sevs.map((s) => s[1]));
       $('#ch-sev .chart').innerHTML = `<div class="hbars">${sevs.map(([s, v]) => `<div class="hb"><span class="hb-l">${s}</span><span class="hb-t">${v ? `<span class="seg" tabindex="0" style="width:${(100 * v) / smax}%;background:${COLORS.bar}" data-tip="${s}: ${v} defect${v === 1 ? '' : 's'}"></span>` : ''}</span><span class="hb-v">${v}</span></div>`).join('')}</div>` + tableView(['Severity', 'Defects'], sevs);
 
@@ -80,10 +80,14 @@
       $('#ch-cmp .chart').innerHTML = `<div class="hbars">${cmp.map(([p, c, r, b]) => `<div class="hb"><span class="hb-l">${esc(p)}</span><span class="hb-t">${r === null ? '<span class="na">No cases in this run</span>' : `<span class="seg" tabindex="0" style="width:${r}%;background:${COLORS.bar}" data-tip="${p}: ${r}% pass rate over ${c} cases, ${b} defect(s)"></span>`}</span><span class="hb-v">${r === null ? '—' : r + '%'}</span></div>`).join('')}</div>
         <p class="small muted">Pass rate per project. PaySure and Yora Beauty have no cases in this run.</p>` + tableView(['Project', 'Cases', 'Pass rate', 'Defects', 'Requirements covered'], cmp.map(([p, c, r, b, q]) => [p, c, r === null ? 'Unavailable' : r + '%', b, q]));
 
-      // 6 activity history (not filtered: it describes the testing timeline)
-      const amax = Math.max(...QA.activity.map((a) => a.n));
-      $('#ch-act .chart').innerHTML = `<div class="hbars">${QA.activity.map((a) => `<div class="hb"><span class="hb-l">${a.date}</span><span class="hb-t"><span class="seg" tabindex="0" style="width:${(100 * a.n) / amax}%;background:${COLORS.bar};opacity:${a.kind === 'run' ? 1 : 0.55}" data-tip="${esc(a.what)}: ${a.n} results"></span></span><span class="hb-v">${a.n}</span></div>`).join('')}</div>
-        <ul class="act">${QA.activity.map((a) => `<li><b>${a.date}</b> ${esc(a.what)}</li>`).join('')}</ul><p class="small muted">Results per date. Only 15 Dec is my own execution; the others are documented or CI results. Not affected by filters.</p>`;
+      // 6 role-based access (separate session, not affected by filters)
+      const roles = [...new Set(QA.rbac.map((r) => r.role))];
+      const rb = roles.map((r) => { const x = QA.rbac.filter((y) => y.role === r); return [r, x.length, x.filter((y) => y.match).length]; });
+      const rmax = Math.max(...rb.map((r) => r[1]));
+      const ok = QA.rbac.filter((r) => r.match).length;
+      $('#ch-rbac .chart').innerHTML = `<div class="hbars">${rb.map(([r, n, m]) => `<div class="hb"><span class="hb-l">${esc(r)}</span><span class="hb-t"><span class="seg" tabindex="0" style="width:${(100 * m) / rmax}%;background:${COLORS.bar}" data-tip="${r}: ${m} of ${n} checks as expected"></span>${n - m ? `<span class="seg" tabindex="0" style="width:${(100 * (n - m)) / rmax}%;background:${COLORS.Failed}" data-tip="${r}: ${n - m} different from expected (BUG-08)"></span>` : ''}</span><span class="hb-v">${m}/${n}</span></div>`).join('')}</div>
+        <ul class="legend-l"><li><i style="background:${COLORS.bar}"></i>As expected</li><li><i style="background:${COLORS.Failed}"></i>Different from expected</li></ul>
+        <p class="small muted">${ok} of ${QA.rbac.length} checks matched the access defined in the app's permission table. Not affected by filters. <a href="qa-practice.html#rbac">Full matrix →</a></p>` + tableView(['Role', 'Checks', 'As expected', 'Different'], rb.map(([r, n, m]) => [r, n, m, n - m]));
     };
     dash.addEventListener('change', render); dash.addEventListener('reset', () => setTimeout(render));
     render();
@@ -147,19 +151,20 @@
       $('#bug-list').innerHTML = current.length ? current.map((b) => `<details class="slide bug sev-${b.severity.toLowerCase()}" id="${b.id}">
         <summary class="bug-head"><span class="id">${b.id}</span><span>${esc(b.project)}</span><span class="label ${sevCls[b.severity]}">${b.severity}</span><span class="pri">${b.priority}</span><span class="st">${b.status}</span><span class="bt">${esc(strip(b.title))}</span></summary>
         <div class="bug-body"><div>
-          <dl class="kv"><dt>Module</dt><dd>${esc(b.module)}</dd><dt>Environment</dt><dd>${esc(b.env)}</dd><dt>Browser / device</dt><dd>${esc(b.device)}</dd><dt>Preconditions</dt><dd>${esc(b.pre)}</dd>
-          <dt>Reproducibility</dt><dd>${esc(b.repro)}</dd><dt>Date reported</dt><dd>${b.date}</dd><dt>Status</dt><dd>${b.status}: ${esc(b.status_note)}</dd><dt>Retest result</dt><dd>${esc(b.retest)}</dd>
-          <dt>Related cases</dt><dd>${b.related.length ? b.related.map((t) => t.startsWith('API') ? `<a href="automation.html#api">${t}</a>` : `<a href="test-cases.html#${t}">${t}</a>`).join(', ') : 'None (found in a CI log)'}</dd></dl>
+          <dl class="kv"><dt>Module</dt><dd>${esc(b.module)}</dd><dt>Found in</dt><dd>${esc(b.cycle_label)} · ${esc(b.found)}</dd><dt>Environment</dt><dd>${esc(b.env)}</dd><dt>Browser / device</dt><dd>${esc(b.device)}</dd><dt>Preconditions</dt><dd>${b.pre}</dd>
+          <dt>Severity</dt><dd><span class="label ${sevCls[b.severity]}">${b.severity}</span> ${esc(b.why)}</dd><dt>Priority</dt><dd>${b.priority} (fix order, set separately from severity)</dd>
+          <dt>User impact</dt><dd>${esc(b.impact)}</dd><dt>Frequency</dt><dd>${esc(b.repro)}</dd><dt>Date reported</dt><dd>${b.date}</dd><dt>Status</dt><dd>${b.status}: ${esc(b.status_note)}</dd><dt>Retest status</dt><dd>${esc(b.retest)}</dd>
+          <dt>Related cases</dt><dd>${b.related.length ? b.related.map((t) => t.startsWith('API') ? `<a href="automation.html#api">${t}</a>` : /^[A-Z]-\d/.test(t) ? `<a href="test-cases.html#${t}">${t}</a>` : `<a href="qa-practice.html">${esc(t)}</a>`).join(', ') : 'None (found in a CI log)'}</dd></dl>
           <div class="funnel"><div class="stage"><b>Steps</b><div><ol>${b.steps.map((s) => `<li>${s}</li>`).join('')}</ol></div></div>
           <div class="stage"><b>Expected</b><div>${esc(b.expected)}</div></div><div class="stage"><b>Actual</b><div>${esc(b.actual)}</div></div>
-          <div class="stage"><b>${esc(b.cause_label)}</b><div>${esc(b.cause)}</div></div></div>
+          <div class="stage"><b>${esc(b.cause_label)} cause</b><div>${esc(b.cause)}</div></div><div class="stage"><b>Suggested resolution</b><div>${esc(b.fix)}</div></div></div>
           <p class="small">${b.notes}</p></div>
         <div class="shots">${b.shots.map(([p, c]) => `<figure><button class="thumb-btn" data-full="assets/evidence/${p}" data-caption="${esc(c)} — ${b.id}"><img src="assets/evidence/${p}" alt="${esc(c)}" loading="lazy"></button><figcaption>${esc(c)}</figcaption></figure>`).join('')}
           ${b.log ? `<p class="small">Log evidence: <a href="${b.log}" target="_blank" rel="noopener">GitHub Actions run ↗</a></p>` : ''}</div></div></details>`).join('')
         : '<p class="empty">No defects match these filters.</p>';
     };
     bf.addEventListener('change', render); bf.addEventListener('reset', () => setTimeout(render));
-    $('#bug-csv').addEventListener('click', () => csv(current, [['Bug ID', 'id'], ['Title', 'title'], ['Project', 'project'], ['Module', 'module'], ['Severity', 'severity'], ['Priority', 'priority'], ['Status', 'status'], ['Date', 'date'], ['Reproducibility', 'repro'], ['Expected', 'expected'], ['Actual', 'actual'], ['Cause status', 'cause_label'], ['Cause', 'cause'], ['Related cases', 'related'], ['Retest', 'retest']], 'defects-filtered.csv'));
+    $('#bug-csv').addEventListener('click', () => csv(current, [['Bug ID', 'id'], ['Title', 'title'], ['Project', 'project'], ['Module', 'module'], ['Severity', 'severity'], ['Priority', 'priority'], ['Status', 'status'], ['Date', 'date'], ['Reproducibility', 'repro'], ['Expected', 'expected'], ['Actual', 'actual'], ['Cause status', 'cause_label'], ['Cause', 'cause'], ['User impact', 'impact'], ['Why this severity', 'why'], ['Suggested resolution', 'fix'], ['Found in', 'found'], ['Related cases', 'related'], ['Retest', 'retest']], 'defects-filtered.csv'));
     render();
     const openHash = () => { const d = location.hash && document.getElementById(location.hash.slice(1)); if (d && d.tagName === 'DETAILS') { d.open = true; d.scrollIntoView({ block: 'start' }); } };
     addEventListener('hashchange', openHash); openHash();
