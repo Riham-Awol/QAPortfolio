@@ -312,3 +312,32 @@ footer a{color:#fff}
 h2:has(em){margin-bottom:.55em}
 .bug .shots figure:only-child{grid-column:1/-1}
 .bug .shots figure:only-child .thumb-btn{height:190px}
+/* ---------- overflow fixes ---------- */
+.tile,.thumb-btn,.shot button,.link-btn{box-sizing:border-box}
+.thumb-btn,.tile{max-width:100%}
+.tile .cap{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+h2,h3,.deck-h{overflow-wrap:break-word}
+@media (max-width:420px){h2{font-size:34px}.deck-h{font-size:28px}}
+.hero .script{max-width:100%;margin-left:.6em}
+.hero-grid>*{min-width:0}
+.stat-tiles{grid-template-columns:repeat(auto-fit,minmax(96px,1fr))}
+.stat-tiles b{font-size:clamp(24px,7vw,32px)}
+.steps li{min-width:0}
+.steps{overflow:hidden}
+.contact-card>div{min-width:0}
+@media (max-width:900px){
+  .portrait{width:min(260px,72%)}
+  .portrait .t1{left:-8px} .portrait .t2{right:-8px} .portrait .t3{right:0}
+  .portrait .back{inset:-10px -10px 10px 10px}
+}
+/* keep portrait decorations inside their box */
+.portrait{padding:18px 18px 16px 26px}
+.portrait .back{inset:4px 4px 30px 40px}
+.portrait .t1{left:0;bottom:70px} .portrait .t2{right:0;top:44px} .portrait .t3{right:24px;bottom:0}
+@media (max-width:900px){.portrait .t1{left:0}.portrait .t2{right:0}.portrait .t3{right:20px}.portrait .back{inset:4px 4px 30px 36px}}
+@media (max-width:480px){.tile .cap{display:none}.hero .script{margin-left:.2em;font-size:42px}}
+h2 em{max-width:100%;white-space:normal}
+.hero-grid>div:first-child{overflow-x:clip;overflow-clip-margin:0}
+.stat-tiles b{font-size:clamp(22px,6vw,32px)}
+@media (max-width:440px){h2{font-size:32px}h2 em{font-size:1.05em}}
+@media (max-width:440px){h2 em{display:inline;transform:none;margin-left:.15em}}
