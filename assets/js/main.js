@@ -1,0 +1,53 @@
+// Mobile nav
+const toggle = document.querySelector('.nav-toggle');
+const nav = document.getElementById('nav');
+toggle?.addEventListener('click', () => {
+  const open = nav.classList.toggle('open');
+  toggle.setAttribute('aria-expanded', String(open));
+});
+nav?.addEventListener('click', (e) => {
+  if (e.target.closest('a')) { nav.classList.remove('open'); toggle.setAttribute('aria-expanded', 'false'); }
+});
+
+// Highlight the current section in the nav
+const links = [...document.querySelectorAll('.nav a[href^="#"]')];
+const io = new IntersectionObserver((entries) => {
+  entries.forEach((en) => {
+    if (en.isIntersecting) links.forEach((a) => a.classList.toggle('active', a.getAttribute('href') === '#' + en.target.id));
+  });
+}, { rootMargin: '-45% 0px -50% 0px' });
+document.querySelectorAll('main section[id]').forEach((s) => io.observe(s));
+
+// Lightbox: any element with data-full opens the full-size image
+const lb = document.getElementById('lightbox');
+const lbImg = lb.querySelector('img');
+const lbCap = lb.querySelector('figcaption');
+const lbClose = lb.querySelector('.close');
+let lastFocus = null;
+function openLightbox(src, caption) {
+  lastFocus = document.activeElement;
+  lbImg.src = src; lbImg.alt = caption; lbCap.textContent = caption;
+  lb.classList.add('open'); lb.setAttribute('aria-hidden', 'false');
+  lbClose.focus();
+}
+function closeLightbox() {
+  lb.classList.remove('open'); lb.setAttribute('aria-hidden', 'true'); lbImg.src = '';
+  lastFocus?.focus();
+}
+document.addEventListener('click', (e) => {
+  const t = e.target.closest('[data-full]');
+  if (t) { e.preventDefault(); openLightbox(t.dataset.full, t.dataset.caption || t.querySelector('img')?.alt || ''); }
+});
+lbClose.addEventListener('click', closeLightbox);
+lb.addEventListener('click', (e) => { if (e.target === lb) closeLightbox(); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && lb.classList.contains('open')) closeLightbox(); });
+
+// Evidence gallery filters
+const filterBtns = document.querySelectorAll('.filters button');
+filterBtns.forEach((b) => b.addEventListener('click', () => {
+  filterBtns.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+  const f = b.dataset.filter;
+  document.querySelectorAll('.gallery .shot').forEach((s) => {
+    s.hidden = !(f === 'all' || s.dataset.cat.split(' ').includes(f));
+  });
+}));

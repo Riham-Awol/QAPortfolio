@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>QA Work Sample — 5C Mentorship — Riham Awol</title>
+<style>
+@page{size:A4;margin:16mm 16mm 18mm}
+body{font:10.4pt/1.5 Arial,sans-serif;color:#1d2433;margin:0}
+h1{font-size:20pt;color:#14213d;margin:0 0 2px}
+.sub{color:#5d6778;margin:0 0 14px}
+h2{font-size:12.5pt;color:#14213d;border-bottom:1.5px solid #1f5eff;padding-bottom:3px;margin:18px 0 8px;break-after:avoid}
+table{border-collapse:collapse;width:100%;font-size:9.4pt;margin:6px 0 10px;break-inside:auto}
+th,td{border:1px solid #d6dbe4;padding:5px 7px;text-align:left;vertical-align:top}
+th{background:#eef2f8}
+tr{break-inside:avoid}
+.pass{color:#137a3f;font-weight:700}.fail{color:#b42318;font-weight:700}.warn{color:#8a5a00;font-weight:700}
+figure{margin:8px 0;break-inside:avoid;text-align:center}
+figure img{max-height:300px;max-width:100%;border:1px solid #d6dbe4}
+.row{display:flex;gap:10px;justify-content:center}.row figure{flex:1}
+figcaption{font-size:8.8pt;color:#5d6778}
+.box{background:#f1f5ff;border-left:4px solid #1f5eff;padding:8px 12px;margin:10px 0}
+ul{margin:4px 0;padding-left:18px}
+</style></head><body>
+<h1>QA Work Sample — 5C Mentorship</h1>
+<p class="sub">Riham Awol · QA & Development · Report prepared 15 December 2026 · Live product: www.5c-mentorship.com</p>
+
+<div class="box"><b>Summary.</b> I tested a live mentorship and payments platform end to end, on desktop, mobile and several browsers. Across the first QA pass and a 43-case test workbook, I logged and retested 297 defects (15 + 282). The latest nightly regression (14 Dec 2026) passes in Chromium, Firefox and WebKit, together with the API suite.</div>
+
+<h2>1. Project overview</h2>
+<p>5C Mentorship connects mentees with industry experts. Mentees pay for programs (PayPal), book sessions, message mentors and leave reviews; mentors earn and withdraw money; sponsors fund mentees; admins manage everything. Web app (React, Node.js, MongoDB) plus a mobile app.</p>
+
+<h2>2. Testing objectives</h2>
+<ul><li>Prove that the critical journeys (sign-up → pay → session → review → payout) work for every role.</li>
+<li>Find defects that put money, data or security at risk before real users do.</li>
+<li>Check that the app works on phones and in the main browser engines.</li>
+<li>Leave an automated regression suite so fixes stay fixed.</li></ul>
+
+<h2>3. Scope</h2>
+<p><b>In:</b> registration and verification, login and sessions, profiles, programs, payments (success, failure, duplicates, delayed webhook), sessions and time zones, reviews, messaging, earnings and withdrawals, refunds, sponsorship, roles, account deletion, interrupted workflows, mobile, cross-browser.<br>
+<b>Out:</b> PayPal's own systems (sandbox only), production data.</p>
+
+<h2>4. Test environment</h2>
+<table><tr><th>Item</th><th>Detail</th></tr>
+<tr><td>Stack</td><td>React front end, Node.js/Express API, MongoDB replica set, MailDev inbox, PayPal sandbox; seeded accounts per role</td></tr>
+<tr><td>Browsers</td><td>Chromium, Firefox, WebKit (Safari engine), Microsoft Edge</td></tr>
+<tr><td>Devices (emulated)</td><td>Pixel 7, iPhone 13, Pixel 5, iPad Mini; phones 412 / 375 / 360 / 320 px</td></tr>
+<tr><td>Tools</td><td>Playwright, Selenium (Python), Postman/Newman, k6, OWASP ZAP, axe/Lighthouse, GitHub Actions</td></tr></table>
+
+<h2>5. Test scenarios (selection)</h2>
+<table><tr><th>ID</th><th>Scenario</th><th>Type</th><th>As received</th><th>After fixes</th></tr>
+<tr><td>E2E-001</td><td>New mentee registration to active account</td><td>Positive + concurrency</td><td class="fail">FAIL</td><td class="pass">PASS</td></tr>
+<tr><td>E2E-006</td><td>Failed payment must not create an enrollment</td><td>Negative</td><td class="fail">FAIL</td><td class="pass">PASS</td></tr>
+<tr><td>E2E-007</td><td>Duplicate payment prevention</td><td>Negative / boundary</td><td class="fail">FAIL</td><td class="pass">PASS</td></tr>
+<tr><td>E2E-010</td><td>Time-zone integrity (incl. daylight saving)</td><td>Boundary</td><td class="fail">FAIL</td><td class="pass">PASS</td></tr>
+<tr><td>E2E-026</td><td>Role-based security</td><td>Security</td><td class="fail">FAIL</td><td class="pass">PASS</td></tr>
+<tr><td>E2E-033</td><td>Browser refresh and interrupted workflow</td><td>Exploratory</td><td class="fail">FAIL (5 defects)</td><td class="pass">PASS</td></tr>
+<tr><td>E2E-034</td><td>Mobile end-to-end journey</td><td>Responsive</td><td class="fail">FAIL (7 defects)</td><td class="pass">PASS</td></tr>
+<tr><td>E2E-035</td><td>Cross-browser end-to-end validation</td><td>Compatibility</td><td class="fail">FAIL</td><td class="pass">PASS</td> </tr></table>
+<p style="font-size:9pt;color:#5d6778">E2E-035 after fixes: Chromium, WebKit and Edge passed; Firefox was blocked in that run by an agreed decision and has passed in the nightly suite since.</p>
+
+<h2>6. Test execution</h2>
+<ul><li>Each workbook case was run on the build <b>as received</b>, defects were logged, and the case was re-run <b>after fixes</b> with four independent checks (Playwright UI, Selenium UI, Newman API, k6 concurrency) plus a database check.</li>
+<li>Final regression: 38 cases → 37/38, then <b>38/38</b> on the next build.</li>
+<li>Nightly regression, 14 Dec 2026:</li></ul>
+<table><tr><th>Suite</th><th>Result</th></tr>
+<tr><td>Unit (earnings model)</td><td class="pass">168 passed</td></tr>
+<tr><td>5C API (authorization, payments, refunds)</td><td class="pass">164 passed, 1 skipped</td></tr>
+<tr><td>5C golden-path E2E</td><td class="pass">13 passed</td></tr>
+<tr><td>Browser regression — Chromium / Firefox / WebKit</td><td class="pass">74 / 53 / 53 passed</td></tr>
+<tr><td>Postman (Newman)</td><td class="pass">29 / 29 assertions</td></tr></table>
+
+<h2>7. Bugs identified (examples)</h2>
+<table><tr><th>ID</th><th>Bug</th><th>Severity</th><th>Status</th></tr>
+<tr><td>BUG-003</td><td>Mentees locked out of paid course material right after paying</td><td>Critical</td><td class="pass">Fixed, verified</td></tr>
+<tr><td>DEF-033-01</td><td>A withdrawal resent after a lost answer was recorded twice</td><td>Critical</td><td class="pass">Fixed, retested</td></tr>
+<tr><td>DEF-033-02</td><td>Leaving checkout at PayPal locked the program on "Already Subscribed"</td><td>High</td><td class="pass">Fixed, retested</td></tr>
+<tr><td>DEF-034-03</td><td>Header wider than phones under 410 px; profile menu (logout) off-screen</td><td>High</td><td class="pass">Fixed, retested</td></tr>
+<tr><td>DEF-034-04</td><td>Top bar covered the title and close button of dialogs</td><td>Medium</td><td class="pass">Fixed, retested</td></tr>
+<tr><td>DEF-033-03</td><td>Lost server answers shown only as "Unknown error"</td><td>Medium</td><td class="pass">Fixed, retested</td></tr></table>
+<p>Defects by severity (workbook): 59 Critical · 87 High · 86 Medium · 50 Low — 281 of 282 closed after retest.</p>
+
+<h2>8. Evidence</h2>
+<div class="row">
+<figure><img src="../../../assets/evidence/5c/bugs/DEF-034-03-before-320px-header-cut.png"><figcaption>DEF-034-03 before the fix (320 px)</figcaption></figure>
+<figure><img src="../../../assets/evidence/5c/bugs/DEF-034-03-after-320px-profile-menu.png"><figcaption>After the fix — retest passed</figcaption></figure>
+<figure><img src="../../../assets/evidence/5c/bugs/E2E-033-before-checkout-after-leaving-paypal.png" style="max-height:200px"><figcaption>DEF-033-02 before the fix</figcaption></figure>
+</div>
+<div class="row">
+<figure><img src="../../../assets/evidence/5c/crossbrowser/chromium-4-paid.png" style="max-height:150px"><figcaption>E2E-035 Chromium — paid</figcaption></figure>
+<figure><img src="../../../assets/evidence/5c/crossbrowser/webkit-4-paid.png" style="max-height:150px"><figcaption>E2E-035 WebKit — paid</figcaption></figure>
+<figure><img src="../../../assets/evidence/5c/crossbrowser/edge-4-paid.png" style="max-height:150px"><figcaption>E2E-035 Edge — paid</figcaption></figure>
+</div>
+
+<h2>9. Final testing summary</h2>
+<ul><li>All critical journeys pass for every role after fixes, on desktop and on phones from 320 px up.</li>
+<li>The release-readiness review met 11 of 12 criteria; the open item (which browsers to support officially) was left to the owner.</li>
+<li>Regression is automated and runs nightly; it was green on 14 Dec 2026.</li>
+<li><b>Limitations:</b> mobile results are from emulation, not physical devices; load tests ran on a local machine (50 virtual users), so production capacity was not measured.</li></ul>
+<p style="font-size:9pt;color:#5d6778">Sources: 5C repository (private) — deliverables/06_Bug_Resolution_Report.md, 07_QA_Testing_Report.md, tests/workbook/results/*, GitHub Actions run 49339890062. I use Claude as an assistant for automation code and documentation; I reviewed all results in this report.</p>
+</body></html>
