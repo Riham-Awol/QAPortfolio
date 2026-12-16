@@ -9,9 +9,9 @@ EMAIL = "rihamha1920@gmail.com"
 from stats import STATS as _S
 
 EXPERIENCE = [
- dict(org="EthSwitch", role="QA (Quality Assurance)", when="October 2026 – present", kind="QA",
+ dict(org="EthSwitch", role="QA Engineer", when="October 2026 – present", kind="QA",
       tech=["Manual testing", "Functional testing", "Regression testing"],
-      qa=["Current QA role since October 2026. Internal systems, data and documents are confidential and are not shown or described on this site."],
+      qa=["Testing on the Shared Digital Lending project", "Internal systems, data and documents are confidential and are not shown or described on this site"],
       dev=[], helps="", deliver=[], proof=""),
  dict(org="Independent QA test cycle: five live web applications", role="QA tester (independent project)", when="December 2026",
       kind="QA", tech=["Playwright", "Python (urllib)", "Chrome DevTools", "GitHub Actions logs", "Markdown / PDF reporting"],
@@ -37,7 +37,7 @@ EXPERIENCE = [
       deliver=["Phase test reports in the PaySure repository", "Automated suites in CI"], proof="github.com/Riham-Awol/NehasPay"),
  dict(org="WeTech PLC", role="Software Engineering Intern (Das Homes Call Center project)", when="2026",
       kind="Development", tech=["Internal web tools", "Data workflows"],
-      qa=[], dev=["Built internal tracking tools and data workflows for call-centre lead tracking and property photoshoot scheduling"], helps="",
+      qa=["Tested the Das Homes Call Center project: lead tracking and photoshoot scheduling tools"], dev=["Built internal tracking tools and data workflows for call-centre lead tracking and property photoshoot scheduling"], helps="",
       deliver=["Internal tools"], proof=""),
 ]
 EDUCATION = "BSc Computer Science, HiLCoE School of Computer Science & Technology, Addis Ababa (graduated 16 March 2026). Previously at Hawassa University (2021–2022)."

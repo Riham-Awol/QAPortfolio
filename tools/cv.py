@@ -56,15 +56,15 @@ Currently doing QA work at EthSwitch. I design test cases, reproduce and isolate
 A frontend development background (Tofi Technologies) helps me understand where UI and API defects come from. {PREFS}</p>
 <h2>Skills</h2><div class="sk">{''.join(f'<p><b>{k}:</b> {e(v)}</p>' for k, v in SKILLS)}</div>
 <h2>QA Experience</h2>
-<h3>QA (Quality Assurance) — EthSwitch</h3><p class="meta">October 2026 – present · Addis Ababa, Ethiopia</p>
-<ul><li>QA work in my current role. Details of internal systems and data are confidential.</li></ul>
+<h3>QA Engineer — EthSwitch</h3><p class="meta">October 2026 – present · Addis Ababa, Ethiopia</p>
+<ul><li>Testing on the Shared Digital Lending project. Details of internal systems and data are confidential.</li></ul>
 <h3>QA Tester — Independent test cycle on five live web applications</h3><p class="meta">December 2026 · Playwright, Python, Chrome DevTools · {SITE}work.html</p>
 <ul>{''.join(f'<li>{e(q)}</li>' for q in cycle['qa'][:4])}</ul>
 <h2>Frontend Development Experience</h2>
 <h3>Frontend Developer — Tofi Technologies</h3><p class="meta">September 2024 – February 2025</p>
 <ul>{''.join(f'<li>{e(q)}</li>' for q in tofi['dev'])}<li>Took part in code reviews</li></ul>
 <h3>Software Engineering Intern — WeTech PLC (Das Homes Call Center project)</h3><p class="meta">2026</p>
-<ul>{''.join(f'<li>{e(q)}</li>' for q in wetech['dev'])}</ul>
+<ul>{''.join(f'<li>{e(q)}</li>' for q in wetech['qa'] + wetech['dev'])}</ul>
 <h2>Selected QA Projects</h2>
 <h3>Payment Transaction QA case study (simulated system)</h3><p class="meta">{SITE}fintech-qa.html · PaySim is a fictional payment API I built for practice; no real payment system or data</p>
 <ul><li>Designed {S['ps_scenarios']} payment scenarios (approval, decline, duplicate, reversal, amount boundaries, timeout, retry, authentication, cross-merchant access, reconciliation, references, concurrency)</li>

@@ -44,7 +44,7 @@ def write(rel, text):
 
 # ======================================================================== layout
 NAV = [("index.html", "Home"), ("work.html", "Testing work"), ("fintech-qa.html", "Payment QA"), ("index.html#projects", "Projects"),
-       ("defects.html", "Defects"), ("dashboard.html", "Dashboard"), ("docs.html", "QA docs"), ("services.html", "Services"), ("contact.html", "Contact")]
+       ("skills.html", "Skills"), ("defects.html", "Defects"), ("dashboard.html", "Dashboard"), ("docs.html", "QA docs"), ("services.html", "Services"), ("contact.html", "Contact")]
 SITE = "https://riham-awol.github.io/QAPortfolio/"
 import stats as ST
 S = ST.STATS
@@ -222,7 +222,7 @@ def home():
     <span class="pill-tag t1">QA engineer</span>
     <span class="sticker pink t2">open to remote roles</span>
     <span class="sticker sage t3">{P}/{N} cases passed</span>
-    <div class="hero-social"><a href="{C.GITHUB}" target="_blank" rel="noopener">{svg("code")} GitHub</a><a href="{C.LINKEDIN}" target="_blank" rel="noopener">{svg("in")} LinkedIn</a></div>
+    <div class="hero-social"><a href="{C.GITHUB}" target="_blank" rel="noopener">{svg("code")} GitHub</a><a class="li" href="{C.LINKEDIN}" target="_blank" rel="noopener">{svg("in")} LinkedIn</a></div>
    </div>
   </div>
   <nav class="quick" aria-label="Quick links"><span>Start here:</span>
@@ -301,11 +301,6 @@ def home():
     <li>{ic("doc")}<b>3 · You get the report</b><small>Clear bug reports and a summary</small></li>
     <li>{ic("redo")}<b>4 · Retest</b><small>Fixes verified, regression checked</small></li>
   </ol>
-  <div class="contact-cards">
-    <div class="contact-card">{ic("mail")}<div><b>E-mail</b><a href="mailto:{C.EMAIL}">{C.EMAIL}</a></div></div>
-    <div class="contact-card">{ic("in")}<div><b>LinkedIn</b><a href="{C.LINKEDIN}" target="_blank" rel="noopener">linkedin.com/in/riham-awol</a></div></div>
-    <div class="contact-card">{ic("code")}<div><b>GitHub</b><a href="{C.GITHUB}" target="_blank" rel="noopener">github.com/Riham-Awol</a></div></div>
-  </div>
   <div class="btns"><a class="btn primary" href="contact.html">Contact me</a><a class="btn" href="services.html">QA services</a><a class="btn" href="{CV}" download>Download CV</a><a class="btn" href="assets/docs/Riham-Awol-QA-Profile.pdf" target="_blank" rel="noopener">One-page profile</a></div>
 </div></section>"""
     page("index.html", "Riham Awol — QA Engineer | Manual Testing | API Testing | Playwright Automation",

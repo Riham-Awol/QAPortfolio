@@ -854,3 +854,20 @@ ul.chips{margin-top:26px}
 .portrait .back{bottom:88px!important}
 .portrait .t3{bottom:58px!important}
 .portrait .t1{bottom:128px!important}
+/* LinkedIn in brand blue */
+.portrait .hero-social a.li{background:#0a66c2;border-color:#0a66c2;color:#fff}
+.portrait .hero-social a.li:hover{background:#004182;border-color:#004182}
+/* home contact: light blue instead of graph paper */
+.contact{background-color:var(--blue);background-image:none;min-height:auto;padding:clamp(56px,8vh,96px) 0}
+/* experience: compact cards, heights follow content */
+#experience{padding-block:clamp(48px,7vh,80px)}
+#experience .grid.g2{align-items:start;gap:16px}
+#experience .exp{padding:20px 22px}
+#experience .exp .deck-h{font-size:28px;margin:4px 0 4px}
+#experience .exp .role-line{margin:0 0 10px}
+#experience .exp .navy-box,#experience .exp .dev-box{padding:12px 14px;margin:8px 0}
+#experience .exp ul{margin:4px 0 0}
+#experience .exp .tags{margin-top:10px}
+#experience .grid.g2{display:block;columns:2;column-gap:16px}
+#experience .exp{break-inside:avoid;margin:0 0 16px;display:block;width:100%;box-sizing:border-box}
+@media (max-width:900px){#experience .grid.g2{columns:1}}
