@@ -56,7 +56,7 @@ Currently doing QA work at EthSwitch. I design test cases, reproduce and isolate
 A frontend development background (Tofi Technologies) helps me understand where UI and API defects come from. {PREFS}</p>
 <h2>Skills</h2><div class="sk">{''.join(f'<p><b>{k}:</b> {e(v)}</p>' for k, v in SKILLS)}</div>
 <h2>QA Experience</h2>
-<h3>Quality Assurance — EthSwitch</h3><p class="meta">Current · Addis Ababa, Ethiopia</p>
+<h3>QA (Quality Assurance) — EthSwitch</h3><p class="meta">October 2026 – present · Addis Ababa, Ethiopia</p>
 <ul><li>QA work in my current role. Details of internal systems and data are confidential.</li></ul>
 <h3>QA Tester — Independent test cycle on five live web applications</h3><p class="meta">December 2026 · Playwright, Python, Chrome DevTools · {SITE}work.html</p>
 <ul>{''.join(f'<li>{e(q)}</li>' for q in cycle['qa'][:4])}</ul>
@@ -84,7 +84,7 @@ A frontend development background (Tofi Technologies) helps me understand where 
 
 def profile():
     b = head(f"{NAME} — One-page QA profile").replace("10.2pt/1.42", "10pt/1.4") + top()
-    b += f"""<h2>Profile</h2><p>QA Engineer doing manual, functional, regression and API testing, with Playwright automation and SQL data checks. Current QA work at EthSwitch; previously Frontend Developer at Tofi Technologies (Sep 2024 – Feb 2025). BSc Computer Science, HiLCoE (2026). {PREFS}</p>
+    b += f"""<h2>Profile</h2><p>QA Engineer doing manual, functional, regression and API testing, with Playwright automation and SQL data checks. QA at EthSwitch since October 2026; previously Frontend Developer at Tofi Technologies (Sep 2024 – Feb 2025). BSc Computer Science, HiLCoE (2026). {PREFS}</p>
 <h2>Core skills</h2><div class="sk">{''.join(f'<p><b>{k}:</b> {e(v)}</p>' for k, v in SKILLS[:6])}</div>
 <h2>Work you can check</h2>
 <ul>

@@ -24,7 +24,7 @@
 <meta name="twitter:title" content="Testing work — Riham Awol">
 <meta name="twitter:description" content="All of Riham Awol&#x27;s QA work: manual test cases, bug reports, API testing, Playwright automation, SQL checks and a simulated payment QA case study.">
 <meta name="twitter:image" content="https://riham-awol.github.io/QAPortfolio/assets/img/og-image.png">
-<link rel="stylesheet" href="assets/css/style.css?v=1f5eb65a">
+<link rel="stylesheet" href="assets/css/style.css?v=93025a4b">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -39,16 +39,22 @@
  <div class="grid g3 work"><a class="slide work-card" href="fintech-qa.html"><span class="tagline sample">Simulated system</span><h3>Payment transaction QA</h3><p>12 payment scenarios, 5 defects, Playwright + Postman + SQL, final report.</p><span class="more">Open →</span></a><a class="slide work-card" href="test-cases.html"><span class="tagline real">Live applications</span><h3>Manual test cases</h3><p>55 cases on 5 live apps: positive, negative, boundary; 48 passed, 7 failed.</p><span class="more">Open →</span></a><a class="slide work-card" href="defects.html"><span class="tagline real">Live applications</span><h3>Bug reports</h3><p>9 defects with steps, evidence and impact; filter by severity, project and status.</p><span class="more">Open →</span></a><a class="slide work-card" href="api-testing.html"><span class="tagline real">Live applications</span><h3>API testing</h3><p>11 live API checks, plus a 27-request Postman collection covering GET, POST, PUT, PATCH and DELETE.</p><span class="more">Open →</span></a><a class="slide work-card" href="playwright.html"><span class="tagline sample">Simulated system</span><h3>Playwright framework</h3><p>Page objects, fixtures, API + UI tests, traces, HTML reports and GitHub Actions CI.</p><span class="more">Open →</span></a><a class="slide work-card" href="sql-testing.html"><span class="tagline sample">Simulated system</span><h3>SQL testing</h3><p>13 queries: joins, duplicates, NULLs, ledger and balance consistency, with output.</p><span class="more">Open →</span></a><a class="slide work-card" href="qa-practice.html"><span class="tagline real">Live applications</span><h3>QA in practice</h3><p>Exploratory session, 69 role-based access checks, accessibility and DevTools evidence.</p><span class="more">Open →</span></a><a class="slide work-card" href="index.html#projects"><span class="tagline real">Live applications</span><h3>Project reports</h3><p>7 projects, each with scope, environment, results and limits.</p><span class="more">Open →</span></a><a class="slide work-card" href="dashboard.html"><span class="tagline real">Live applications</span><h3>Dashboard</h3><p>Charts, traceability and the data audit behind every number on this site.</p><span class="more">Open →</span></a><a class="slide work-card" href="docs.html"><span class="tagline real">Documents</span><h3>QA documents</h3><p>Test plan, RTM, execution, regression, API, bug, exploratory and payment reports (PDF, Excel, CSV).</p><span class="more">Open →</span></a><a class="slide work-card" href="automation.html"><span class="tagline real">Live applications</span><h3>Live-site automation</h3><p>Playwright scripts from the 15 Dec cycle and the CI runs I reviewed.</p><span class="more">Open →</span></a><a class="slide work-card" href="case-studies.html"><span class="tagline real">Live applications</span><h3>Investigations</h3><p>How individual defects were reproduced, isolated and reported.</p><span class="more">Open →</span></a></div>
 </div></section>
 <section class="band"><div class="wrap">
- <div class="section-head"><p class="eyebrow">Manual testing evidence</p><h2>Where to <em>find it</em></h2></div>
+ <div class="section-head"><p class="eyebrow">Manual testing evidence</p><h2>Where to <em>look</em></h2></div>
  <ul class="chips"><li><a href="docs/Test-Plan.html">Test plan</a></li><li><a href="test-cases.html">Test scenarios and cases</a></li><li><a href="test-cases.html">Positive / negative cases</a></li><li><a href="fintech-qa.html#PAY-TC-05">Boundary value analysis</a></li><li><a href="fintech-qa.html#PAY-TC-05">Equivalence partitioning</a></li><li><a href="docs/Regression-Checklist.html">Regression checklist</a></li><li><a href="qa-practice.html#exploratory">Exploratory session</a></li><li><a href="docs/Test-Execution-Report.html">Execution report</a></li><li><a href="docs/RTM.html">Traceability (RTM)</a></li></ul>
- <h3 class="subhead">Numbers by source</h3>
- <div class="table-wrap"><table class=""><thead><tr><th>Source</th><th>What</th><th>Result</th></tr></thead><tbody><tr><td>Live apps, main cycle (15 Dec 2026)</td><td>55 UI cases · 11 API checks</td><td>48/55 · 7/11 passed · 7 defects</td></tr><tr><td>Live apps, follow-up session</td><td>69 role checks · 12 exploratory probes · 6 pages for accessibility</td><td>68/69 as expected · 2 defects</td></tr><tr><td>PaySim, simulated</td><td>35 Playwright tests · 57 Postman assertions · 7 SQL checks</td><td>v1.0 29/35 · v1.1 35/35 · 5 planted defects found</td></tr></tbody></table></div>
- <p class="small muted">All figures are generated from the raw result files by <code>tools/stats.py</code> (also published as <a href="assets/data/stats.json">stats.json</a>).</p>
+ <div class="src-panel" aria-labelledby="src-h">
+  <h3 id="src-h">Numbers by source</h3>
+  <div class="src-grid">
+   <div><span class="src-k">Live apps · main cycle, 15 Dec 2026</span><b>48/55</b><span>UI cases passed · 7/11 API checks · 7 defects</span></div>
+   <div><span class="src-k">Live apps · follow-up session</span><b>68/69</b><span>role checks as expected · 12 exploratory probes · 6 pages for accessibility · 2 defects</span></div>
+   <div><span class="src-k">PaySim · simulated system</span><b>35/35</b><span>Playwright tests on v1.1 (v1.0: 29/35) · 57 Postman assertions · 7 SQL checks · 5 planted defects found</span></div>
+  </div>
+  <p class="src-note">All figures are generated from the raw result files by <code>tools/stats.py</code> (also published as <a href="assets/data/stats.json">stats.json</a>). Sources are never added together.</p>
+ </div>
 </div></section>
 </main>
 <footer class="site-footer">
  <div class="wrap fgrid">
-  <div class="fbrand"><a class="logo" href="index.html">Riham <span>· QA</span></a>
+  <div class="fbrand"><h3 class="fname">Riham Awol</h3>
    <p>QA Engineer based in Ethiopia (UTC+3). Manual, functional, regression and API testing of web apps, with Playwright automation and SQL data checks.</p>
    <a class="btn sm" href="contact.html">Send a message</a></div>
   <div class="fcol"><h3>Testing work</h3><ul><li><a href="work.html">All testing work</a></li><li><a href="fintech-qa.html">Payment QA (simulated)</a></li><li><a href="test-cases.html">Test cases</a></li><li><a href="defects.html">Defects</a></li><li><a href="api-testing.html">API testing</a></li><li><a href="playwright.html">Playwright framework</a></li><li><a href="sql-testing.html">SQL testing</a></li></ul></div>
@@ -65,6 +71,6 @@
 <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Enlarged screenshot">
   <button class="close">Close ✕</button><figure><img alt=""><figcaption></figcaption></figure></div>
 <div class="tip" id="tip" role="status" aria-live="polite" hidden></div>
-<script src="assets/js/main.js?v=1f5eb65a"></script>
+<script src="assets/js/main.js?v=93025a4b"></script>
 </body>
 </html>

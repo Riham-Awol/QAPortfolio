@@ -815,3 +815,42 @@ details.sqlq>p,details.sqlq>.grid{padding:0 14px}
 details.sqlq .grid>div,.svc>.slide,.work>.slide{min-width:0}
 details.sqlq .res{flex-wrap:wrap}
 @media (max-width:480px){details.sqlq .res{margin-left:0}}
+/* footer name instead of logo */
+.fbrand .fname{font-family:var(--sans);font-weight:900;font-stretch:62%;text-transform:uppercase;color:var(--navy);font-size:30px;line-height:1;margin:0}
+/* GitHub / LinkedIn under the portrait */
+.portrait .hero-social{position:relative;justify-content:center;margin-top:30px;gap:12px}
+.portrait .hero-social a{border:1.5px solid var(--navy);background:#fff;border-radius:4px;padding:7px 14px;font-size:13px;text-transform:uppercase;letter-spacing:.06em}
+.portrait .hero-social a:hover{background:var(--navy);color:#fff;text-decoration:none}
+@media (max-width:700px){.portrait .hero-social{margin-top:10px;flex-direction:column;gap:6px}.portrait .hero-social a{padding:5px 8px;font-size:11px;justify-content:center}}
+/* featured case study, full width */
+#featured .stats{margin-bottom:22px}
+#featured .stat span{font-size:14px}
+.feat-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:22px;align-items:stretch}
+.feat-text{background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:24px 26px}
+.feat-text h3{margin:0 0 8px}
+.feat-shot .tile{height:100%;max-height:none;width:100%}
+.feat-shot .tile img{width:100%;height:100%;object-fit:cover;object-position:top}
+@media (max-width:900px){.feat-row{grid-template-columns:1fr}.feat-shot .tile{height:240px}}
+/* numbers by source: navy panel matching the footer strip */
+.src-panel{background:var(--navy);color:#fff;border-radius:var(--r);padding:26px 28px;margin-top:34px}
+.src-panel h3{color:#fff;font-family:var(--sans);font-weight:900;font-stretch:62%;text-transform:uppercase;font-size:30px;margin:0 0 18px}
+.src-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0}
+.src-grid>div{padding:4px 22px;border-left:1px solid rgba(255,255,255,.2)}
+.src-grid>div:first-child{padding-left:0;border-left:0}
+.src-k{display:block;font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:#f3b9c2}
+.src-grid b{display:block;font-family:var(--sans);font-weight:900;font-stretch:62%;font-size:52px;line-height:1.05;margin:8px 0 6px}
+.src-grid span:not(.src-k){color:#c9d2e6;font-size:14px}
+.src-note{color:#c9d2e6;font-size:13px;margin:20px 0 0;padding-top:14px;border-top:1px solid rgba(255,255,255,.2)}
+.src-note a{color:#fff;text-decoration:underline}
+.src-note code{background:rgba(255,255,255,.12);color:#fff}
+ul.chips{margin-top:26px}
+@media (max-width:900px){.src-grid{grid-template-columns:1fr;gap:18px}.src-grid>div{padding:0 0 0 14px;border-left:3px solid var(--wine)}.src-grid>div:first-child{padding-left:14px;border-left:3px solid var(--wine)}}
+.portrait .hero-social{margin-top:46px}
+.feat-row{align-items:start}
+.feat-shot .tile{height:auto!important;max-height:none!important;display:block;width:100%}
+.feat-shot .tile img{height:auto!important;width:100%;object-fit:contain;aspect-ratio:auto}
+/* social row under the portrait: keep the frame and stickers anchored to the photo */
+.portrait .hero-social{margin-top:24px;height:34px}
+.portrait .back{bottom:88px!important}
+.portrait .t3{bottom:58px!important}
+.portrait .t1{bottom:128px!important}

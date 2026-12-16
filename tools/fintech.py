@@ -547,14 +547,16 @@ def work_hub(H, root, table):
  <div class="grid g3 work">{''.join(f'<a class="slide work-card" href="{h}">{tag[k]}<h3>{t}</h3><p>{esc(d)}</p><span class="more">Open →</span></a>' for h, k, t, d in cards)}</div>
 </div></section>
 <section class="band"><div class="wrap">
- {head("Manual testing evidence", "Where to <em>find it</em>")}
+ {head("Manual testing evidence", "Where to <em>look</em>")}
  <ul class="chips">{''.join(f'<li><a href="{h}">{t}</a></li>' for t, h in manual)}</ul>
- <h3 class="subhead">Numbers by source</h3>
- {table(["Source", "What", "Result"], [
-    ("Live apps, main cycle (15 Dec 2026)", f"{S['ui_cases']} UI cases · {S['api_checks']} API checks", f"{S['ui_passed']}/{S['ui_cases']} · {S['api_passed']}/{S['api_checks']} passed · {S['defects_main']} defects"),
-    ("Live apps, follow-up session", f"{S['rbac_checks']} role checks · {S['exploratory_probes']} exploratory probes · {S['a11y_pages']} pages for accessibility", f"{S['rbac_matched']}/{S['rbac_checks']} as expected · {S['defects_followup']} defects"),
-    ("PaySim, simulated", f"{S['ps_tests']} Playwright tests · {S['ps_assertions']} Postman assertions · {S['ps_sql_assert']} SQL checks", f"v1.0 {S['ps_v10_passed']}/{S['ps_tests']} · v1.1 {S['ps_v11_passed']}/{S['ps_tests']} · {S['ps_defects']} planted defects found"),
- ])}
- <p class="small muted">All figures are generated from the raw result files by <code>tools/stats.py</code> (also published as <a href="assets/data/stats.json">stats.json</a>).</p>
+ <div class="src-panel" aria-labelledby="src-h">
+  <h3 id="src-h">Numbers by source</h3>
+  <div class="src-grid">
+   <div><span class="src-k">Live apps · main cycle, 15 Dec 2026</span><b>{S['ui_passed']}/{S['ui_cases']}</b><span>UI cases passed · {S['api_passed']}/{S['api_checks']} API checks · {S['defects_main']} defects</span></div>
+   <div><span class="src-k">Live apps · follow-up session</span><b>{S['rbac_matched']}/{S['rbac_checks']}</b><span>role checks as expected · {S['exploratory_probes']} exploratory probes · {S['a11y_pages']} pages for accessibility · {S['defects_followup']} defects</span></div>
+   <div><span class="src-k">PaySim · simulated system</span><b>{S['ps_v11_passed']}/{S['ps_tests']}</b><span>Playwright tests on v1.1 (v1.0: {S['ps_v10_passed']}/{S['ps_tests']}) · {S['ps_assertions']} Postman assertions · {S['ps_sql_assert']} SQL checks · {S['ps_defects']} planted defects found</span></div>
+  </div>
+  <p class="src-note">All figures are generated from the raw result files by <code>tools/stats.py</code> (also published as <a href="assets/data/stats.json">stats.json</a>). Sources are never added together.</p>
+ </div>
 </div></section>"""
     page("work.html", "Testing work — Riham Awol", "All of Riham Awol's QA work: manual test cases, bug reports, API testing, Playwright automation, SQL checks and a simulated payment QA case study.", body, "work.html")

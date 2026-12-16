@@ -9,9 +9,9 @@ EMAIL = "rihamha1920@gmail.com"
 from stats import STATS as _S
 
 EXPERIENCE = [
- dict(org="EthSwitch", role="Quality Assurance", when="Current", kind="QA",
+ dict(org="EthSwitch", role="QA (Quality Assurance)", when="October 2026 – present", kind="QA",
       tech=["Manual testing", "Functional testing", "Regression testing"],
-      qa=["QA work in my current role. Internal systems, data and documents are confidential and are not shown or described on this site."],
+      qa=["Current QA role since October 2026. Internal systems, data and documents are confidential and are not shown or described on this site."],
       dev=[], helps="", deliver=[], proof=""),
  dict(org="Independent QA test cycle: five live web applications", role="QA tester (independent project)", when="December 2026",
       kind="QA", tech=["Playwright", "Python (urllib)", "Chrome DevTools", "GitHub Actions logs", "Markdown / PDF reporting"],

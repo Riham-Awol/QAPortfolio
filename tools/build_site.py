@@ -215,7 +215,6 @@ def home():
       <a class="btn" href="{CV}" download>Download My CV</a>
       <a class="btn" href="contact.html">Contact Me</a>
     </div>
-    <div class="hero-social"><a href="{C.GITHUB}" target="_blank" rel="noopener">{svg("code")} GitHub</a><a href="{C.LINKEDIN}" target="_blank" rel="noopener">{svg("in")} LinkedIn</a></div>
    </div>
    <div class="portrait">
     <div class="back"></div>
@@ -223,6 +222,7 @@ def home():
     <span class="pill-tag t1">QA engineer</span>
     <span class="sticker pink t2">open to remote roles</span>
     <span class="sticker sage t3">{P}/{N} cases passed</span>
+    <div class="hero-social"><a href="{C.GITHUB}" target="_blank" rel="noopener">{svg("code")} GitHub</a><a href="{C.LINKEDIN}" target="_blank" rel="noopener">{svg("in")} LinkedIn</a></div>
    </div>
   </div>
   <nav class="quick" aria-label="Quick links"><span>Start here:</span>
@@ -246,18 +246,6 @@ def home():
   <p class="more-link"><a href="services.html">QA services →</a> · <a href="skills.html">Skills matrix →</a></p>
 </div></section>
 
-<section id="featured" class="band"><div class="wrap">
-  {head("Featured case study · simulated", "Payment transaction <em>QA</em>", "A full test cycle on a payment API I built for practice: no real gateway, no real data. The runs and their results are real.")}
-  <div class="grid g2">
-   <div class="slide"><div class="stats mini-stats">
-     <div class="stat"><b>{S['ps_scenarios']}</b><span>scenarios: success, decline, duplicate, reversal, amounts, timeout, retry, auth, access, reconciliation, references, concurrency</span></div>
-     <div class="stat"><b>{S['ps_defects']}</b><span>defects found on the planted-defect build, all retested ({S['ps_v11_passed']}/{S['ps_tests']} pass on the fix)</span></div></div>
-     <p>Playwright for API and UI, a Postman collection run with Newman, and SQL checks on the ledger. Each tool caught defects the others missed.</p>
-     <div class="btns"><a class="btn primary" href="fintech-qa.html">Read the case study</a><a class="btn" href="assets/docs/Payment-QA-Report.pdf" target="_blank" rel="noopener">QA report (PDF)</a></div></div>
-   <div class="slide">{tile("paysim/report-v1.0-tc06.png", "Playwright report: PAY-TC-06 failed, one debit written on a timeout (simulated system, real run)", "PAY-TC-06 failure")}</div>
-  </div>
-</div></section>
-
 <section id="experience"><div class="wrap">
   {head("Professional experience", "Experience", "QA work and development work are listed separately. Confidential employer work is not described in detail.")}
   <div class="grid g2">{exp}</div>
@@ -269,12 +257,27 @@ def home():
   <div class="pgrid">{''.join(cards)}</div>
 </div></section>
 
-<section id="case-studies"><div class="wrap">
+<section id="featured"><div class="wrap">
+  {head("Featured case study · simulated", "Payment transaction <em>QA</em>", "A full test cycle on a payment API I built for practice: no real gateway, no real data. The runs and their results are real.")}
+  <div class="stats">
+   <div class="stat"><b>{S['ps_scenarios']}</b><span>payment scenarios: success, decline, duplicate, reversal, amounts, timeout, retry, auth, access, reconciliation, references, concurrency</span></div>
+   <div class="stat"><b>{S['ps_defects']}</b><span>defects found on the planted-defect build (3 critical, 1 major, 1 medium)</span></div>
+   <div class="stat"><b>{S['ps_v10_passed']}/{S['ps_tests']}</b><span>Playwright tests passed on v1.0, the build with planted defects</span></div>
+   <div class="stat"><b>{S['ps_v11_passed']}/{S['ps_tests']}</b><span>passed on v1.1 after the fixes: every defect retested</span></div>
+  </div>
+  <div class="feat-row">
+   <div class="feat-text"><h3>Three layers of checks</h3><p>Playwright for the API and the merchant console, a Postman collection run with Newman ({S['ps_requests']} requests, {S['ps_assertions']} assertions), and {S['ps_sql_checks']} SQL checks on the ledger. Each layer caught defects the others missed: Postman could not see the double charge on a timeout, SQL could not see one merchant reading another's payment.</p>
+    <div class="btns"><a class="btn primary" href="fintech-qa.html">Read the case study</a><a class="btn" href="assets/docs/Payment-QA-Report.pdf" target="_blank" rel="noopener">QA report (PDF)</a></div><p class="small" style="margin:12px 0 0"><a href="playwright.html">See the Playwright tests →</a> · <a href="sql-testing.html">SQL checks →</a></p></div>
+   <div class="feat-shot">{tile("paysim/report-v1.0-tc06.png", "Playwright report: PAY-TC-06 failed, one debit written on a timeout (simulated system, real run)", "PAY-TC-06 failure")}</div>
+  </div>
+</div></section>
+
+<section id="case-studies" class="band"><div class="wrap">
   {head("Case studies", "How I <em>investigate</em>", f"{num(len(C.CASES))} problems, each told the same way: requirement, approach, findings, impact, recommendation, retest.")}
   <div class="grid g3">{cases}</div>
 </div></section>
 
-<section id="automation" class="band"><div class="wrap">
+<section id="automation"><div class="wrap">
   {head("Automation highlights", "Automation <em>in practice</em>")}
   <div class="grid g3">
     <div class="slide"><h3>Playwright framework</h3><p>Page objects, fixtures, API + UI tests, traces and HTML reports, run in GitHub Actions.</p><a href="playwright.html">See the framework →</a></div>
@@ -283,7 +286,7 @@ def home():
   </div>
 </div></section>
 
-<section id="docs"><div class="wrap">
+<section id="docs" class="band"><div class="wrap">
   {head("QA documentation", "Documents a team <em>can use</em>")}
   <div class="grid g3">{''.join(f'<a class="slide doc-teaser" href="docs.html"><h3>{t}</h3><p>{d}</p><span class="label block">{f}</span></a>' for t, d, f in docs)}</div>
 </div></section>
@@ -348,7 +351,7 @@ def footer(pre):
     col = lambda title, links: f'<div class="fcol"><h3>{title}</h3><ul>' + "".join(f'<li><a href="{h if h.startswith(("http", "mailto")) else pre + h}"{" target=_blank rel=noopener" if h.startswith("http") else ""}>{t}</a></li>' for t, h in links) + '</ul></div>'
     return f"""<footer class="site-footer">
  <div class="wrap fgrid">
-  <div class="fbrand"><a class="logo" href="{pre}index.html">Riham <span>· QA</span></a>
+  <div class="fbrand"><h3 class="fname">Riham Awol</h3>
    <p>QA Engineer based in Ethiopia (UTC+3). Manual, functional, regression and API testing of web apps, with Playwright automation and SQL data checks.</p>
    <a class="btn sm" href="{pre}contact.html">Send a message</a></div>
   {col("Testing work", [("All testing work", "work.html"), ("Payment QA (simulated)", "fintech-qa.html"), ("Test cases", "test-cases.html"), ("Defects", "defects.html"), ("API testing", "api-testing.html"), ("Playwright framework", "playwright.html"), ("SQL testing", "sql-testing.html")])}
