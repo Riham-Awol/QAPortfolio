@@ -8,7 +8,8 @@ Run on 16 Dec 2026, in two parts:
    that features which create sales, orders and stock movements could be tested end to end without
    touching live data.
 
-Xer Store's own repository test suite (6/6 passed) is in `xer-store-npm-test.txt`.
+The AFUR Management System is a paid client project for AFUR Import PLC; Ancharo and the ERP are my own
+independent projects. Xer Store's own repository test suite (6/6 passed) is in `xer-store-npm-test.txt`.
 Test accounts in the local runs used passwords generated for the run; none are stored here.
 
 ### Live deployments

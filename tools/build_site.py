@@ -221,7 +221,7 @@ def home():
     # B. professional experience (employers), C. paid freelance client projects and A. independent projects
     # (own applications) are kept apart
     pro, pro_wide = ["EthSwitch", "WeTech PLC"], ["Tofi Technologies"]
-    cli = ["5C Mentorship", "Matrimonial platform (Mawaddah)"]
+    cli = ["5C Mentorship", "Matrimonial platform (Mawaddah)", "AFUR Import PLC"]
     ind = ["Independent QA test cycle", "Independent full-stack developer & tester"]
     assert set(pro + pro_wide + cli + ind) == set(by), "experience groups out of sync"
     wide_card = lambda k: exp_card(by[k]).replace('class="slide exp"', 'class="slide exp exp-wide"', 1)
@@ -1088,21 +1088,22 @@ def projects_list():
         cover = (f'<a class="cover" href="{c["live"]}" target="_blank" rel="noopener">{img}</a>' if c["live"] else f'<div class="cover">{img}</div>') if img else ""
         rows = "".join(f"<tr><td>{esc(k)}</td><td>{esc(v)}</td></tr>" for k, v in c["results"])
         ev = ("<div class='ev-grid client-ev'>" + "".join(tile(f, cap, cap.split(":")[0], "") for f, cap in c["evidence"]) + "</div>") if c["evidence"] else ""
+        bugs = ("<p class='small'><b>Defects reported</b></p><ul class='tight small more-bugs'>" + "".join(f"<li><b>{esc(i)}</b> <span class='label {'fail' if sev in ('Critical', 'High') else 'block'}'>{esc(sev)}</span> {esc(x)}</li>" for i, sev, x in c["defects"]) + "</ul>") if c.get("defects") else ""
         return f"""<article class="slide plist client-card" id="{c['slug']}">{cover}
 <div class="plist-body"><span class="kind">Freelance client project · paid · {esc(c['kind'])}</span><h2 class="deck-h">{esc(c['name'])}</h2>
 <p class="small muted">{esc(c['when'])}</p><p>{esc(c['overview'])}</p>
 <table class="mini client-res"><tbody>{rows}</tbody></table>
-<ul class="tight small">{''.join(f'<li>{esc(n)}</li>' for n in c['notes'])}</ul>{ev}
-<div class="links"><a href="{GH}/blob/main/qa-runs/2026-12-16-client-projects/README.md" target="_blank" rel="noopener">Results summary ↗</a>{(' ' + ext(c['live'], 'Live site')) if c['live'] else ''}</div></div></article>"""
+{bugs}<ul class="tight small">{''.join(f'<li>{esc(n)}</li>' for n in c['notes'])}</ul>{ev}
+<div class="links"><a href="{GH}/blob/main/{c.get('report', 'qa-runs/2026-12-16-client-projects/README.md')}" target="_blank" rel="noopener">{'Test report' if c.get('report') else 'Results summary'} ↗</a>{(' ' + ext(c['live'], 'Live site')) if c['live'] else ''}</div></div></article>"""
     body = page_head("QA projects", "Projects <em>tested</em>", f"{num(len(C.PROJECTS))} web applications I developed and tested independently to demonstrate my QA skills, plus one simulated payment case study. None of them is client work; paid client projects are listed separately below. Open any project for its full QA report.") + f"""
 <section><div class="wrap"><div class="plist-grid">{''.join(cards)}</div>
 <p class="more-link"><a href="test-cases.html">All test cases →</a> · <a href="defects.html">All bug reports →</a> · <a href="work.html">All testing work →</a> · <a href="#client-work">Paid client projects ↓</a></p></div></section>
 <section id="client-work" class="band"><div class="wrap">
- {head("Freelance client projects", "Paid <em>client</em> work", "Two paid freelance projects. The results come from each project's own test records; the client repositories are private, so a summary is published instead. No client data, member data or credentials are shown. These numbers are kept separate from the test cycles above and are not added to the totals on this site.")}
+ {head("Freelance client projects", "Paid <em>client</em> work", "Three paid freelance projects. For 5C Mentorship and the matrimonial platform the results come from each project's own test records; those repositories are private, so a summary is published instead. AFUR Import PLC was tested on its live site and on a local copy with test data on 16 Dec 2026. No client data, member data or credentials are shown. These numbers are kept separate from the test cycles above and are not added to the totals on this site.")}
  <div class="plist-grid client-grid">{''.join(client_card(c) for c in C.CLIENT_WORK)}</div>
 </div></section>
 <section id="more-apps"><div class="wrap">
- {head("Independent projects", "More applications <em>I built</em>", "Independent projects: applications I built myself, not client work. I tested Ancharo, AFUR and the agro-processing ERP on 16 Dec 2026, on the live sites and on a local copy of each with test data (for the features that would write to live data), and ran Xer Store's own test suite. These results are kept separate from the 15 Dec test cycle above and are not added to the totals on this site.")}
+ {head("Independent projects", "More applications <em>I built</em>", "Independent projects: applications I built myself, not client work. I tested Ancharo and the agro-processing ERP on 16 Dec 2026, on the live sites and on a local copy of each with test data (for the features that would write to live data), and ran Xer Store's own test suite. These results are kept separate from the 15 Dec test cycle above and are not added to the totals on this site.")}
  <div class="plist-grid">{''.join(more_cards)}</div>
 </div></section>"""
     page("projects.html", "QA projects — Riham Awol", "QA projects tested by Riham Awol: TaskFlow, BevSupply, BrandAI, CineVault, Her Solution, PaySure and Yora Beauty, plus a simulated payment case study.", body, "projects.html")

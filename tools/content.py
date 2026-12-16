@@ -33,7 +33,7 @@ EXPERIENCE = [
       qa=["Wrote phase test reports for PaySure: integration 145/145 and receipt-upload E2E 24/24 (Phase 5, 2 Dec 2026)",
           "Found a boundary defect in PaySure (a sub-cent amount, 1500.001, crashed verification) and a chart that drew no lines",
           "Wrote a 61-test Playwright suite for Yora Beauty (booking, billing, roles, accessibility, responsive); written, not yet executed, so it has no results"],
-      dev=["Built TaskFlow, BevSupply, BrandAI, CineVault, PaySure and Yora Beauty", "Also built Xer Store, Ancharo, an Odoo ERP for agro-processing and the AFUR shop management system: independent projects, not client work; QA-tested live and locally on 16 Dec 2026 (13 defects reported)"], helps="",
+      dev=["Built TaskFlow, BevSupply, BrandAI, CineVault, PaySure and Yora Beauty", "Also built Xer Store, Ancharo and an Odoo ERP for agro-processing: independent projects, not client work; QA-tested live and locally on 16 Dec 2026 (7 defects reported)"], helps="",
       deliver=["Phase test reports in the PaySure repository", "Automated suites in CI"], proof="github.com/Riham-Awol/NehasPay"),
  dict(type="Freelance client project", org="5C Mentorship", role="Paid freelance project: QA testing of the client's mentorship platform", when="April 2026 – December 2026",
       kind="QA", tech=["Playwright", "Selenium", "Postman / Newman", "k6", "OWASP ZAP", "GitHub Actions"],
@@ -49,6 +49,12 @@ EXPERIENCE = [
           "k6 load test with 30 virtual users: 0% failed requests; OWASP ZAP baseline: 0 failures, 6 warnings",
           "Later main-branch runs (30 Nov) failed at install and upload steps; not investigated"],
       dev=[], helps="", deliver=["Automated suites in CI", "Test results"], proof="qa-runs/2026-12-16-client-projects"),
+ dict(type="Freelance client project", org="AFUR Import PLC", role="Paid freelance project: built and tested the AFUR shop management system (auto-glass business)", when="July 2026 – December 2026",
+      kind="Dev + QA", tech=["React", "Node.js / Express", "MongoDB", "Playwright"],
+      qa=["Tested the live system and a local copy with test data on 16 Dec 2026: live 5 of 8 checks pass, local API 18 of 23 and UI 8 of 10",
+          "Reported 6 defects with evidence: the live API not answering (Critical), sign-in with no time limit, a fallback admin login in the public code, a negative discount that raises the total",
+          "Verified POS totals with 15% VAT, split payments, voids restoring stock, the offline sale queue and the cash-drawer shift"],
+      dev=["Built point of sale, inventory, purchases, expenses, staff, shifts and reports"], helps="", deliver=["Shop management system", "Test report and defect list"], proof="qa-runs/2026-12-16-more-apps"),
  dict(type="Internship", org="WeTech PLC", role="Software Engineering Intern (Das Homes Call Center project)", when="2026",
       kind="Development", tech=["Internal web tools", "Data workflows"],
       qa=["Tested the Das Homes Call Center project: lead tracking and photoshoot scheduling tools"], dev=["Built internal tracking tools and data workflows for call-centre lead tracking and property photoshoot scheduling"], helps="",
@@ -384,7 +390,7 @@ PROJECT_EXTRA = {
 }
 
 # Applications I built that are NOT part of the 15 Dec QA test cycle. Facts come from each repository's README and code;
-# covers are screenshots of the repository code run locally on 16 Dec 2026. Ancharo, AFUR and the ERP were QA-tested
+# covers are screenshots of the repository code run locally on 16 Dec 2026. Ancharo and the ERP were QA-tested
 # on 16 Dec 2026, live and from a local run (qa-runs/2026-12-16-more-apps/README.md, numbers from the *-results.json files there);
 # Xer Store's own repository test suite was run the same day.
 MORE_APPS = [
@@ -428,26 +434,7 @@ MORE_APPS = [
                           ("ERP-BUG-02", "High", "A numeric HACCP check recorded with no measurement is stored as 0 and passes"),
                           ("ERP-BUG-03", "Medium", "A limit of 0 is treated as no limit, so a zero-tolerance check never fails")],
                  shots=[("more/live/erp-live-unknown-lot.jpg", "ERP-LIVE-01: a made-up lot code shown as quality released"), ("more/live/erp-live-open-system-404.jpg", "ERP-LIVE-02: “Open the live system” opens a 404 page"),
-                        ("more/qa/erp-failed-checks.jpg", "Failed HACCP checks holding a mango lot")])),
-    dict(name="AFUR Management System", slug="afur", kind="Business management · React + Express", cover="more/afur-local-desktop.jpg",
-         overview="Shop management for an auto-glass (windshield) business: point of sale, inventory, purchases, expenses, staff, cash-drawer shifts and reports.",
-         features=["Point of sale with split payments, drafts and an offline queue", "Inventory with low-stock alerts and a stock-movement audit trail",
-                   "Purchase orders, suppliers and customer history", "Profit and loss, sales trends and daily summary"],
-         tech=["React", "Vite", "Node.js", "Express", "MongoDB"],
-         status=("fail", "Live: 5 of 8 passed · local: 26 of 33"), evidence="qa-runs/2026-12-16-more-apps/README.md", live="https://afur-management-system.vercel.app",
-         repo="https://github.com/Riham-Awol/AFUR-Management--System",
-         qa=dict(scope="8 tests on the live site and its API (no account used, nothing written), and 23 API and 10 UI tests on a local copy with MongoDB 7 and test data; Chromium (Playwright)",
-                 rows=[("Live site", "5 of 8 pass: sign-in page, pages locked without a session, phone layout, accessibility; the API does not answer, so signed-in features could not be tested live"),
-                       ("API (local)", "18 of 23 pass: sign-in, stock, VAT totals, split and partial payments, void, offline de-duplication, profit and loss, cash drawer"),
-                       ("UI (local)", "8 of 10 pass: every page, POS sale with receipt, offline sale queued and synced, low-stock alert, log out")],
-                 defects=[("AF-LIVE-01", "Critical", "Live: the API sends no response within 120 s, so nobody can sign in"),
-                          ("AF-LIVE-02", "High", "Live: sign-in has no time limit and stays on “Signing in…” with no message"),
-                          ("AF-BUG-01", "High", "Without its environment settings the API accepts a fallback admin login written in the public source code"),
-                          ("AF-BUG-02", "Medium", "A negative order discount raises the total (450 → 1,667.50)"),
-                          ("AF-BUG-03", "Low", "Invalid input returns a 500 server error with an internal message"),
-                          ("AF-BUG-04", "Medium", "Dashboard is 135 px wider than a 390 px phone screen")],
-                 shots=[("more/live/afur-live-signin-hangs.jpg", "AF-LIVE-02: live sign-in stuck on “Signing in…”"), ("more/qa/afur-sale-receipt.jpg", "Local: POS sale completed with receipt (AF-UI-04)"),
-                        ("more/qa/afur-bug-negative-discount.jpg", "AF-BUG-02: a −1,000 discount raises the total to 1,667.50")])),
+                        ("more/qa/erp-failed-checks.jpg", "Failed HACCP checks holding a mango lot")]))
 ]
 
 
@@ -484,4 +471,22 @@ CLIENT_WORK = [
                 "The ZAP job was marked failed only because uploading its report failed. Later main-branch runs (30 Nov) failed at install and upload steps; they were not investigated.",
                 "The screenshot is the public landing page, from the repository code run locally on 16 Dec 2026; no member profiles are shown."],
          evidence=[]),
+    dict(name="AFUR Import PLC", slug="client-afur", kind="Shop management system for an auto-glass business", when="July – December 2026 · tested 16 Dec 2026",
+         cover="more/live/afur-live-login.jpg", cover_alt="AFUR live sign-in page, 16 Dec 2026", live="https://afur-management-system.vercel.app",
+         overview="Shop management for an auto-glass (windshield) importer: point of sale with split payments and an offline queue, inventory with low-stock alerts, purchases, expenses, staff, cash-drawer shifts and profit-and-loss reports. React, Node.js / Express, MongoDB.",
+         results=[("Live site (8 checks)", "5 pass, 2 fail, 1 not run: sign-in page, pages locked without a session, phone layout, accessibility pass; the API does not answer"),
+                  ("API, local copy (23 tests)", "18 pass: sign-in, stock, VAT totals, split and partial payments, void, offline de-duplication, profit and loss, cash drawer"),
+                  ("UI, local copy (10 tests)", "8 pass: every page, POS sale with receipt, offline sale queued and synced, low-stock alert, log out"),
+                  ("Defects reported", "6: 1 Critical, 2 High, 2 Medium, 1 Low")],
+         defects=[("AF-LIVE-01", "Critical", "Live: the API sends no response within 120 s, so nobody can sign in"),
+                  ("AF-LIVE-02", "High", "Live: sign-in has no time limit and stays on “Signing in…” with no message"),
+                  ("AF-BUG-01", "High", "Without its environment settings the API accepts a fallback admin login written in the public source code"),
+                  ("AF-BUG-02", "Medium", "A negative order discount raises the total (450 → 1,667.50)"),
+                  ("AF-BUG-03", "Low", "Invalid input returns a 500 server error with an internal message"),
+                  ("AF-BUG-04", "Medium", "Dashboard is 135 px wider than a 390 px phone screen")],
+         notes=["Live checks only read: no account was used and no sale or stock change was made in the business's data. Signed-in features were tested on a local copy with test data.",
+                "No defect has been fixed or retested yet."],
+         report="qa-runs/2026-12-16-more-apps/README.md",
+         evidence=[("more/live/afur-live-signin-hangs.jpg", "AF-LIVE-02: live sign-in stuck on “Signing in…”"), ("more/qa/afur-sale-receipt.jpg", "Local: POS sale completed with receipt (AF-UI-04)"),
+                   ("more/qa/afur-bug-negative-discount.jpg", "AF-BUG-02: a −1,000 discount raises the total to 1,667.50")]),
 ]
