@@ -1,0 +1,1574 @@
+{
+  "config": {
+    "argv": [
+      "/opt/node22/bin/node",
+      "/home/user/QAPortfolio/automation/node_modules/.bin/playwright",
+      "test"
+    ],
+    "configFile": "/home/user/QAPortfolio/automation/playwright.config.js",
+    "rootDir": "/home/user/QAPortfolio/automation/tests",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": true,
+    "globalSetup": "/home/user/QAPortfolio/automation/fixtures/global-setup.js",
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "simVersion": "1.0",
+      "actualWorkers": 4
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/home/user/QAPortfolio/automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "simVersion": "1.0",
+          "actualWorkers": 4
+        },
+        "id": "api",
+        "name": "api",
+        "testDir": "/home/user/QAPortfolio/automation/tests/api",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 15000
+      },
+      {
+        "outputDir": "/home/user/QAPortfolio/automation/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "simVersion": "1.0",
+          "actualWorkers": 4
+        },
+        "id": "ui",
+        "name": "ui",
+        "testDir": "/home/user/QAPortfolio/automation/tests/ui",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 15000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "html",
+        {
+          "open": "never",
+          "outputFolder": "playwright-report/v1.0"
+        }
+      ],
+      [
+        "json",
+        {
+          "outputFile": "results/results-v1.0.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.63.0",
+    "workers": 4,
+    "webServer": {
+      "command": "python3 ../labs/payment-sim/server.py",
+      "url": "http://127.0.0.1:8791/health",
+      "env": {
+        "SIM_VERSION": "1.0",
+        "PORT": "8791",
+        "SIM_TEST_MODE": "1"
+      },
+      "reuseExistingServer": false,
+      "timeout": 20000
+    }
+  },
+  "suites": [
+    {
+      "title": "api/http-methods.spec.js",
+      "file": "api/http-methods.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "PaySim REST API",
+          "file": "api/http-methods.spec.js",
+          "line": 5,
+          "column": 6,
+          "specs": [
+            {
+              "title": "[API-PS-01] GET /health answers 200 with the build version",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 15000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 53,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T13:46:03.609Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5f1e52bd33abe9c9cd5e-5de50c0a156c6e586247",
+              "file": "api/http-methods.spec.js",
+              "line": 6,
+              "column": 3
+            },
+            {
+              "title": "[API-PS-02] GET list returns only the merchant's own payments, filtered by reference",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 15000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 144,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T13:46:03.566Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5f1e52bd33abe9c9cd5e-9c4fbc8bad9fef10edb7",
+              "file": "api/http-methods.spec.js",
+              "line": 12,
+              "column": 3
+            },
+            {
+              "title": "[API-PS-03] PATCH changes the description but never the amount",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 15000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 2,
+                      "status": "passed",
+                      "duration": 141,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T13:46:03.585Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5f1e52bd33abe9c9cd5e-b57c3e8ff2e41a0b5a8f",
+              "file": "api/http-methods.spec.js",
+              "line": 23,
+              "column": 3
+            },
+            {
+              "title": "[API-PS-04] DELETE on a payment is refused with 405",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 15000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 3,
+                      "status": "passed",
+                      "duration": 117,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T13:46:03.626Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5f1e52bd33abe9c9cd5e-4025d6dd1db110c205af",
+              "file": "api/http-methods.spec.js",
+              "line": 34,
+              "column": 3
+            },
+            {
+              "title": "[API-PS-05] PUT, GET and DELETE the webhook configuration",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 15000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 53,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T13:46:03.723Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5f1e52bd33abe9c9cd5e-56d58f3ac9a3b5d7aee3",
+              "file": "api/http-methods.spec.js",
+              "line": 41,
+              "column": 3
+            },
+            {
+              "title": "[API-PS-06] invalid input: missing fields, wrong currency, broken JSON, missing Idempotency-Key",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 15000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 54,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T13:46:03.784Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5f1e52bd33abe9c9cd5e-8df225e5b7a409a812ee",
+              "file": "api/http-methods.spec.js",
+              "line": 50,
+              "column": 3
+            },
+            {
+              "title": "[API-PS-07] unknown route answers JSON 404 without internals",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 15000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 2,
+                      "status": "passed",
+                      "duration": 21,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T13:46:03.783Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5f1e52bd33abe9c9cd5e-09f0b39ff739f46cd653",
+              "file": "api/http-methods.spec.js",
+              "line": 64,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "api/payment-scenarios.spec.js",
+      "file": "api/payment-scenarios.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Payment transactions",
+          "file": "api/payment-scenarios.spec.js",
+          "line": 8,
+          "column": 6,
+          "specs": [
+            {
+              "title": "[PAY-TC-01] successful payment is approved and debits the payer once",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 15000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 75,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T13:46:03.820Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "1753c8600c5c1c1dff7f-ae2f72dc011d915a9729",
+              "file": "api/payment-scenarios.spec.js",
+              "line": 9,
+              "column": 3
+            },
+            {
+              "title": "[PAY-TC-02] declined payments: insufficient funds and blocked account",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 15000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 3,
+                      "status": "passed",
+                      "duration": 160,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T13:46:03.819Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "1753c8600c5c1c1dff7f-ff7d2b1ae4ce58284354",
+              "file": "api/payment-scenarios.spec.js",
+              "line": 23,
+              "column": 3
+            },
+            {
+              "title": "[PAY-TC-03] duplicate request with the same Idempotency-Key is replayed, not charged again",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 15000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 2,
+                      "status": "passed",
+                      "duration": 101,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T13:46:03.835Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "1753c8600c5c1c1dff7f-c9fba487e443e8d6797c",
+              "file": "api/payment-scenarios.spec.js",
+              "line": 34,
+              "column": 3
+            },
+            {
+              "title": "[PAY-TC-04] reversal credits the payer and cannot be repeated",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 15000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 165,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T13:46:03.862Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "1753c8600c5c1c1dff7f-f076814409c7340169f4",
+              "file": "api/payment-scenarios.spec.js",
+              "line": 48,
+              "column": 3
+            },
+            {
+              "title": "[PAY-TC-06] processor timeout returns 504 and does not debit the payer",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 15000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 3,
+                      "status": "failed",
+                      "duration": 1104,
+                      "error": {
+                        "message": "Error: no money may leave the account on a timeout\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoHaveLength\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected length: \u001b[32m0\u001b[39m\nReceived length: \u001b[31m1\u001b[39m\nReceived array:  \u001b[31m[{\"account_id\": \"ACC-1001\", \"amount_cents\": 15000, \"entry_type\": \"DEBIT\", \"status\": \"TIMEOUT\", \"txn_id\": \"TXN-000022\"}]\u001b[39m",
+                        "stack": "Error: no money may leave the account on a timeout\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoHaveLength\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected length: \u001b[32m0\u001b[39m\nReceived length: \u001b[31m1\u001b[39m\nReceived array:  \u001b[31m[{\"account_id\": \"ACC-1001\", \"amount_cents\": 15000, \"entry_type\": \"DEBIT\", \"status\": \"TIMEOUT\", \"txn_id\": \"TXN-000022\"}]\u001b[39m\n    at /home/user/QAPortfolio/automation/tests/api/payment-scenarios.spec.js:85:67",
+                        "location": {
+                          "file": "/home/user/QAPortfolio/automation/tests/api/payment-scenarios.spec.js",
+                          "column": 67,
+                          "line": 85
+                        },
+                        "snippet": "  83 |     expect(await res.json()).toMatchObject({ status: 'TIMEOUT', error: { code: 'PROCESSOR_TIMEOUT' } });\n  84 |     const debits = (await (await merchantA.ledger(body.reference)).json()).entries.filter((e) => e.entry_type === 'DEBIT');\n> 85 |     expect(debits, 'no money may leave the account on a timeout').toHaveLength(0);\n     |                                                                   ^\n  86 |   });\n  87 |\n  88 |   test('[PAY-TC-07] retry after a timeout with the same key succeeds and charges exactly once', async ({ merchantA }) => {"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/home/user/QAPortfolio/automation/tests/api/payment-scenarios.spec.js",
+                            "column": 67,
+                            "line": 85
+                          },
+                          "message": "Error: no money may leave the account on a timeout\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoHaveLength\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected length: \u001b[32m0\u001b[39m\nReceived length: \u001b[31m1\u001b[39m\nReceived array:  \u001b[31m[{\"account_id\": \"ACC-1001\", \"amount_cents\": 15000, \"entry_type\": \"DEBIT\", \"status\": \"TIMEOUT\", \"txn_id\": \"TXN-000022\"}]\u001b[39m\n\n  83 |     expect(await res.json()).toMatchObject({ status: 'TIMEOUT', error: { code: 'PROCESSOR_TIMEOUT' } });\n  84 |     const debits = (await (await merchantA.ledger(body.reference)).json()).entries.filter((e) => e.entry_type === 'DEBIT');\n> 85 |     expect(debits, 'no money may leave the account on a timeout').toHaveLength(0);\n     |                                                                   ^\n  86 |   });\n  87 |\n  88 |   test('[PAY-TC-07] retry after a timeout with the same key succeeds and charges exactly once', async ({ merchantA }) => {\n    at /home/user/QAPortfolio/automation/tests/api/payment-scenarios.spec.js:85:67"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T13:46:04.091Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/home/user/QAPortfolio/automation/test-results/payment-scenarios-Payment--d7e6b-nd-does-not-debit-the-payer-api/error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/home/user/QAPortfolio/automation/test-results/payment-scenarios-Payment--d7e6b-nd-does-not-debit-the-payer-api/trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/home/user/QAPortfolio/automation/tests/api/payment-scenarios.spec.js",
+                        "column": 67,
+                        "line": 85
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "1753c8600c5c1c1dff7f-23772b07837ae8a4698d",
+              "file": "api/payment-scenarios.spec.js",
+              "line": 79,
+              "column": 3
+            },
+            {
+              "title": "[PAY-TC-07] retry after a timeout with the same key succeeds and charges exactly once",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 15000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "failed",
+                      "duration": 1169,
+                      "error": {
+                        "message": "Error: exactly one debit after timeout + retry\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoHaveLength\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected length: \u001b[32m1\u001b[39m\nReceived length: \u001b[31m2\u001b[39m\nReceived array:  \u001b[31m[{\"account_id\": \"ACC-1001\", \"amount_cents\": 15000, \"entry_type\": \"DEBIT\", \"status\": \"TIMEOUT\", \"txn_id\": \"TXN-000023\"}, {\"account_id\": \"ACC-1001\", \"amount_cents\": 15000, \"entry_type\": \"DEBIT\", \"status\": \"APPROVED\", \"txn_id\": \"TXN-000024\"}]\u001b[39m",
+                        "stack": "Error: exactly one debit after timeout + retry\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoHaveLength\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected length: \u001b[32m1\u001b[39m\nReceived length: \u001b[31m2\u001b[39m\nReceived array:  \u001b[31m[{\"account_id\": \"ACC-1001\", \"amount_cents\": 15000, \"entry_type\": \"DEBIT\", \"status\": \"TIMEOUT\", \"txn_id\": \"TXN-000023\"}, {\"account_id\": \"ACC-1001\", \"amount_cents\": 15000, \"entry_type\": \"DEBIT\", \"status\": \"APPROVED\", \"txn_id\": \"TXN-000024\"}]\u001b[39m\n    at /home/user/QAPortfolio/automation/tests/api/payment-scenarios.spec.js:95:63",
+                        "location": {
+                          "file": "/home/user/QAPortfolio/automation/tests/api/payment-scenarios.spec.js",
+                          "column": 63,
+                          "line": 95
+                        },
+                        "snippet": "  93 |     expect((await retry.json()).status).toBe('APPROVED');\n  94 |     const debits = (await (await merchantA.ledger(body.reference)).json()).entries.filter((e) => e.entry_type === 'DEBIT');\n> 95 |     expect(debits, 'exactly one debit after timeout + retry').toHaveLength(1);\n     |                                                               ^\n  96 |   });\n  97 |\n  98 |   test('[PAY-TC-08] failed authentication: missing or invalid API key', async ({ anonymous, request }) => {"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/home/user/QAPortfolio/automation/tests/api/payment-scenarios.spec.js",
+                            "column": 63,
+                            "line": 95
+                          },
+                          "message": "Error: exactly one debit after timeout + retry\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoHaveLength\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected length: \u001b[32m1\u001b[39m\nReceived length: \u001b[31m2\u001b[39m\nReceived array:  \u001b[31m[{\"account_id\": \"ACC-1001\", \"amount_cents\": 15000, \"entry_type\": \"DEBIT\", \"status\": \"TIMEOUT\", \"txn_id\": \"TXN-000023\"}, {\"account_id\": \"ACC-1001\", \"amount_cents\": 15000, \"entry_type\": \"DEBIT\", \"status\": \"APPROVED\", \"txn_id\": \"TXN-000024\"}]\u001b[39m\n\n  93 |     expect((await retry.json()).status).toBe('APPROVED');\n  94 |     const debits = (await (await merchantA.ledger(body.reference)).json()).entries.filter((e) => e.entry_type === 'DEBIT');\n> 95 |     expect(debits, 'exactly one debit after timeout + retry').toHaveLength(1);\n     |                                                               ^\n  96 |   });\n  97 |\n  98 |   test('[PAY-TC-08] failed authentication: missing or invalid API key', async ({ anonymous, request }) => {\n    at /home/user/QAPortfolio/automation/tests/api/payment-scenarios.spec.js:95:63"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T13:46:04.110Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/home/user/QAPortfolio/automation/test-results/payment-scenarios-Payment--b977d-ds-and-charges-exactly-once-api/error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/home/user/QAPortfolio/automation/test-results/payment-scenarios-Payment--b977d-ds-and-charges-exactly-once-api/trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/home/user/QAPortfolio/automation/tests/api/payment-scenarios.spec.js",
+                        "column": 63,
+                        "line": 95
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "1753c8600c5c1c1dff7f-8a2351d1863762df9501",
+              "file": "api/payment-scenarios.spec.js",
+              "line": 88,
+              "column": 3
+            },
+            {
+              "title": "[PAY-TC-08] failed authentication: missing or invalid API key",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 15000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 2,
+                      "status": "passed",
+                      "duration": 20,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T13:46:04.110Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "1753c8600c5c1c1dff7f-1a3e6e7b0139e3ea9101",
+              "file": "api/payment-scenarios.spec.js",
+              "line": 98,
+              "column": 3
+            },
+            {
+              "title": "[PAY-TC-09] a merchant cannot read, change or reverse another merchant's transaction",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 15000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 2,
+                      "status": "failed",
+                      "duration": 92,
+                      "error": {
+                        "message": "Error: read\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m404\u001b[39m\nReceived: \u001b[31m200\u001b[39m",
+                        "stack": "Error: read\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m404\u001b[39m\nReceived: \u001b[31m200\u001b[39m\n    at /home/user/QAPortfolio/automation/tests/api/payment-scenarios.spec.js:109:63",
+                        "location": {
+                          "file": "/home/user/QAPortfolio/automation/tests/api/payment-scenarios.spec.js",
+                          "column": 63,
+                          "line": 109
+                        },
+                        "snippet": "  107 |   test('[PAY-TC-09] a merchant cannot read, change or reverse another merchant\\'s transaction', async ({ merchantA, merchantB }) => {\n  108 |     const theirs = await (await merchantB.pay(payment({ amount: 12 }))).json();\n> 109 |     expect((await merchantA.get(theirs.id)).status(), 'read').toBe(404);\n      |                                                               ^\n  110 |     expect((await merchantA.patch(theirs.id, { description: 'x' })).status(), 'change').toBe(404);\n  111 |     expect((await merchantA.reverse(theirs.id)).status(), 'reverse').toBe(404);\n  112 |     expect((await (await merchantB.get(theirs.id)).json()).status, 'owner still sees it unchanged').toBe('APPROVED');"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/home/user/QAPortfolio/automation/tests/api/payment-scenarios.spec.js",
+                            "column": 63,
+                            "line": 109
+                          },
+                          "message": "Error: read\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m404\u001b[39m\nReceived: \u001b[31m200\u001b[39m\n\n  107 |   test('[PAY-TC-09] a merchant cannot read, change or reverse another merchant\\'s transaction', async ({ merchantA, merchantB }) => {\n  108 |     const theirs = await (await merchantB.pay(payment({ amount: 12 }))).json();\n> 109 |     expect((await merchantA.get(theirs.id)).status(), 'read').toBe(404);\n      |                                                               ^\n  110 |     expect((await merchantA.patch(theirs.id, { description: 'x' })).status(), 'change').toBe(404);\n  111 |     expect((await merchantA.reverse(theirs.id)).status(), 'reverse').toBe(404);\n  112 |     expect((await (await merchantB.get(theirs.id)).json()).status, 'owner still sees it unchanged').toBe('APPROVED');\n    at /home/user/QAPortfolio/automation/tests/api/payment-scenarios.spec.js:109:63"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T13:46:04.141Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/home/user/QAPortfolio/automation/test-results/payment-scenarios-Payment--88606-ther-merchant-s-transaction-api/error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/home/user/QAPortfolio/automation/test-results/payment-scenarios-Payment--88606-ther-merchant-s-transaction-api/trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/home/user/QAPortfolio/automation/tests/api/payment-scenarios.spec.js",
+                        "column": 63,
+                        "line": 109
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "1753c8600c5c1c1dff7f-11e341eca81cff42db30",
+              "file": "api/payment-scenarios.spec.js",
+              "line": 107,
+              "column": 3
+            },
+            {
+              "title": "[PAY-TC-10] reconciliation totals match the transactions of the day",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 15000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 284,
+                      "error": {
+                        "message": "Error: net = gross approved − reversed\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"1\u001b[7m0\u001b[27m0.00\"\u001b[39m\nReceived: \u001b[31m\"1\u001b[7m5\u001b[27m0.00\"\u001b[39m",
+                        "stack": "Error: net = gross approved − reversed\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"1\u001b[7m0\u001b[27m0.00\"\u001b[39m\nReceived: \u001b[31m\"1\u001b[7m5\u001b[27m0.00\"\u001b[39m\n    at /home/user/QAPortfolio/automation/tests/api/payment-scenarios.spec.js:123:67",
+                        "location": {
+                          "file": "/home/user/QAPortfolio/automation/tests/api/payment-scenarios.spec.js",
+                          "column": 67,
+                          "line": 123
+                        },
+                        "snippet": "  121 |     const rec = await (await merchantC.reconciliation(today())).json();\n  122 |     expect(rec).toMatchObject({ approved_count: 2, gross_approved: '150.00', reversed_count: 1, reversed_total: '50.00', declined_count: 1 });\n> 123 |     expect(rec.net_settlement, 'net = gross approved − reversed').toBe('100.00');\n      |                                                                   ^\n  124 |   });\n  125 |\n  126 |   test('[PAY-TC-11] incorrect transaction references are rejected clearly', async ({ merchantA }) => {"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/home/user/QAPortfolio/automation/tests/api/payment-scenarios.spec.js",
+                            "column": 67,
+                            "line": 123
+                          },
+                          "message": "Error: net = gross approved − reversed\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"1\u001b[7m0\u001b[27m0.00\"\u001b[39m\nReceived: \u001b[31m\"1\u001b[7m5\u001b[27m0.00\"\u001b[39m\n\n  121 |     const rec = await (await merchantC.reconciliation(today())).json();\n  122 |     expect(rec).toMatchObject({ approved_count: 2, gross_approved: '150.00', reversed_count: 1, reversed_total: '50.00', declined_count: 1 });\n> 123 |     expect(rec.net_settlement, 'net = gross approved − reversed').toBe('100.00');\n      |                                                                   ^\n  124 |   });\n  125 |\n  126 |   test('[PAY-TC-11] incorrect transaction references are rejected clearly', async ({ merchantA }) => {\n    at /home/user/QAPortfolio/automation/tests/api/payment-scenarios.spec.js:123:67"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T13:46:04.574Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/home/user/QAPortfolio/automation/test-results/payment-scenarios-Payment--4456a-the-transactions-of-the-day-api/error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/home/user/QAPortfolio/automation/test-results/payment-scenarios-Payment--4456a-the-transactions-of-the-day-api/trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/home/user/QAPortfolio/automation/tests/api/payment-scenarios.spec.js",
+                        "column": 67,
+                        "line": 123
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "1753c8600c5c1c1dff7f-fc85a87e317423b6eb31",
+              "file": "api/payment-scenarios.spec.js",
+              "line": 115,
+              "column": 3
+            },
+            {
+              "title": "[PAY-TC-11] incorrect transaction references are rejected clearly",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 15000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 5,
+                      "parallelIndex": 2,
+                      "status": "passed",
+                      "duration": 79,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T13:46:04.791Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "1753c8600c5c1c1dff7f-0e5f90a6dd37dacd9177",
+              "file": "api/payment-scenarios.spec.js",
+              "line": 126,
+              "column": 3
+            },
+            {
+              "title": "[PAY-TC-12] concurrent requests with the same Idempotency-Key create one payment",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 15000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 5,
+                      "parallelIndex": 2,
+                      "status": "failed",
+                      "duration": 124,
+                      "error": {
+                        "message": "Error: all five responses describe the same transaction\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m1\u001b[39m\nReceived: \u001b[31m5\u001b[39m",
+                        "stack": "Error: all five responses describe the same transaction\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m1\u001b[39m\nReceived: \u001b[31m5\u001b[39m\n    at /home/user/QAPortfolio/automation/tests/api/payment-scenarios.spec.js:145:74",
+                        "location": {
+                          "file": "/home/user/QAPortfolio/automation/tests/api/payment-scenarios.spec.js",
+                          "column": 74,
+                          "line": 145
+                        },
+                        "snippet": "  143 |     const ids = new Set();\n  144 |     for (const r of responses) { expect(r.status()).toBe(201); ids.add((await r.json()).id); }\n> 145 |     expect(ids.size, 'all five responses describe the same transaction').toBe(1);\n      |                                                                          ^\n  146 |     expect((await (await merchantA.list(body.reference)).json()).count).toBe(1);\n  147 |     const debits = (await (await merchantA.ledger(body.reference)).json()).entries.filter((e) => e.entry_type === 'DEBIT');\n  148 |     expect(debits).toHaveLength(1);"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/home/user/QAPortfolio/automation/tests/api/payment-scenarios.spec.js",
+                            "column": 74,
+                            "line": 145
+                          },
+                          "message": "Error: all five responses describe the same transaction\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m1\u001b[39m\nReceived: \u001b[31m5\u001b[39m\n\n  143 |     const ids = new Set();\n  144 |     for (const r of responses) { expect(r.status()).toBe(201); ids.add((await r.json()).id); }\n> 145 |     expect(ids.size, 'all five responses describe the same transaction').toBe(1);\n      |                                                                          ^\n  146 |     expect((await (await merchantA.list(body.reference)).json()).count).toBe(1);\n  147 |     const debits = (await (await merchantA.ledger(body.reference)).json()).entries.filter((e) => e.entry_type === 'DEBIT');\n  148 |     expect(debits).toHaveLength(1);\n    at /home/user/QAPortfolio/automation/tests/api/payment-scenarios.spec.js:145:74"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T13:46:04.916Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/home/user/QAPortfolio/automation/test-results/payment-scenarios-Payment--a8d7d-ency-Key-create-one-payment-api/error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/home/user/QAPortfolio/automation/test-results/payment-scenarios-Payment--a8d7d-ency-Key-create-one-payment-api/trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/home/user/QAPortfolio/automation/tests/api/payment-scenarios.spec.js",
+                        "column": 74,
+                        "line": 145
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "1753c8600c5c1c1dff7f-ee8f35d7bc28425ba7ac",
+              "file": "api/payment-scenarios.spec.js",
+              "line": 140,
+              "column": 3
+            },
+            {
+              "title": "[PAY-TC-12b] concurrent different payments are all processed and the balance stays consistent",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 15000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [
+                    {
+                      "workerIndex": 6,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 178,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T13:46:05.489Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "1753c8600c5c1c1dff7f-8881ff1650b5573b3514",
+              "file": "api/payment-scenarios.spec.js",
+              "line": 151,
+              "column": 3
+            }
+          ],
+          "suites": [
+            {
+              "title": "[PAY-TC-05] incorrect payment amounts (boundary values and equivalence classes)",
+              "file": "api/payment-scenarios.spec.js",
+              "line": 64,
+              "column": 8,
+              "specs": [
+                {
+                  "title": "amount 0 (0) → 400",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 15000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "api",
+                      "projectName": "api",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 13,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-12-15T13:46:03.923Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "1753c8600c5c1c1dff7f-5ab07d683d67bdd2b702",
+                  "file": "api/payment-scenarios.spec.js",
+                  "line": 71,
+                  "column": 7
+                },
+                {
+                  "title": "amount negative (-10) → 400",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 15000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "api",
+                      "projectName": "api",
+                      "results": [
+                        {
+                          "workerIndex": 2,
+                          "parallelIndex": 2,
+                          "status": "passed",
+                          "duration": 12,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-12-15T13:46:03.950Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "1753c8600c5c1c1dff7f-acba986c839b0ae59894",
+                  "file": "api/payment-scenarios.spec.js",
+                  "line": 71,
+                  "column": 7
+                },
+                {
+                  "title": "amount just below minimum (0.99) → 400",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 15000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "api",
+                      "projectName": "api",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 17,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-12-15T13:46:03.966Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "1753c8600c5c1c1dff7f-ae1ac88494cf6c3d5594",
+                  "file": "api/payment-scenarios.spec.js",
+                  "line": 71,
+                  "column": 7
+                },
+                {
+                  "title": "amount minimum (1) → 201",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 15000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "api",
+                      "projectName": "api",
+                      "results": [
+                        {
+                          "workerIndex": 2,
+                          "parallelIndex": 2,
+                          "status": "passed",
+                          "duration": 68,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-12-15T13:46:03.994Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "1753c8600c5c1c1dff7f-33b9024e64a818e15fe9",
+                  "file": "api/payment-scenarios.spec.js",
+                  "line": 71,
+                  "column": 7
+                },
+                {
+                  "title": "amount maximum (50000) → 201",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 15000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "api",
+                      "projectName": "api",
+                      "results": [
+                        {
+                          "workerIndex": 3,
+                          "parallelIndex": 3,
+                          "status": "passed",
+                          "duration": 68,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-12-15T13:46:03.998Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "1753c8600c5c1c1dff7f-40fe8b89ebc1a1cabe92",
+                  "file": "api/payment-scenarios.spec.js",
+                  "line": 71,
+                  "column": 7
+                },
+                {
+                  "title": "amount just above maximum (50000.01) → 400",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 15000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "api",
+                      "projectName": "api",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 10,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-12-15T13:46:03.999Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "1753c8600c5c1c1dff7f-efe623fcbf923512107a",
+                  "file": "api/payment-scenarios.spec.js",
+                  "line": 71,
+                  "column": 7
+                },
+                {
+                  "title": "amount three decimals (150.005) → 400",
+                  "ok": false,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 15000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "api",
+                      "projectName": "api",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "failed",
+                          "duration": 95,
+                          "error": {
+                            "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m400\u001b[39m\nReceived: \u001b[31m201\u001b[39m",
+                            "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m400\u001b[39m\nReceived: \u001b[31m201\u001b[39m\n    at /home/user/QAPortfolio/automation/tests/api/payment-scenarios.spec.js:73:30",
+                            "location": {
+                              "file": "/home/user/QAPortfolio/automation/tests/api/payment-scenarios.spec.js",
+                              "column": 30,
+                              "line": 73
+                            },
+                            "snippet": "  71 |       test(`amount ${name} (${JSON.stringify(amount)}) → ${status}`, async ({ merchantA }) => {\n  72 |         const res = await merchantA.pay(payment({ amount, account_id: ACCOUNTS.large }));\n> 73 |         expect(res.status()).toBe(status);\n     |                              ^\n  74 |         if (status === 400) expect((await res.json()).error.code).toMatch(/AMOUNT|MISSING_FIELD/);\n  75 |       });\n  76 |     }"
+                          },
+                          "errors": [
+                            {
+                              "location": {
+                                "file": "/home/user/QAPortfolio/automation/tests/api/payment-scenarios.spec.js",
+                                "column": 30,
+                                "line": 73
+                              },
+                              "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m400\u001b[39m\nReceived: \u001b[31m201\u001b[39m\n\n  71 |       test(`amount ${name} (${JSON.stringify(amount)}) → ${status}`, async ({ merchantA }) => {\n  72 |         const res = await merchantA.pay(payment({ amount, account_id: ACCOUNTS.large }));\n> 73 |         expect(res.status()).toBe(status);\n     |                              ^\n  74 |         if (status === 400) expect((await res.json()).error.code).toMatch(/AMOUNT|MISSING_FIELD/);\n  75 |       });\n  76 |     }\n    at /home/user/QAPortfolio/automation/tests/api/payment-scenarios.spec.js:73:30"
+                            }
+                          ],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-12-15T13:46:04.029Z",
+                          "annotations": [],
+                          "attachments": [
+                            {
+                              "name": "error-context",
+                              "contentType": "text/markdown",
+                              "path": "/home/user/QAPortfolio/automation/test-results/payment-scenarios-Payment--ffa8c-hree-decimals-150-005-→-400-api/error-context.md"
+                            },
+                            {
+                              "name": "trace",
+                              "contentType": "application/zip",
+                              "path": "/home/user/QAPortfolio/automation/test-results/payment-scenarios-Payment--ffa8c-hree-decimals-150-005-→-400-api/trace.zip"
+                            }
+                          ],
+                          "errorLocation": {
+                            "file": "/home/user/QAPortfolio/automation/tests/api/payment-scenarios.spec.js",
+                            "column": 30,
+                            "line": 73
+                          }
+                        }
+                      ],
+                      "status": "unexpected"
+                    }
+                  ],
+                  "id": "1753c8600c5c1c1dff7f-5936274728cfd21e67ad",
+                  "file": "api/payment-scenarios.spec.js",
+                  "line": 71,
+                  "column": 7
+                },
+                {
+                  "title": "amount text (\"abc\") → 400",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 15000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "api",
+                      "projectName": "api",
+                      "results": [
+                        {
+                          "workerIndex": 1,
+                          "parallelIndex": 1,
+                          "status": "passed",
+                          "duration": 13,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-12-15T13:46:04.036Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "1753c8600c5c1c1dff7f-9a9eef9204993d5d9407",
+                  "file": "api/payment-scenarios.spec.js",
+                  "line": 71,
+                  "column": 7
+                },
+                {
+                  "title": "amount boolean (true) → 400",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 15000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "api",
+                      "projectName": "api",
+                      "results": [
+                        {
+                          "workerIndex": 1,
+                          "parallelIndex": 1,
+                          "status": "passed",
+                          "duration": 25,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-12-15T13:46:04.065Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "1753c8600c5c1c1dff7f-527f5ca8e452927d13ae",
+                  "file": "api/payment-scenarios.spec.js",
+                  "line": 71,
+                  "column": 7
+                },
+                {
+                  "title": "amount null (null) → 400",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 15000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "api",
+                      "projectName": "api",
+                      "results": [
+                        {
+                          "workerIndex": 2,
+                          "parallelIndex": 2,
+                          "status": "passed",
+                          "duration": 12,
+                          "errors": [],
+                          "stdout": [],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-12-15T13:46:04.086Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "1753c8600c5c1c1dff7f-a4d7316c3a8ff27c288c",
+                  "file": "api/payment-scenarios.spec.js",
+                  "line": 71,
+                  "column": 7
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "ui/merchant-console.spec.js",
+      "file": "ui/merchant-console.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Merchant console",
+          "file": "ui/merchant-console.spec.js",
+          "line": 6,
+          "column": 6,
+          "specs": [
+            {
+              "title": "[UI-PS-01] wrong password shows an error and no session",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 15000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "ui",
+                  "projectName": "ui",
+                  "results": [
+                    {
+                      "workerIndex": 7,
+                      "parallelIndex": 2,
+                      "status": "passed",
+                      "duration": 747,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T13:46:05.636Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "412b7a317d8bca85b636-88273efde19b5542ff36",
+              "file": "ui/merchant-console.spec.js",
+              "line": 7,
+              "column": 3
+            },
+            {
+              "title": "[UI-PS-02] approved payment shows a receipt and appears in the history",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 15000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "ui",
+                  "projectName": "ui",
+                  "results": [
+                    {
+                      "workerIndex": 8,
+                      "parallelIndex": 3,
+                      "status": "passed",
+                      "duration": 1020,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T13:46:05.861Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "412b7a317d8bca85b636-a1339ab011a7bcf1d7bb",
+              "file": "ui/merchant-console.spec.js",
+              "line": 16,
+              "column": 3
+            },
+            {
+              "title": "[UI-PS-03] declined payment explains why",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 15000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "ui",
+                  "projectName": "ui",
+                  "results": [
+                    {
+                      "workerIndex": 9,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 1062,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T13:46:05.845Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "412b7a317d8bca85b636-37b22fa2d4de536640ae",
+              "file": "ui/merchant-console.spec.js",
+              "line": 26,
+              "column": 3
+            },
+            {
+              "title": "[UI-PS-04] invalid amount is rejected with a readable message",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 15000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "ui",
+                  "projectName": "ui",
+                  "results": [
+                    {
+                      "workerIndex": 10,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 792,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T13:46:06.613Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "412b7a317d8bca85b636-67cb329e605b1e5bc82c",
+              "file": "ui/merchant-console.spec.js",
+              "line": 32,
+              "column": 3
+            },
+            {
+              "title": "[UI-PS-05] reversing a payment updates the receipt status",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 15000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "ui",
+                  "projectName": "ui",
+                  "results": [
+                    {
+                      "workerIndex": 7,
+                      "parallelIndex": 2,
+                      "status": "passed",
+                      "duration": 1044,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T13:46:06.544Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "412b7a317d8bca85b636-4e98bfdd561fc158ca13",
+              "file": "ui/merchant-console.spec.js",
+              "line": 37,
+              "column": 3
+            },
+            {
+              "title": "[UI-PS-06] sign-out ends the session; protected pages redirect to sign-in",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 15000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "ui",
+                  "projectName": "ui",
+                  "results": [
+                    {
+                      "workerIndex": 8,
+                      "parallelIndex": 3,
+                      "status": "passed",
+                      "duration": 613,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T13:46:07.064Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "412b7a317d8bca85b636-ea51fc2690a79bcac36d",
+              "file": "ui/merchant-console.spec.js",
+              "line": 44,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-15T13:46:02.867Z",
+    "duration": 4903.218,
+    "expected": 29,
+    "skipped": 0,
+    "unexpected": 6,
+    "flaky": 0
+  }
+}

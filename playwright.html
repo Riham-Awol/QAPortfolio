@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Playwright automation framework — Riham Awol</title>
+<meta name="description" content="Playwright Test project: Page Object Model, fixtures, API and UI tests, traces, HTML reports and GitHub Actions CI, with the real code.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Space+Mono:wght@400;700&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<meta name="theme-color" content="#232f4b">
+<link rel="canonical" href="https://riham-awol.github.io/QAPortfolio/playwright.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Riham Awol · QA Engineer">
+<meta property="og:title" content="Playwright automation framework — Riham Awol">
+<meta property="og:description" content="Playwright Test project: Page Object Model, fixtures, API and UI tests, traces, HTML reports and GitHub Actions CI, with the real code.">
+<meta property="og:url" content="https://riham-awol.github.io/QAPortfolio/playwright.html">
+<meta property="og:image" content="https://riham-awol.github.io/QAPortfolio/assets/img/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Riham Awol, QA Engineer: manual testing, API testing, Playwright automation">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Playwright automation framework — Riham Awol">
+<meta name="twitter:description" content="Playwright Test project: Page Object Model, fixtures, API and UI tests, traces, HTML reports and GitHub Actions CI, with the real code.">
+<meta name="twitter:image" content="https://riham-awol.github.io/QAPortfolio/assets/img/og-image.png">
+<link rel="stylesheet" href="assets/css/style.css?v=1f5eb65a">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+  <a class="logo" href="index.html">Riham <span>· QA</span></a>
+  <button class="nav-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav class="nav" id="nav" aria-label="Main"><ul><li><a href="index.html">Home</a></li><li><a href="work.html" aria-current=page class=active>Testing work</a></li><li><a href="fintech-qa.html">Payment QA</a></li><li><a href="index.html#projects">Projects</a></li><li><a href="defects.html">Defects</a></li><li><a href="dashboard.html">Dashboard</a></li><li><a href="docs.html">QA docs</a></li><li><a href="services.html">Services</a></li><li><a href="contact.html">Contact</a></li><li class="nav-cv"><a href="assets/docs/Riham-Awol-QA-CV.pdf" download>CV ↓</a></li></ul></nav>
+</div></header>
+<main id="main">
+<section class="page-head"><div class="wrap"><p class="eyebrow">Automation</p><h1 class="ph">Playwright framework</h1><p class="lead">A Playwright Test project for API and UI tests, with page objects, fixtures, reports, traces and CI. All code shown is copied from the repository at build time.</p></div></section>
+<section><div class="wrap">
+ <p class="sim-banner" role="note"><b>WHAT IT TESTS</b> The framework runs against PaySim, the simulated payment API from the <a href="fintech-qa.html">payment case study</a>. Earlier live-site scripts (15 Dec cycle) are on the <a href="automation.html">automation page</a>.</p>
+ <div class="grid g2">
+  <div class="slide"><h3>Folder structure</h3><pre class="tree">automation/
+├── playwright.config.js        projects, reporters, trace, screenshots, web server
+├── package.json                one dependency: @playwright/test
+├── .env.example                variable names only (fictional values)
+├── fixtures/
+│   ├── global-setup.js         resets the simulator database before a run
+│   └── test-fixtures.js        merchantA/B/C API clients, signed-in page
+├── helpers/
+│   ├── payments-api.js         reusable API client (pay, get, patch, reverse…)
+│   └── test-data.js            fictional accounts, unique references and keys
+├── pages/                      Page Object Model
+│   ├── LoginPage.js
+│   ├── PaymentsPage.js
+│   └── ReceiptPage.js
+└── tests/
+    ├── api/payment-scenarios.spec.js   PAY-TC-01 … 12
+    ├── api/http-methods.spec.js        API-PS-01 … 07
+    └── ui/merchant-console.spec.js     UI-PS-01 … 06</pre><p><a href="https://github.com/Riham-Awol/QAPortfolio/tree/main/automation" target="_blank" rel="noopener">Open automation/ on GitHub ↗</a></p></div>
+  <div class="slide"><h3>Features used</h3><table class="mini"><tbody>
+   <tr><td>Page Object Model</td><td>LoginPage, PaymentsPage, ReceiptPage</td></tr>
+   <tr><td>Custom fixtures</td><td>one API client per merchant; a signed-in page</td></tr>
+   <tr><td>Reusable functions</td><td>PaymentsApi wraps every endpoint</td></tr>
+   <tr><td>Test data</td><td>generated references and Idempotency-Keys, so tests run in parallel</td></tr>
+   <tr><td>Authentication</td><td>API key per merchant; UI sign-in via fixture; secrets from environment variables</td></tr>
+   <tr><td>UI assertions</td><td>web-first <code>toBeVisible</code>, <code>toHaveText</code>, <code>toHaveURL</code></td></tr>
+   <tr><td>API testing</td><td><code>request</code> fixture, status + body + ledger checks</td></tr>
+   <tr><td>On failure</td><td>screenshot (UI) and trace kept; retries off on purpose</td></tr>
+   <tr><td>Reports</td><td>list, HTML and JSON reporters</td></tr>
+   <tr><td>CI</td><td>GitHub Actions on every change to the tests or the simulator</td></tr></tbody></table></div>
+ </div>
+</div></section>
+
+<section class="band" id="code"><div class="wrap">
+ <div class="section-head"><p class="eyebrow">Code</p><h2>Real files from the <em>repository</em></h2></div>
+ <details class="code" open><summary>Configuration: <code>automation/playwright.config.js</code></summary><pre>// Playwright configuration for the PaySim API and UI tests.
+// The simulator is started automatically (webServer) in test mode, so every run starts from a clean database.
+const { defineConfig, devices } = require(&#x27;@playwright/test&#x27;);
+
+const VERSION = process.env.SIM_VERSION || &#x27;1.1&#x27;;
+const PORT = Number(process.env.SIM_PORT || (VERSION === &#x27;1.0&#x27; ? 8791 : 8790));
+const BASE_URL = `http://127.0.0.1:${PORT}`;
+
+module.exports = defineConfig({
+  testDir: &#x27;./tests&#x27;,
+  timeout: 15_000,
+  expect: { timeout: 5_000 },
+  fullyParallel: true,
+  forbidOnly: !!process.env.CI,
+  retries: 0, // a payment test that only passes on retry is a finding, not noise
+  workers: process.env.CI ? 2 : 4,
+  globalSetup: require.resolve(&#x27;./fixtures/global-setup.js&#x27;),
+  reporter: [
+    [&#x27;list&#x27;],
+    [&#x27;html&#x27;, { open: &#x27;never&#x27;, outputFolder: `playwright-report/v${VERSION}` }],
+    [&#x27;json&#x27;, { outputFile: `results/results-v${VERSION}.json` }],
+  ],
+  use: {
+    baseURL: BASE_URL,
+    trace: &#x27;retain-on-failure&#x27;,
+    screenshot: &#x27;only-on-failure&#x27;,
+    video: &#x27;off&#x27;,
+  },
+  projects: [
+    { name: &#x27;api&#x27;, testDir: &#x27;./tests/api&#x27; },
+    { name: &#x27;ui&#x27;, testDir: &#x27;./tests/ui&#x27;, use: { ...devices[&#x27;Desktop Chrome&#x27;] } },
+  ],
+  webServer: {
+    command: `python3 ../labs/payment-sim/server.py`,
+    url: `${BASE_URL}/health`,
+    env: { SIM_VERSION: VERSION, PORT: String(PORT), SIM_TEST_MODE: &#x27;1&#x27; },
+    reuseExistingServer: false,
+    timeout: 20_000,
+  },
+  metadata: { simVersion: VERSION },
+});</pre></details><details class="code"><summary>Fixtures: <code>automation/fixtures/test-fixtures.js</code></summary><pre>// Custom fixtures: an API client per merchant and a signed-in console page.
+const base = require(&#x27;@playwright/test&#x27;);
+const { PaymentsApi } = require(&#x27;../helpers/payments-api&#x27;);
+const { KEYS } = require(&#x27;../helpers/test-data&#x27;);
+const { LoginPage } = require(&#x27;../pages/LoginPage&#x27;);
+const { PaymentsPage } = require(&#x27;../pages/PaymentsPage&#x27;);
+
+const test = base.test.extend({
+  merchantA: async ({ request }, use) =&gt; use(new PaymentsApi(request, KEYS.merchantA)),
+  merchantB: async ({ request }, use) =&gt; use(new PaymentsApi(request, KEYS.merchantB)),
+  merchantC: async ({ request }, use) =&gt; use(new PaymentsApi(request, KEYS.merchantC)),
+  anonymous: async ({ request }, use) =&gt; use(new PaymentsApi(request, null)),
+  signedIn: async ({ page }, use) =&gt; {
+    const login = new LoginPage(page);
+    await login.goto();
+    await login.signIn(&#x27;MER-B&#x27;, process.env.PAYSIM_PASSWORD_B || &#x27;demo-pass-b&#x27;);
+    const payments = new PaymentsPage(page);
+    await base.expect(payments.heading).toBeVisible();
+    await use(payments);
+  },
+});
+
+module.exports = { test, expect: base.expect };</pre></details><details class="code"><summary>Reusable API client: <code>automation/helpers/payments-api.js</code></summary><pre>// Thin client for the PaySim REST API. Every method returns the raw Playwright APIResponse,
+// so tests can assert on status codes, headers and bodies themselves.
+const { idempotencyKey } = require(&#x27;./test-data&#x27;);
+
+class PaymentsApi {
+  constructor(request, apiKey) {
+    this.request = request;
+    this.headers = apiKey ? { &#x27;X-API-Key&#x27;: apiKey } : {};
+  }
+  pay(body, key = idempotencyKey(), extraHeaders = {}) {
+    return this.request.post(&#x27;/api/payments&#x27;, { data: body, headers: { ...this.headers, &#x27;Idempotency-Key&#x27;: key, ...extraHeaders } });
+  }
+  get(id) { return this.request.get(`/api/payments/${id}`, { headers: this.headers }); }
+  list(reference) { return this.request.get(&#x27;/api/payments&#x27;, { params: reference ? { reference } : {}, headers: this.headers }); }
+  patch(id, data) { return this.request.patch(`/api/payments/${id}`, { data, headers: this.headers }); }
+  delete(id) { return this.request.delete(`/api/payments/${id}`, { headers: this.headers }); }
+  reverse(id) { return this.request.post(`/api/payments/${id}/reversal`, { headers: this.headers }); }
+  reconciliation(date) { return this.request.get(&#x27;/api/reconciliation&#x27;, { params: { date }, headers: this.headers }); }
+  putWebhook(url) { return this.request.put(&#x27;/api/merchants/me/webhook&#x27;, { data: { url }, headers: this.headers }); }
+  getWebhook() { return this.request.get(&#x27;/api/merchants/me/webhook&#x27;, { headers: this.headers }); }
+  deleteWebhook() { return this.request.delete(&#x27;/api/merchants/me/webhook&#x27;, { headers: this.headers }); }
+  // test-support endpoint (simulator test mode only): ledger entries for a reference
+  ledger(reference) { return this.request.get(&#x27;/__ledger&#x27;, { params: { reference } }); }
+}
+
+module.exports = { PaymentsApi };</pre></details><details class="code"><summary>Test data: <code>automation/helpers/test-data.js</code></summary><pre>// Test data: fictional accounts and generators for unique references and idempotency keys.
+const crypto = require(&#x27;crypto&#x27;);
+
+const ACCOUNTS = {
+  funded: &#x27;ACC-1001&#x27;,      // 100,000.00
+  lowBalance: &#x27;ACC-1002&#x27;,  // 50.00
+  blocked: &#x27;ACC-1003&#x27;,
+  large: &#x27;ACC-1004&#x27;,       // used for the maximum-amount boundary
+  ui: &#x27;ACC-1005&#x27;,
+};
+
+const KEYS = {
+  merchantA: process.env.PAYSIM_KEY_A || &#x27;demo-key-merchant-a&#x27;,
+  merchantB: process.env.PAYSIM_KEY_B || &#x27;demo-key-merchant-b&#x27;,
+  merchantC: process.env.PAYSIM_KEY_C || &#x27;demo-key-merchant-c&#x27;,
+};
+
+const uid = () =&gt; crypto.randomBytes(4).toString(&#x27;hex&#x27;).toUpperCase();
+const reference = (prefix = &#x27;ORD&#x27;) =&gt; `${prefix}-${uid()}`;
+const idempotencyKey = () =&gt; `idem-${crypto.randomUUID()}`;
+
+const payment = (overrides = {}) =&gt; ({ account_id: ACCOUNTS.funded, amount: 150.0, currency: &#x27;ETB&#x27;, reference: reference(), ...overrides });
+
+module.exports = { ACCOUNTS, KEYS, reference, idempotencyKey, payment };</pre></details><details class="code"><summary>Page object: <code>automation/pages/PaymentsPage.js</code></summary><pre>// Page Object: payments list and the &quot;New payment&quot; form.
+const { ReceiptPage } = require(&#x27;./ReceiptPage&#x27;);
+
+class PaymentsPage {
+  constructor(page) {
+    this.page = page;
+    this.heading = page.getByRole(&#x27;heading&#x27;, { name: /^Payments/ });
+    this.account = page.getByLabel(&#x27;Payer account&#x27;);
+    this.amount = page.getByLabel(&#x27;Amount&#x27;);
+    this.currency = page.getByLabel(&#x27;Currency&#x27;);
+    this.reference = page.getByLabel(&#x27;Order reference&#x27;);
+    this.payButton = page.getByRole(&#x27;button&#x27;, { name: &#x27;Pay&#x27; });
+    this.signOutButton = page.getByRole(&#x27;button&#x27;, { name: &#x27;Sign out&#x27; });
+    this.history = page.locator(&#x27;table tbody tr&#x27;);
+  }
+  async goto() { await this.page.goto(&#x27;/console/payments&#x27;); }
+  async pay({ account, amount, currency = &#x27;ETB&#x27;, reference }) {
+    await this.account.selectOption(account);
+    await this.amount.fill(String(amount));
+    await this.currency.selectOption(currency);
+    await this.reference.fill(reference);
+    await this.payButton.click();
+    return new ReceiptPage(this.page);
+  }
+  rowFor(reference) { return this.history.filter({ hasText: reference }); }
+  async signOut() { await this.signOutButton.click(); }
+}
+module.exports = { PaymentsPage };</pre></details><details class="code"><summary>UI tests (first 30 lines): <code>automation/tests/ui/merchant-console.spec.js</code></summary><pre>// UI tests for the merchant console, written with Page Objects and the signedIn fixture.
+const { test, expect } = require(&#x27;../../fixtures/test-fixtures&#x27;);
+const { LoginPage } = require(&#x27;../../pages/LoginPage&#x27;);
+const { ACCOUNTS, reference } = require(&#x27;../../helpers/test-data&#x27;);
+
+test.describe(&#x27;Merchant console&#x27;, () =&gt; {
+  test(&#x27;[UI-PS-01] wrong password shows an error and no session&#x27;, async ({ page }) =&gt; {
+    const login = new LoginPage(page);
+    await login.goto();
+    await login.signIn(&#x27;MER-B&#x27;, &#x27;wrong-password&#x27;);
+    await expect(login.error).toHaveText(&#x27;Merchant ID or password is incorrect.&#x27;);
+    await page.goto(&#x27;/console/payments&#x27;);
+    await expect(page).toHaveURL(/\/console$/);
+  });
+
+  test(&#x27;[UI-PS-02] approved payment shows a receipt and appears in the history&#x27;, async ({ signedIn, page }) =&gt; {
+    const ref = reference(&#x27;UI&#x27;);
+    const receipt = await signedIn.pay({ account: ACCOUNTS.ui, amount: &#x27;42.50&#x27;, reference: ref });
+    await expect(receipt.heading).toBeVisible();
+    await expect(receipt.status).toHaveText(&#x27;APPROVED&#x27;);
+    await expect(receipt.amount).toHaveText(&#x27;42.50 ETB&#x27;);
+    await signedIn.goto();
+    await expect(signedIn.rowFor(ref)).toContainText(&#x27;APPROVED&#x27;);
+  });
+
+  test(&#x27;[UI-PS-03] declined payment explains why&#x27;, async ({ signedIn }) =&gt; {
+    const receipt = await signedIn.pay({ account: ACCOUNTS.blocked, amount: &#x27;10&#x27;, reference: reference(&#x27;UI&#x27;) });
+    await expect(receipt.status).toHaveText(&#x27;DECLINED · ACCOUNT_BLOCKED&#x27;);
+    await expect(receipt.reverseButton).toHaveCount(0);
+  });</pre></details><details class="code"><summary>API tests (first 45 lines): <code>automation/tests/api/payment-scenarios.spec.js</code></summary><pre>// Payment transaction scenarios PAY-TC-01 … PAY-TC-12 against PaySim (fictional simulator).
+// Each test title starts with the test case ID used in the portfolio case study.
+const { test, expect } = require(&#x27;../../fixtures/test-fixtures&#x27;);
+const { ACCOUNTS, payment, reference, idempotencyKey } = require(&#x27;../../helpers/test-data&#x27;);
+
+const today = () =&gt; new Date().toISOString().slice(0, 10);
+
+test.describe(&#x27;Payment transactions&#x27;, () =&gt; {
+  test(&#x27;[PAY-TC-01] successful payment is approved and debits the payer once&#x27;, async ({ merchantA }) =&gt; {
+    const body = payment({ amount: 250.75 });
+    const started = Date.now();
+    const res = await merchantA.pay(body);
+    const elapsed = Date.now() - started;
+    expect(res.status()).toBe(201);
+    const txn = await res.json();
+    expect(txn).toMatchObject({ status: &#x27;APPROVED&#x27;, amount: &#x27;250.75&#x27;, currency: &#x27;ETB&#x27;, reference: body.reference, merchant_id: &#x27;MER-A&#x27;, decline_reason: null });
+    expect(txn.id).toMatch(/^TXN-\d{6}$/);
+    expect(elapsed, &#x27;response time for an approved payment&#x27;).toBeLessThan(500);
+    const ledger = await (await merchantA.ledger(body.reference)).json();
+    expect(ledger.entries).toEqual([expect.objectContaining({ entry_type: &#x27;DEBIT&#x27;, amount_cents: 25075, account_id: ACCOUNTS.funded })]);
+  });
+
+  test(&#x27;[PAY-TC-02] declined payments: insufficient funds and blocked account&#x27;, async ({ merchantA }) =&gt; {
+    const low = await merchantA.pay(payment({ account_id: ACCOUNTS.lowBalance, amount: 50.01 }));
+    expect(low.status()).toBe(402);
+    expect(await low.json()).toMatchObject({ status: &#x27;DECLINED&#x27;, decline_reason: &#x27;INSUFFICIENT_FUNDS&#x27; });
+    const blocked = await merchantA.pay(payment({ account_id: ACCOUNTS.blocked }));
+    expect(blocked.status()).toBe(402);
+    const b = await blocked.json();
+    expect(b).toMatchObject({ status: &#x27;DECLINED&#x27;, decline_reason: &#x27;ACCOUNT_BLOCKED&#x27; });
+    expect((await (await merchantA.ledger(b.reference)).json()).entries, &#x27;a declined payment writes no ledger entry&#x27;).toHaveLength(0);
+  });
+
+  test(&#x27;[PAY-TC-03] duplicate request with the same Idempotency-Key is replayed, not charged again&#x27;, async ({ merchantA }) =&gt; {
+    const body = payment(); const key = idempotencyKey();
+    const first = await merchantA.pay(body, key);
+    const second = await merchantA.pay(body, key);
+    expect(first.status()).toBe(201);
+    expect(second.status()).toBe(201);
+    expect(second.headers()[&#x27;idempotent-replay&#x27;]).toBe(&#x27;true&#x27;);
+    expect((await second.json()).id).toBe((await first.json()).id);
+    expect((await (await merchantA.list(body.reference)).json()).count).toBe(1);
+    const reused = await merchantA.pay({ ...body, amount: 999 }, key);
+    expect(reused.status(), &#x27;same key with a different body&#x27;).toBe(409);
+    expect((await reused.json()).error.code).toBe(&#x27;IDEMPOTENCY_KEY_REUSED&#x27;);</pre></details>
+</div></section>
+
+<section id="ci"><div class="wrap">
+ <div class="section-head"><p class="eyebrow">CI</p><h2>GitHub Actions <em>workflow</em></h2><p class=lead>Two jobs: the fixed build must pass; the planted-defect build is expected to fail and is allowed to, so its report is still uploaded.</p></div>
+ <details class="code"><summary><code>.github/workflows/qa-tests.yml</code></summary><pre>name: PaySim API and UI tests (Playwright)
+
+on:
+  push:
+    branches: [main]
+    paths: [&quot;automation/**&quot;, &quot;labs/payment-sim/**&quot;, &quot;.github/workflows/qa-tests.yml&quot;]
+  pull_request:
+    paths: [&quot;automation/**&quot;, &quot;labs/payment-sim/**&quot;]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  fixed-build:
+    name: Regression on PaySim 1.1 (fixed build)
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: automation } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm, cache-dependency-path: automation/package-lock.json }
+      - uses: actions/setup-python@v5
+        with: { python-version: &quot;3.12&quot; }
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npx playwright test
+        env: { SIM_VERSION: &quot;1.1&quot; }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: playwright-report-v1.1, path: automation/playwright-report/, retention-days: 14 }
+
+  planted-defects:
+    name: PaySim 1.0 (planted defects, failures expected)
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    defaults: { run: { working-directory: automation } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm, cache-dependency-path: automation/package-lock.json }
+      - uses: actions/setup-python@v5
+        with: { python-version: &quot;3.12&quot; }
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npx playwright test
+        env: { SIM_VERSION: &quot;1.0&quot; }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: playwright-report-v1.0, path: automation/playwright-report/, retention-days: 14 }</pre></details>
+ <p><a href="https://github.com/Riham-Awol/QAPortfolio/actions/workflows/qa-tests.yml" target="_blank" rel="noopener">See the workflow runs ↗</a></p>
+</div></section>
+
+<section class="band" id="results"><div class="wrap">
+ <div class="section-head"><p class="eyebrow">Results</p><h2>Last recorded run: <em>35/35 on v1.1</em></h2><p class=lead>Recorded 2026-12-15. On the planted-defect build v1.0: 29 passed, 6 failed.</p></div>
+ <div class="table-wrap"><table class=""><thead><tr><th>ID</th><th>Test</th><th>Project</th><th>Time</th><th>v1.1</th></tr></thead><tbody><tr><td>[API-PS-01]</td><td>GET /health answers 200 with the build version</td><td>api</td><td>44 ms</td><td><span class='label pass'>✓ Passed</span></td></tr><tr><td>[API-PS-02]</td><td>GET list returns only the merchant&#x27;s own payments, filtered by reference</td><td>api</td><td>79 ms</td><td><span class='label pass'>✓ Passed</span></td></tr><tr><td>[API-PS-03]</td><td>PATCH changes the description but never the amount</td><td>api</td><td>123 ms</td><td><span class='label pass'>✓ Passed</span></td></tr><tr><td>[API-PS-04]</td><td>DELETE on a payment is refused with 405</td><td>api</td><td>74 ms</td><td><span class='label pass'>✓ Passed</span></td></tr><tr><td>[API-PS-05]</td><td>PUT, GET and DELETE the webhook configuration</td><td>api</td><td>71 ms</td><td><span class='label pass'>✓ Passed</span></td></tr><tr><td>[API-PS-06]</td><td>invalid input: missing fields, wrong currency, broken JSON, missing Idempotency-Key</td><td>api</td><td>82 ms</td><td><span class='label pass'>✓ Passed</span></td></tr><tr><td>[API-PS-07]</td><td>unknown route answers JSON 404 without internals</td><td>api</td><td>22 ms</td><td><span class='label pass'>✓ Passed</span></td></tr><tr><td>[PAY-TC-01]</td><td>successful payment is approved and debits the payer once</td><td>api</td><td>53 ms</td><td><span class='label pass'>✓ Passed</span></td></tr><tr><td>[PAY-TC-02]</td><td>declined payments: insufficient funds and blocked account</td><td>api</td><td>53 ms</td><td><span class='label pass'>✓ Passed</span></td></tr><tr><td>[PAY-TC-03]</td><td>duplicate request with the same Idempotency-Key is replayed, not charged again</td><td>api</td><td>46 ms</td><td><span class='label pass'>✓ Passed</span></td></tr><tr><td>[PAY-TC-04]</td><td>reversal credits the payer and cannot be repeated</td><td>api</td><td>70 ms</td><td><span class='label pass'>✓ Passed</span></td></tr><tr><td>[PAY-TC-06]</td><td>processor timeout returns 504 and does not debit the payer</td><td>api</td><td>1024 ms</td><td><span class='label pass'>✓ Passed</span></td></tr><tr><td>[PAY-TC-07]</td><td>retry after a timeout with the same key succeeds and charges exactly once</td><td>api</td><td>1042 ms</td><td><span class='label pass'>✓ Passed</span></td></tr><tr><td>[PAY-TC-08]</td><td>failed authentication: missing or invalid API key</td><td>api</td><td>19 ms</td><td><span class='label pass'>✓ Passed</span></td></tr><tr><td>[PAY-TC-09]</td><td>a merchant cannot read, change or reverse another merchant&#x27;s transaction</td><td>api</td><td>32 ms</td><td><span class='label pass'>✓ Passed</span></td></tr><tr><td>[PAY-TC-10]</td><td>reconciliation totals match the transactions of the day</td><td>api</td><td>33 ms</td><td><span class='label pass'>✓ Passed</span></td></tr><tr><td>[PAY-TC-11]</td><td>incorrect transaction references are rejected clearly</td><td>api</td><td>26 ms</td><td><span class='label pass'>✓ Passed</span></td></tr><tr><td>[PAY-TC-12]</td><td>concurrent requests with the same Idempotency-Key create one payment</td><td>api</td><td>42 ms</td><td><span class='label pass'>✓ Passed</span></td></tr><tr><td>[PAY-TC-12b]</td><td>concurrent different payments are all processed and the balance stays consistent</td><td>api</td><td>38 ms</td><td><span class='label pass'>✓ Passed</span></td></tr><tr><td>amount 0 (0) → 400]</td><td>amount 0 (0) → 400</td><td>api</td><td>22 ms</td><td><span class='label pass'>✓ Passed</span></td></tr><tr><td>amount negative (-10) → 400]</td><td>amount negative (-10) → 400</td><td>api</td><td>15 ms</td><td><span class='label pass'>✓ Passed</span></td></tr><tr><td>amount just below minimum (0.99) → 400]</td><td>amount just below minimum (0.99) → 400</td><td>api</td><td>16 ms</td><td><span class='label pass'>✓ Passed</span></td></tr><tr><td>amount minimum (1) → 201]</td><td>amount minimum (1) → 201</td><td>api</td><td>26 ms</td><td><span class='label pass'>✓ Passed</span></td></tr><tr><td>amount maximum (50000) → 201]</td><td>amount maximum (50000) → 201</td><td>api</td><td>31 ms</td><td><span class='label pass'>✓ Passed</span></td></tr><tr><td>amount just above maximum (50000.01) → 400]</td><td>amount just above maximum (50000.01) → 400</td><td>api</td><td>14 ms</td><td><span class='label pass'>✓ Passed</span></td></tr><tr><td>amount three decimals (150.005) → 400]</td><td>amount three decimals (150.005) → 400</td><td>api</td><td>15 ms</td><td><span class='label pass'>✓ Passed</span></td></tr><tr><td>amount text ("abc") → 400]</td><td>amount text (&quot;abc&quot;) → 400</td><td>api</td><td>23 ms</td><td><span class='label pass'>✓ Passed</span></td></tr><tr><td>amount boolean (true) → 400]</td><td>amount boolean (true) → 400</td><td>api</td><td>21 ms</td><td><span class='label pass'>✓ Passed</span></td></tr><tr><td>amount null (null) → 400]</td><td>amount null (null) → 400</td><td>api</td><td>19 ms</td><td><span class='label pass'>✓ Passed</span></td></tr><tr><td>[UI-PS-01]</td><td>wrong password shows an error and no session</td><td>ui</td><td>609 ms</td><td><span class='label pass'>✓ Passed</span></td></tr><tr><td>[UI-PS-02]</td><td>approved payment shows a receipt and appears in the history</td><td>ui</td><td>815 ms</td><td><span class='label pass'>✓ Passed</span></td></tr><tr><td>[UI-PS-03]</td><td>declined payment explains why</td><td>ui</td><td>825 ms</td><td><span class='label pass'>✓ Passed</span></td></tr><tr><td>[UI-PS-04]</td><td>invalid amount is rejected with a readable message</td><td>ui</td><td>821 ms</td><td><span class='label pass'>✓ Passed</span></td></tr><tr><td>[UI-PS-05]</td><td>reversing a payment updates the receipt status</td><td>ui</td><td>1034 ms</td><td><span class='label pass'>✓ Passed</span></td></tr><tr><td>[UI-PS-06]</td><td>sign-out ends the session; protected pages redirect to sign-in</td><td>ui</td><td>842 ms</td><td><span class='label pass'>✓ Passed</span></td></tr></tbody></table></div>
+ <div class="btns"><a class="btn primary" href="qa-runs/2026-12-15-paysim/playwright-report-v1.1/index.html" target="_blank" rel="noopener">HTML report v1.1</a><a class="btn" href="qa-runs/2026-12-15-paysim/playwright-report-v1.0/index.html" target="_blank" rel="noopener">HTML report v1.0 (with traces)</a></div>
+</div></section>
+
+<section id="run"><div class="wrap">
+ <div class="section-head"><p class="eyebrow">Install and run</p><h2>Run it <em>locally</em></h2></div>
+ <pre>git clone https://github.com/Riham-Awol/QAPortfolio.git
+cd QAPortfolio/automation
+npm ci
+npx playwright install chromium
+
+npm test                      # fixed build (v1.1): API + UI
+npm run test:v1.0             # build with planted defects: 6 failures expected
+npm run report                # open the HTML report
+
+# needs Python 3.9+ (the simulator starts automatically)</pre>
+ <h3 class="subhead">Limits</h3><ul><li>Chromium only; Firefox and WebKit projects are not configured</li><li>The UI covers the main console flows, not every page state</li><li>No visual-regression snapshots</li></ul>
+</div></section>
+</main>
+<footer class="site-footer">
+ <div class="wrap fgrid">
+  <div class="fbrand"><a class="logo" href="index.html">Riham <span>· QA</span></a>
+   <p>QA Engineer based in Ethiopia (UTC+3). Manual, functional, regression and API testing of web apps, with Playwright automation and SQL data checks.</p>
+   <a class="btn sm" href="contact.html">Send a message</a></div>
+  <div class="fcol"><h3>Testing work</h3><ul><li><a href="work.html">All testing work</a></li><li><a href="fintech-qa.html">Payment QA (simulated)</a></li><li><a href="test-cases.html">Test cases</a></li><li><a href="defects.html">Defects</a></li><li><a href="api-testing.html">API testing</a></li><li><a href="playwright.html">Playwright framework</a></li><li><a href="sql-testing.html">SQL testing</a></li></ul></div>
+  <div class="fcol"><h3>More</h3><ul><li><a href="dashboard.html">Dashboard</a></li><li><a href="qa-practice.html">QA in practice</a></li><li><a href="case-studies.html">Case studies</a></li><li><a href="automation.html">Live-site automation</a></li><li><a href="docs.html">QA documents</a></li><li><a href="services.html">Services</a></li><li><a href="skills.html">Skills</a></li><li><a href="approach.html">Approach</a></li></ul></div>
+  <div class="fcol"><h3>Get in touch</h3><ul><li><a href="contact.html">Contact page</a></li><li><a href="mailto:rihamha1920@gmail.com">E-mail</a></li><li><a href="https://linkedin.com/in/riham-awol" target=_blank rel=noopener>LinkedIn</a></li><li><a href="https://github.com/Riham-Awol" target=_blank rel=noopener>GitHub</a></li><li><a href="assets/docs/Riham-Awol-QA-CV.pdf">Download CV</a></li></ul></div>
+ </div>
+ <div class="fstrip"><div class="wrap">
+  <div><b>Open to remote QA work</b><span>Remote full-time, remote contract, freelance and international opportunities.</span></div>
+  <div><b>E-mail</b><a href="mailto:rihamha1920@gmail.com">rihamha1920@gmail.com</a></div>
+  <div><b>Connect</b><div class="social"><a href="mailto:rihamha1920@gmail.com" aria-label="E-mail" title="E-mail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a><a href="https://linkedin.com/in/riham-awol" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg></a><a href="https://github.com/Riham-Awol" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg></a><a href="assets/docs/Riham-Awol-QA-CV.pdf" download aria-label="Download CV" title="Download CV"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></a></div></div>
+ </div>
+ <div class="wrap fcopy">© 2026 Riham Awol · Results and screenshots come from recorded test runs, dated with each record. Work on the simulated payment system is labelled as simulated.</div></div>
+</footer>
+<div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Enlarged screenshot">
+  <button class="close">Close ✕</button><figure><img alt=""><figcaption></figcaption></figure></div>
+<div class="tip" id="tip" role="status" aria-live="polite" hidden></div>
+<script src="assets/js/main.js?v=1f5eb65a"></script>
+</body>
+</html>

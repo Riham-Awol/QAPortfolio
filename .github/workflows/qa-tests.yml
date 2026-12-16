@@ -1,0 +1,50 @@
+name: PaySim API and UI tests (Playwright)
+
+on:
+  push:
+    branches: [main]
+    paths: ["automation/**", "labs/payment-sim/**", ".github/workflows/qa-tests.yml"]
+  pull_request:
+    paths: ["automation/**", "labs/payment-sim/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  fixed-build:
+    name: Regression on PaySim 1.1 (fixed build)
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: automation } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm, cache-dependency-path: automation/package-lock.json }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npx playwright test
+        env: { SIM_VERSION: "1.1" }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: playwright-report-v1.1, path: automation/playwright-report/, retention-days: 14 }
+
+  planted-defects:
+    name: PaySim 1.0 (planted defects, failures expected)
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    defaults: { run: { working-directory: automation } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm, cache-dependency-path: automation/package-lock.json }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npx playwright test
+        env: { SIM_VERSION: "1.0" }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: playwright-report-v1.0, path: automation/playwright-report/, retention-days: 14 }

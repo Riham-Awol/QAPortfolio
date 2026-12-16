@@ -2,7 +2,7 @@
 const { chromium } = require('playwright');
 const path = require('path');
 const ROOT = path.resolve(__dirname, '..');
-const DOCS = ['Test-Plan', 'RTM', 'Test-Execution-Report', 'Regression-Checklist', 'API-Test-Report', 'Automation-Report', 'Bug-Report', 'Exploratory-Session-Report', 'RBAC-Test-Report', 'Accessibility-Checklist', 'QA-Templates'];
+const DOCS = ['Test-Plan', 'RTM', 'Test-Execution-Report', 'Regression-Checklist', 'API-Test-Report', 'Automation-Report', 'Bug-Report', 'Exploratory-Session-Report', 'RBAC-Test-Report', 'Accessibility-Checklist', 'QA-Templates', 'Payment-QA-Report'];
 (async () => {
   const b = await chromium.launch(); const p = await b.newPage();
   for (const d of DOCS) {
@@ -12,6 +12,15 @@ const DOCS = ['Test-Plan', 'RTM', 'Test-Execution-Report', 'Regression-Checklist
       headerTemplate: `<div style="font:8px Arial;color:#5d6578;width:100%;padding:0 14mm;display:flex;justify-content:space-between"><span>Riham Awol · QA</span><span>${d.replace(/-/g, ' ')}</span></div>`,
       footerTemplate: '<div style="font:8px Arial;color:#5d6578;width:100%;text-align:center">Page <span class="pageNumber"></span> of <span class="totalPages"></span></div>' });
     console.log('pdf', d);
+  }
+  // CV and one-page profile (plain, ATS-friendly; no header/footer so parsers see only the content)
+  const fs = require('fs');
+  const CVDIR = path.join(ROOT, 'job-applications/manual-qa-tester/01-cv');
+  for (const [src, out] of [['cv.html', 'Riham-Awol-QA-CV.pdf'], ['profile.html', 'Riham-Awol-QA-Profile.pdf']]) {
+    await p.goto('file://' + path.join(CVDIR, src), { waitUntil: 'load' });
+    await p.pdf({ path: path.join(ROOT, 'assets/docs', out), format: 'A4', printBackground: true, preferCSSPageSize: true });
+    if (out.includes('CV')) fs.copyFileSync(path.join(ROOT, 'assets/docs', out), path.join(CVDIR, out));
+    console.log('pdf', out);
   }
   await b.close();
 })();

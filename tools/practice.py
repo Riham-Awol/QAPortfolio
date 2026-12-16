@@ -323,11 +323,11 @@ Console: {esc(inv_dev["consoleErrors"][0][:80])}…</pre>
             ("SaaS application testing", "Multi-user workflows, settings, billing screens and data that must stay per account.", "projects/taskflow.html"),
             ("Exploratory testing", "Charter-based sessions that find what scripted tests miss, with session notes.", "qa-practice.html#exploratory"),
             ("Responsive testing", "Phones, tablets and desktops: layout, overflow, touch targets and menus.", "projects/bevsupply.html"),
-            ("API testing", "Status codes, validation, authentication and error responses, with a Postman collection.", "automation.html#api"),
+            ("API testing", "Status codes, validation, authentication and error responses, with a Postman collection.", "api-testing.html"),
             ("Bug investigation & reporting", "Reproduce, isolate the layer, classify, and write a report a developer can act on.", "qa-practice.html#triage"),
             ("Regression testing", "Re-check what worked before after each release or fix, using a checklist.", "docs/Regression-Checklist.html"),
             ("Basic accessibility testing", "Keyboard, focus, labels, contrast and headings against WCAG 2.2 AA (not a certified audit).", "qa-practice.html#accessibility"),
-            ("Playwright automation", "Automated checks for the flows that must never break, with screenshots as evidence.", "automation.html#playwright")]
+            ("Playwright automation", "Automated checks for the flows that must never break, with reports and traces.", "playwright.html")]
     PKG = [("Quick test", "For a small site or one new feature", ["Smoke test of the main user journeys", "Functional checks of agreed pages or features", "One desktop browser and one phone size", "Bug reports with steps, screenshots and severity", "Short summary of what works and what doesn't"]),
            ("Standard QA", "For a web app before a release", ["Everything in Quick test", "Test cases for the agreed features (positive, negative, boundary)", "Exploratory session on the riskiest area", "Responsive check on phone, tablet and desktop", "Basic accessibility checks", "Bug reports with severity and priority", "One round of retesting after fixes", "Test summary report"]),
            ("Comprehensive QA", "For a SaaS product or a larger release", ["Everything in Standard QA", "Test plan and requirements traceability", "Role and permission testing", "API checks with a Postman collection", "Extra browsers as agreed (Firefox, WebKit)", "Regression checklist", "Playwright automation of agreed critical flows", "Retesting and a final execution report"])]
@@ -338,9 +338,42 @@ Console: {esc(inv_dev["consoleErrors"][0][:80])}…</pre>
              ("Reporting", "Bug reports with steps, expected and actual results, severity, priority and evidence, plus a summary in plain language."),
              ("Retesting", "When fixes are ready I retest them and check the areas around them for regressions."),
              ("Final delivery", "A final report and all files (spreadsheets, PDFs, scripts if any). Open issues are listed, nothing is left vague.")]
-    serv_html = page_head("Freelance QA testing", "QA testing services", "Manual, exploratory and API testing for web applications and SaaS products, with Playwright automation where it helps. Based in Ethiopia (UTC+3), working remotely with international clients.") + f"""
-<section><div class="wrap">
- {head("What I can test", "Services <em>offered</em>", "Each service links to real work on this site that shows how I do it.")}
+    CATS = [
+     ("manual", "Manual QA testing", "For websites, web apps and SaaS products before a release or after a change.",
+      ["Main user journeys: sign-up, sign-in, forms, search, checkout or booking", "Positive, negative and boundary cases (BVA, equivalence partitioning)", "Exploratory sessions on the riskiest areas",
+       "Roles and permissions", "Responsive layouts on phone, tablet and desktop", "Basic accessibility (keyboard, focus, labels, contrast)", "Regression after fixes"],
+      ["Test cases you can reuse (spreadsheet)", "Bug reports with steps, expected vs actual, severity, priority and screenshots", "A plain-language summary of what works, what doesn't and what was not tested"],
+      ["Test plan (scope, browsers, devices)", "Test cases or checklist", "Bug reports", "Execution summary", "Retest report"],
+      [("Test cases", "test-cases.html"), ("Bug reports", "defects.html"), ("Exploratory session", "qa-practice.html#exploratory")]),
+     ("api", "API testing", "For REST APIs behind a web or mobile app.",
+      ["Every method you use: GET, POST, PUT, PATCH, DELETE", "Status codes and response bodies", "Authentication and authorization (one user reading another's data)",
+       "Invalid input, missing fields and error messages", "Idempotency, duplicates and retries where money or orders are involved", "Response times on normal requests"],
+      ["A Postman collection with assertions that your team can keep running", "An environment file with placeholders, never real secrets", "Defect reports with the exact request and response"],
+      ["Postman collection + environment template", "API test report", "Defect reports", "Optional SQL checks on the data behind the API"],
+      [("API testing", "api-testing.html"), ("Payment API case study", "fintech-qa.html"), ("SQL checks", "sql-testing.html")]),
+     ("automation", "Playwright automation testing", "For flows that must not break between releases.",
+      ["Critical user journeys in the browser", "API tests in the same suite", "Checks that run in CI on every change"],
+      ["A Playwright project in your repository: page objects, fixtures, test data", "HTML reports, screenshots and traces on failure", "A GitHub Actions workflow", "A short README: how to install, run and extend it"],
+      ["Agreed automated tests", "CI workflow", "Run report", "Handover notes"],
+      [("Playwright framework", "playwright.html"), ("Live-site scripts", "automation.html")]),
+    ]
+    COMM = ["Short written updates at the end of each testing day", "Blockers (no access, environment down) raised the same day", "Questions asked early, in English, by e-mail or your team's chat",
+            "Reports in the format your team uses (Jira-style fields by default)"]
+    serv_html = page_head("QA services", "QA testing services", "Manual QA, API testing and Playwright automation for web applications and SaaS products. Based in Ethiopia (UTC+3), working remotely with international teams.") + f"""
+<section class="toc-band"><div class="wrap"><nav class="toc" aria-label="On this page">{"".join(f'<a href="#{k}">{t}</a>' for k, t, *_ in CATS)}<a href="#packages">Packages</a><a href="#process">Process</a><a href="#inquiry">Inquiry</a></nav></div></section>
+{"".join(f"""<section id="{k}"{' class="band"' if i % 2 else ''}><div class="wrap">
+ {head(f"Service {i + 1}", t, d)}
+ <div class="grid g3 svc">
+  <div class="slide"><h3>What I test</h3><ul class="check">{"".join(f"<li>{x}</li>" for x in what)}</ul></div>
+  <div class="slide"><h3>What you receive</h3><ul class="check">{"".join(f"<li>{x}</li>" for x in recv)}</ul><h3>Deliverables</h3><ul class="chips">{"".join(f"<li>{x}</li>" for x in dl)}</ul></div>
+  <div class="slide"><h3>Process</h3><ol class="tight"><li>Agree scope, access and test data</li><li>Plan: what will and won't be tested</li><li>Test and report as I go</li><li>Retest fixes</li><li>Final report and handover</li></ol>
+   <h3>Communication</h3><ul class="tight">{"".join(f"<li>{x}</li>" for x in COMM[:2])}</ul>
+   <p class="small"><b>Examples:</b> {" · ".join(f'<a href="{h}">{n}</a>' for n, h in ex)}</p></div>
+ </div>
+ <div class="btns"><a class="btn primary" href="contact.html?service={k}">Ask about {t.lower()}</a></div>
+</div></section>""" for i, (k, t, d, what, recv, dl, ex) in enumerate(CATS))}
+<section id="more-services"><div class="wrap">
+ {head("Also available", "Other <em>testing</em>", "Each links to real work on this site.")}
  <div class="grid g3">{"".join(f'<a class="slide comp-card" href="{h}"><span class="num">{i:02d}</span><h3>{t}</h3><p>{d}</p><span class="more">See an example →</span></a>' for i, (t, d, h) in enumerate(SERV, 1))}</div>
 </div></section>
 <section class="band" id="packages"><div class="wrap">
@@ -352,14 +385,16 @@ Console: {esc(inv_dev["consoleErrors"][0][:80])}…</pre>
  {head("How it works", "From first message to <em>final report</em>")}
  <ol class="process">{"".join(f'<li><span class="pn">{i}</span><div><b>{t}</b><p>{d}</p></div></li>' for i, (t, d) in enumerate(STEPS, 1))}</ol>
  <div class="grid g2" style="margin-top:24px">
-  <div class="slide"><h3>What you can expect from me</h3><ul><li><b>Communication:</b> clear, short updates in English, and questions asked early</li><li><b>Reliability:</b> I test what we agreed and say plainly what I could not test</li><li><b>Deadlines:</b> I agree dates I can keep, and warn you early if anything puts them at risk</li><li><b>Follow-through:</b> I retest fixes and close the loop on every bug I report</li></ul></div>
-  <div class="slide"><h3>Availability</h3><ul><li>One-time testing projects</li><li>Short-term contracts</li><li>Ongoing freelance QA support</li></ul>
+  <div class="slide"><h3>What you can expect from me</h3><ul><li><b>Communication:</b> clear, short updates in English, and questions asked early</li><li><b>Reliability:</b> I test what we agreed and say plainly what I could not test</li><li><b>Deadlines:</b> I agree dates I can keep, and warn you early if anything puts them at risk</li><li><b>Follow-through:</b> I retest fixes and close the loop on every bug I report</li></ul>
+  <p class="small muted">No guaranteed bug counts or “100% coverage”: testing reduces risk within the agreed scope and time.</p></div>
+  <div class="slide" id="inquiry"><h3>Inquiry</h3><p>Send the app link, what you want tested, the deadline and any test accounts you can share. I reply with questions or a short plan, and a quote based on the scope.</p>
+   <h3>Open to</h3><ul><li>Remote full-time roles</li><li>Remote contracts</li><li>Freelance projects</li><li>International teams</li></ul>
    <p>Based in Ethiopia (UTC+3), remote. Overlap with European working hours and part of the US morning.</p>
    <p class="small muted">The projects on this site are my own and self-built applications, tested as a QA engineer. No client work or client feedback is shown.</p>
    <div class="btns"><a class="btn primary" href="contact.html">Hire me for QA testing</a><a class="btn" href="mailto:{H.C.EMAIL}">E-mail me</a></div></div>
  </div>
 </div></section>"""
-    page("services.html", "Freelance QA testing services — Riham Awol", "Freelance QA testing for web apps and SaaS: functional, exploratory, responsive, API, accessibility, regression and Playwright automation. Customisable packages on request.", serv_html, "services.html")
+    page("services.html", "QA testing services: manual, API, Playwright — Riham Awol", "QA services for web apps and SaaS: manual QA testing, API testing with Postman and Playwright automation. Deliverables, process and communication explained; packages on request.", serv_html, "services.html")
 
     return dict(rbac=RB, matched=matched, ax=AX, xp=XP, inv=INV, rc=RC, dt=DT, cls=CLS, tri=TRI)
 

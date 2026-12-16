@@ -1,0 +1,513 @@
+{
+ "collection": "PaySim: payment transaction QA (fictional simulator)",
+ "sim_version": "1.1",
+ "run": {
+  "iterations": {
+   "total": 1,
+   "pending": 0,
+   "failed": 0
+  },
+  "items": {
+   "total": 27,
+   "pending": 0,
+   "failed": 0
+  },
+  "scripts": {
+   "total": 36,
+   "pending": 0,
+   "failed": 0
+  },
+  "prerequests": {
+   "total": 27,
+   "pending": 0,
+   "failed": 0
+  },
+  "requests": {
+   "total": 27,
+   "pending": 0,
+   "failed": 0
+  },
+  "tests": {
+   "total": 27,
+   "pending": 0,
+   "failed": 0
+  },
+  "assertions": {
+   "total": 57,
+   "pending": 0,
+   "failed": 0
+  },
+  "testScripts": {
+   "total": 27,
+   "pending": 0,
+   "failed": 0
+  },
+  "prerequestScripts": {
+   "total": 9,
+   "pending": 0,
+   "failed": 0
+  }
+ },
+ "timings": {
+  "responseAverage": 41.51851851851852,
+  "responseMin": 2,
+  "responseMax": 1005,
+  "responseSd": 188.99507545423864,
+  "dnsAverage": 0,
+  "dnsMin": 0,
+  "dnsMax": 0,
+  "dnsSd": 0,
+  "firstByteAverage": 0,
+  "firstByteMin": 0,
+  "firstByteMax": 0,
+  "firstByteSd": 0,
+  "started": 1797342334186,
+  "completed": 1797342335713
+ },
+ "requests": [
+  {
+   "name": "01 Health check",
+   "method": "GET",
+   "code": 200,
+   "ms": 23,
+   "assertions": [
+    {
+     "name": "status 200",
+     "passed": true
+    },
+    {
+     "name": "reports ok",
+     "passed": true
+    },
+    {
+     "name": "response time under 500 ms",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "name": "02 Create payment: approved",
+   "method": "POST",
+   "code": 201,
+   "ms": 8,
+   "assertions": [
+    {
+     "name": "status 201",
+     "passed": true
+    },
+    {
+     "name": "response time under 500 ms",
+     "passed": true
+    },
+    {
+     "name": "approved",
+     "passed": true
+    },
+    {
+     "name": "amount as a 2-decimal string",
+     "passed": true
+    },
+    {
+     "name": "id format",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "name": "03 Duplicate request, same key: replayed",
+   "method": "POST",
+   "code": 201,
+   "ms": 4,
+   "assertions": [
+    {
+     "name": "status 201",
+     "passed": true
+    },
+    {
+     "name": "replay header",
+     "passed": true
+    },
+    {
+     "name": "same transaction",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "name": "04 Same key, different amount: 409",
+   "method": "POST",
+   "code": 409,
+   "ms": 4,
+   "assertions": [
+    {
+     "name": "status 409",
+     "passed": true
+    },
+    {
+     "name": "error code IDEMPOTENCY_KEY_REUSED",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "name": "05 Get payment",
+   "method": "GET",
+   "code": 200,
+   "ms": 4,
+   "assertions": [
+    {
+     "name": "status 200",
+     "passed": true
+    },
+    {
+     "name": "matches the created payment",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "name": "06 List by reference",
+   "method": "GET",
+   "code": 200,
+   "ms": 4,
+   "assertions": [
+    {
+     "name": "status 200",
+     "passed": true
+    },
+    {
+     "name": "exactly one payment for the reference",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "name": "07 PATCH description",
+   "method": "PATCH",
+   "code": 200,
+   "ms": 5,
+   "assertions": [
+    {
+     "name": "status 200",
+     "passed": true
+    },
+    {
+     "name": "description saved",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "name": "08 PATCH amount: refused",
+   "method": "PATCH",
+   "code": 400,
+   "ms": 4,
+   "assertions": [
+    {
+     "name": "status 400",
+     "passed": true
+    },
+    {
+     "name": "error code IMMUTABLE_FIELD",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "name": "09 DELETE payment: refused",
+   "method": "DELETE",
+   "code": 405,
+   "ms": 4,
+   "assertions": [
+    {
+     "name": "status 405",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "name": "10 Reverse payment",
+   "method": "POST",
+   "code": 200,
+   "ms": 4,
+   "assertions": [
+    {
+     "name": "status 200",
+     "passed": true
+    },
+    {
+     "name": "reversed",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "name": "11 Reverse again: 409",
+   "method": "POST",
+   "code": 409,
+   "ms": 2,
+   "assertions": [
+    {
+     "name": "status 409",
+     "passed": true
+    },
+    {
+     "name": "error code ALREADY_REVERSED",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "name": "12 Declined: insufficient funds",
+   "method": "POST",
+   "code": 402,
+   "ms": 4,
+   "assertions": [
+    {
+     "name": "status 402",
+     "passed": true
+    },
+    {
+     "name": "reason",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "name": "13 Declined: blocked account",
+   "method": "POST",
+   "code": 402,
+   "ms": 4,
+   "assertions": [
+    {
+     "name": "status 402",
+     "passed": true
+    },
+    {
+     "name": "reason",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "name": "14 Amount 0: rejected",
+   "method": "POST",
+   "code": 400,
+   "ms": 2,
+   "assertions": [
+    {
+     "name": "status 400",
+     "passed": true
+    },
+    {
+     "name": "error code AMOUNT_OUT_OF_RANGE",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "name": "15 Amount with 3 decimals: rejected",
+   "method": "POST",
+   "code": 400,
+   "ms": 3,
+   "assertions": [
+    {
+     "name": "status 400",
+     "passed": true
+    },
+    {
+     "name": "error code INVALID_AMOUNT",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "name": "16 Amount above maximum: rejected",
+   "method": "POST",
+   "code": 400,
+   "ms": 4,
+   "assertions": [
+    {
+     "name": "status 400",
+     "passed": true
+    },
+    {
+     "name": "error code AMOUNT_OUT_OF_RANGE",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "name": "17 No API key: 401",
+   "method": "POST",
+   "code": 401,
+   "ms": 2,
+   "assertions": [
+    {
+     "name": "status 401",
+     "passed": true
+    },
+    {
+     "name": "error code UNAUTHENTICATED",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "name": "18 Invalid API key: 401",
+   "method": "GET",
+   "code": 401,
+   "ms": 2,
+   "assertions": [
+    {
+     "name": "status 401",
+     "passed": true
+    },
+    {
+     "name": "error code UNAUTHENTICATED",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "name": "19 Other merchant reads the payment: 404",
+   "method": "GET",
+   "code": 404,
+   "ms": 3,
+   "assertions": [
+    {
+     "name": "status 404",
+     "passed": true
+    },
+    {
+     "name": "error code TRANSACTION_NOT_FOUND",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "name": "20 Unknown transaction: 404",
+   "method": "GET",
+   "code": 404,
+   "ms": 2,
+   "assertions": [
+    {
+     "name": "status 404",
+     "passed": true
+    },
+    {
+     "name": "error code TRANSACTION_NOT_FOUND",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "name": "21 Malformed transaction id: 400",
+   "method": "GET",
+   "code": 400,
+   "ms": 2,
+   "assertions": [
+    {
+     "name": "status 400",
+     "passed": true
+    },
+    {
+     "name": "error code INVALID_TRANSACTION_ID",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "name": "22 Processor timeout: 504",
+   "method": "POST",
+   "code": 504,
+   "ms": 1005,
+   "assertions": [
+    {
+     "name": "status 504",
+     "passed": true
+    },
+    {
+     "name": "status TIMEOUT",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "name": "23 Retry with the same key: approved",
+   "method": "POST",
+   "code": 201,
+   "ms": 6,
+   "assertions": [
+    {
+     "name": "status 201",
+     "passed": true
+    },
+    {
+     "name": "approved on retry",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "name": "24 PUT webhook",
+   "method": "PUT",
+   "code": 200,
+   "ms": 4,
+   "assertions": [
+    {
+     "name": "status 200",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "name": "25 GET webhook",
+   "method": "GET",
+   "code": 200,
+   "ms": 2,
+   "assertions": [
+    {
+     "name": "status 200",
+     "passed": true
+    },
+    {
+     "name": "url saved",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "name": "26 DELETE webhook",
+   "method": "DELETE",
+   "code": 204,
+   "ms": 3,
+   "assertions": [
+    {
+     "name": "status 204",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "name": "27 Reconciliation for today",
+   "method": "GET",
+   "code": 200,
+   "ms": 7,
+   "assertions": [
+    {
+     "name": "status 200",
+     "passed": true
+    },
+    {
+     "name": "all totals present",
+     "passed": true
+    },
+    {
+     "name": "net settlement = gross approved - reversed",
+     "passed": true
+    }
+   ]
+  }
+ ]
+}

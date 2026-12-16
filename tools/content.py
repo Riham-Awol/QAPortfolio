@@ -6,32 +6,39 @@ GITHUB = "https://github.com/Riham-Awol"
 EMAIL = "rihamha1920@gmail.com"
 
 # ------------------------------------------------------------------ experience
+from stats import STATS as _S
+
 EXPERIENCE = [
+ dict(org="EthSwitch", role="Quality Assurance", when="Current", kind="QA",
+      tech=["Manual testing", "Functional testing", "Regression testing"],
+      qa=["QA work in my current role. Internal systems, data and documents are confidential and are not shown or described on this site."],
+      dev=[], helps="", deliver=[], proof=""),
  dict(org="Independent QA test cycle: five live web applications", role="QA tester (independent project)", when="December 2026",
       kind="QA", tech=["Playwright", "Python (urllib)", "Chrome DevTools", "GitHub Actions logs", "Markdown / PDF reporting"],
-      qa=["Wrote and ran 55 UI test cases on TaskFlow, BevSupply, BrandAI, CineVault and Her Solution: 48 passed, 7 failed",
-          "Ran 11 API checks on two back ends (7 passed) and a screen-size check at 6 sizes on TaskFlow and BevSupply",
-          "Reported 7 defects with steps, expected and actual results, severity, priority and evidence",
-          "Same-day follow-up session: 69 role-based access checks across 6 TaskFlow roles, a 12-probe exploratory session on TaskFlow, accessibility checks on six apps and DevTools captures on three; 2 more defects reported (BUG-08, BUG-09)",
-          "Tested Her Solution read-only, so no alert reached real responders"],
-      dev=[], deliver=["Test plan", "Test cases", "Bug reports", "Execution scripts and raw JSON results", "QA work-sample report (PDF)"],
+      qa=[f"Wrote and ran {_S['ui_cases']} UI test cases on TaskFlow, BevSupply, BrandAI, CineVault and Her Solution: {_S['ui_passed']} passed, {_S['ui_failed']} failed",
+          f"Ran {_S['api_checks']} API checks on two back ends ({_S['api_passed']} passed) and a screen-size check at 6 sizes on TaskFlow and BevSupply",
+          f"Reported {_S['defects_main']} defects with steps, expected and actual results, severity, priority and evidence",
+          f"Same-day follow-up session: {_S['rbac_checks']} role-based access checks across 6 TaskFlow roles, a {_S['exploratory_probes']}-probe exploratory session, accessibility checks on {_S['a11y_pages']} pages and DevTools captures; {_S['defects_followup']} more defects reported (BUG-08, BUG-09)",
+          f"Simulated payment API case study: {_S['ps_scenarios']} scenarios automated in Playwright, a {_S['ps_requests']}-request Postman collection and {_S['ps_sql_checks']} SQL checks; {_S['ps_defects']} planted defects found and retested"],
+      dev=[], helps="", deliver=["Test plan", "Test cases", "Bug reports", "Execution scripts and raw JSON results", "QA reports (PDF)"],
       proof="qa-runs/2026-12-15"),
- dict(org="Freelance full-stack developer & tester", role="Developer and tester of own and client web applications", when="2024 – present",
+ dict(org="Tofi Technologies", role="Frontend Developer", when="September 2024 – February 2025",
+      kind="Development", tech=["Frontend development", "Code review"],
+      qa=["Took part in code reviews"],
+      dev=["Built and fixed user interfaces in web applications", "Worked through the development cycle from requirements to deployment"],
+      helps="Building interfaces taught me where UI bugs come from (state, validation, layout breakpoints, API errors), how to read front-end code and DevTools, and how to write bug reports a developer can act on quickly.",
+      deliver=["UI features and fixes", "Code review feedback"], proof=""),
+ dict(org="Freelance full-stack developer & tester", role="Developer and tester of my own web applications", when="2024 – present",
       kind="Dev + QA", tech=["Next.js", "React", "Node.js", "PostgreSQL", "MySQL", "Prisma", "Vitest", "Playwright"],
       qa=["Wrote phase test reports for PaySure: integration 145/145 and receipt-upload E2E 24/24 (Phase 5, 2 Dec 2026)",
           "Found a boundary defect in PaySure (a sub-cent amount, 1500.001, crashed verification) and a chart that drew no lines",
           "Built a 61-test Playwright suite for Yora Beauty (booking, billing, roles, accessibility, responsive)"],
-      dev=["Built TaskFlow, BevSupply, BrandAI, CineVault, PaySure and Yora Beauty"],
+      dev=["Built TaskFlow, BevSupply, BrandAI, CineVault, PaySure and Yora Beauty"], helps="",
       deliver=["Phase test reports in the PaySure repository", "Automated suites in CI"], proof="github.com/Riham-Awol/NehasPay"),
  dict(org="WeTech PLC", role="Software Engineering Intern (Das Homes Call Center project)", when="2026",
       kind="Development", tech=["Internal web tools", "Data workflows"],
-      qa=[], dev=["Built internal tracking tools and data workflows for call-centre lead tracking and property photoshoot scheduling"],
+      qa=[], dev=["Built internal tracking tools and data workflows for call-centre lead tracking and property photoshoot scheduling"], helps="",
       deliver=["Internal tools"], proof=""),
- dict(org="Tofi Tech Solutions", role="Web Developer Intern", when="June 2024 – November 2024",
-      kind="Development", tech=["Web applications"],
-      qa=["Took part in code reviews"],
-      dev=["Took part in the full SDLC, from requirements to deployment", "Fixed UI issues in client applications"],
-      deliver=["UI fixes", "Code review feedback"], proof=""),
 ]
 EDUCATION = "BSc Computer Science, HiLCoE School of Computer Science & Technology, Addis Ababa (graduated 16 March 2026). Previously at Hawassa University (2021–2022)."
 
@@ -52,13 +59,15 @@ SKILLS = {
              ("Defect lifecycle", "W"), ("Root-cause investigation", "P"), ("Retesting", "W"), ("Regression verification", "W"),
              ("Tracking", "W"), ("Developer communication", "P")],
  "Automation": [("Playwright (JavaScript)", "P"), ("Assertions", "P"), ("Screenshots as evidence", "P"), ("Test reporting (JSON)", "P"),
-                ("CI/CD log review (GitHub Actions)", "P"), ("Vitest", "W"), ("Selenium WebDriver (Python)", "W"), ("Page Object Model", "W"),
-                ("Fixtures", "W"), ("API automation (Python)", "P"), ("Java", "L"), ("Selenium + Java", "L"), ("Cucumber / Gherkin / BDD", "L")],
- "API testing": [("REST", "P"), ("GET and POST", "P"), ("PUT / PATCH / DELETE", "W"), ("Status codes", "P"), ("Request / response validation", "P"),
-                 ("JSON validation", "P"), ("Authentication (401)", "P"), ("Authorization", "W"), ("Negative API tests", "P"),
-                 ("Schema validation", "L"), ("Response-time checks", "L"), ("Data validation", "W")],
- "Tools": [("Playwright", "P"), ("Chrome DevTools", "P"), ("Git / GitHub", "P"), ("GitHub Actions", "P"), ("Postman", "W"),
-           ("Jira or similar trackers", "W"), ("Selenium", "W"), ("Maven", "L"), ("Cucumber", "L")],
+                ("CI/CD log review (GitHub Actions)", "P"), ("Vitest", "W"), ("Selenium WebDriver (Python)", "W"), ("Page Object Model", "P"),
+                ("Fixtures", "P"), ("API automation (Python)", "P"), ("Java", "L"), ("Selenium + Java", "L"), ("Cucumber / Gherkin / BDD", "L"), ("GitHub Actions test workflow", "P"), ("HTML reports and traces", "P")],
+ "API testing": [("REST", "P"), ("GET and POST", "P"), ("PUT / PATCH / DELETE", "P"), ("Status codes", "P"), ("Request / response validation", "P"),
+                 ("JSON validation", "P"), ("Authentication (401)", "P"), ("Authorization", "P"), ("Negative API tests", "P"),
+                 ("Schema validation", "L"), ("Response-time checks", "W"), ("Data validation", "W")],
+ "SQL": [("SELECT, filtering, sorting", "P"), ("JOINs", "P"), ("GROUP BY / aggregates", "P"), ("Duplicate and NULL checks", "P"),
+         ("Data consistency checks (ledger, balances)", "P"), ("SQLite", "P"), ("PostgreSQL / MySQL (as a developer)", "W")],
+ "Tools": [("Playwright", "P"), ("Chrome DevTools", "P"), ("Git / GitHub", "P"), ("GitHub Actions", "P"), ("Postman + Newman", "P"),
+           ("Jira-style issue tracking", "W"), ("Selenium", "W"), ("Maven", "L"), ("Cucumber", "L")],
 }
 LEVELS = {"P": "Practical experience", "W": "Working knowledge", "L": "Currently learning"}
 
@@ -297,7 +306,7 @@ KNOWLEDGE = [
  ("API testing basics", "Send requests directly and check the status code, body, headers and auth, without the UI.", "API-04 showed a 500 where a 401 was expected."),
  ("Automation principles", "Automate stable, repeated, high-value checks. Keep exploratory and one-off checks manual.", "Login and pricing go into the regression suite; the hydration investigation stayed manual."),
  ("Agile testing", "Testing happens inside each sprint: clarify acceptance criteria early, test as stories finish, automate regression.", "PaySure's phase gates: no next phase until the current one's report was green."),
- ("Defect lifecycle", "New → Assigned → In Progress → Fixed → Retest → Verified → Closed, with Reopened, Rejected, Duplicate and Deferred as side paths.", "All 9 defects here are New: reported, not yet fixed."),
+ ("Defect lifecycle", "New → Assigned → In Progress → Fixed → Retest → Verified → Closed, with Reopened, Rejected, Duplicate and Deferred as side paths.", f"All {_S['defects']} live-app defects here are New: reported, not yet fixed."),
 ]
 
 # ------------------------------------------------------------------ project report additions (purpose, environment, limitations)

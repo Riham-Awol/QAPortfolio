@@ -24,6 +24,7 @@ API_P = sum(a["status"] == "Passed" for a in API)
 APPS = D.APPS
 
 def esc(s): return html.escape(str(s), quote=True)
+def num(n): return ["Zero", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten"][n] if n <= 10 else str(n)
 def dims(path):
     w, h = Image.open(os.path.join(ROOT, path)).size
     return f' width="{w}" height="{h}"'
@@ -42,9 +43,11 @@ def write(rel, text):
     open(p, "w", encoding="utf-8").write(text)
 
 # ======================================================================== layout
-NAV = [("index.html", "Home"), ("dashboard.html", "Dashboard"), ("test-cases.html", "Test cases"), ("defects.html", "Defects"),
-       ("index.html#projects", "Projects"), ("qa-practice.html", "QA in practice"), ("case-studies.html", "Case studies"),
-       ("automation.html", "Automation & API"), ("docs.html", "QA docs"), ("services.html", "Services"), ("contact.html", "Contact")]
+NAV = [("index.html", "Home"), ("work.html", "Testing work"), ("fintech-qa.html", "Payment QA"), ("index.html#projects", "Projects"),
+       ("defects.html", "Defects"), ("dashboard.html", "Dashboard"), ("docs.html", "QA docs"), ("services.html", "Services"), ("contact.html", "Contact")]
+SITE = "https://riham-awol.github.io/QAPortfolio/"
+import stats as ST
+S = ST.STATS
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
          '<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Space+Mono:wght@400;700&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">')
 
@@ -59,7 +62,19 @@ def asset_version():
 def page(rel, title, desc, body, current, scripts=("main.js",), data=False):
     V = asset_version()
     pre = "../" * rel.count("/")
+    if current not in [h for h, _ in NAV]: current = "work.html"
     nav = "".join(f'<li><a href="{pre}{h}"{" aria-current=page class=active" if h == current else ""}>{t}</a></li>' for h, t in NAV)
+    url = SITE + ("" if rel == "index.html" else rel)
+    og = (f'<link rel="canonical" href="{url}">\n<meta property="og:type" content="{"profile" if rel == "index.html" else "website"}">\n<meta property="og:site_name" content="Riham Awol · QA Engineer">'
+          f'\n<meta property="og:title" content="{esc(title)}">\n<meta property="og:description" content="{esc(desc)}">\n<meta property="og:url" content="{url}">'
+          f'\n<meta property="og:image" content="{SITE}assets/img/og-image.png">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">'
+          f'\n<meta property="og:image:alt" content="Riham Awol, QA Engineer: manual testing, API testing, Playwright automation">'
+          f'\n<meta name="twitter:card" content="summary_large_image">\n<meta name="twitter:title" content="{esc(title)}">\n<meta name="twitter:description" content="{esc(desc)}">\n<meta name="twitter:image" content="{SITE}assets/img/og-image.png">')
+    if rel == "index.html":
+        og += '\n<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@type": "Person", "name": "Riham Awol", "jobTitle": "QA Engineer", "url": SITE,
+              "image": SITE + "assets/img/riham.jpg", "sameAs": [C.GITHUB, C.LINKEDIN], "alumniOf": "HiLCoE School of Computer Science & Technology",
+              "knowsAbout": ["Manual testing", "API testing", "Playwright", "Postman", "SQL", "Regression testing"], "address": {"@type": "PostalAddress", "addressCountry": "ET"}}) + '</script>'
+
     js = (f'<script src="{pre}assets/data/qa-data.js?v={V}"></script>' if data else "") + "".join(f'<script src="{pre}assets/js/{s}?v={V}"></script>' for s in scripts)
     write(rel, f"""<!DOCTYPE html>
 <html lang="en">
@@ -73,6 +88,7 @@ def page(rel, title, desc, body, current, scripts=("main.js",), data=False):
 <link rel="icon" href="{pre}assets/img/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="{pre}assets/img/apple-touch-icon.png">
 <meta name="theme-color" content="#232f4b">
+{og}
 <link rel="stylesheet" href="{pre}assets/css/style.css?v={V}">
 </head>
 <body>
@@ -158,12 +174,13 @@ def home():
             ("Exploratory testing", "Charter-based sessions with notes, like the TaskFlow session that found BUG-09.", "qa-practice.html#exploratory"),
             ("Bug investigation", "Reproduce, isolate the layer, separate real defects from environment and access blockers.", "qa-practice.html#triage"),
             ("Roles & permissions", f"{len(RBAC)} role-based access checks on TaskFlow, expected vs observed, per role.", "qa-practice.html#rbac"),
-            ("API & DevTools", "Status codes, payloads, console and network evidence to find which layer failed.", "qa-practice.html#devtools"),
-            ("Playwright automation", "An extra skill: scripts that repeat checks on live sites and save evidence.", "automation.html")]
+            ("API testing", "Postman collections with assertions on status codes, bodies, auth and errors, run with Newman.", "api-testing.html"),
+            ("Playwright automation", "Page objects, fixtures, API and UI tests, HTML reports, traces and CI.", "playwright.html")]
     exp = "".join(f"""<article class="slide exp"><div class="slide-top"><span class="dots">•••</span><span>{esc(x['when'])}</span></div>
 <span class="kind">{esc(x['kind'])}</span><h3 class="deck-h">{esc(x['org'])}</h3><p class="role-line">{esc(x['role'])}</p>
 {('<div class="navy-box"><b>Testing work</b><ul>' + ''.join(f'<li>{esc(q)}</li>' for q in x['qa']) + '</ul></div>') if x['qa'] else ''}
 {('<div class="dev-box"><b>Development work</b><ul>' + ''.join(f'<li>{esc(q)}</li>' for q in x['dev']) + '</ul></div>') if x['dev'] else ''}
+{f'<p class="small"><b>How it helps my QA work:</b> {esc(x["helps"])}</p>' if x.get('helps') else ''}
 <ul class="tags">{''.join(f'<li>{esc(t)}</li>' for t in x['tech'])}</ul></article>""" for x in C.EXPERIENCE)
     cards = []
     for p, m in zip(C.PROJECTS, PM):
@@ -182,33 +199,34 @@ def home():
     cases = "".join(f'<a class="slide case-teaser" href="case-studies.html#{c["id"]}"><span class="kind">{c["project"]}{" · " + c["bug"] if c["bug"] else " · no defect"}</span><h3>{esc(c["title"])}</h3><span class="more">Read the case study →</span></a>' for c in C.CASES)
     docs = [("Test plan", "20-section plan for the 15 Dec cycle", "PDF"), ("Requirements traceability", "Requirements → cases → bugs", "XLSX · CSV · PDF"),
             ("Test execution report", "Totals, pass rate, defects, limits", "PDF"), ("Regression checklist", "9 reusable module checklists", "PDF"),
-            ("API test report", "11 requests with payloads", "PDF · Postman"), ("Automation report", "Frameworks, scripts, CI runs", "PDF")]
+            ("API test report", f"{len(API)} requests with payloads", "PDF · Postman"), ("Automation report", "Frameworks, scripts, CI runs", "PDF")]
     body = f"""
 <section class="hero" id="home"><div class="wrap">
  <div class="hero-frame">
   <div class="hero-grid">
    <div>
-    <span class="sticker lav">Junior QA Engineer · Based in Ethiopia · Remote, international</span>
+    <span class="sticker lav">QA Engineer · Based in Ethiopia · Open to remote work</span>
     <h1><span class="bold">Hey, it’s</span> <span class="bold">Riham</span></h1>
     <span class="script" aria-hidden="true">quality assurance</span>
-    <p class="role">Junior QA Engineer | Manual Testing | SaaS Testing | Exploratory Testing | API Testing | Playwright Automation</p>
-    <p class="lead">I help businesses identify bugs, verify functionality, and improve the quality of their web applications through structured manual and exploratory testing.</p>
+    <p class="role">QA Engineer | Manual Testing | API Testing | Playwright Automation</p>
+    <p class="lead">I am a Quality Assurance Engineer passionate about building reliable software through structured testing, automation, and detailed defect analysis. I work across functional testing, API validation, regression testing, and automated test workflows.</p>
     <div class="btns">
-      <a class="btn primary" href="#projects">View My Projects</a>
-      <a class="btn" href="#contact">Contact Me</a>
+      <a class="btn primary" href="work.html">View My Testing Work</a>
+      <a class="btn" href="{CV}" download>Download My CV</a>
+      <a class="btn" href="contact.html">Contact Me</a>
     </div>
+    <div class="hero-social"><a href="{C.GITHUB}" target="_blank" rel="noopener">{svg("code")} GitHub</a><a href="{C.LINKEDIN}" target="_blank" rel="noopener">{svg("in")} LinkedIn</a></div>
    </div>
    <div class="portrait">
     <div class="back"></div>
     <div class="photo"><img src="assets/img/riham.jpg"{dims("assets/img/riham.jpg")} alt="Portrait of Riham Awol"></div>
-    <span class="pill-tag t1">QA tester</span>
-    <span class="sticker pink t2">available for QA work</span>
+    <span class="pill-tag t1">QA engineer</span>
+    <span class="sticker pink t2">open to remote roles</span>
     <span class="sticker sage t3">{P}/{N} cases passed</span>
    </div>
   </div>
   <nav class="quick" aria-label="Quick links"><span>Start here:</span>
-   <a href="services.html">Hire me for QA testing</a><a href="docs.html">View my test reports</a><a href="defects.html">View bug reports</a><a href="{CV}" download>Download my CV</a>
-   <a href="mailto:{C.EMAIL}">{C.EMAIL}</a><a href="{C.LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a></nav>
+   <a href="fintech-qa.html">Payment QA case study</a><a href="api-testing.html">API testing</a><a href="playwright.html">Playwright framework</a><a href="sql-testing.html">SQL checks</a><a href="defects.html">Bug reports</a><a href="services.html">Services</a></nav>
  </div>
 </div></section>
 
@@ -223,37 +241,49 @@ def home():
 </div></section>
 
 <section id="competencies"><div class="wrap">
-  {head("What I do", "How I can help <em>your team</em>", "You don't need an automation engineer to get value from testing. I can take your app, test it on my own, find and reproduce problems, judge how serious they are and report them with evidence.")}
+  {head("What I do", "How I can help <em>your team</em>", "I take an application, design the tests, run them, reproduce and isolate what fails, and report it with evidence a developer can act on. Where checks repeat, I automate them.")}
   <div class="grid g3 comp">{''.join(f'<a class="slide comp-card" href="{h}"><span class="num">0{i}</span><h3>{t}</h3><p>{d}</p></a>' for i, (t, d, h) in enumerate(comp, 1))}</div>
-  <p class="more-link"><a href="services.html">Freelance QA services and packages →</a> · <a href="skills.html">Skills matrix →</a></p>
+  <p class="more-link"><a href="services.html">QA services →</a> · <a href="skills.html">Skills matrix →</a></p>
 </div></section>
 
-<section id="experience" class="band"><div class="wrap">
-  {head("Professional experience", "Experience <em>so far</em>", "Testing work and development work are listed separately. Dates are shown only where verified.")}
+<section id="featured" class="band"><div class="wrap">
+  {head("Featured case study · simulated", "Payment transaction <em>QA</em>", "A full test cycle on a payment API I built for practice: no real gateway, no real data. The runs and their results are real.")}
+  <div class="grid g2">
+   <div class="slide"><div class="stats mini-stats">
+     <div class="stat"><b>{S['ps_scenarios']}</b><span>scenarios: success, decline, duplicate, reversal, amounts, timeout, retry, auth, access, reconciliation, references, concurrency</span></div>
+     <div class="stat"><b>{S['ps_defects']}</b><span>defects found on the planted-defect build, all retested ({S['ps_v11_passed']}/{S['ps_tests']} pass on the fix)</span></div></div>
+     <p>Playwright for API and UI, a Postman collection run with Newman, and SQL checks on the ledger. Each tool caught defects the others missed.</p>
+     <div class="btns"><a class="btn primary" href="fintech-qa.html">Read the case study</a><a class="btn" href="assets/docs/Payment-QA-Report.pdf" target="_blank" rel="noopener">QA report (PDF)</a></div></div>
+   <div class="slide">{tile("paysim/report-v1.0-tc06.png", "Playwright report: PAY-TC-06 failed, one debit written on a timeout (simulated system, real run)", "PAY-TC-06 failure")}</div>
+  </div>
+</div></section>
+
+<section id="experience"><div class="wrap">
+  {head("Professional experience", "Experience", "QA work and development work are listed separately. Confidential employer work is not described in detail.")}
   <div class="grid g2">{exp}</div>
   <p class="small muted">{esc(C.EDUCATION)}</p>
 </div></section>
 
-<section id="projects"><div class="wrap">
-  {head("QA projects", "Projects <em>tested</em>", "Seven applications. Each has a full project report: scope, method, results, defects, evidence and lessons.")}
+<section id="projects" class="band"><div class="wrap">
+  {head("QA projects", "Projects <em>tested</em>", f"{num(len(C.PROJECTS))} of my own applications, tested as a QA engineer. Each has a full project report: scope, method, results, defects, evidence and lessons.")}
   <div class="pgrid">{''.join(cards)}</div>
 </div></section>
 
-<section id="case-studies" class="band"><div class="wrap">
-  {head("Case studies", "How I <em>investigate</em>", "Five problems, each told the same way: requirement, approach, findings, impact, recommendation, retest.")}
+<section id="case-studies"><div class="wrap">
+  {head("Case studies", "How I <em>investigate</em>", f"{num(len(C.CASES))} problems, each told the same way: requirement, approach, findings, impact, recommendation, retest.")}
   <div class="grid g3">{cases}</div>
 </div></section>
 
-<section id="automation"><div class="wrap">
+<section id="automation" class="band"><div class="wrap">
   {head("Automation highlights", "Automation <em>in practice</em>")}
   <div class="grid g3">
+    <div class="slide"><h3>Playwright framework</h3><p>Page objects, fixtures, API + UI tests, traces and HTML reports, run in GitHub Actions.</p><a href="playwright.html">See the framework →</a></div>
     <div class="slide"><h3>Playwright on live sites</h3><p>{N} UI cases scripted in JavaScript; each check saves a screenshot and a JSON result.</p><a href="automation.html#playwright">See the scripts →</a></div>
-    <div class="slide"><h3>CI results reviewed</h3><p>BrandAI: unit 193/193, integration 150/150, E2E 47 passed, with a red Docker step diagnosed (BUG-06).</p><a href="automation.html#ci">CI/CD section →</a></div>
-    <div class="slide"><h3>API checks in Python</h3><p>{len(API)} requests; the failures isolated BevSupply's outage to the database layer.</p><a href="automation.html#api">API testing →</a></div>
+    <div class="slide"><h3>API and SQL</h3><p>{len(API)} live API checks that isolated BevSupply's outage to the database layer, plus Postman and SQL checks on the payment simulator.</p><a href="api-testing.html">API testing →</a></div>
   </div>
 </div></section>
 
-<section id="docs" class="band"><div class="wrap">
+<section id="docs"><div class="wrap">
   {head("QA documentation", "Documents a team <em>can use</em>")}
   <div class="grid g3">{''.join(f'<a class="slide doc-teaser" href="docs.html"><h3>{t}</h3><p>{d}</p><span class="label block">{f}</span></a>' for t, d, f in docs)}</div>
 </div></section>
@@ -261,7 +291,7 @@ def home():
 <section class="contact" id="contact"><div class="wrap">
   <p class="eyebrow">Contact</p>
   <h2>What’s <em>next?</em></h2>
-  <p class="lead">Based in Ethiopia (UTC+3), working remotely with international clients: one-time projects, short-term contracts or ongoing freelance QA.</p>
+  <p class="lead">Based in Ethiopia (UTC+3). Open to remote full-time roles, remote contracts, freelance projects and international opportunities.</p>
   <ol class="steps">
     <li>{ic("send")}<b>1 · Send the task</b><small>App link, scope and deadline</small></li>
     <li>{ic("search")}<b>2 · I test</b><small>Test cases, exploratory checks, evidence</small></li>
@@ -273,10 +303,10 @@ def home():
     <div class="contact-card">{ic("in")}<div><b>LinkedIn</b><a href="{C.LINKEDIN}" target="_blank" rel="noopener">linkedin.com/in/riham-awol</a></div></div>
     <div class="contact-card">{ic("code")}<div><b>GitHub</b><a href="{C.GITHUB}" target="_blank" rel="noopener">github.com/Riham-Awol</a></div></div>
   </div>
-  <div class="btns"><a class="btn primary" href="services.html">Hire me for QA testing</a><a class="btn" href="contact.html">Contact me</a><a class="btn" href="{CV}" download>Download CV</a></div>
+  <div class="btns"><a class="btn primary" href="contact.html">Contact me</a><a class="btn" href="services.html">QA services</a><a class="btn" href="{CV}" download>Download CV</a><a class="btn" href="assets/docs/Riham-Awol-QA-Profile.pdf" target="_blank" rel="noopener">One-page profile</a></div>
 </div></section>"""
-    page("index.html", "Riham Awol — Junior QA Engineer, freelance manual & exploratory testing",
-         "Riham Awol, Junior QA Engineer in Ethiopia: manual, exploratory, SaaS and API testing for web applications, with Playwright automation. Real results from live applications.",
+    page("index.html", "Riham Awol — QA Engineer | Manual Testing | API Testing | Playwright Automation",
+         "Riham Awol, QA Engineer in Ethiopia, open to remote work: manual, functional, regression and API testing, Playwright automation and SQL data checks, with recorded results.",
          body, "index.html")
 
 ICON = {
@@ -319,18 +349,18 @@ def footer(pre):
     return f"""<footer class="site-footer">
  <div class="wrap fgrid">
   <div class="fbrand"><a class="logo" href="{pre}index.html">Riham <span>· QA</span></a>
-   <p>Junior QA Engineer based in Ethiopia (UTC+3). Manual, exploratory and API testing of web apps and SaaS, with Playwright automation.</p>
+   <p>QA Engineer based in Ethiopia (UTC+3). Manual, functional, regression and API testing of web apps, with Playwright automation and SQL data checks.</p>
    <a class="btn sm" href="{pre}contact.html">Send a message</a></div>
-  {col("Test work", [("Dashboard", "dashboard.html"), ("Test cases", "test-cases.html"), ("Defects", "defects.html"), ("Projects", "index.html#projects"), ("QA in practice", "qa-practice.html")])}
-  {col("More", [("Services", "services.html"), ("Case studies", "case-studies.html"), ("Automation & API", "automation.html"), ("QA documents", "docs.html"), ("Skills", "skills.html"), ("Approach", "approach.html")])}
+  {col("Testing work", [("All testing work", "work.html"), ("Payment QA (simulated)", "fintech-qa.html"), ("Test cases", "test-cases.html"), ("Defects", "defects.html"), ("API testing", "api-testing.html"), ("Playwright framework", "playwright.html"), ("SQL testing", "sql-testing.html")])}
+  {col("More", [("Dashboard", "dashboard.html"), ("QA in practice", "qa-practice.html"), ("Case studies", "case-studies.html"), ("Live-site automation", "automation.html"), ("QA documents", "docs.html"), ("Services", "services.html"), ("Skills", "skills.html"), ("Approach", "approach.html")])}
   {col("Get in touch", [("Contact page", "contact.html"), ("E-mail", "mailto:" + C.EMAIL), ("LinkedIn", C.LINKEDIN), ("GitHub", C.GITHUB), ("Download CV", CV)])}
  </div>
  <div class="fstrip"><div class="wrap">
-  <div><b>Available for freelance QA work</b><span>One-time projects, short-term contracts and ongoing support, remote.</span></div>
+  <div><b>Open to remote QA work</b><span>Remote full-time, remote contract, freelance and international opportunities.</span></div>
   <div><b>E-mail</b><a href="mailto:{C.EMAIL}">{C.EMAIL}</a></div>
   <div><b>Connect</b>{social(pre)}</div>
  </div>
- <div class="wrap fcopy">© 2026 Riham Awol · All results and screenshots come from real test runs; dates are shown with each record.</div></div>
+ <div class="wrap fcopy">© 2026 Riham Awol · Results and screenshots come from recorded test runs, dated with each record. Work on the simulated payment system is labelled as simulated.</div></div>
 </footer>"""
 
 def contact():
@@ -560,7 +590,7 @@ def automation():
     methods = [("GET", "Tested", "API-01, -02, -03, -06, -09, -10, -11"), ("POST", "Tested", "API-04, -05, -07, -08"), ("PUT / PATCH / DELETE", "Not tested", "No safe target on production"),
                ("Status codes", "Tested", "200, 400, 401, 500 observed"), ("Auth (no token)", "Tested", "API-06, -07, -10, -11 → 401"), ("Validation / missing fields", "Tested", "API-05 → 400 with field details"),
                ("JSON body", "Checked", "success flag and message read in each response"), ("Schema validation", "Not done", "Learning: JSON Schema with Ajv"), ("Response time", "Not measured", "Unavailable in the records")]
-    body = page_head("Automation & API testing", "Automation", "What is automated, how, and what the runs actually showed. Work still in progress is labelled.") + f"""
+    body = page_head("Live-site automation", "Automation", "Scripts run against my live applications on 15 Dec 2026, CI runs I reviewed, and the API checks. The structured framework is on the <a href=playwright.html>Playwright framework</a> page. Work still in progress is labelled.") + f"""
 <section id="playwright"><div class="wrap">
   {head("A · Playwright", "Playwright <em>on live sites</em>", "JavaScript scripts that drive production sites, assert results, save a screenshot per check and write JSON results.")}
   <div class="grid g2">
@@ -581,7 +611,7 @@ def automation():
   <details class="code"><summary>Real code: TaskFlow session replay after sign-out (05-taskflow-signout.js)</summary><pre>{signout}</pre></details>
   <div class="grid g2" style="margin-top:20px">
     <div class="slide"><h3>Yora Beauty suite</h3><p>61 Playwright tests in 25 spec files (booking, billing, roles, accessibility, responsive). <span class="label block">No published run yet</span></p></div>
-    <div class="slide"><h3>Page Object Model</h3><p>Used in my learning project (below). The next step for these live-site scripts is to move selectors into page objects, so one change in the UI means one change in the tests.</p></div>
+    <div class="slide"><h3>Page Object Model</h3><p>Used in the <a href="playwright.html">Playwright framework</a> for the payment simulator. These earlier live-site scripts keep selectors inline; moving them into page objects is the next step.</p></div>
   </div>
 </div></section>
 
@@ -627,7 +657,7 @@ src/test/resources/features/
   <div class="btns"><a class="btn" href="assets/docs/API-Test-Report.pdf" target="_blank" rel="noopener">API test report (PDF)</a><a class="btn" href="assets/docs/qa-api-checks.postman_collection.json" download>Postman collection</a><a class="btn" href="assets/docs/api-tests.csv" download>CSV</a></div>
   <p class="small muted">The Postman collection was generated from the same 11 requests so they can be re-run in Postman. The results above come from the Python run.</p>
 </div></section>"""
-    page("automation.html", "Automation & API testing — Riham Awol", "Playwright scripts, Selenium learning status, CI/CD runs and API test results.", body, "automation.html")
+    page("automation.html", "Live-site automation and CI — Riham Awol", "Playwright scripts run on live sites, Selenium learning status, CI/CD runs and API test results.", body, "automation.html")
 
 # ======================================================================== docs
 DOCS = [
@@ -641,9 +671,10 @@ DOCS = [
  ("Exploratory-Session-Report", "Exploratory session report", "TaskFlow “Create project” session: charter, notes, issues, evidence and recommendations.", [("PDF", "assets/docs/Exploratory-Session-Report.pdf"), ("CSV", "assets/docs/exploratory-session-taskflow.csv")]),
  ("RBAC-Test-Report", "Role-based access report", "TaskFlow permission matrix, expected vs observed for 6 roles, role change and session checks.", [("PDF", "assets/docs/RBAC-Test-Report.pdf"), ("Excel", "assets/docs/rbac-matrix.xlsx"), ("CSV", "assets/docs/rbac-matrix.csv")]),
  ("Accessibility-Checklist", "Accessibility checklist", "Results on six pages plus a reusable WCAG 2.2 AA checklist. Not a compliance audit.", [("PDF", "assets/docs/Accessibility-Checklist.pdf"), ("CSV", "assets/docs/accessibility-checklist.csv")]),
+ ("Payment-QA-Report", "Payment QA report (simulated)", "Final report for the PaySim case study: scope, 12 scenarios on both builds, 5 defects, regression checklist. Simulated system, real runs.", [("PDF", "assets/docs/Payment-QA-Report.pdf"), ("Excel (cases)", "assets/docs/payment-test-cases.xlsx"), ("CSV", "assets/docs/payment-defects.csv"), ("Postman", "assets/docs/PaySim.postman_collection.json")]),
  ("QA-Templates", "QA templates", "Blank bug report, test case, exploratory session and environment record forms.", [("PDF", "assets/docs/QA-Templates.pdf"), ("Excel", "assets/docs/qa-templates.xlsx")]),
 ]
-DOC_KIND = {"QA-Templates": ("Template", "block")}
+DOC_KIND = {"QA-Templates": ("Template", "block"), "Payment-QA-Report": ("Simulated system", "block")}
 def docs_page():
     cards = "".join(f"""<article class="slide doc"><div class="slide-top"><span class="label {DOC_KIND.get(k, ('Real data', 'pass'))[1]}">{DOC_KIND.get(k, ('Real data', 'pass'))[0]}</span><span>DOC {i:02d}</span></div><h3 class="deck-h">{t}</h3><p>{d}</p>
 <div class="icon-links">{fmt_btn("Read online", f"docs/{k}.html", primary=True)}{''.join(fmt_btn(f, h) for f, h in fs)}</div></article>""" for i, (k, t, d, fs) in enumerate(DOCS, 1))
@@ -652,7 +683,7 @@ def docs_page():
 <h2 class="subhead">Also available</h2><ul class="plain">
 <li><a href="assets/docs/QA-Work-Sample-Report.pdf" target="_blank" rel="noopener">QA work sample report (PDF, 4 pages)</a>: TaskFlow and BevSupply summary</li>
 <li><a href="assets/docs/defects.xlsx" download>Defect log (Excel)</a> · <a href="assets/docs/defects.csv" download>CSV</a></li>
-<li><a href="{CV}" download>CV (PDF)</a></li></ul></div></section>"""
+<li><a href="{CV}" download>CV (PDF)</a> · <a href="assets/docs/Riham-Awol-QA-Profile.pdf" target="_blank" rel="noopener">One-page QA profile (PDF)</a></li></ul></div></section>"""
     page("docs.html", "QA documentation — Riham Awol", "Test plan, RTM, execution report, regression checklist, API and automation reports with PDF, Excel and CSV downloads.", body, "docs.html")
 
 # ======================================================================== skills
@@ -832,9 +863,11 @@ def rtm_cov(r):
 
 import docs_gen
 if __name__ == "__main__":
-    write_data(); home(); dashboard(); test_cases(); defects(); case_studies(); automation(); docs_page(); skills(); approach(); contact(); project_pages()
+    ST.write(ROOT); write_data(); home(); dashboard(); test_cases(); defects(); case_studies(); automation(); docs_page(); skills(); approach(); contact(); project_pages()
     ctx = practice.build(sys.modules[__name__], ROOT)
     rtm = exports()
     docs_gen.build(ROOT, TCS, BUGS, API, rtm, PM, write)
     practice.docs(sys.modules[__name__], ROOT, ctx, docs_gen.shell, write)
+    import fintech
+    fintech.build(sys.modules[__name__], ROOT); fintech.report_doc(sys.modules[__name__], docs_gen.shell, write)
     print("pages built:", N, "cases,", len(BUGS), "bugs,", len(API), "api")

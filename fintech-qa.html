@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Payment transaction QA case study (simulated) — Riham Awol</title>
+<meta name="description" content="Simulated payment API test cycle: 12 scenarios, Playwright, Postman and SQL checks, 5 defects found on a planted-defect build and retested on the fixed build.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Space+Mono:wght@400;700&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<meta name="theme-color" content="#232f4b">
+<link rel="canonical" href="https://riham-awol.github.io/QAPortfolio/fintech-qa.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Riham Awol · QA Engineer">
+<meta property="og:title" content="Payment transaction QA case study (simulated) — Riham Awol">
+<meta property="og:description" content="Simulated payment API test cycle: 12 scenarios, Playwright, Postman and SQL checks, 5 defects found on a planted-defect build and retested on the fixed build.">
+<meta property="og:url" content="https://riham-awol.github.io/QAPortfolio/fintech-qa.html">
+<meta property="og:image" content="https://riham-awol.github.io/QAPortfolio/assets/img/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Riham Awol, QA Engineer: manual testing, API testing, Playwright automation">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Payment transaction QA case study (simulated) — Riham Awol">
+<meta name="twitter:description" content="Simulated payment API test cycle: 12 scenarios, Playwright, Postman and SQL checks, 5 defects found on a planted-defect build and retested on the fixed build.">
+<meta name="twitter:image" content="https://riham-awol.github.io/QAPortfolio/assets/img/og-image.png">
+<link rel="stylesheet" href="assets/css/style.css?v=1f5eb65a">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+  <a class="logo" href="index.html">Riham <span>· QA</span></a>
+  <button class="nav-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav class="nav" id="nav" aria-label="Main"><ul><li><a href="index.html">Home</a></li><li><a href="work.html">Testing work</a></li><li><a href="fintech-qa.html" aria-current=page class=active>Payment QA</a></li><li><a href="index.html#projects">Projects</a></li><li><a href="defects.html">Defects</a></li><li><a href="dashboard.html">Dashboard</a></li><li><a href="docs.html">QA docs</a></li><li><a href="services.html">Services</a></li><li><a href="contact.html">Contact</a></li><li class="nav-cv"><a href="assets/docs/Riham-Awol-QA-CV.pdf" download>CV ↓</a></li></ul></nav>
+</div></header>
+<main id="main">
+<section class="page-head"><div class="wrap"><p class="eyebrow">Fintech QA case study · simulated</p><h1 class="ph">Payment transaction QA</h1><p class="lead">A complete test cycle on a payment API: 12 scenarios, automated in Playwright, checked again with Postman and SQL, with 5 defects reported and retested. The system under test is a simulator I wrote, so the results are real runs of a simulated system.</p></div></section>
+<section><div class="wrap">
+<p class="sim-banner" role="note"><b>SIMULATED</b> PaySim is a fictional payment API I built for practice. Merchants, payers, keys and amounts are invented. No real payment gateway, bank, card network or employer system was tested, and no confidential data is used.</p>
+<div class="stats"><div class="stat"><b>12</b><span>payment scenarios (PAY-TC-01 to 12)</span></div><div class="stat"><b>29/35</b><span>Playwright tests passed on v1.0, the build with planted defects (6 failed)</span></div>
+<div class="stat"><b>35/35</b><span>passed on v1.1, the fixed build (retest)</span></div><div class="stat"><b>5</b><span>defects reported: 3 critical, 1 major, 1 medium</span></div></div>
+<p class="source">Recorded 2026-12-15. Raw files: <a href="https://github.com/Riham-Awol/QAPortfolio/tree/main/qa-runs/2026-12-15-paysim" target="_blank" rel="noopener">qa-runs/2026-12-15-paysim ↗</a> · simulator: <a href="https://github.com/Riham-Awol/QAPortfolio/tree/main/labs/payment-sim" target="_blank" rel="noopener">labs/payment-sim ↗</a> · tests: <a href="https://github.com/Riham-Awol/QAPortfolio/tree/main/automation" target="_blank" rel="noopener">automation/ ↗</a></p>
+</div></section>
+
+<section class="band" id="setup"><div class="wrap">
+ <div class="section-head"><p class="eyebrow">1 · System under test</p><h2>PaySim, a fictional payment <em>API</em></h2></div>
+ <div class="grid g2">
+  <div class="slide"><h3>What it does</h3><ul>
+   <li>REST API: create, list, read, update description, reverse payments; webhook settings; daily reconciliation</li>
+   <li>Idempotency-Key on every payment; ledger with DEBIT and CREDIT entries; SQLite database</li>
+   <li>Merchant console (sign-in, pay, receipt, history, reversal, sign-out)</li>
+   <li>Rules: amount 1.00 to 50,000.00 with at most 2 decimals; ETB or USD; reference 3–40 letters, digits or hyphens</li></ul></div>
+  <div class="slide"><h3>How the test was set up</h3><ul>
+   <li><b>v1.0</b> contains five defects I planted on purpose (marked in the source), so the tests have real faults to find</li>
+   <li><b>v1.1</b> has the fixes and is the retest build; it also runs in CI</li>
+   <li>Test triggers: payer with 50.00, blocked payer, <code>SLOW-</code> reference that makes the processor time out</li>
+   <li>Fresh database per run; test-only endpoints exist only with <code>SIM_TEST_MODE=1</code></li></ul>
+   <p class="small muted">Because I planted the defects, finding them shows the tests work; it is not a discovery in someone else's system. The value is in the method: scenario design, automation, data checks and reporting.</p></div>
+ </div>
+</div></section>
+
+<section id="scenarios"><div class="wrap">
+ <div class="section-head"><p class="eyebrow">2 · Test scenarios</p><h2>Twelve scenarios, both <em>builds</em></h2><p class=lead>Open a row for preconditions, data, steps, expected result and the actual result of each run. Actual results are copied from the Playwright JSON reports.</p></div>
+ <div class="scen-list"><details class="scen" id="PAY-TC-01"><summary><span class="sid">PAY-TC-01</span><span class="st">Successful payment</span>
+<span class="res">v1.0 <span class='label pass'>✓ Passed</span> v1.1 <span class='label pass'>✓ Passed</span></span></summary>
+<div class="scen-body"><p>An approved payment returns 201, the right body, and exactly one debit.</p>
+<dl class="kv"><dt>Preconditions</dt><dd>Merchant MER-A with a valid API key; payer ACC-1001 funded (100,000.00).</dd><dt>Test data</dt><dd>amount 250.75 ETB, new reference, new Idempotency-Key</dd>
+<dt>Steps</dt><dd><ol><li>POST /api/payments with the body and headers</li><li>Read the response status, body and timing</li><li>Read the ledger for the reference</li></ol></dd><dt>Expected</dt><dd>201; status APPROVED; amount &quot;250.75&quot;; id TXN-nnnnnn; response under 500 ms; one DEBIT of 25075 cents.</dd>
+<dt>Actual, v1.0 (planted defects)</dt><dd>As expected (1 test passed)</dd><dt>Actual, v1.1 (fixed build)</dt><dd>As expected (1 test passed)</dd>
+<dt>Automated by</dt><dd>1 Playwright test in <code>automation/tests/api/payment-scenarios.spec.js</code></dd>
+</dl></div></details><details class="scen" id="PAY-TC-02"><summary><span class="sid">PAY-TC-02</span><span class="st">Declined payment</span>
+<span class="res">v1.0 <span class='label pass'>✓ Passed</span> v1.1 <span class='label pass'>✓ Passed</span></span></summary>
+<div class="scen-body"><p>Insufficient funds and a blocked account are declined with a reason and no money moves.</p>
+<dl class="kv"><dt>Preconditions</dt><dd>ACC-1002 holds 50.00; ACC-1003 is blocked.</dd><dt>Test data</dt><dd>50.01 from ACC-1002; 150.00 from ACC-1003</dd>
+<dt>Steps</dt><dd><ol><li>Pay 50.01 from ACC-1002</li><li>Pay 150.00 from ACC-1003</li><li>Read the ledger of the declined payment</li></ol></dd><dt>Expected</dt><dd>402 DECLINED with INSUFFICIENT_FUNDS, then ACCOUNT_BLOCKED; no ledger entries.</dd>
+<dt>Actual, v1.0 (planted defects)</dt><dd>As expected (1 test passed)</dd><dt>Actual, v1.1 (fixed build)</dt><dd>As expected (1 test passed)</dd>
+<dt>Automated by</dt><dd>1 Playwright test in <code>automation/tests/api/payment-scenarios.spec.js</code></dd>
+</dl></div></details><details class="scen" id="PAY-TC-03"><summary><span class="sid">PAY-TC-03</span><span class="st">Duplicate transaction</span>
+<span class="res">v1.0 <span class='label pass'>✓ Passed</span> v1.1 <span class='label pass'>✓ Passed</span></span></summary>
+<div class="scen-body"><p>The same request sent twice with one Idempotency-Key is replayed, not charged twice.</p>
+<dl class="kv"><dt>Preconditions</dt><dd>MER-A, ACC-1001.</dd><dt>Test data</dt><dd>150.00 ETB; one Idempotency-Key used three times</dd>
+<dt>Steps</dt><dd><ol><li>Send the payment</li><li>Send the identical request with the same key</li><li>Send a different amount with the same key</li></ol></dd><dt>Expected</dt><dd>Second call: 201 with header Idempotent-Replay: true and the same id; one transaction for the reference; third call 409 IDEMPOTENCY_KEY_REUSED.</dd>
+<dt>Actual, v1.0 (planted defects)</dt><dd>As expected (1 test passed)</dd><dt>Actual, v1.1 (fixed build)</dt><dd>As expected (1 test passed)</dd>
+<dt>Automated by</dt><dd>1 Playwright test in <code>automation/tests/api/payment-scenarios.spec.js</code></dd>
+</dl></div></details><details class="scen" id="PAY-TC-04"><summary><span class="sid">PAY-TC-04</span><span class="st">Reversed transaction</span>
+<span class="res">v1.0 <span class='label pass'>✓ Passed</span> v1.1 <span class='label pass'>✓ Passed</span></span></summary>
+<div class="scen-body"><p>A reversal credits the payer once and cannot be repeated.</p>
+<dl class="kv"><dt>Preconditions</dt><dd>An approved 80.00 payment.</dd><dt>Test data</dt><dd>80.00 ETB; a declined payment for the negative check</dd>
+<dt>Steps</dt><dd><ol><li>POST /api/payments/{id}/reversal</li><li>Repeat the reversal</li><li>Read the ledger</li><li>Try to reverse a declined payment</li></ol></dd><dt>Expected</dt><dd>200 REVERSED with reversed_at; repeat → 409 ALREADY_REVERSED; ledger DEBIT 8000 + CREDIT 8000; declined → 409.</dd>
+<dt>Actual, v1.0 (planted defects)</dt><dd>As expected (1 test passed)</dd><dt>Actual, v1.1 (fixed build)</dt><dd>As expected (1 test passed)</dd>
+<dt>Automated by</dt><dd>1 Playwright test in <code>automation/tests/api/payment-scenarios.spec.js</code></dd>
+</dl></div></details><details class="scen" id="PAY-TC-05"><summary><span class="sid">PAY-TC-05</span><span class="st">Incorrect payment amounts</span>
+<span class="res">v1.0 <span class='label fail'>✕ Failed</span> v1.1 <span class='label pass'>✓ Passed</span> <span class='label block'>Medium</span></span></summary>
+<div class="scen-body"><p>Boundary values and equivalence classes for the amount (min 1.00, max 50,000.00, 2 decimals).</p>
+<dl class="kv"><dt>Preconditions</dt><dd>MER-A; payer ACC-1004 (large balance).</dd><dt>Test data</dt><dd>0, −10, 0.99, 1.00, 50000.00, 50000.01, 150.005, &quot;abc&quot;, true, null</dd>
+<dt>Steps</dt><dd><ol><li>Send one payment per value</li><li>Check status and error code</li></ol></dd><dt>Expected</dt><dd>1.00 and 50000.00 → 201; every other value → 400 with an AMOUNT error code.</dd>
+<dt>Actual, v1.0 (planted defects)</dt><dd>amount three decimals (150.005) → 400: expected 400, received 201</dd><dt>Actual, v1.1 (fixed build)</dt><dd>As expected (10 tests passed)</dd>
+<dt>Automated by</dt><dd>10 Playwright tests in <code>automation/tests/api/payment-scenarios.spec.js</code></dd>
+<dt>Defect</dt><dd><a href="#PAY-BUG-04">PAY-BUG-04</a> · Medium · Amount with three decimals is rounded and accepted instead of rejected</dd></dl></div></details><details class="scen" id="PAY-TC-06"><summary><span class="sid">PAY-TC-06</span><span class="st">Timeout handling</span>
+<span class="res">v1.0 <span class='label fail'>✕ Failed</span> v1.1 <span class='label pass'>✓ Passed</span> <span class='label fail'>Critical</span></span></summary>
+<div class="scen-body"><p>When the processor does not answer in time, the client gets 504 and no money leaves the account.</p>
+<dl class="kv"><dt>Preconditions</dt><dd>Reference starting with SLOW- (simulator trigger: first processor attempt times out after 1 s).</dd><dt>Test data</dt><dd>150.00 ETB, reference SLOW-xxxx</dd>
+<dt>Steps</dt><dd><ol><li>Send the payment</li><li>Read the response</li><li>Read the ledger for the reference</li></ol></dd><dt>Expected</dt><dd>504 TIMEOUT, error PROCESSOR_TIMEOUT; no DEBIT entry.</dd>
+<dt>Actual, v1.0 (planted defects)</dt><dd>no money may leave the account on a timeout: expected 0, received 1</dd><dt>Actual, v1.1 (fixed build)</dt><dd>As expected (1 test passed)</dd>
+<dt>Automated by</dt><dd>1 Playwright test in <code>automation/tests/api/payment-scenarios.spec.js</code></dd>
+<dt>Defect</dt><dd><a href="#PAY-BUG-01">PAY-BUG-01</a> · Critical · Payer is debited when the processor times out; a retry charges twice</dd></dl></div></details><details class="scen" id="PAY-TC-07"><summary><span class="sid">PAY-TC-07</span><span class="st">Retry after failure</span>
+<span class="res">v1.0 <span class='label fail'>✕ Failed</span> v1.1 <span class='label pass'>✓ Passed</span> <span class='label fail'>Critical</span></span></summary>
+<div class="scen-body"><p>Retrying a timed-out payment with the same Idempotency-Key succeeds and charges once.</p>
+<dl class="kv"><dt>Preconditions</dt><dd>As PAY-TC-06; the second attempt for the same key reaches the processor.</dd><dt>Test data</dt><dd>150.00 ETB, SLOW- reference, one Idempotency-Key</dd>
+<dt>Steps</dt><dd><ol><li>Send the payment (504)</li><li>Retry with the same key</li><li>Count DEBIT entries for the reference</li></ol></dd><dt>Expected</dt><dd>Retry → 201 APPROVED; exactly one DEBIT.</dd>
+<dt>Actual, v1.0 (planted defects)</dt><dd>exactly one debit after timeout + retry: expected 1, received 2</dd><dt>Actual, v1.1 (fixed build)</dt><dd>As expected (1 test passed)</dd>
+<dt>Automated by</dt><dd>1 Playwright test in <code>automation/tests/api/payment-scenarios.spec.js</code></dd>
+<dt>Defect</dt><dd><a href="#PAY-BUG-01">PAY-BUG-01</a> · Critical · Payer is debited when the processor times out; a retry charges twice</dd></dl></div></details><details class="scen" id="PAY-TC-08"><summary><span class="sid">PAY-TC-08</span><span class="st">Failed authentication</span>
+<span class="res">v1.0 <span class='label pass'>✓ Passed</span> v1.1 <span class='label pass'>✓ Passed</span></span></summary>
+<div class="scen-body"><p>Missing or invalid API keys are refused without leaking internals.</p>
+<dl class="kv"><dt>Preconditions</dt><dd>None.</dd><dt>Test data</dt><dd>no X-API-Key; X-API-Key: not-a-real-key</dd>
+<dt>Steps</dt><dd><ol><li>POST without a key</li><li>POST with an invalid key</li><li>Inspect the error body</li></ol></dd><dt>Expected</dt><dd>401 UNAUTHENTICATED both times; no stack trace, SQL or table names in the body.</dd>
+<dt>Actual, v1.0 (planted defects)</dt><dd>As expected (1 test passed)</dd><dt>Actual, v1.1 (fixed build)</dt><dd>As expected (1 test passed)</dd>
+<dt>Automated by</dt><dd>1 Playwright test in <code>automation/tests/api/payment-scenarios.spec.js</code></dd>
+</dl></div></details><details class="scen" id="PAY-TC-09"><summary><span class="sid">PAY-TC-09</span><span class="st">Unauthorized transaction access</span>
+<span class="res">v1.0 <span class='label fail'>✕ Failed</span> v1.1 <span class='label pass'>✓ Passed</span> <span class='label fail'>Critical</span></span></summary>
+<div class="scen-body"><p>A merchant cannot read, change or reverse another merchant&#x27;s transaction.</p>
+<dl class="kv"><dt>Preconditions</dt><dd>MER-B owns an approved 12.00 payment.</dd><dt>Test data</dt><dd>MER-A key, MER-B transaction id</dd>
+<dt>Steps</dt><dd><ol><li>GET the transaction as MER-A</li><li>PATCH it as MER-A</li><li>Reverse it as MER-A</li><li>GET it as MER-B</li></ol></dd><dt>Expected</dt><dd>404 for every MER-A call (no hint that it exists); MER-B still sees it APPROVED.</dd>
+<dt>Actual, v1.0 (planted defects)</dt><dd>read: expected 404, received 200</dd><dt>Actual, v1.1 (fixed build)</dt><dd>As expected (1 test passed)</dd>
+<dt>Automated by</dt><dd>1 Playwright test in <code>automation/tests/api/payment-scenarios.spec.js</code></dd>
+<dt>Defect</dt><dd><a href="#PAY-BUG-02">PAY-BUG-02</a> · Critical · Merchant can read another merchant&#x27;s transaction by id (IDOR)</dd></dl></div></details><details class="scen" id="PAY-TC-10"><summary><span class="sid">PAY-TC-10</span><span class="st">Transaction reconciliation</span>
+<span class="res">v1.0 <span class='label fail'>✕ Failed</span> v1.1 <span class='label pass'>✓ Passed</span> <span class='label fail'>Major</span></span></summary>
+<div class="scen-body"><p>The daily reconciliation totals match the transactions.</p>
+<dl class="kv"><dt>Preconditions</dt><dd>Merchant MER-C with no earlier payments in the run.</dd><dt>Test data</dt><dd>100.00 and 50.00 approved, 20.00 declined, 50.00 reversed</dd>
+<dt>Steps</dt><dd><ol><li>Create the payments</li><li>Reverse the 50.00 payment</li><li>GET /api/reconciliation?date=today</li></ol></dd><dt>Expected</dt><dd>approved 2, gross 150.00, reversed 1 / 50.00, declined 1, net settlement 100.00.</dd>
+<dt>Actual, v1.0 (planted defects)</dt><dd>net = gross approved − reversed: expected &quot;100.00&quot;, received &quot;150.00&quot;</dd><dt>Actual, v1.1 (fixed build)</dt><dd>As expected (1 test passed)</dd>
+<dt>Automated by</dt><dd>1 Playwright test in <code>automation/tests/api/payment-scenarios.spec.js</code></dd>
+<dt>Defect</dt><dd><a href="#PAY-BUG-03">PAY-BUG-03</a> · Major · Reconciliation net settlement ignores reversals</dd></dl></div></details><details class="scen" id="PAY-TC-11"><summary><span class="sid">PAY-TC-11</span><span class="st">Incorrect transaction references</span>
+<span class="res">v1.0 <span class='label pass'>✓ Passed</span> v1.1 <span class='label pass'>✓ Passed</span></span></summary>
+<div class="scen-body"><p>Unknown, malformed and invalid references get clear, distinct errors.</p>
+<dl class="kv"><dt>Preconditions</dt><dd>MER-A.</dd><dt>Test data</dt><dd>TXN-999999; &quot;abc&quot;; reference &quot;bad ref with spaces&quot;; NO-SUCH-REF</dd>
+<dt>Steps</dt><dd><ol><li>GET an unknown id</li><li>GET a malformed id</li><li>Reverse an unknown id</li><li>Pay with an invalid reference</li><li>Search an unknown reference</li></ol></dd><dt>Expected</dt><dd>404 TRANSACTION_NOT_FOUND; 400 INVALID_TRANSACTION_ID; 404; 400 INVALID_REFERENCE; empty list.</dd>
+<dt>Actual, v1.0 (planted defects)</dt><dd>As expected (1 test passed)</dd><dt>Actual, v1.1 (fixed build)</dt><dd>As expected (1 test passed)</dd>
+<dt>Automated by</dt><dd>1 Playwright test in <code>automation/tests/api/payment-scenarios.spec.js</code></dd>
+</dl></div></details><details class="scen" id="PAY-TC-12"><summary><span class="sid">PAY-TC-12</span><span class="st">Concurrent transactions</span>
+<span class="res">v1.0 <span class='label fail'>✕ Failed</span> v1.1 <span class='label pass'>✓ Passed</span> <span class='label fail'>Critical</span></span></summary>
+<div class="scen-body"><p>Five simultaneous requests with one Idempotency-Key create one payment; five different payments all succeed.</p>
+<dl class="kv"><dt>Preconditions</dt><dd>MER-A, ACC-1001.</dd><dt>Test data</dt><dd>33.00 ETB × 5 parallel with one key; 10.00 ETB × 5 parallel with different keys</dd>
+<dt>Steps</dt><dd><ol><li>Send 5 identical requests at once</li><li>Compare ids, count transactions and debits</li><li>Send 5 different payments at once (12b)</li></ol></dd><dt>Expected</dt><dd>One id, one transaction, one DEBIT; the 5 different payments get 5 distinct ids.</dd>
+<dt>Actual, v1.0 (planted defects)</dt><dd>all five responses describe the same transaction: expected 1, received 5</dd><dt>Actual, v1.1 (fixed build)</dt><dd>As expected (2 tests passed)</dd>
+<dt>Automated by</dt><dd>2 Playwright tests in <code>automation/tests/api/payment-scenarios.spec.js</code></dd>
+<dt>Defect</dt><dd><a href="#PAY-BUG-05">PAY-BUG-05</a> · Critical · Concurrent requests with one Idempotency-Key create five payments</dd></dl></div></details></div>
+ <div class="btns"><a class="btn" href="assets/docs/payment-test-cases.csv" download>Test cases (CSV)</a><a class="btn" href="assets/docs/payment-test-cases.xlsx" download>Test cases (Excel)</a></div>
+</div></section>
+
+<section class="band" id="execution"><div class="wrap">
+ <div class="section-head"><p class="eyebrow">3 · Execution summary</p><h2>What each tool <em>found</em></h2></div>
+ <div class="table-wrap"><table class=""><thead><tr><th>Run</th><th>Tool</th><th>v1.0 (planted defects)</th><th>v1.1 (fixed)</th><th>Notes</th></tr></thead><tbody><tr><td>Playwright API + UI</td><td>@playwright/test 1.63, Chromium</td><td>29 passed · 6 failed</td><td>35 passed · 0 failed</td><td>Same result in 4 of 4 runs on v1.0; ~4–5 s per run</td></tr><tr><td>Postman collection</td><td>Newman, 27 requests</td><td>52/57 assertions</td><td>57/57 assertions</td><td>Average response 42 ms on v1.1; the 1 s maximum is the simulated timeout</td></tr><tr><td>SQL checks</td><td>sqlite3, 13 queries</td><td>4/7 checks clean</td><td>7/7 checks clean</td><td>Run on the database each Playwright run left behind</td></tr></tbody></table></div>
+ <h3 class="subhead">Which layer caught which defect</h3>
+ <div class="table-wrap"><table class="mini"><thead><tr><th>Defect</th><th>Playwright</th><th>Postman</th><th>SQL</th></tr></thead><tbody><tr><td>PAY-BUG-01 timeout debit</td><td>✓ TC-06, TC-07</td><td>✕</td><td>✓ Q07, Q09</td></tr><tr><td>PAY-BUG-02 IDOR</td><td>✓ TC-09</td><td>✓ #19</td><td>✕</td></tr><tr><td>PAY-BUG-03 reconciliation</td><td>✓ TC-10</td><td>✓ #27</td><td>✓ Q11</td></tr><tr><td>PAY-BUG-04 3 decimals</td><td>✓ TC-05</td><td>✓ #15</td><td>✕</td></tr><tr><td>PAY-BUG-05 race</td><td>✓ TC-12</td><td>✕</td><td>✓ Q05</td></tr></tbody></table></div>
+ <p class="small muted">No single tool found everything: Postman runs requests one at a time and cannot see the ledger, so it missed the race and the timeout debit; SQL cannot see who read a record. That is why the plan used all three.</p>
+ <div class="tiles"><button class="tile" data-full="assets/evidence/paysim/report-v1.0.png" data-caption="Playwright HTML report, PaySim v1.0: 29 passed, 6 failed (real run, simulated system)"><img src="assets/evidence/paysim/report-v1.0.png" width="1280" height="800" alt="Playwright HTML report, PaySim v1.0: 29 passed, 6 failed (real run, simulated system)" loading="lazy"><span class="cap">v1.0 report</span></button><button class="tile" data-full="assets/evidence/paysim/report-v1.0-tc06.png" data-caption="Playwright report detail: PAY-TC-06 failed, one DEBIT written on a timeout (PAY-BUG-01)"><img src="assets/evidence/paysim/report-v1.0-tc06.png" width="1280" height="800" alt="Playwright report detail: PAY-TC-06 failed, one DEBIT written on a timeout (PAY-BUG-01)" loading="lazy"><span class="cap">PAY-TC-06 failure</span></button><button class="tile" data-full="assets/evidence/paysim/report-v1.1.png" data-caption="Playwright HTML report, PaySim v1.1: 35 passed (retest)"><img src="assets/evidence/paysim/report-v1.1.png" width="1280" height="800" alt="Playwright HTML report, PaySim v1.1: 35 passed (retest)" loading="lazy"><span class="cap">v1.1 retest</span></button><button class="tile" data-full="assets/evidence/paysim/console-receipt.png" data-caption="PaySim merchant console (fictional): receipt after an approved payment"><img src="assets/evidence/paysim/console-receipt.png" width="880" height="420" alt="PaySim merchant console (fictional): receipt after an approved payment" loading="lazy"><span class="cap">Console receipt</span></button></div>
+ <div class="btns"><a class="btn primary" href="qa-runs/2026-12-15-paysim/playwright-report-v1.0/index.html" target="_blank" rel="noopener">Open the v1.0 Playwright report</a><a class="btn" href="qa-runs/2026-12-15-paysim/playwright-report-v1.1/index.html" target="_blank" rel="noopener">Open the v1.1 report</a></div>
+</div></section>
+
+<section id="defects"><div class="wrap">
+ <div class="section-head"><p class="eyebrow">4 · Defect reports</p><h2>Five defects, all <em>retested</em></h2><p class=lead>Severity scale as on the rest of the site (Critical, Major, Medium, Minor). All five pass on v1.1.</p></div>
+ <div class="grid g2"><article class="slide pbug" id="PAY-BUG-01"><div class="slide-top"><span>PAY-BUG-01 · PAY-TC-06, PAY-TC-07</span><span><span class='label fail'>Critical</span> <span class="label block">P0</span></span></div>
+<h3>Payer is debited when the processor times out; a retry charges twice</h3>
+<dl class="kv"><dt>Area</dt><dd>Payment processing</dd><dt>Build</dt><dd>PaySim v1.0 (simulated); retest on v1.1: <span class='label pass'>✓ Passed</span></dd><dt>Reproducibility</dt><dd>Always (4 of 4 runs)</dd>
+<dt>Steps</dt><dd><ol><li>Pay 150.00 ETB from ACC-1001 with a reference starting SLOW- and a new Idempotency-Key</li><li>Response is 504 TIMEOUT</li><li>Read the ledger for the reference</li><li>Retry with the same key</li></ol></dd><dt>Expected</dt><dd>No DEBIT after the 504. After the retry, exactly one DEBIT.</dd><dt>Actual</dt><dd>One DEBIT of 15000 cents is written for the TIMEOUT transaction (TXN-000022). After the retry there are two DEBITs: TXN-000023 (TIMEOUT) and TXN-000024 (APPROVED).</dd>
+<dt>Impact</dt><dd>A customer pays twice for one order, or pays for an order that failed. Money is held without a completed payment.</dd><dt>Severity reason</dt><dd>Critical: direct financial loss to customers on every timeout, with no error shown to the merchant.</dd><dt>Cause</dt><dd>v1.0 writes the debit before the processor answers and does not roll it back when the call times out. <span class="small muted">(confirmed in the simulator's source: planted on purpose)</span></dd>
+<dt>Suggested fix</dt><dd>Write the debit in the same transaction as the APPROVED status, after the processor answers; on timeout write nothing (or a compensating CREDIT).</dd><dt>Detected by</dt><dd>Playwright PAY-TC-06 and PAY-TC-07; SQL Q07 (6 rows) and Q09 (2 rows)</dd><dt>Not detected by</dt><dd>Postman: the API response alone looks correct; only the ledger shows the debit.</dd></dl></article><article class="slide pbug" id="PAY-BUG-02"><div class="slide-top"><span>PAY-BUG-02 · PAY-TC-09</span><span><span class='label fail'>Critical</span> <span class="label block">P0</span></span></div>
+<h3>Merchant can read another merchant&#x27;s transaction by id (IDOR)</h3>
+<dl class="kv"><dt>Area</dt><dd>Authorization</dd><dt>Build</dt><dd>PaySim v1.0 (simulated); retest on v1.1: <span class='label pass'>✓ Passed</span></dd><dt>Reproducibility</dt><dd>Always</dd>
+<dt>Steps</dt><dd><ol><li>As MER-B, create a payment</li><li>As MER-A, GET /api/payments/{MER-B id}</li></ol></dd><dt>Expected</dt><dd>404 TRANSACTION_NOT_FOUND.</dd><dt>Actual</dt><dd>200 with MER-B&#x27;s full transaction: payer account, amount and reference. (Change and reversal were refused; reading was not.)</dd>
+<dt>Impact</dt><dd>Any merchant can enumerate sequential ids (TXN-000001…) and read other merchants&#x27; sales and payer accounts.</dd><dt>Severity reason</dt><dd>Critical: exposure of other customers&#x27; financial data across tenants.</dd><dt>Cause</dt><dd>The GET handler loads the transaction by id without filtering on the caller&#x27;s merchant id. <span class="small muted">(confirmed in the simulator's source: planted on purpose)</span></dd>
+<dt>Suggested fix</dt><dd>Filter every lookup by merchant_id and return the same 404 as an unknown id. Add a cross-merchant test for each endpoint.</dd><dt>Detected by</dt><dd>Playwright PAY-TC-09; Newman request 19 (2 assertions)</dd><dt>Not detected by</dt><dd>SQL: a database check cannot see who read what.</dd></dl></article><article class="slide pbug" id="PAY-BUG-03"><div class="slide-top"><span>PAY-BUG-03 · PAY-TC-10</span><span><span class='label fail'>Major</span> <span class="label block">P1</span></span></div>
+<h3>Reconciliation net settlement ignores reversals</h3>
+<dl class="kv"><dt>Area</dt><dd>Reconciliation</dd><dt>Build</dt><dd>PaySim v1.0 (simulated); retest on v1.1: <span class='label pass'>✓ Passed</span></dd><dt>Reproducibility</dt><dd>Always when a reversal exists for the day</dd>
+<dt>Steps</dt><dd><ol><li>As MER-C, approve 100.00 and 50.00, decline 20.00</li><li>Reverse the 50.00 payment</li><li>GET /api/reconciliation?date=today</li></ol></dd><dt>Expected</dt><dd>net_settlement 100.00 (150.00 gross − 50.00 reversed).</dd><dt>Actual</dt><dd>net_settlement 150.00. The other totals (approved 2, gross 150.00, reversed 1 / 50.00) are correct.</dd>
+<dt>Impact</dt><dd>The merchant is settled 50.00 too much; finance has to find the difference by hand.</dd><dt>Severity reason</dt><dd>Major: wrong settlement figure, but the input totals are right, so it can be detected and corrected.</dd><dt>Cause</dt><dd>Net settlement is computed as the gross approved amount without subtracting reversed_total. <span class="small muted">(confirmed in the simulator's source: planted on purpose)</span></dd>
+<dt>Suggested fix</dt><dd>net = gross_approved − reversed_total; add a SQL consistency check (Q11) to the daily job.</dd><dt>Detected by</dt><dd>Playwright PAY-TC-10; Newman request 27; SQL Q11 (recomputed totals)</dd></dl></article><article class="slide pbug" id="PAY-BUG-04"><div class="slide-top"><span>PAY-BUG-04 · PAY-TC-05</span><span><span class='label block'>Medium</span> <span class="label block">P2</span></span></div>
+<h3>Amount with three decimals is rounded and accepted instead of rejected</h3>
+<dl class="kv"><dt>Area</dt><dd>Input validation</dd><dt>Build</dt><dd>PaySim v1.0 (simulated); retest on v1.1: <span class='label pass'>✓ Passed</span></dd><dt>Reproducibility</dt><dd>Always</dd>
+<dt>Steps</dt><dd><ol><li>POST a payment with amount 150.005</li></ol></dd><dt>Expected</dt><dd>400 INVALID_AMOUNT (more than 2 decimals).</dd><dt>Actual</dt><dd>201 APPROVED for 150.01 (rounded).</dd>
+<dt>Impact</dt><dd>The amount charged differs from the amount sent; small differences add up in reconciliation.</dd><dt>Severity reason</dt><dd>Medium: wrong amount by at most half a cent, but the contract says such amounts are invalid.</dd><dt>Cause</dt><dd>v1.0 rounds the amount to cents before validating it. <span class="small muted">(confirmed in the simulator's source: planted on purpose)</span></dd>
+<dt>Suggested fix</dt><dd>Validate the decimal places on the original value (Decimal), then convert to cents.</dd><dt>Detected by</dt><dd>Playwright PAY-TC-05 (three decimals); Newman request 15 (2 assertions)</dd></dl></article><article class="slide pbug" id="PAY-BUG-05"><div class="slide-top"><span>PAY-BUG-05 · PAY-TC-12</span><span><span class='label fail'>Critical</span> <span class="label block">P0</span></span></div>
+<h3>Concurrent requests with one Idempotency-Key create five payments</h3>
+<dl class="kv"><dt>Area</dt><dd>Idempotency / concurrency</dd><dt>Build</dt><dd>PaySim v1.0 (simulated); retest on v1.1: <span class='label pass'>✓ Passed</span></dd><dt>Reproducibility</dt><dd>Always with 5 parallel requests</dd>
+<dt>Steps</dt><dd><ol><li>Send 5 identical payment requests with the same Idempotency-Key at the same time</li></ol></dd><dt>Expected</dt><dd>One transaction id in all five responses, one DEBIT.</dd><dt>Actual</dt><dd>Five different transaction ids (TXN-000017 … TXN-000021) for one key, all APPROVED.</dd>
+<dt>Impact</dt><dd>A double-click or client retry storm charges the customer several times.</dd><dt>Severity reason</dt><dd>Critical: duplicate charges; the idempotency protection fails exactly when it is needed.</dd><dt>Cause</dt><dd>Check-then-insert race: the key is looked up, then inserted later without a lock or unique constraint. <span class="small muted">(confirmed in the simulator's source: planted on purpose)</span></dd>
+<dt>Suggested fix</dt><dd>Reserve the key atomically (unique index on merchant + key, or a per-key lock) before calling the processor.</dd><dt>Detected by</dt><dd>Playwright PAY-TC-12; SQL Q05 (one key, 5 payments)</dd><dt>Not detected by</dt><dd>Postman: requests run one after another, so the race never happens.</dd></dl></article></div>
+ <div class="btns"><a class="btn" href="assets/docs/payment-defects.csv" download>Defects (CSV)</a></div>
+</div></section>
+
+<section class="band" id="api"><div class="wrap">
+ <div class="section-head"><p class="eyebrow">5 · API validation</p><h2>Postman <em>assertions</em></h2></div>
+ <div class="grid g2">
+  <div class="slide"><h3>Example: create payment</h3><pre>POST {{base_url}}/api/payments
+X-API-Key: {{api_key_a}}
+Idempotency-Key: {{idem_key}}
+
+{
+ &quot;account_id&quot;: &quot;ACC-1001&quot;,
+ &quot;amount&quot;: 150.0,
+ &quot;currency&quot;: &quot;ETB&quot;,
+ &quot;reference&quot;: &quot;{{ref}}&quot;
+}
+
+// tests
+pm.test(&#x27;status 201&#x27;, () =&gt; pm.response.to.have.status(201));
+pm.test(&#x27;response time under 500 ms&#x27;, () =&gt; pm.expect(pm.response.responseTime).to.be.below(500));
+const t = pm.response.json();
+pm.test(&#x27;approved&#x27;, () =&gt; pm.expect(t.status).to.eql(&#x27;APPROVED&#x27;));
+pm.test(&#x27;amount as a 2-decimal string&#x27;, () =&gt; pm.expect(t.amount).to.eql(&#x27;150.00&#x27;));
+pm.test(&#x27;id format&#x27;, () =&gt; pm.expect(t.id).to.match(/^TXN-\d{6}$/));
+pm.collectionVariables.set(&#x27;txn_id&#x27;, t.id);</pre></div>
+  <div class="slide"><h3>Newman failures on v1.0</h3><div class="table-wrap"><table class="mini"><thead><tr><th>Request</th><th>Status</th><th>Failed assertion</th></tr></thead><tbody><tr><td>15 Amount with 3 decimals: rejected</td><td>201</td><td>status 400, error code INVALID_AMOUNT</td></tr><tr><td>19 Other merchant reads the payment: 404</td><td>200</td><td>status 404, error code TRANSACTION_NOT_FOUND</td></tr><tr><td>27 Reconciliation for today</td><td>200</td><td>net settlement = gross approved - reversed</td></tr></tbody></table></div>
+   <p class="small">Full API walkthrough: <a href="api-testing.html#paysim">API testing →</a></p></div>
+ </div>
+ <div class="btns"><a class="btn" href="assets/docs/PaySim.postman_collection.json" download>Postman collection</a><a class="btn" href="assets/docs/PaySim-local.postman_environment.json" download>Environment (example values)</a></div>
+</div></section>
+
+<section id="sql"><div class="wrap">
+ <div class="section-head"><p class="eyebrow">6 · SQL verification</p><h2>Checks on the <em>ledger</em></h2></div>
+ <div class="table-wrap"><table class=""><thead><tr><th>Check</th><th>Healthy result</th><th>v1.0</th><th>v1.1</th></tr></thead><tbody><tr><td>Q05 Duplicate detection: one Idempotency-Key, more than one completed payment</td><td>no rows</td><td><span class='label fail'>✕ Failed</span> 1 rows</td><td><span class='label pass'>✓ Passed</span></td></tr><tr><td>Q06 NULL validation: required fields and reversal timestamps</td><td>no rows</td><td><span class='label pass'>✓ Passed</span></td><td><span class='label pass'>✓ Passed</span></td></tr><tr><td>Q07 Record count validation: ledger entries per transaction status</td><td>no rows</td><td><span class='label fail'>✕ Failed</span> 6 rows</td><td><span class='label pass'>✓ Passed</span></td></tr><tr><td>Q08 Data consistency: opening balance - debits + credits = current balance</td><td>no rows</td><td><span class='label pass'>✓ Passed</span></td><td><span class='label pass'>✓ Passed</span></td></tr><tr><td>Q09 Data consistency: money moved for timed-out payments</td><td>no rows</td><td><span class='label fail'>✕ Failed</span> 2 rows</td><td><span class='label pass'>✓ Passed</span></td></tr><tr><td>Q12 Orphans and limits: ledger rows without a payment, amounts outside 1.00-50,000.00</td><td>no rows</td><td><span class='label pass'>✓ Passed</span></td><td><span class='label pass'>✓ Passed</span></td></tr><tr><td>Q13 Transaction verification: a reversal is atomic (status, timestamp and credit together)</td><td>no rows</td><td><span class='label pass'>✓ Passed</span></td><td><span class='label pass'>✓ Passed</span></td></tr></tbody></table></div>
+ <p class="small">Queries and full output: <a href="sql-testing.html">SQL testing →</a></p>
+</div></section>
+
+<section class="band" id="regression"><div class="wrap">
+ <div class="section-head"><p class="eyebrow">7 · Regression checklist</p><h2>Run before every <em>release</em></h2><p class=lead>Every item maps to an automated test or SQL check, so the checklist runs in CI on each change.</p></div>
+ <div class="grid g3"><div class="slide"><h3>Payments</h3><ul class="check"><li>Approved payment: 201, body, one debit</li><li>Declines: insufficient funds, blocked account, no ledger entry</li><li>Amount boundaries 0.99 / 1.00 / 50000.00 / 50000.01 and &gt;2 decimals</li><li>Currency other than ETB/USD rejected</li><li>Reference format and length</li></ul></div><div class="slide"><h3>Idempotency</h3><ul class="check"><li>Same key + same body → replay, same id</li><li>Same key + different body → 409</li><li>5 parallel requests with one key → one transaction</li></ul></div><div class="slide"><h3>Failures &amp; retries</h3><ul class="check"><li>Processor timeout → 504, no debit</li><li>Retry with the same key → one debit in total</li><li>Unknown route → JSON 404, no internals</li></ul></div><div class="slide"><h3>Security</h3><ul class="check"><li>Missing / invalid key → 401</li><li>Other merchant: read, change, reverse → 404</li><li>Error bodies contain no stack traces or SQL</li></ul></div><div class="slide"><h3>Reversals</h3><ul class="check"><li>Approved → REVERSED with a credit</li><li>Second reversal → 409</li><li>Declined payment cannot be reversed</li></ul></div><div class="slide"><h3>Reconciliation &amp; data</h3><ul class="check"><li>Totals match the day&#x27;s transactions (Q11)</li><li>Every APPROVED/REVERSED payment has exactly one DEBIT (Q07)</li><li>No debit for TIMEOUT payments (Q09)</li><li>No duplicate payments per key (Q05)</li><li>Balances = opening − debits + credits (Q08)</li></ul></div><div class="slide"><h3>Merchant console (UI)</h3><ul class="check"><li>Wrong password: error, no session</li><li>Payment → receipt and history row</li><li>Decline reason shown</li><li>Reversal updates the receipt</li><li>Sign-out protects pages</li></ul></div></div>
+</div></section>
+
+<section id="report"><div class="wrap">
+ <div class="section-head"><p class="eyebrow">8 · Final QA report</p><h2>Summary and <em>sign-off</em></h2></div>
+ <div class="grid g2">
+  <div class="slide"><h3>Assessment</h3><p>v1.0 is <b>not fit for release</b>: three critical defects can charge customers twice or expose other merchants' data. v1.1 passes all 35 tests, all 57 Postman assertions and all 7 SQL checks, and is recommended for release <i>for the scope tested</i>.</p></div>
+  <div class="slide"><h3>Not covered</h3><ul><li>Real payment networks, card data, PCI DSS, 3-D Secure</li><li>Load and performance beyond 5 parallel requests</li><li>Currency conversion, fees, partial refunds, chargebacks</li><li>Webhook delivery and retries</li><li>Browsers other than Chromium</li></ul></div>
+ </div>
+ <div class="btns"><a class="btn primary" href="assets/docs/Payment-QA-Report.pdf" target="_blank" rel="noopener">Final QA report (PDF)</a><a class="btn" href="docs/Payment-QA-Report.html">Read online</a></div>
+</div></section>
+</main>
+<footer class="site-footer">
+ <div class="wrap fgrid">
+  <div class="fbrand"><a class="logo" href="index.html">Riham <span>· QA</span></a>
+   <p>QA Engineer based in Ethiopia (UTC+3). Manual, functional, regression and API testing of web apps, with Playwright automation and SQL data checks.</p>
+   <a class="btn sm" href="contact.html">Send a message</a></div>
+  <div class="fcol"><h3>Testing work</h3><ul><li><a href="work.html">All testing work</a></li><li><a href="fintech-qa.html">Payment QA (simulated)</a></li><li><a href="test-cases.html">Test cases</a></li><li><a href="defects.html">Defects</a></li><li><a href="api-testing.html">API testing</a></li><li><a href="playwright.html">Playwright framework</a></li><li><a href="sql-testing.html">SQL testing</a></li></ul></div>
+  <div class="fcol"><h3>More</h3><ul><li><a href="dashboard.html">Dashboard</a></li><li><a href="qa-practice.html">QA in practice</a></li><li><a href="case-studies.html">Case studies</a></li><li><a href="automation.html">Live-site automation</a></li><li><a href="docs.html">QA documents</a></li><li><a href="services.html">Services</a></li><li><a href="skills.html">Skills</a></li><li><a href="approach.html">Approach</a></li></ul></div>
+  <div class="fcol"><h3>Get in touch</h3><ul><li><a href="contact.html">Contact page</a></li><li><a href="mailto:rihamha1920@gmail.com">E-mail</a></li><li><a href="https://linkedin.com/in/riham-awol" target=_blank rel=noopener>LinkedIn</a></li><li><a href="https://github.com/Riham-Awol" target=_blank rel=noopener>GitHub</a></li><li><a href="assets/docs/Riham-Awol-QA-CV.pdf">Download CV</a></li></ul></div>
+ </div>
+ <div class="fstrip"><div class="wrap">
+  <div><b>Open to remote QA work</b><span>Remote full-time, remote contract, freelance and international opportunities.</span></div>
+  <div><b>E-mail</b><a href="mailto:rihamha1920@gmail.com">rihamha1920@gmail.com</a></div>
+  <div><b>Connect</b><div class="social"><a href="mailto:rihamha1920@gmail.com" aria-label="E-mail" title="E-mail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a><a href="https://linkedin.com/in/riham-awol" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg></a><a href="https://github.com/Riham-Awol" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg></a><a href="assets/docs/Riham-Awol-QA-CV.pdf" download aria-label="Download CV" title="Download CV"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></a></div></div>
+ </div>
+ <div class="wrap fcopy">© 2026 Riham Awol · Results and screenshots come from recorded test runs, dated with each record. Work on the simulated payment system is labelled as simulated.</div></div>
+</footer>
+<div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Enlarged screenshot">
+  <button class="close">Close ✕</button><figure><img alt=""><figcaption></figcaption></figure></div>
+<div class="tip" id="tip" role="status" aria-live="polite" hidden></div>
+<script src="assets/js/main.js?v=1f5eb65a"></script>
+</body>
+</html>

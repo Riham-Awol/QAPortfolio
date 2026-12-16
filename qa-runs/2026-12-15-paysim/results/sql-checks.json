@@ -1,0 +1,905 @@
+{
+ "paysim-v1.0-after-playwright.sqlite": [
+  {
+   "name": "Q01 SELECT: latest five payments of merchant MER-A",
+   "expect": "rows (any)",
+   "sql": "SELECT id, reference, amount_cents / 100.0 AS amount, currency, status, created_at\nFROM transactions WHERE merchant_id = 'MER-A' ORDER BY created_at DESC LIMIT 5;",
+   "columns": [
+    "id",
+    "reference",
+    "amount",
+    "currency",
+    "status",
+    "created_at"
+   ],
+   "rows": [
+    [
+     "TXN-000029",
+     "ORD-F3E519D1",
+     10.0,
+     "ETB",
+     "APPROVED",
+     "2026-12-15T13:46:05.659066Z"
+    ],
+    [
+     "TXN-000028",
+     "ORD-434FEFAE",
+     10.0,
+     "ETB",
+     "APPROVED",
+     "2026-12-15T13:46:05.656093Z"
+    ],
+    [
+     "TXN-000027",
+     "ORD-074DDE98",
+     10.0,
+     "ETB",
+     "APPROVED",
+     "2026-12-15T13:46:05.654532Z"
+    ],
+    [
+     "TXN-000026",
+     "ORD-D3BE4B10",
+     10.0,
+     "ETB",
+     "APPROVED",
+     "2026-12-15T13:46:05.649720Z"
+    ],
+    [
+     "TXN-000025",
+     "ORD-E3989A55",
+     10.0,
+     "ETB",
+     "APPROVED",
+     "2026-12-15T13:46:05.641020Z"
+    ]
+   ],
+   "row_count": 5,
+   "passed": null
+  },
+  {
+   "name": "Q02 Filtering and sorting: declined payments by amount",
+   "expect": "rows (any)",
+   "sql": "SELECT id, merchant_id, account_id, amount_cents / 100.0 AS amount, decline_reason\nFROM transactions WHERE status = 'DECLINED' ORDER BY amount_cents DESC, id;",
+   "columns": [
+    "id",
+    "merchant_id",
+    "account_id",
+    "amount",
+    "decline_reason"
+   ],
+   "rows": [
+    [
+     "TXN-000008",
+     "MER-A",
+     "ACC-1003",
+     150.0,
+     "ACCOUNT_BLOCKED"
+    ],
+    [
+     "TXN-000009",
+     "MER-A",
+     "ACC-1003",
+     150.0,
+     "ACCOUNT_BLOCKED"
+    ],
+    [
+     "TXN-000005",
+     "MER-A",
+     "ACC-1002",
+     50.01,
+     "INSUFFICIENT_FUNDS"
+    ],
+    [
+     "TXN-000016",
+     "MER-C",
+     "ACC-1003",
+     20.0,
+     "ACCOUNT_BLOCKED"
+    ],
+    [
+     "TXN-000031",
+     "MER-B",
+     "ACC-1003",
+     10.0,
+     "ACCOUNT_BLOCKED"
+    ]
+   ],
+   "row_count": 5,
+   "passed": null
+  },
+  {
+   "name": "Q03 JOIN: payments with merchant and payer names",
+   "expect": "rows (any)",
+   "sql": "SELECT t.id, m.name AS merchant, a.holder AS payer, t.amount_cents / 100.0 AS amount, t.status\nFROM transactions t JOIN merchants m ON m.id = t.merchant_id JOIN accounts a ON a.id = t.account_id\nORDER BY t.id LIMIT 8;",
+   "columns": [
+    "id",
+    "merchant",
+    "payer",
+    "amount",
+    "status"
+   ],
+   "rows": [
+    [
+     "TXN-000001",
+     "Abebe Coffee (fictional)",
+     "Test payer one",
+     150.0,
+     "APPROVED"
+    ],
+    [
+     "TXN-000002",
+     "Abebe Coffee (fictional)",
+     "Test payer one",
+     150.0,
+     "APPROVED"
+    ],
+    [
+     "TXN-000003",
+     "Abebe Coffee (fictional)",
+     "Test payer one",
+     150.0,
+     "APPROVED"
+    ],
+    [
+     "TXN-000004",
+     "Abebe Coffee (fictional)",
+     "Test payer one",
+     250.75,
+     "APPROVED"
+    ],
+    [
+     "TXN-000005",
+     "Abebe Coffee (fictional)",
+     "Test payer low balance",
+     50.01,
+     "DECLINED"
+    ],
+    [
+     "TXN-000006",
+     "Abebe Coffee (fictional)",
+     "Test payer one",
+     150.0,
+     "APPROVED"
+    ],
+    [
+     "TXN-000007",
+     "Abebe Coffee (fictional)",
+     "Test payer one",
+     80.0,
+     "REVERSED"
+    ],
+    [
+     "TXN-000008",
+     "Abebe Coffee (fictional)",
+     "Test payer blocked",
+     150.0,
+     "DECLINED"
+    ]
+   ],
+   "row_count": 8,
+   "passed": null
+  },
+  {
+   "name": "Q04 GROUP BY: status summary per merchant",
+   "expect": "rows (any)",
+   "sql": "SELECT merchant_id, status, COUNT(*) AS payments, SUM(amount_cents) / 100.0 AS total\nFROM transactions GROUP BY merchant_id, status ORDER BY merchant_id, status;",
+   "columns": [
+    "merchant_id",
+    "status",
+    "payments",
+    "total"
+   ],
+   "rows": [
+    [
+     "MER-A",
+     "APPROVED",
+     19,
+     51366.76
+    ],
+    [
+     "MER-A",
+     "DECLINED",
+     3,
+     350.01
+    ],
+    [
+     "MER-A",
+     "REVERSED",
+     1,
+     80.0
+    ],
+    [
+     "MER-A",
+     "TIMEOUT",
+     2,
+     300.0
+    ],
+    [
+     "MER-B",
+     "APPROVED",
+     2,
+     54.5
+    ],
+    [
+     "MER-B",
+     "DECLINED",
+     1,
+     10.0
+    ],
+    [
+     "MER-B",
+     "REVERSED",
+     1,
+     15.0
+    ],
+    [
+     "MER-C",
+     "APPROVED",
+     1,
+     100.0
+    ],
+    [
+     "MER-C",
+     "DECLINED",
+     1,
+     20.0
+    ],
+    [
+     "MER-C",
+     "REVERSED",
+     1,
+     50.0
+    ]
+   ],
+   "row_count": 10,
+   "passed": null
+  },
+  {
+   "name": "Q05 Duplicate detection: one Idempotency-Key, more than one completed payment",
+   "expect": "no rows",
+   "sql": "SELECT merchant_id, idempotency_key, COUNT(*) AS payments, GROUP_CONCAT(id) AS transaction_ids\nFROM transactions WHERE status <> 'TIMEOUT'\nGROUP BY merchant_id, idempotency_key HAVING COUNT(*) > 1;",
+   "columns": [
+    "merchant_id",
+    "idempotency_key",
+    "payments",
+    "transaction_ids"
+   ],
+   "rows": [
+    [
+     "MER-A",
+     "idem-65267990-e4d6-49a0-8e84-ffa77dd41c0f",
+     5,
+     "TXN-000017,TXN-000018,TXN-000019,TXN-000020,TXN-000021"
+    ]
+   ],
+   "row_count": 1,
+   "passed": false
+  },
+  {
+   "name": "Q06 NULL validation: required fields and reversal timestamps",
+   "expect": "no rows",
+   "sql": "SELECT id, status, reversed_at FROM transactions\nWHERE merchant_id IS NULL OR account_id IS NULL OR amount_cents IS NULL OR reference IS NULL OR created_at IS NULL\n   OR (status = 'REVERSED' AND reversed_at IS NULL)\n   OR (status <> 'REVERSED' AND reversed_at IS NOT NULL)\n   OR (status = 'DECLINED' AND decline_reason IS NULL);",
+   "columns": [
+    "id",
+    "status",
+    "reversed_at"
+   ],
+   "rows": [],
+   "row_count": 0,
+   "passed": true
+  },
+  {
+   "name": "Q07 Record count validation: ledger entries per transaction status",
+   "expect": "no rows",
+   "sql": "SELECT t.id, t.status,\n       SUM(l.entry_type = 'DEBIT') AS debits, SUM(l.entry_type = 'CREDIT') AS credits\nFROM transactions t LEFT JOIN ledger l ON l.txn_id = t.id\nGROUP BY t.id\nHAVING NOT (\n     (t.status = 'APPROVED' AND COALESCE(SUM(l.entry_type = 'DEBIT'), 0) = 1 AND COALESCE(SUM(l.entry_type = 'CREDIT'), 0) = 0)\n  OR (t.status = 'REVERSED' AND COALESCE(SUM(l.entry_type = 'DEBIT'), 0) = 1 AND COALESCE(SUM(l.entry_type = 'CREDIT'), 0) = 1)\n  OR (t.status IN ('DECLINED', 'TIMEOUT') AND COUNT(l.id) = 0));",
+   "columns": [
+    "id",
+    "status",
+    "debits",
+    "credits"
+   ],
+   "rows": [
+    [
+     "TXN-000017",
+     "APPROVED",
+     4,
+     0
+    ],
+    [
+     "TXN-000018",
+     "APPROVED",
+     null,
+     null
+    ],
+    [
+     "TXN-000019",
+     "APPROVED",
+     null,
+     null
+    ],
+    [
+     "TXN-000020",
+     "APPROVED",
+     null,
+     null
+    ],
+    [
+     "TXN-000022",
+     "TIMEOUT",
+     1,
+     0
+    ],
+    [
+     "TXN-000023",
+     "TIMEOUT",
+     1,
+     0
+    ]
+   ],
+   "row_count": 6,
+   "passed": false
+  },
+  {
+   "name": "Q08 Data consistency: opening balance - debits + credits = current balance",
+   "expect": "no rows",
+   "sql": "WITH opening(id, cents) AS (VALUES ('ACC-1001', 10000000), ('ACC-1002', 5000), ('ACC-1003', 1000000), ('ACC-1004', 10000000), ('ACC-1005', 10000000)),\nmoves AS (SELECT account_id, SUM(CASE entry_type WHEN 'DEBIT' THEN -amount_cents ELSE amount_cents END) AS net FROM ledger GROUP BY account_id)\nSELECT a.id, o.cents / 100.0 AS opening, COALESCE(m.net, 0) / 100.0 AS ledger_net, a.balance_cents / 100.0 AS balance\nFROM accounts a JOIN opening o ON o.id = a.id LEFT JOIN moves m ON m.account_id = a.id\nWHERE o.cents + COALESCE(m.net, 0) <> a.balance_cents;",
+   "columns": [
+    "id",
+    "opening",
+    "ledger_net",
+    "balance"
+   ],
+   "rows": [],
+   "row_count": 0,
+   "passed": true
+  },
+  {
+   "name": "Q09 Data consistency: money moved for timed-out payments",
+   "expect": "no rows",
+   "sql": "SELECT t.id, t.reference, l.entry_type, l.amount_cents / 100.0 AS amount\nFROM transactions t JOIN ledger l ON l.txn_id = t.id WHERE t.status = 'TIMEOUT';",
+   "columns": [
+    "id",
+    "reference",
+    "entry_type",
+    "amount"
+   ],
+   "rows": [
+    [
+     "TXN-000022",
+     "SLOW-C824FC17",
+     "DEBIT",
+     150.0
+    ],
+    [
+     "TXN-000023",
+     "SLOW-5A2797E9",
+     "DEBIT",
+     150.0
+    ]
+   ],
+   "row_count": 2,
+   "passed": false
+  },
+  {
+   "name": "Q10 Transaction verification: full trail of every retried (SLOW-) payment",
+   "expect": "rows (one TIMEOUT without ledger entry, then one APPROVED with one DEBIT, per reference)",
+   "sql": "SELECT t.reference, t.id, t.status, l.entry_type, l.amount_cents / 100.0 AS amount\nFROM transactions t LEFT JOIN ledger l ON l.txn_id = t.id\nWHERE t.reference LIKE 'SLOW-%' ORDER BY t.reference, t.id, l.id;",
+   "columns": [
+    "reference",
+    "id",
+    "status",
+    "entry_type",
+    "amount"
+   ],
+   "rows": [
+    [
+     "SLOW-5A2797E9",
+     "TXN-000023",
+     "TIMEOUT",
+     "DEBIT",
+     150.0
+    ],
+    [
+     "SLOW-5A2797E9",
+     "TXN-000024",
+     "APPROVED",
+     "DEBIT",
+     150.0
+    ],
+    [
+     "SLOW-C824FC17",
+     "TXN-000022",
+     "TIMEOUT",
+     "DEBIT",
+     150.0
+    ]
+   ],
+   "row_count": 3,
+   "passed": null
+  },
+  {
+   "name": "Q11 Reconciliation per merchant (net = approved - reversed)",
+   "expect": "rows (any)",
+   "sql": "SELECT merchant_id,\n       SUM(status IN ('APPROVED', 'REVERSED')) AS approved_count,\n       SUM(CASE WHEN status IN ('APPROVED', 'REVERSED') THEN amount_cents ELSE 0 END) / 100.0 AS gross,\n       SUM(CASE WHEN status = 'REVERSED' THEN amount_cents ELSE 0 END) / 100.0 AS reversed,\n       SUM(CASE WHEN status = 'APPROVED' THEN amount_cents ELSE 0 END) / 100.0 AS net\nFROM transactions GROUP BY merchant_id ORDER BY merchant_id;",
+   "columns": [
+    "merchant_id",
+    "approved_count",
+    "gross",
+    "reversed",
+    "net"
+   ],
+   "rows": [
+    [
+     "MER-A",
+     20,
+     51446.76,
+     80.0,
+     51366.76
+    ],
+    [
+     "MER-B",
+     3,
+     69.5,
+     15.0,
+     54.5
+    ],
+    [
+     "MER-C",
+     2,
+     150.0,
+     50.0,
+     100.0
+    ]
+   ],
+   "row_count": 3,
+   "passed": null
+  },
+  {
+   "name": "Q12 Orphans and limits: ledger rows without a payment, amounts outside 1.00-50,000.00",
+   "expect": "no rows",
+   "sql": "SELECT 'orphan ledger row' AS problem, l.txn_id AS id FROM ledger l LEFT JOIN transactions t ON t.id = l.txn_id WHERE t.id IS NULL\nUNION ALL\nSELECT 'amount out of range', id FROM transactions WHERE amount_cents < 100 OR amount_cents > 5000000;",
+   "columns": [
+    "problem",
+    "id"
+   ],
+   "rows": [],
+   "row_count": 0,
+   "passed": true
+  },
+  {
+   "name": "Q13 Transaction verification: a reversal is atomic (status, timestamp and credit together)",
+   "expect": "no rows",
+   "sql": "SELECT t.id FROM transactions t\nWHERE t.status = 'REVERSED'\n  AND NOT EXISTS (SELECT 1 FROM ledger l WHERE l.txn_id = t.id AND l.entry_type = 'CREDIT' AND l.amount_cents = t.amount_cents);",
+   "columns": [
+    "id"
+   ],
+   "rows": [],
+   "row_count": 0,
+   "passed": true
+  }
+ ],
+ "paysim-v1.1-after-playwright.sqlite": [
+  {
+   "name": "Q01 SELECT: latest five payments of merchant MER-A",
+   "expect": "rows (any)",
+   "sql": "SELECT id, reference, amount_cents / 100.0 AS amount, currency, status, created_at\nFROM transactions WHERE merchant_id = 'MER-A' ORDER BY created_at DESC LIMIT 5;",
+   "columns": [
+    "id",
+    "reference",
+    "amount",
+    "currency",
+    "status",
+    "created_at"
+   ],
+   "rows": [
+    [
+     "TXN-000024",
+     "SLOW-7F13544B",
+     150.0,
+     "ETB",
+     "APPROVED",
+     "2026-12-15T13:46:10.973712Z"
+    ],
+    [
+     "TXN-000023",
+     "SLOW-7F13544B",
+     150.0,
+     "ETB",
+     "TIMEOUT",
+     "2026-12-15T13:46:10.966842Z"
+    ],
+    [
+     "TXN-000022",
+     "SLOW-C670F1EA",
+     150.0,
+     "ETB",
+     "TIMEOUT",
+     "2026-12-15T13:46:10.963717Z"
+    ],
+    [
+     "TXN-000021",
+     "ORD-A521BF79",
+     10.0,
+     "ETB",
+     "APPROVED",
+     "2026-12-15T13:46:10.089016Z"
+    ],
+    [
+     "TXN-000020",
+     "ORD-F94BC930",
+     10.0,
+     "ETB",
+     "APPROVED",
+     "2026-12-15T13:46:10.086543Z"
+    ]
+   ],
+   "row_count": 5,
+   "passed": null
+  },
+  {
+   "name": "Q02 Filtering and sorting: declined payments by amount",
+   "expect": "rows (any)",
+   "sql": "SELECT id, merchant_id, account_id, amount_cents / 100.0 AS amount, decline_reason\nFROM transactions WHERE status = 'DECLINED' ORDER BY amount_cents DESC, id;",
+   "columns": [
+    "id",
+    "merchant_id",
+    "account_id",
+    "amount",
+    "decline_reason"
+   ],
+   "rows": [
+    [
+     "TXN-000007",
+     "MER-A",
+     "ACC-1003",
+     150.0,
+     "ACCOUNT_BLOCKED"
+    ],
+    [
+     "TXN-000009",
+     "MER-A",
+     "ACC-1003",
+     150.0,
+     "ACCOUNT_BLOCKED"
+    ],
+    [
+     "TXN-000005",
+     "MER-A",
+     "ACC-1002",
+     50.01,
+     "INSUFFICIENT_FUNDS"
+    ],
+    [
+     "TXN-000015",
+     "MER-C",
+     "ACC-1003",
+     20.0,
+     "ACCOUNT_BLOCKED"
+    ],
+    [
+     "TXN-000027",
+     "MER-B",
+     "ACC-1003",
+     10.0,
+     "ACCOUNT_BLOCKED"
+    ]
+   ],
+   "row_count": 5,
+   "passed": null
+  },
+  {
+   "name": "Q03 JOIN: payments with merchant and payer names",
+   "expect": "rows (any)",
+   "sql": "SELECT t.id, m.name AS merchant, a.holder AS payer, t.amount_cents / 100.0 AS amount, t.status\nFROM transactions t JOIN merchants m ON m.id = t.merchant_id JOIN accounts a ON a.id = t.account_id\nORDER BY t.id LIMIT 8;",
+   "columns": [
+    "id",
+    "merchant",
+    "payer",
+    "amount",
+    "status"
+   ],
+   "rows": [
+    [
+     "TXN-000001",
+     "Abebe Coffee (fictional)",
+     "Test payer one",
+     150.0,
+     "APPROVED"
+    ],
+    [
+     "TXN-000002",
+     "Abebe Coffee (fictional)",
+     "Test payer one",
+     150.0,
+     "APPROVED"
+    ],
+    [
+     "TXN-000003",
+     "Abebe Coffee (fictional)",
+     "Test payer one",
+     150.0,
+     "APPROVED"
+    ],
+    [
+     "TXN-000004",
+     "Abebe Coffee (fictional)",
+     "Test payer one",
+     250.75,
+     "APPROVED"
+    ],
+    [
+     "TXN-000005",
+     "Abebe Coffee (fictional)",
+     "Test payer low balance",
+     50.01,
+     "DECLINED"
+    ],
+    [
+     "TXN-000006",
+     "Abebe Coffee (fictional)",
+     "Test payer one",
+     150.0,
+     "APPROVED"
+    ],
+    [
+     "TXN-000007",
+     "Abebe Coffee (fictional)",
+     "Test payer blocked",
+     150.0,
+     "DECLINED"
+    ],
+    [
+     "TXN-000008",
+     "Abebe Coffee (fictional)",
+     "Test payer one",
+     80.0,
+     "REVERSED"
+    ]
+   ],
+   "row_count": 8,
+   "passed": null
+  },
+  {
+   "name": "Q04 GROUP BY: status summary per merchant",
+   "expect": "rows (any)",
+   "sql": "SELECT merchant_id, status, COUNT(*) AS payments, SUM(amount_cents) / 100.0 AS total\nFROM transactions GROUP BY merchant_id, status ORDER BY merchant_id, status;",
+   "columns": [
+    "merchant_id",
+    "status",
+    "payments",
+    "total"
+   ],
+   "rows": [
+    [
+     "MER-A",
+     "APPROVED",
+     14,
+     51084.75
+    ],
+    [
+     "MER-A",
+     "DECLINED",
+     3,
+     350.01
+    ],
+    [
+     "MER-A",
+     "REVERSED",
+     1,
+     80.0
+    ],
+    [
+     "MER-A",
+     "TIMEOUT",
+     2,
+     300.0
+    ],
+    [
+     "MER-B",
+     "APPROVED",
+     2,
+     54.5
+    ],
+    [
+     "MER-B",
+     "DECLINED",
+     1,
+     10.0
+    ],
+    [
+     "MER-B",
+     "REVERSED",
+     1,
+     15.0
+    ],
+    [
+     "MER-C",
+     "APPROVED",
+     1,
+     100.0
+    ],
+    [
+     "MER-C",
+     "DECLINED",
+     1,
+     20.0
+    ],
+    [
+     "MER-C",
+     "REVERSED",
+     1,
+     50.0
+    ]
+   ],
+   "row_count": 10,
+   "passed": null
+  },
+  {
+   "name": "Q05 Duplicate detection: one Idempotency-Key, more than one completed payment",
+   "expect": "no rows",
+   "sql": "SELECT merchant_id, idempotency_key, COUNT(*) AS payments, GROUP_CONCAT(id) AS transaction_ids\nFROM transactions WHERE status <> 'TIMEOUT'\nGROUP BY merchant_id, idempotency_key HAVING COUNT(*) > 1;",
+   "columns": [
+    "merchant_id",
+    "idempotency_key",
+    "payments",
+    "transaction_ids"
+   ],
+   "rows": [],
+   "row_count": 0,
+   "passed": true
+  },
+  {
+   "name": "Q06 NULL validation: required fields and reversal timestamps",
+   "expect": "no rows",
+   "sql": "SELECT id, status, reversed_at FROM transactions\nWHERE merchant_id IS NULL OR account_id IS NULL OR amount_cents IS NULL OR reference IS NULL OR created_at IS NULL\n   OR (status = 'REVERSED' AND reversed_at IS NULL)\n   OR (status <> 'REVERSED' AND reversed_at IS NOT NULL)\n   OR (status = 'DECLINED' AND decline_reason IS NULL);",
+   "columns": [
+    "id",
+    "status",
+    "reversed_at"
+   ],
+   "rows": [],
+   "row_count": 0,
+   "passed": true
+  },
+  {
+   "name": "Q07 Record count validation: ledger entries per transaction status",
+   "expect": "no rows",
+   "sql": "SELECT t.id, t.status,\n       SUM(l.entry_type = 'DEBIT') AS debits, SUM(l.entry_type = 'CREDIT') AS credits\nFROM transactions t LEFT JOIN ledger l ON l.txn_id = t.id\nGROUP BY t.id\nHAVING NOT (\n     (t.status = 'APPROVED' AND COALESCE(SUM(l.entry_type = 'DEBIT'), 0) = 1 AND COALESCE(SUM(l.entry_type = 'CREDIT'), 0) = 0)\n  OR (t.status = 'REVERSED' AND COALESCE(SUM(l.entry_type = 'DEBIT'), 0) = 1 AND COALESCE(SUM(l.entry_type = 'CREDIT'), 0) = 1)\n  OR (t.status IN ('DECLINED', 'TIMEOUT') AND COUNT(l.id) = 0));",
+   "columns": [
+    "id",
+    "status",
+    "debits",
+    "credits"
+   ],
+   "rows": [],
+   "row_count": 0,
+   "passed": true
+  },
+  {
+   "name": "Q08 Data consistency: opening balance - debits + credits = current balance",
+   "expect": "no rows",
+   "sql": "WITH opening(id, cents) AS (VALUES ('ACC-1001', 10000000), ('ACC-1002', 5000), ('ACC-1003', 1000000), ('ACC-1004', 10000000), ('ACC-1005', 10000000)),\nmoves AS (SELECT account_id, SUM(CASE entry_type WHEN 'DEBIT' THEN -amount_cents ELSE amount_cents END) AS net FROM ledger GROUP BY account_id)\nSELECT a.id, o.cents / 100.0 AS opening, COALESCE(m.net, 0) / 100.0 AS ledger_net, a.balance_cents / 100.0 AS balance\nFROM accounts a JOIN opening o ON o.id = a.id LEFT JOIN moves m ON m.account_id = a.id\nWHERE o.cents + COALESCE(m.net, 0) <> a.balance_cents;",
+   "columns": [
+    "id",
+    "opening",
+    "ledger_net",
+    "balance"
+   ],
+   "rows": [],
+   "row_count": 0,
+   "passed": true
+  },
+  {
+   "name": "Q09 Data consistency: money moved for timed-out payments",
+   "expect": "no rows",
+   "sql": "SELECT t.id, t.reference, l.entry_type, l.amount_cents / 100.0 AS amount\nFROM transactions t JOIN ledger l ON l.txn_id = t.id WHERE t.status = 'TIMEOUT';",
+   "columns": [
+    "id",
+    "reference",
+    "entry_type",
+    "amount"
+   ],
+   "rows": [],
+   "row_count": 0,
+   "passed": true
+  },
+  {
+   "name": "Q10 Transaction verification: full trail of every retried (SLOW-) payment",
+   "expect": "rows (one TIMEOUT without ledger entry, then one APPROVED with one DEBIT, per reference)",
+   "sql": "SELECT t.reference, t.id, t.status, l.entry_type, l.amount_cents / 100.0 AS amount\nFROM transactions t LEFT JOIN ledger l ON l.txn_id = t.id\nWHERE t.reference LIKE 'SLOW-%' ORDER BY t.reference, t.id, l.id;",
+   "columns": [
+    "reference",
+    "id",
+    "status",
+    "entry_type",
+    "amount"
+   ],
+   "rows": [
+    [
+     "SLOW-7F13544B",
+     "TXN-000023",
+     "TIMEOUT",
+     null,
+     null
+    ],
+    [
+     "SLOW-7F13544B",
+     "TXN-000024",
+     "APPROVED",
+     "DEBIT",
+     150.0
+    ],
+    [
+     "SLOW-C670F1EA",
+     "TXN-000022",
+     "TIMEOUT",
+     null,
+     null
+    ]
+   ],
+   "row_count": 3,
+   "passed": null
+  },
+  {
+   "name": "Q11 Reconciliation per merchant (net = approved - reversed)",
+   "expect": "rows (any)",
+   "sql": "SELECT merchant_id,\n       SUM(status IN ('APPROVED', 'REVERSED')) AS approved_count,\n       SUM(CASE WHEN status IN ('APPROVED', 'REVERSED') THEN amount_cents ELSE 0 END) / 100.0 AS gross,\n       SUM(CASE WHEN status = 'REVERSED' THEN amount_cents ELSE 0 END) / 100.0 AS reversed,\n       SUM(CASE WHEN status = 'APPROVED' THEN amount_cents ELSE 0 END) / 100.0 AS net\nFROM transactions GROUP BY merchant_id ORDER BY merchant_id;",
+   "columns": [
+    "merchant_id",
+    "approved_count",
+    "gross",
+    "reversed",
+    "net"
+   ],
+   "rows": [
+    [
+     "MER-A",
+     15,
+     51164.75,
+     80.0,
+     51084.75
+    ],
+    [
+     "MER-B",
+     3,
+     69.5,
+     15.0,
+     54.5
+    ],
+    [
+     "MER-C",
+     2,
+     150.0,
+     50.0,
+     100.0
+    ]
+   ],
+   "row_count": 3,
+   "passed": null
+  },
+  {
+   "name": "Q12 Orphans and limits: ledger rows without a payment, amounts outside 1.00-50,000.00",
+   "expect": "no rows",
+   "sql": "SELECT 'orphan ledger row' AS problem, l.txn_id AS id FROM ledger l LEFT JOIN transactions t ON t.id = l.txn_id WHERE t.id IS NULL\nUNION ALL\nSELECT 'amount out of range', id FROM transactions WHERE amount_cents < 100 OR amount_cents > 5000000;",
+   "columns": [
+    "problem",
+    "id"
+   ],
+   "rows": [],
+   "row_count": 0,
+   "passed": true
+  },
+  {
+   "name": "Q13 Transaction verification: a reversal is atomic (status, timestamp and credit together)",
+   "expect": "no rows",
+   "sql": "SELECT t.id FROM transactions t\nWHERE t.status = 'REVERSED'\n  AND NOT EXISTS (SELECT 1 FROM ledger l WHERE l.txn_id = t.id AND l.entry_type = 'CREDIT' AND l.amount_cents = t.amount_cents);",
+   "columns": [
+    "id"
+   ],
+   "rows": [],
+   "row_count": 0,
+   "passed": true
+  }
+ ]
+}

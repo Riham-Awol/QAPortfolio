@@ -1,0 +1,15 @@
+{
+  "name": "qa-portfolio-automation",
+  "private": true,
+  "description": "Playwright API and UI tests for PaySim, the fictional payment simulator used in the Payment Transaction QA case study",
+  "scripts": {
+    "test": "playwright test",
+    "test:api": "playwright test --project=api",
+    "test:ui": "playwright test --project=ui",
+    "test:v1.0": "SIM_VERSION=1.0 playwright test",
+    "report": "playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0"
+  }
+}

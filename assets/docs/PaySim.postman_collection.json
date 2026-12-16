@@ -1,0 +1,1215 @@
+{
+ "info": {
+  "name": "PaySim: payment transaction QA (fictional simulator)",
+  "description": "Requests and assertions for PaySim, a fictional payment simulator built for QA practice. Run in order (the folder uses variables from earlier requests). Not a real payment API; all keys are fictional local test values.",
+  "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+ },
+ "item": [
+  {
+   "name": "01 Health check",
+   "request": {
+    "method": "GET",
+    "header": [],
+    "url": {
+     "raw": "{{base_url}}/health",
+     "host": [
+      "{{base_url}}"
+     ],
+     "path": [
+      "health"
+     ]
+    }
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.test('status 200', () => pm.response.to.have.status(200));",
+       "pm.test('reports ok', () => pm.expect(pm.response.json().status).to.eql('ok'));",
+       "pm.test('response time under 500 ms', () => pm.expect(pm.response.responseTime).to.be.below(500));"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "02 Create payment: approved",
+   "request": {
+    "method": "POST",
+    "header": [
+     {
+      "key": "X-API-Key",
+      "value": "{{api_key_a}}"
+     },
+     {
+      "key": "Idempotency-Key",
+      "value": "{{idem_key}}"
+     },
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": {
+     "raw": "{{base_url}}/api/payments",
+     "host": [
+      "{{base_url}}"
+     ],
+     "path": [
+      "api",
+      "payments"
+     ]
+    },
+    "body": {
+     "mode": "raw",
+     "raw": "{\n \"account_id\": \"ACC-1001\",\n \"amount\": 150.0,\n \"currency\": \"ETB\",\n \"reference\": \"{{ref}}\"\n}"
+    }
+   },
+   "event": [
+    {
+     "listen": "prerequest",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.collectionVariables.set('idem_key', 'idem-' + pm.variables.replaceIn('{{$guid}}'));",
+       "pm.collectionVariables.set('ref', 'PM-' + Math.random().toString(36).slice(2, 10).toUpperCase());"
+      ]
+     }
+    },
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.test('status 201', () => pm.response.to.have.status(201));",
+       "pm.test('response time under 500 ms', () => pm.expect(pm.response.responseTime).to.be.below(500));",
+       "const t = pm.response.json();",
+       "pm.test('approved', () => pm.expect(t.status).to.eql('APPROVED'));",
+       "pm.test('amount as a 2-decimal string', () => pm.expect(t.amount).to.eql('150.00'));",
+       "pm.test('id format', () => pm.expect(t.id).to.match(/^TXN-\\d{6}$/));",
+       "pm.collectionVariables.set('txn_id', t.id);"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "03 Duplicate request, same key: replayed",
+   "request": {
+    "method": "POST",
+    "header": [
+     {
+      "key": "X-API-Key",
+      "value": "{{api_key_a}}"
+     },
+     {
+      "key": "Idempotency-Key",
+      "value": "{{idem_key}}"
+     },
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": {
+     "raw": "{{base_url}}/api/payments",
+     "host": [
+      "{{base_url}}"
+     ],
+     "path": [
+      "api",
+      "payments"
+     ]
+    },
+    "body": {
+     "mode": "raw",
+     "raw": "{\n \"account_id\": \"ACC-1001\",\n \"amount\": 150.0,\n \"currency\": \"ETB\",\n \"reference\": \"{{ref}}\"\n}"
+    }
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.test('status 201', () => pm.response.to.have.status(201));",
+       "pm.test('replay header', () => pm.expect(pm.response.headers.get('Idempotent-Replay')).to.eql('true'));",
+       "pm.test('same transaction', () => pm.expect(pm.response.json().id).to.eql(pm.collectionVariables.get('txn_id')));"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "04 Same key, different amount: 409",
+   "request": {
+    "method": "POST",
+    "header": [
+     {
+      "key": "X-API-Key",
+      "value": "{{api_key_a}}"
+     },
+     {
+      "key": "Idempotency-Key",
+      "value": "{{idem_key}}"
+     },
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": {
+     "raw": "{{base_url}}/api/payments",
+     "host": [
+      "{{base_url}}"
+     ],
+     "path": [
+      "api",
+      "payments"
+     ]
+    },
+    "body": {
+     "mode": "raw",
+     "raw": "{\n \"account_id\": \"ACC-1001\",\n \"amount\": 999.0,\n \"currency\": \"ETB\",\n \"reference\": \"{{ref}}\"\n}"
+    }
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.test('status 409', () => pm.response.to.have.status(409));",
+       "pm.test('error code IDEMPOTENCY_KEY_REUSED', () => pm.expect(pm.response.json().error.code).to.eql('IDEMPOTENCY_KEY_REUSED'));"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "05 Get payment",
+   "request": {
+    "method": "GET",
+    "header": [
+     {
+      "key": "X-API-Key",
+      "value": "{{api_key_a}}"
+     }
+    ],
+    "url": {
+     "raw": "{{base_url}}/api/payments/{{txn_id}}",
+     "host": [
+      "{{base_url}}"
+     ],
+     "path": [
+      "api",
+      "payments",
+      "{{txn_id}}"
+     ]
+    }
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.test('status 200', () => pm.response.to.have.status(200));",
+       "pm.test('matches the created payment', () => { const t = pm.response.json(); pm.expect(t.id).to.eql(pm.collectionVariables.get('txn_id')); pm.expect(t.merchant_id).to.eql('MER-A'); });"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "06 List by reference",
+   "request": {
+    "method": "GET",
+    "header": [
+     {
+      "key": "X-API-Key",
+      "value": "{{api_key_a}}"
+     }
+    ],
+    "url": {
+     "raw": "{{base_url}}/api/payments?reference={{ref}}",
+     "host": [
+      "{{base_url}}"
+     ],
+     "path": [
+      "api",
+      "payments"
+     ],
+     "query": [
+      {
+       "key": "reference",
+       "value": "{{ref}}"
+      }
+     ]
+    }
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.test('status 200', () => pm.response.to.have.status(200));",
+       "pm.test('exactly one payment for the reference', () => pm.expect(pm.response.json().count).to.eql(1));"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "07 PATCH description",
+   "request": {
+    "method": "PATCH",
+    "header": [
+     {
+      "key": "X-API-Key",
+      "value": "{{api_key_a}}"
+     },
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": {
+     "raw": "{{base_url}}/api/payments/{{txn_id}}",
+     "host": [
+      "{{base_url}}"
+     ],
+     "path": [
+      "api",
+      "payments",
+      "{{txn_id}}"
+     ]
+    },
+    "body": {
+     "mode": "raw",
+     "raw": "{\n \"description\": \"Order for table 4\"\n}"
+    }
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.test('status 200', () => pm.response.to.have.status(200));",
+       "pm.test('description saved', () => pm.expect(pm.response.json().description).to.eql('Order for table 4'));"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "08 PATCH amount: refused",
+   "request": {
+    "method": "PATCH",
+    "header": [
+     {
+      "key": "X-API-Key",
+      "value": "{{api_key_a}}"
+     },
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": {
+     "raw": "{{base_url}}/api/payments/{{txn_id}}",
+     "host": [
+      "{{base_url}}"
+     ],
+     "path": [
+      "api",
+      "payments",
+      "{{txn_id}}"
+     ]
+    },
+    "body": {
+     "mode": "raw",
+     "raw": "{\n \"amount\": \"1.00\"\n}"
+    }
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.test('status 400', () => pm.response.to.have.status(400));",
+       "pm.test('error code IMMUTABLE_FIELD', () => pm.expect(pm.response.json().error.code).to.eql('IMMUTABLE_FIELD'));"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "09 DELETE payment: refused",
+   "request": {
+    "method": "DELETE",
+    "header": [
+     {
+      "key": "X-API-Key",
+      "value": "{{api_key_a}}"
+     }
+    ],
+    "url": {
+     "raw": "{{base_url}}/api/payments/{{txn_id}}",
+     "host": [
+      "{{base_url}}"
+     ],
+     "path": [
+      "api",
+      "payments",
+      "{{txn_id}}"
+     ]
+    }
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.test('status 405', () => pm.response.to.have.status(405));"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "10 Reverse payment",
+   "request": {
+    "method": "POST",
+    "header": [
+     {
+      "key": "X-API-Key",
+      "value": "{{api_key_a}}"
+     }
+    ],
+    "url": {
+     "raw": "{{base_url}}/api/payments/{{txn_id}}/reversal",
+     "host": [
+      "{{base_url}}"
+     ],
+     "path": [
+      "api",
+      "payments",
+      "{{txn_id}}",
+      "reversal"
+     ]
+    }
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.test('status 200', () => pm.response.to.have.status(200));",
+       "pm.test('reversed', () => pm.expect(pm.response.json().status).to.eql('REVERSED'));"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "11 Reverse again: 409",
+   "request": {
+    "method": "POST",
+    "header": [
+     {
+      "key": "X-API-Key",
+      "value": "{{api_key_a}}"
+     }
+    ],
+    "url": {
+     "raw": "{{base_url}}/api/payments/{{txn_id}}/reversal",
+     "host": [
+      "{{base_url}}"
+     ],
+     "path": [
+      "api",
+      "payments",
+      "{{txn_id}}",
+      "reversal"
+     ]
+    }
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.test('status 409', () => pm.response.to.have.status(409));",
+       "pm.test('error code ALREADY_REVERSED', () => pm.expect(pm.response.json().error.code).to.eql('ALREADY_REVERSED'));"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "12 Declined: insufficient funds",
+   "request": {
+    "method": "POST",
+    "header": [
+     {
+      "key": "X-API-Key",
+      "value": "{{api_key_a}}"
+     },
+     {
+      "key": "Idempotency-Key",
+      "value": "{{idem_key}}"
+     },
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": {
+     "raw": "{{base_url}}/api/payments",
+     "host": [
+      "{{base_url}}"
+     ],
+     "path": [
+      "api",
+      "payments"
+     ]
+    },
+    "body": {
+     "mode": "raw",
+     "raw": "{\n \"account_id\": \"ACC-1002\",\n \"amount\": 50.01,\n \"currency\": \"ETB\",\n \"reference\": \"{{ref}}\"\n}"
+    }
+   },
+   "event": [
+    {
+     "listen": "prerequest",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.collectionVariables.set('idem_key', 'idem-' + pm.variables.replaceIn('{{$guid}}'));",
+       "pm.collectionVariables.set('ref', 'PM-' + Math.random().toString(36).slice(2, 10).toUpperCase());"
+      ]
+     }
+    },
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.test('status 402', () => pm.response.to.have.status(402));",
+       "pm.test('reason', () => pm.expect(pm.response.json().decline_reason).to.eql('INSUFFICIENT_FUNDS'));"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "13 Declined: blocked account",
+   "request": {
+    "method": "POST",
+    "header": [
+     {
+      "key": "X-API-Key",
+      "value": "{{api_key_a}}"
+     },
+     {
+      "key": "Idempotency-Key",
+      "value": "{{idem_key}}"
+     },
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": {
+     "raw": "{{base_url}}/api/payments",
+     "host": [
+      "{{base_url}}"
+     ],
+     "path": [
+      "api",
+      "payments"
+     ]
+    },
+    "body": {
+     "mode": "raw",
+     "raw": "{\n \"account_id\": \"ACC-1003\",\n \"amount\": 10.0,\n \"currency\": \"ETB\",\n \"reference\": \"{{ref}}\"\n}"
+    }
+   },
+   "event": [
+    {
+     "listen": "prerequest",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.collectionVariables.set('idem_key', 'idem-' + pm.variables.replaceIn('{{$guid}}'));",
+       "pm.collectionVariables.set('ref', 'PM-' + Math.random().toString(36).slice(2, 10).toUpperCase());"
+      ]
+     }
+    },
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.test('status 402', () => pm.response.to.have.status(402));",
+       "pm.test('reason', () => pm.expect(pm.response.json().decline_reason).to.eql('ACCOUNT_BLOCKED'));"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "14 Amount 0: rejected",
+   "request": {
+    "method": "POST",
+    "header": [
+     {
+      "key": "X-API-Key",
+      "value": "{{api_key_a}}"
+     },
+     {
+      "key": "Idempotency-Key",
+      "value": "{{idem_key}}"
+     },
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": {
+     "raw": "{{base_url}}/api/payments",
+     "host": [
+      "{{base_url}}"
+     ],
+     "path": [
+      "api",
+      "payments"
+     ]
+    },
+    "body": {
+     "mode": "raw",
+     "raw": "{\n \"account_id\": \"ACC-1001\",\n \"amount\": 0,\n \"currency\": \"ETB\",\n \"reference\": \"{{ref}}\"\n}"
+    }
+   },
+   "event": [
+    {
+     "listen": "prerequest",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.collectionVariables.set('idem_key', 'idem-' + pm.variables.replaceIn('{{$guid}}'));",
+       "pm.collectionVariables.set('ref', 'PM-' + Math.random().toString(36).slice(2, 10).toUpperCase());"
+      ]
+     }
+    },
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.test('status 400', () => pm.response.to.have.status(400));",
+       "pm.test('error code AMOUNT_OUT_OF_RANGE', () => pm.expect(pm.response.json().error.code).to.eql('AMOUNT_OUT_OF_RANGE'));"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "15 Amount with 3 decimals: rejected",
+   "request": {
+    "method": "POST",
+    "header": [
+     {
+      "key": "X-API-Key",
+      "value": "{{api_key_a}}"
+     },
+     {
+      "key": "Idempotency-Key",
+      "value": "{{idem_key}}"
+     },
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": {
+     "raw": "{{base_url}}/api/payments",
+     "host": [
+      "{{base_url}}"
+     ],
+     "path": [
+      "api",
+      "payments"
+     ]
+    },
+    "body": {
+     "mode": "raw",
+     "raw": "{\n \"account_id\": \"ACC-1001\",\n \"amount\": 150.005,\n \"currency\": \"ETB\",\n \"reference\": \"{{ref}}\"\n}"
+    }
+   },
+   "event": [
+    {
+     "listen": "prerequest",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.collectionVariables.set('idem_key', 'idem-' + pm.variables.replaceIn('{{$guid}}'));",
+       "pm.collectionVariables.set('ref', 'PM-' + Math.random().toString(36).slice(2, 10).toUpperCase());"
+      ]
+     }
+    },
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.test('status 400', () => pm.response.to.have.status(400));",
+       "pm.test('error code INVALID_AMOUNT', () => pm.expect(pm.response.json().error.code).to.eql('INVALID_AMOUNT'));"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "16 Amount above maximum: rejected",
+   "request": {
+    "method": "POST",
+    "header": [
+     {
+      "key": "X-API-Key",
+      "value": "{{api_key_a}}"
+     },
+     {
+      "key": "Idempotency-Key",
+      "value": "{{idem_key}}"
+     },
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": {
+     "raw": "{{base_url}}/api/payments",
+     "host": [
+      "{{base_url}}"
+     ],
+     "path": [
+      "api",
+      "payments"
+     ]
+    },
+    "body": {
+     "mode": "raw",
+     "raw": "{\n \"account_id\": \"ACC-1001\",\n \"amount\": 50000.01,\n \"currency\": \"ETB\",\n \"reference\": \"{{ref}}\"\n}"
+    }
+   },
+   "event": [
+    {
+     "listen": "prerequest",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.collectionVariables.set('idem_key', 'idem-' + pm.variables.replaceIn('{{$guid}}'));",
+       "pm.collectionVariables.set('ref', 'PM-' + Math.random().toString(36).slice(2, 10).toUpperCase());"
+      ]
+     }
+    },
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.test('status 400', () => pm.response.to.have.status(400));",
+       "pm.test('error code AMOUNT_OUT_OF_RANGE', () => pm.expect(pm.response.json().error.code).to.eql('AMOUNT_OUT_OF_RANGE'));"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "17 No API key: 401",
+   "request": {
+    "method": "POST",
+    "header": [
+     {
+      "key": "Idempotency-Key",
+      "value": "{{idem_key}}"
+     },
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": {
+     "raw": "{{base_url}}/api/payments",
+     "host": [
+      "{{base_url}}"
+     ],
+     "path": [
+      "api",
+      "payments"
+     ]
+    },
+    "body": {
+     "mode": "raw",
+     "raw": "{\n \"account_id\": \"ACC-1001\",\n \"amount\": 10.0,\n \"currency\": \"ETB\",\n \"reference\": \"{{ref}}\"\n}"
+    }
+   },
+   "event": [
+    {
+     "listen": "prerequest",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.collectionVariables.set('idem_key', 'idem-' + pm.variables.replaceIn('{{$guid}}'));",
+       "pm.collectionVariables.set('ref', 'PM-' + Math.random().toString(36).slice(2, 10).toUpperCase());"
+      ]
+     }
+    },
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.test('status 401', () => pm.response.to.have.status(401));",
+       "pm.test('error code UNAUTHENTICATED', () => pm.expect(pm.response.json().error.code).to.eql('UNAUTHENTICATED'));"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "18 Invalid API key: 401",
+   "request": {
+    "method": "GET",
+    "header": [
+     {
+      "key": "X-API-Key",
+      "value": "not-a-real-key"
+     }
+    ],
+    "url": {
+     "raw": "{{base_url}}/api/payments",
+     "host": [
+      "{{base_url}}"
+     ],
+     "path": [
+      "api",
+      "payments"
+     ]
+    }
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.test('status 401', () => pm.response.to.have.status(401));",
+       "pm.test('error code UNAUTHENTICATED', () => pm.expect(pm.response.json().error.code).to.eql('UNAUTHENTICATED'));"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "19 Other merchant reads the payment: 404",
+   "request": {
+    "method": "GET",
+    "header": [
+     {
+      "key": "X-API-Key",
+      "value": "{{api_key_b}}"
+     }
+    ],
+    "url": {
+     "raw": "{{base_url}}/api/payments/{{txn_id}}",
+     "host": [
+      "{{base_url}}"
+     ],
+     "path": [
+      "api",
+      "payments",
+      "{{txn_id}}"
+     ]
+    }
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.test('status 404', () => pm.response.to.have.status(404));",
+       "pm.test('error code TRANSACTION_NOT_FOUND', () => pm.expect(pm.response.json().error.code).to.eql('TRANSACTION_NOT_FOUND'));"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "20 Unknown transaction: 404",
+   "request": {
+    "method": "GET",
+    "header": [
+     {
+      "key": "X-API-Key",
+      "value": "{{api_key_a}}"
+     }
+    ],
+    "url": {
+     "raw": "{{base_url}}/api/payments/TXN-999999",
+     "host": [
+      "{{base_url}}"
+     ],
+     "path": [
+      "api",
+      "payments",
+      "TXN-999999"
+     ]
+    }
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.test('status 404', () => pm.response.to.have.status(404));",
+       "pm.test('error code TRANSACTION_NOT_FOUND', () => pm.expect(pm.response.json().error.code).to.eql('TRANSACTION_NOT_FOUND'));"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "21 Malformed transaction id: 400",
+   "request": {
+    "method": "GET",
+    "header": [
+     {
+      "key": "X-API-Key",
+      "value": "{{api_key_a}}"
+     }
+    ],
+    "url": {
+     "raw": "{{base_url}}/api/payments/abc",
+     "host": [
+      "{{base_url}}"
+     ],
+     "path": [
+      "api",
+      "payments",
+      "abc"
+     ]
+    }
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.test('status 400', () => pm.response.to.have.status(400));",
+       "pm.test('error code INVALID_TRANSACTION_ID', () => pm.expect(pm.response.json().error.code).to.eql('INVALID_TRANSACTION_ID'));"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "22 Processor timeout: 504",
+   "request": {
+    "method": "POST",
+    "header": [
+     {
+      "key": "X-API-Key",
+      "value": "{{api_key_a}}"
+     },
+     {
+      "key": "Idempotency-Key",
+      "value": "{{idem_key}}"
+     },
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": {
+     "raw": "{{base_url}}/api/payments",
+     "host": [
+      "{{base_url}}"
+     ],
+     "path": [
+      "api",
+      "payments"
+     ]
+    },
+    "body": {
+     "mode": "raw",
+     "raw": "{\n \"account_id\": \"ACC-1001\",\n \"amount\": 75.0,\n \"currency\": \"ETB\",\n \"reference\": \"SLOW-{{ref}}\"\n}"
+    }
+   },
+   "event": [
+    {
+     "listen": "prerequest",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.collectionVariables.set('idem_key', 'idem-' + pm.variables.replaceIn('{{$guid}}'));",
+       "pm.collectionVariables.set('ref', 'PM-' + Math.random().toString(36).slice(2, 10).toUpperCase());"
+      ]
+     }
+    },
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.test('status 504', () => pm.response.to.have.status(504));",
+       "pm.test('status TIMEOUT', () => pm.expect(pm.response.json().status).to.eql('TIMEOUT'));"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "23 Retry with the same key: approved",
+   "request": {
+    "method": "POST",
+    "header": [
+     {
+      "key": "X-API-Key",
+      "value": "{{api_key_a}}"
+     },
+     {
+      "key": "Idempotency-Key",
+      "value": "{{idem_key}}"
+     },
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": {
+     "raw": "{{base_url}}/api/payments",
+     "host": [
+      "{{base_url}}"
+     ],
+     "path": [
+      "api",
+      "payments"
+     ]
+    },
+    "body": {
+     "mode": "raw",
+     "raw": "{\n \"account_id\": \"ACC-1001\",\n \"amount\": 75.0,\n \"currency\": \"ETB\",\n \"reference\": \"SLOW-{{ref}}\"\n}"
+    }
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.test('status 201', () => pm.response.to.have.status(201));",
+       "pm.test('approved on retry', () => pm.expect(pm.response.json().status).to.eql('APPROVED'));"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "24 PUT webhook",
+   "request": {
+    "method": "PUT",
+    "header": [
+     {
+      "key": "X-API-Key",
+      "value": "{{api_key_a}}"
+     },
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": {
+     "raw": "{{base_url}}/api/merchants/me/webhook",
+     "host": [
+      "{{base_url}}"
+     ],
+     "path": [
+      "api",
+      "merchants",
+      "me",
+      "webhook"
+     ]
+    },
+    "body": {
+     "mode": "raw",
+     "raw": "{\n \"url\": \"https://shop.example/paysim-hook\"\n}"
+    }
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.test('status 200', () => pm.response.to.have.status(200));"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "25 GET webhook",
+   "request": {
+    "method": "GET",
+    "header": [
+     {
+      "key": "X-API-Key",
+      "value": "{{api_key_a}}"
+     }
+    ],
+    "url": {
+     "raw": "{{base_url}}/api/merchants/me/webhook",
+     "host": [
+      "{{base_url}}"
+     ],
+     "path": [
+      "api",
+      "merchants",
+      "me",
+      "webhook"
+     ]
+    }
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.test('status 200', () => pm.response.to.have.status(200));",
+       "pm.test('url saved', () => pm.expect(pm.response.json().url).to.eql('https://shop.example/paysim-hook'));"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "26 DELETE webhook",
+   "request": {
+    "method": "DELETE",
+    "header": [
+     {
+      "key": "X-API-Key",
+      "value": "{{api_key_a}}"
+     }
+    ],
+    "url": {
+     "raw": "{{base_url}}/api/merchants/me/webhook",
+     "host": [
+      "{{base_url}}"
+     ],
+     "path": [
+      "api",
+      "merchants",
+      "me",
+      "webhook"
+     ]
+    }
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.test('status 204', () => pm.response.to.have.status(204));"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "27 Reconciliation for today",
+   "request": {
+    "method": "GET",
+    "header": [
+     {
+      "key": "X-API-Key",
+      "value": "{{api_key_a}}"
+     }
+    ],
+    "url": {
+     "raw": "{{base_url}}/api/reconciliation?date={{today}}",
+     "host": [
+      "{{base_url}}"
+     ],
+     "path": [
+      "api",
+      "reconciliation"
+     ],
+     "query": [
+      {
+       "key": "date",
+       "value": "{{today}}"
+      }
+     ]
+    }
+   },
+   "event": [
+    {
+     "listen": "prerequest",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.collectionVariables.set('today', new Date().toISOString().slice(0, 10));"
+      ]
+     }
+    },
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.test('status 200', () => pm.response.to.have.status(200));",
+       "const r = pm.response.json();",
+       "pm.test('all totals present', () => ['approved_count','gross_approved','reversed_count','reversed_total','declined_count','net_settlement'].forEach(k => pm.expect(r).to.have.property(k)));",
+       "pm.test('net settlement = gross approved - reversed', () => pm.expect(Number(r.net_settlement)).to.be.closeTo(Number(r.gross_approved) - Number(r.reversed_total), 0.001));"
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "variable": [
+  {
+   "key": "txn_id",
+   "value": ""
+  },
+  {
+   "key": "idem_key",
+   "value": ""
+  },
+  {
+   "key": "ref",
+   "value": ""
+  },
+  {
+   "key": "today",
+   "value": ""
+  }
+ ]
+}
