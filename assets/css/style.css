@@ -900,27 +900,26 @@ p.center{text-align:center}
 .edu-card .kind{font-family:var(--mono);font-size:11.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--wine)}
 .edu-card .deck-h{font-size:30px;margin:6px 0}
 .edu-card p{margin:0 0 6px}
-/* MY WORKS fan of phone screenshots */
-.works{padding-top:clamp(40px,6vh,64px);padding-bottom:clamp(36px,5vh,56px);overflow:hidden}
-.fan{--gap:150px;position:relative;height:330px;margin:10px auto 0;max-width:1100px}
-.fan a{position:absolute;left:50%;bottom:0;width:220px;aspect-ratio:3/4;border-radius:22px;overflow:hidden;border:5px solid #fff;box-shadow:0 22px 40px -22px rgba(35,47,75,.6);transform-origin:50% 120%;transition:transform .25s ease;background:#fff;transform:translateX(calc(-50% + var(--k)*var(--gap))) rotate(var(--r))}
+/* MY WORKS fan: phone screenshots spread across the full width (sizes follow the container) */
+.works{padding:clamp(28px,5vh,56px) 0 clamp(36px,5vh,56px);overflow:hidden}
+.fan{container-type:inline-size;width:100%;max-width:2200px;margin:0 auto;padding:0 12px;box-sizing:border-box}
+.fan-in{--w:clamp(72px,15.4cqw,290px);--gap:calc((100cqw - 2.36 * var(--w)) / 6);position:relative;height:calc(var(--w) * 1.42 + 22px)}
+.fan a{position:absolute;left:50%;bottom:0;width:var(--w);aspect-ratio:3/4;border-radius:clamp(10px,1.6cqw,22px);overflow:hidden;border:clamp(3px,.4cqw,5px) solid #fff;box-shadow:0 22px 40px -22px rgba(35,47,75,.6);transform-origin:50% 120%;transition:transform .25s ease;background:#fff;transform:translateX(calc(-50% + var(--k) * var(--gap))) rotate(var(--r))}
 .fan a img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
 .fan a span{position:absolute;left:8px;bottom:8px;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.04em;background:var(--navy);color:#fff;padding:3px 8px;border-radius:4px}
 .fan a:nth-child(even) span{background:var(--wine)}
-.fan a:hover,.fan a:focus-visible{transform:translateX(calc(-50% + var(--k)*var(--gap))) rotate(var(--r)) translateY(-18px);text-decoration:none}
-.works-title{text-align:center;font-family:var(--sans);font-weight:900;font-stretch:70%;text-transform:uppercase;font-size:clamp(64px,12vw,150px);line-height:.9;letter-spacing:.01em;color:var(--navy);margin:-20px 0 10px;position:relative}
-@media (max-width:1000px){.fan{--gap:95px;height:280px}.fan a{width:170px}}
-@media (max-width:700px){.fan{--gap:42px;height:220px}.fan a{width:120px;border-width:3px;border-radius:14px}.fan a span{display:none}}
+.fan a:hover,.fan a:focus-visible{transform:translateX(calc(-50% + var(--k) * var(--gap))) rotate(var(--r)) translateY(-18px);text-decoration:none}
+.works-title{text-align:center;font-family:var(--sans);font-weight:900;font-stretch:70%;text-transform:uppercase;font-size:clamp(56px,11vw,150px);line-height:.9;letter-spacing:.01em;color:var(--navy);margin:-14px 0 10px;position:relative}
+@media (max-width:700px){.fan a span{display:none}.works-title{margin-top:8px}}
 @media (prefers-reduced-motion:reduce){.fan a{transition:none}}
 /* project covers */
 .pcard-media .cover{display:block;border-radius:8px;overflow:hidden;border:1px solid var(--line);height:150px;background:#fff}
 .pcard-media .cover img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
 @media (max-width:520px){.pcard-media .cover{height:190px}}
 /* testing work: room between "Where to look" and the footer */
-.where-look{padding-bottom:clamp(72px,11vh,120px)}
 /* projects list page and project report back link */
-.back-link{display:inline-block;font-family:var(--mono);font-size:12.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--wine);margin:0 0 14px}
-.back-link:hover{color:var(--navy);text-decoration:underline}
+.back-link{display:inline-block;font-family:var(--mono);font-size:12.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--navy);margin:0 0 14px}
+.back-link:hover{color:var(--wine);text-decoration:underline}
 .pp-end{margin:36px 0 0;padding-top:18px;border-top:1px solid var(--line)}
 .pp-cover{margin-top:24px;max-width:860px;border-radius:10px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow);background:#fff}
 .pp-cover img{display:block;width:100%;height:auto;max-height:420px;object-fit:cover;object-position:top}
@@ -945,7 +944,7 @@ p.center{text-align:center}
 .svc-sample{margin:12px 0 0;padding-top:10px;border-top:1px solid var(--line);font-weight:700}
 .pkg-note{margin-top:22px;background:var(--navy);color:#fff;border-left:6px solid var(--wine);border-radius:var(--r);padding:16px 20px;font-weight:700}
 .page-head .btns{margin-top:18px}
-.hire-grid{align-items:start}
+.hire-grid{align-items:stretch}
 .hire .slide h3{margin-top:0}
 .hire .slide h3+p{margin-top:4px}
 .exp-wide{grid-column:1/-1}
@@ -955,5 +954,17 @@ p.center{text-align:center}
 .contact>.wrap>p.small{max-width:760px;margin-inline:auto}
 .page-head .back-link{display:block;width:max-content}
 .bug-chip{white-space:nowrap}
-@media (max-width:700px){.works-title{margin-top:6px}}
-@media (max-width:900px) and (min-width:701px){.fan{--gap:82px}.fan a{width:160px}}
+/* a white band that ends the page gets a strip of page background before the white footer */
+main>section.band:last-child{margin-bottom:clamp(56px,8vh,96px)}
+/* project report "At a glance": long values (Focus) take the full row instead of a narrow column */
+.pp-side .kv{grid-template-columns:minmax(0,1fr) auto;gap:8px 12px}
+.pp-side .kv dd{overflow-wrap:break-word;text-align:right}
+.pp-side .kv dt:first-of-type{grid-column:1/-1}
+.pp-side .kv dt:first-of-type+dd{grid-column:1/-1;text-align:left;margin-top:-4px}
+/* evidence gallery: equal-height cards in rows */
+.gallery{columns:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px;align-items:stretch}
+.shot{margin:0;display:flex;flex-direction:column}
+.shot .tile{height:220px;border:0;border-bottom:1px solid var(--line);border-radius:0;flex:none}
+.shot .tile img{height:100%}
+.shot figcaption{flex:1;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;align-content:center}
+#environment .grid.g2{align-items:stretch}

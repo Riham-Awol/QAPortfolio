@@ -265,6 +265,12 @@ def home():
  </div>
 </div></section>
 
+<section id="works" class="works" aria-label="My works">
+  <div class="fan"><div class="fan-in">{fan}</div></div>
+  <div class="wrap"><p class="works-title">My works</p>
+  <p class="center small muted">Mobile screenshots from my own applications. Tap one to open its QA project report.</p></div>
+</section>
+
 <section class="stats-band" aria-label="Key numbers"><div class="wrap">
   <div class="stats">
     <div class="stat"><b>{N}</b><span>UI test cases executed on 5 live apps: {P} passed, {F} failed ({round(100 * P / N)}%)</span></div>
@@ -297,11 +303,6 @@ def home():
   <div class="edu-card slide"><span class="kind">BSc Computer Science</span><h3 class="deck-h">HiLCoE School of Computer Science &amp; Technology</h3><p>Addis Ababa · graduated 16 March 2026</p><p class="small muted">Previously at Hawassa University (2021–2022).</p></div>
 </div></section>
 
-<section id="works" class="works"><div class="wrap">
-  <div class="fan">{fan}</div>
-  <p class="works-title">My works</p>
-  <p class="center small muted">Mobile screenshots from my own applications. Tap one to open its QA project report.</p>
-</div></section>
 
 <section id="projects" class="band"><div class="wrap">
   {head("QA projects", "Projects <em>tested</em>", f"{num(len(C.PROJECTS))} of my own applications, tested as a QA engineer (personal projects, not client work). Each has a full project report: scope, method, results, defects, evidence and lessons.")}
