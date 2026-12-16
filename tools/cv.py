@@ -49,11 +49,11 @@ def top():
     return f'<h1>{NAME}</h1><div class="title">{TITLE}</div><div class="contact">{" · ".join(e(c) for c in CONTACT)}</div>'
 
 def cv():
-    eth, cycle, tofi, free, wetech = C.EXPERIENCE
+    eth, cycle, tofi, free, c5, mat, wetech = C.EXPERIENCE
     b = head(f"{NAME} — Junior QA Engineer CV") + top()
     b += f"""<h2>Summary</h2><p>Junior QA engineer who tests web applications and SaaS products independently: I plan the checks, design test cases, reproduce and isolate defects, and write clear bug reports with evidence, severity and priority.
 I also run API checks and exploratory sessions, and automate repeated checks with Playwright. Currently doing QA work at EthSwitch.
-My portfolio demonstrates practical QA experience through independently developed and tested web applications, alongside my professional experience.
+My portfolio demonstrates practical QA experience through independently developed and tested web applications and paid freelance client projects, alongside my professional experience.
 A frontend development background (Tofi Technologies) helps me understand where UI and API defects come from. {PREFS}</p>
 <h2>Skills</h2><div class="sk">{''.join(f'<p><b>{k}:</b> {e(v)}</p>' for k, v in SKILLS)}</div>
 <h2>Professional Experience</h2>
@@ -63,6 +63,12 @@ A frontend development background (Tofi Technologies) helps me understand where 
 <ul>{''.join(f'<li>{e(q)}</li>' for q in wetech['qa'] + wetech['dev'])}</ul>
 <h3>Frontend Developer — Tofi Technologies</h3><p class="meta">September 2024 – February 2025</p>
 <ul>{''.join(f'<li>{e(q)}</li>' for q in tofi['dev'])}<li>Took part in code reviews</li></ul>
+<h2>Freelance Client Projects</h2>
+<p class="meta">Paid client work. Tests written and run with AI-assisted automation (Claude Code) on my behalf. Results: {SITE}projects.html#client-work</p>
+<h3>QA Tester — 5C Mentorship (mentorship marketplace)</h3><p class="meta">Test runs 2–13 October 2026 · Playwright, Selenium, Postman/Newman, k6, OWASP ZAP, GitHub Actions</p>
+<ul>{''.join(f'<li>{e(q)}</li>' for q in c5['qa'][:3])}</ul>
+<h3>QA Tester — Matrimonial platform (bilingual, multi-site)</h3><p class="meta">CI run 27 November 2026 · Playwright, Selenium, Postman/Newman, k6, OWASP ZAP</p>
+<ul>{''.join(f'<li>{e(q)}</li>' for q in mat['qa'][:2])}</ul>
 <h2>Independent QA Projects</h2>
 <p class="meta">Web applications I developed and tested independently to demonstrate my QA skills; not client work.</p>
 <h3>QA Tester — Independent test cycle on five of my own live web applications</h3><p class="meta">December 2026 · Playwright, Python, Chrome DevTools · {SITE}work.html</p>
@@ -90,6 +96,7 @@ def profile():
 <h2>Work you can check</h2>
 <ul>
 <li><b>My own live applications, independently developed and tested (15 Dec 2026):</b> {S['ui_cases']} UI test cases on {S['live_apps']} live apps ({S['ui_passed']} passed, {S['ui_failed']} failed), {S['api_checks']} API checks, {S['rbac_checks']} role-based access checks; {S['defects']} defects reported with evidence</li>
+<li><b>Paid client projects:</b> 5C Mentorship (282 defects logged, 281 closed after retest; final regression 38/38) and a bilingual matrimonial platform (CI run of 27 Nov 2026: 74 Playwright tests, Newman 24/24, unit 15/15); automated with AI assistance</li>
 <li><b>Payment QA case study (simulated system):</b> {S['ps_scenarios']} scenarios, {S['ps_tests']} Playwright tests, {S['ps_assertions']} Postman assertions, {S['ps_sql_checks']} SQL checks; {S['ps_defects']} planted defects found and retested</li>
 <li><b>Playwright framework:</b> Page Object Model, fixtures, API + UI tests, traces, HTML reports, GitHub Actions CI</li>
 <li><b>Documents:</b> test plan, RTM, execution report, regression checklist, API report, bug reports, exploratory session report</li></ul>

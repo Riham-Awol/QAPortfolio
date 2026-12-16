@@ -218,14 +218,17 @@ def home():
 {f'<p class="small"><b>How it helps my QA work:</b> {esc(x["helps"])}</p>' if x.get('helps') else ''}
 <ul class="tags">{''.join(f'<li>{esc(t)}</li>' for t in x['tech'])}</ul></article>"""
     by = {x["org"].split(":")[0]: x for x in C.EXPERIENCE}
-    # B. professional experience (employers) and A. independent projects (own applications) are kept apart;
-    # no freelance client work is listed because none is documented
+    # B. professional experience (employers), C. paid freelance client projects and A. independent projects
+    # (own applications) are kept apart
     pro, pro_wide = ["EthSwitch", "WeTech PLC"], ["Tofi Technologies"]
+    cli = ["5C Mentorship", "Matrimonial platform (Mawaddah)"]
     ind = ["Independent QA test cycle", "Independent full-stack developer & tester"]
-    assert set(pro + pro_wide + ind) == set(by), "experience groups out of sync"
+    assert set(pro + pro_wide + cli + ind) == set(by), "experience groups out of sync"
     wide_card = lambda k: exp_card(by[k]).replace('class="slide exp"', 'class="slide exp exp-wide"', 1)
     exp = ('<h3 class="exp-group" id="professional">Professional experience <small>Work for employers</small></h3><div class="exp-grid">'
            + "".join(exp_card(by[k]) for k in pro) + "".join(wide_card(k) for k in pro_wide) + "</div>"
+           '<h3 class="exp-group" id="freelance">Freelance client projects <small>Paid work for clients · <a href="projects.html#client-work">results</a></small></h3><div class="exp-grid">'
+           + "".join(exp_card(by[k]) for k in cli) + "</div>"
            '<h3 class="exp-group" id="independent">Independent projects <small>Applications I built and tested myself to demonstrate my QA skills · not client work</small></h3><div class="exp-grid">'
            + "".join(exp_card(by[k]) for k in ind) + "</div>")
     top_sk = [(cat, [n for n, l in C.SKILLS[cat] if l == "P"][:5]) for cat in ["Manual testing", "Defects", "API testing", "Automation"]]
@@ -326,6 +329,7 @@ def home():
   {head("QA projects", "Projects <em>tested</em>", f"{num(len(C.PROJECTS))} web applications I developed and tested independently to demonstrate my QA skills (not client work). Each has a full project report: scope, method, results, defects, evidence and lessons.")}
   <div class="pgrid">{''.join(cards)}</div>
   <div class="btns center"><a class="btn primary" href="projects.html">All projects →</a></div>
+  <p class="more-link center">Paid freelance client projects, with their test results: {", ".join(f'<a href="projects.html#{c["slug"]}">{esc(c["name"])}</a>' for c in C.CLIENT_WORK)}</p>
   <p class="more-link center">Also built (independent projects, not part of the test cycles): {", ".join(f'<a href="projects.html#{a["slug"]}">{esc(a["name"])}</a>' for a in C.MORE_APPS)}</p>
 </div></section>
 
@@ -1069,10 +1073,25 @@ def projects_list():
 <ul class="tags">{''.join(f'<li>{esc(t)}</li>' for t in a['tech'])}</ul>
 <p class="small"><span class="label {a['status'][0]}">{esc(a['status'][1])}</span>{f' <a href="{GH}/blob/main/{a["evidence"]}" target="_blank" rel="noopener">Test output →</a>' if a['evidence'] else ''}</p>
 <div class="links">{ext(a['repo'], 'Repository')}{(' ' + ext(a['live'], 'Live site')) if a['live'] else ''}</div></div></article>""" for a in C.MORE_APPS]
-    body = page_head("QA projects", "Projects <em>tested</em>", f"{num(len(C.PROJECTS))} web applications I developed and tested independently to demonstrate my QA skills, plus one simulated payment case study. None of them is client work. Open any project for its full QA report.") + f"""
+    def client_card(c):
+        cover = (f'<a class="cover" href="{c["live"]}" target="_blank" rel="noopener"><img src="assets/evidence/{c["cover"]}"{dims("assets/evidence/" + c["cover"])} alt="{esc(c["cover_alt"])}" loading="lazy"></a>'
+                 if c["cover"] else "")
+        rows = "".join(f"<tr><td>{esc(k)}</td><td>{esc(v)}</td></tr>" for k, v in c["results"])
+        ev = ("<div class='ev-grid client-ev'>" + "".join(tile(f, cap, cap.split(":")[0], "") for f, cap in c["evidence"]) + "</div>") if c["evidence"] else ""
+        return f"""<article class="slide plist client-card" id="{c['slug']}">{cover}
+<div class="plist-body"><span class="kind">Freelance client project · paid · {esc(c['kind'])}</span><h2 class="deck-h">{esc(c['name'])}</h2>
+<p class="small muted">{esc(c['when'])}</p><p>{esc(c['overview'])}</p>
+<table class="mini client-res"><tbody>{rows}</tbody></table>
+<ul class="tight small">{''.join(f'<li>{esc(n)}</li>' for n in c['notes'])}</ul>{ev}
+<div class="links"><a href="{GH}/blob/main/qa-runs/2026-12-16-client-projects/README.md" target="_blank" rel="noopener">Results summary ↗</a>{(' ' + ext(c['live'], 'Live site')) if c['live'] else ''}</div></div></article>"""
+    body = page_head("QA projects", "Projects <em>tested</em>", f"{num(len(C.PROJECTS))} web applications I developed and tested independently to demonstrate my QA skills, plus one simulated payment case study. None of them is client work; paid client projects are listed separately below. Open any project for its full QA report.") + f"""
 <section><div class="wrap"><div class="plist-grid">{''.join(cards)}</div>
-<p class="more-link"><a href="test-cases.html">All test cases →</a> · <a href="defects.html">All bug reports →</a> · <a href="work.html">All testing work →</a></p></div></section>
-<section id="more-apps" class="band"><div class="wrap">
+<p class="more-link"><a href="test-cases.html">All test cases →</a> · <a href="defects.html">All bug reports →</a> · <a href="work.html">All testing work →</a> · <a href="#client-work">Paid client projects ↓</a></p></div></section>
+<section id="client-work" class="band"><div class="wrap">
+ {head("Freelance client projects", "Paid <em>client</em> work", "Two paid freelance projects. The results come from each project's own test records; the client repositories are private, so a summary is published instead. No client data, member data or credentials are shown. These numbers are kept separate from the test cycles above and are not added to the totals on this site.")}
+ <div class="plist-grid client-grid">{''.join(client_card(c) for c in C.CLIENT_WORK)}</div>
+</div></section>
+<section id="more-apps"><div class="wrap">
  {head("Independent projects", "More applications <em>I built</em>", "Independent projects: applications I built myself, not client work. They are shown separately from the QA projects above because they were not part of my test cycles, so no test results are claimed for them, except where a run is linked. Screenshots are from running each repository's code locally on 16 Dec 2026.")}
  <div class="plist-grid">{''.join(more_cards)}</div>
 </div></section>"""
