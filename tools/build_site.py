@@ -326,7 +326,7 @@ def home():
   {head("QA projects", "Projects <em>tested</em>", f"{num(len(C.PROJECTS))} web applications I developed and tested independently to demonstrate my QA skills (not client work). Each has a full project report: scope, method, results, defects, evidence and lessons.")}
   <div class="pgrid">{''.join(cards)}</div>
   <div class="btns center"><a class="btn primary" href="projects.html">All projects →</a></div>
-  <p class="more-link center">Also built, not part of the test cycles: {", ".join(f'<a href="projects.html#{a["slug"]}">{esc(a["name"])}</a>' for a in C.MORE_APPS)}</p>
+  <p class="more-link center">Also built (independent projects, not part of the test cycles): {", ".join(f'<a href="projects.html#{a["slug"]}">{esc(a["name"])}</a>' for a in C.MORE_APPS)}</p>
 </div></section>
 
 <section id="featured"><div class="wrap">
@@ -1064,7 +1064,7 @@ def projects_list():
 <p class="small"><span class='label fail'>{S['ps_v10_passed']}/{S['ps_tests']} on v1.0</span> <span class='label pass'>{S['ps_v11_passed']}/{S['ps_tests']} on v1.1</span></p>
 <div class="links"><a class="btn sm primary" href="fintech-qa.html">Case study →</a></div></div></article>""")
     more_cards = [f"""<article class="slide plist more-app" id="{a['slug']}"><a class="cover" href="{a['repo']}" target="_blank" rel="noopener"><img src="assets/evidence/{a['cover']}"{dims("assets/evidence/" + a['cover'])} alt="{esc(a['name'])}: screenshot of the repository code running locally" loading="lazy"></a>
-<div class="plist-body"><span class="kind">{esc(a['kind'])}</span><h2 class="deck-h">{esc(a['name'])}</h2><p>{esc(a['overview'])}</p>
+<div class="plist-body"><span class="kind">Independent project · {esc(a['kind'])}</span><h2 class="deck-h">{esc(a['name'])}</h2><p>{esc(a['overview'])}</p>
 <ul class="tight">{''.join(f'<li>{esc(f)}</li>' for f in a['features'])}</ul>
 <ul class="tags">{''.join(f'<li>{esc(t)}</li>' for t in a['tech'])}</ul>
 <p class="small"><span class="label {a['status'][0]}">{esc(a['status'][1])}</span>{f' <a href="{GH}/blob/main/{a["evidence"]}" target="_blank" rel="noopener">Test output →</a>' if a['evidence'] else ''}</p>
@@ -1073,7 +1073,7 @@ def projects_list():
 <section><div class="wrap"><div class="plist-grid">{''.join(cards)}</div>
 <p class="more-link"><a href="test-cases.html">All test cases →</a> · <a href="defects.html">All bug reports →</a> · <a href="work.html">All testing work →</a></p></div></section>
 <section id="more-apps" class="band"><div class="wrap">
- {head("Also built", "More applications <em>I built</em>", "Development work, shown separately from the QA projects above: these applications were not part of my test cycles, so no test results are claimed for them, except where a run is linked. Screenshots are from running each repository's code locally on 16 Dec 2026.")}
+ {head("Independent projects", "More applications <em>I built</em>", "Independent projects: applications I built myself, not client work. They are shown separately from the QA projects above because they were not part of my test cycles, so no test results are claimed for them, except where a run is linked. Screenshots are from running each repository's code locally on 16 Dec 2026.")}
  <div class="plist-grid">{''.join(more_cards)}</div>
 </div></section>"""
     page("projects.html", "QA projects — Riham Awol", "QA projects tested by Riham Awol: TaskFlow, BevSupply, BrandAI, CineVault, Her Solution, PaySure and Yora Beauty, plus a simulated payment case study.", body, "projects.html")
