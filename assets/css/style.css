@@ -968,3 +968,15 @@ main>section.band:last-child{margin-bottom:clamp(56px,8vh,96px)}
 .shot .tile img{height:100%}
 .shot figcaption{flex:1;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;align-content:center}
 #environment .grid.g2{align-items:stretch}
+/* experience: professional (employers) and independent projects kept apart */
+.exp-group{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;font-family:var(--mono);font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--wine);margin:30px 0 14px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.exp-group:first-of-type{margin-top:6px}
+.exp-group small{font-family:var(--sans);font-size:13px;font-weight:400;letter-spacing:0;text-transform:none;color:var(--muted)}
+.exp-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:stretch}
+.exp-grid .exp{margin:0!important}
+@media (max-width:900px){.exp-grid{grid-template-columns:minmax(0,1fr)}}
+/* project report: independent-project notice */
+.indep{max-width:780px;margin:14px 0 0;padding:10px 14px;border-left:4px solid var(--wine);background:#fff;border-radius:0 6px 6px 0;font-size:14.5px;color:var(--ink-2)}
+.indep b{display:inline-block;margin-right:6px;font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--wine)}
+.page-head .ph-note{margin:10px 0 0;max-width:62ch}
+.tri-dl{margin:22px 0 8px}

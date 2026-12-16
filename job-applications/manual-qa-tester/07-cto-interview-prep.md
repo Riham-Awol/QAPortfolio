@@ -8,7 +8,7 @@ Expect: a walk-through of your portfolio (have the TaskFlow/BevSupply bug report
 - **Black-box testing:** I test through the UI/API without depending on the code. My development background helps me guess where bugs hide (white-box thinking).
 
 ## 2. SDLC and STLC
-- **SDLC:** requirements → design → development → testing → deployment → maintenance. I've worked across it as an intern and freelancer.
+- **SDLC:** requirements → design → development → testing → deployment → maintenance. I've worked across it as a frontend developer (Tofi Technologies), as an intern (WeTech PLC) and on web applications I built and tested myself.
 - **STLC:** requirement analysis → test planning → test case design → environment setup → test execution → test closure (report, lessons learned).
 - **Where QA fits best:** early. Reviewing requirements and asking questions catches bugs before they're coded.
 

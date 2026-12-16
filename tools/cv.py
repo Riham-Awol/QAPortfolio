@@ -53,19 +53,20 @@ def cv():
     b = head(f"{NAME} — Junior QA Engineer CV") + top()
     b += f"""<h2>Summary</h2><p>Junior QA engineer who tests web applications and SaaS products independently: I plan the checks, design test cases, reproduce and isolate defects, and write clear bug reports with evidence, severity and priority.
 I also run API checks and exploratory sessions, and automate repeated checks with Playwright. Currently doing QA work at EthSwitch.
+My portfolio demonstrates practical QA experience through independently developed and tested web applications, alongside my professional experience.
 A frontend development background (Tofi Technologies) helps me understand where UI and API defects come from. {PREFS}</p>
 <h2>Skills</h2><div class="sk">{''.join(f'<p><b>{k}:</b> {e(v)}</p>' for k, v in SKILLS)}</div>
-<h2>QA Experience</h2>
+<h2>Professional Experience</h2>
 <h3>QA Engineer — EthSwitch</h3><p class="meta">October 2026 – present · Addis Ababa, Ethiopia</p>
 <ul><li>Testing on the Shared Digital Lending project. Details of internal systems and data are confidential.</li></ul>
-<h3>QA Tester — Independent test cycle on five live web applications</h3><p class="meta">December 2026 · Playwright, Python, Chrome DevTools · {SITE}work.html</p>
-<ul>{''.join(f'<li>{e(q)}</li>' for q in cycle['qa'][:4])}</ul>
-<h2>Frontend Development Experience</h2>
-<h3>Frontend Developer — Tofi Technologies</h3><p class="meta">September 2024 – February 2025</p>
-<ul>{''.join(f'<li>{e(q)}</li>' for q in tofi['dev'])}<li>Took part in code reviews</li></ul>
 <h3>Software Engineering Intern — WeTech PLC (Das Homes Call Center project)</h3><p class="meta">2026</p>
 <ul>{''.join(f'<li>{e(q)}</li>' for q in wetech['qa'] + wetech['dev'])}</ul>
-<h2>Selected QA Projects</h2>
+<h3>Frontend Developer — Tofi Technologies</h3><p class="meta">September 2024 – February 2025</p>
+<ul>{''.join(f'<li>{e(q)}</li>' for q in tofi['dev'])}<li>Took part in code reviews</li></ul>
+<h2>Independent QA Projects</h2>
+<p class="meta">Web applications I developed and tested independently to demonstrate my QA skills; not client work.</p>
+<h3>QA Tester — Independent test cycle on five of my own live web applications</h3><p class="meta">December 2026 · Playwright, Python, Chrome DevTools · {SITE}work.html</p>
+<ul>{''.join(f'<li>{e(q)}</li>' for q in cycle['qa'][:4])}</ul>
 <h3>Payment Transaction QA case study (simulated system)</h3><p class="meta">{SITE}fintech-qa.html · PaySim is a fictional payment API I built for practice; no real payment system or data</p>
 <ul><li>Designed {S['ps_scenarios']} payment scenarios (approval, decline, duplicate, reversal, amount boundaries, timeout, retry, authentication, cross-merchant access, reconciliation, references, concurrency)</li>
 <li>Automated them in Playwright ({S['ps_tests']} API and UI tests, Page Object Model, fixtures, CI) and wrote a {S['ps_requests']}-request Postman collection ({S['ps_assertions']} assertions) and {S['ps_sql_checks']} SQL checks</li>
@@ -88,7 +89,7 @@ def profile():
 <h2>Core skills</h2><div class="sk">{''.join(f'<p><b>{k}:</b> {e(v)}</p>' for k, v in SKILLS[:6])}</div>
 <h2>Work you can check</h2>
 <ul>
-<li><b>Live applications (15 Dec 2026):</b> {S['ui_cases']} UI test cases on {S['live_apps']} live apps ({S['ui_passed']} passed, {S['ui_failed']} failed), {S['api_checks']} API checks, {S['rbac_checks']} role-based access checks; {S['defects']} defects reported with evidence</li>
+<li><b>My own live applications, independently developed and tested (15 Dec 2026):</b> {S['ui_cases']} UI test cases on {S['live_apps']} live apps ({S['ui_passed']} passed, {S['ui_failed']} failed), {S['api_checks']} API checks, {S['rbac_checks']} role-based access checks; {S['defects']} defects reported with evidence</li>
 <li><b>Payment QA case study (simulated system):</b> {S['ps_scenarios']} scenarios, {S['ps_tests']} Playwright tests, {S['ps_assertions']} Postman assertions, {S['ps_sql_checks']} SQL checks; {S['ps_defects']} planted defects found and retested</li>
 <li><b>Playwright framework:</b> Page Object Model, fixtures, API + UI tests, traces, HTML reports, GitHub Actions CI</li>
 <li><b>Documents:</b> test plan, RTM, execution report, regression checklist, API report, bug reports, exploratory session report</li></ul>

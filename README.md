@@ -4,6 +4,8 @@ Junior QA Engineer | Manual Testing | SaaS Testing | API Testing | Exploratory T
 
 Based in Ethiopia (UTC+3). Available for international remote work: one-time QA testing projects, short-term freelance contracts and ongoing freelance QA assignments. Timelines depend on the application's size, scope, access and testing requirements.
 
+My portfolio demonstrates practical QA experience through independently developed and tested web applications, alongside my professional experience. The applications tested here (TaskFlow, BevSupply, BrandAI, CineVault, Her Solution, PaySure, Yora Beauty) are my own projects, not client work.
+
 **Website:** https://riham-awol.github.io/QAPortfolio/ (GitHub Pages). You can also open `index.html` directly.
 
 ## Highlights (main test cycle on live sites, 15 Dec 2026)

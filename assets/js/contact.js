@@ -9,8 +9,8 @@
   var qs = new URLSearchParams(location.search), want = qs.get('service') || qs.get('package');
   var NAMES = { manual: 'manual QA testing', api: 'API testing', automation: 'Playwright automation testing' };
   if (want) {
-    form.elements.subject.value = 'Freelance QA testing project';
-    if (!form.elements.message.value) form.elements.message.value = 'I am interested in ' + (NAMES[want] || 'the ' + want + ' package') + '.\n\nApplication URL:\nTesting requirements:\nExpected deadline:\nAvailable test environment:';
+    form.elements.subject.value = 'Freelance QA Testing Project Inquiry';
+    if (!form.elements.message.value) form.elements.message.value = 'I am interested in ' + (NAMES[want] || 'the ' + want + ' package') + '.\n\nApplication:\nTesting requirements:\nExpected deadline:\nAvailable test environment:';
   }
   function fieldMsg(el) {
     if (el.validity.valueMissing) return el.closest('label').firstChild.textContent.replace('*', '').trim() + ' is required.';

@@ -1,38 +1,96 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sample Bug Report: BUG-02 · BevSupply — Riham Awol</title><link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml"><link rel="icon" href="../assets/img/favicon-32.png" sizes="32x32" type="image/png"><link rel="stylesheet" href="../assets/css/doc.css"></head><body>
-<nav class="docnav"><a href="../docs.html">← QA documents</a><a href="../assets/docs/Sample-Bug-Report.pdf" target="_blank" rel="noopener">Download PDF</a></nav>
-<main class="doc">
-<header class="dochead"><p class="brand">RIHAM AWOL · QA</p><h1>Sample Bug Report: BUG-02 · BevSupply</h1>
-<table class="meta"><tr><th>Document ID</th><td>Sample-Bug-Report</td><th>Version</th><td>1.0</td></tr>
-<tr><th>Author</th><td>Riham Awol (QA Engineer)</td><th>Date</th><td>15 December 2026</td></tr>
-<tr><th>Cycle</th><td colspan="3">Main test cycle on live production sites, 15 Dec 2026</td></tr></table><div class="sb-banner"><b>Sample QA work report</b>Built from a real defect found in my 15 Dec 2026 test cycle on the live BevSupply site (my own application).</div></header>
-<style>.sb-banner{background:#232f4b;color:#fff;padding:12px 16px;border-left:6px solid #8b1e2f;border-radius:4px;margin-top:12px}.sb-banner b{color:#f3b8c2;letter-spacing:.12em;text-transform:uppercase;font-size:12px;display:block}
-.sb th[scope=row]{width:24%;background:#eef1f6;color:#232f4b} .sev{display:inline-block;background:#8b1e2f;color:#fff;font-weight:700;padding:1px 8px;border-radius:3px} .pri{display:inline-block;background:#232f4b;color:#fff;font-weight:700;padding:1px 8px;border-radius:3px} h2{border-bottom-color:#8b1e2f}</style>
-<h2>1. Report overview</h2>
-<table class="sb"><tbody>
-<tr><th scope='row'>Bug title</th><td>Bulk-tier prices are advertised on the product page but never charged</td></tr>
-<tr><th scope='row'>Project</th><td>BevSupply (my own e-commerce application, tested on its live production site)</td></tr>
-<tr><th scope='row'>Bug ID</th><td>BUG-02</td></tr>
-<tr><th scope='row'>Summary</th><td>Customers are shown a wholesale discount they do not get, and pay more than the price on the page.</td></tr>
-<tr><th scope='row'>Environment</th><td>Production · https://e-commerce-frontend-eta-lac.vercel.app · 15 Dec 2026<br>Chromium 158, desktop 1366×900<br>Module: Pricing / Cart</td></tr>
-<tr><th scope='row'>Preconditions</th><td>Signed out (cart works without an account). Product: Classic Cola 330ml Can (tiers: 6+ $0.50, 48+ $0.48, 240+ $0.45).</td></tr>
+<title>Sample Bug Report: BUG-02, BevSupply — Riham Awol</title><meta name="description" content="Sample QA bug report by Riham Awol, Junior QA Engineer: a real defect (BUG-02) from an independently developed and tested project, with steps, evidence, severity, priority and retest status.">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml"><link rel="icon" href="../assets/img/favicon-32.png" sizes="32x32" type="image/png"><style>
+@import url('https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Space+Mono:wght@400;700&display=swap');
+:root{--navy:#232f4b;--wine:#8b1e2f;--ink:#1b2236;--ink2:#3d4660;--muted:#6a7189;--line:#dde2ec;--paper:#f6f7fa;--pink:#f3dfe3;--sage:#e2ece0;--blue:#e1e8f3}
+*{box-sizing:border-box}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;font:13.5px/1.55 Archivo,Arial,sans-serif;color:var(--ink);background:var(--paper)}
+.docnav{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;gap:12px;padding:10px 20px;background:var(--navy)}
+.docnav a{color:#fff;font-weight:700;text-decoration:none;font-size:13px;text-transform:uppercase;letter-spacing:.06em}
+.sheet{max-width:860px;margin:24px auto;background:#fff;border:1px solid var(--line);box-shadow:0 14px 30px -20px rgba(27,34,54,.35);padding:0 0 28px}
+.cover{background:var(--navy);color:#fff;padding:22px 30px 20px;border-bottom:5px solid var(--wine)}
+.brandrow{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font:700 10.5px/1.2 'Space Mono',monospace;letter-spacing:.14em;text-transform:uppercase}
+.brandrow .who{color:#f3b8c2}.brandrow .tag{border:1px solid rgba(255,255,255,.45);padding:3px 8px;border-radius:3px}
+.kicker{margin:16px 0 2px;font-family:Archivo;font-weight:900;font-stretch:62%;text-transform:uppercase;font-size:40px;line-height:1;letter-spacing:.01em}
+.cover h1{margin:6px 0 14px;font-size:21px;line-height:1.3;font-weight:700;max-width:640px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font:700 10.5px/1 'Space Mono',monospace;letter-spacing:.06em;text-transform:uppercase;padding:6px 9px;border-radius:3px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.35)}
+.chip.id{background:#fff;color:var(--navy);border-color:#fff}.chip.sev{background:var(--wine);border-color:var(--wine)}
+.notice{margin:18px 30px 4px;padding:11px 14px;border-left:4px solid var(--wine);background:var(--pink);font-size:12.5px;color:var(--ink2);border-radius:0 4px 4px 0}
+.notice b{color:var(--wine)}
+.sec{padding:0 30px;margin-top:18px}
+.sec h2{display:flex;align-items:baseline;gap:10px;margin:0 0 9px;padding-bottom:5px;border-bottom:1.5px solid var(--navy);font-family:Archivo;font-weight:800;font-stretch:75%;text-transform:uppercase;letter-spacing:.03em;font-size:17px;color:var(--navy)}
+.sec h2 .n{font:700 11px 'Space Mono',monospace;color:var(--wine);letter-spacing:.08em}
+table{border-collapse:collapse;width:100%;font-size:12.5px}
+.kv th{width:27%;text-align:left;vertical-align:top;background:var(--paper);color:var(--navy);font-weight:700;padding:7px 10px;border:1px solid var(--line)}
+.kv td{padding:7px 10px;border:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}
+.url{font-family:'Space Mono',monospace;font-size:11px}
+.grid{margin-top:10px}.grid th{background:var(--navy);color:#fff;text-align:left;padding:6px 8px;font-size:11.5px}.grid td{padding:6px 8px;border:1px solid var(--line);vertical-align:top}
+.ok{color:#1f7a45;font-weight:700}.bad{color:#b42318;font-weight:700}
+ul,ol{margin:0;padding-left:20px}li{margin:3px 0}
+ol.steps{list-style:none;padding:0;counter-reset:s}
+ol.steps li{counter-increment:s;position:relative;padding:6px 10px 6px 40px;border:1px solid var(--line);border-radius:4px;margin:0 0 6px}
+ol.steps li::before{content:counter(s);position:absolute;left:9px;top:5px;width:22px;height:22px;border-radius:50%;background:var(--navy);color:#fff;font:700 11px/22px 'Space Mono',monospace;text-align:center}
+.ea{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ea>div{padding:10px 12px;border-radius:4px;border:1px solid var(--line)}
+.ea .exp{background:var(--sage);border-left:4px solid #1f7a45}.ea .act{background:var(--pink);border-left:4px solid var(--wine)}
+.ea h3{margin:0 0 4px;font:700 10.5px 'Space Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--navy)}
+.ea p{margin:0;font-size:12.5px}
+.src{margin:7px 0 0;font-size:11px;color:var(--muted)}
+.pill{display:inline-block;margin-right:6px;font:700 10px/1 'Space Mono',monospace;letter-spacing:.06em;text-transform:uppercase;padding:4px 7px;border-radius:3px;color:#fff;background:var(--navy)}
+.pill.sev{background:var(--wine)}.pill.open{background:#8a5a00}
+.figs{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:8px}
+figure{margin:0}
+figure img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:3px}
+figcaption{font-size:11px;color:var(--ink2);margin:5px 0 10px;line-height:1.4}figcaption b{color:var(--navy)}
+.crop{position:relative;overflow:hidden;border:2px solid var(--wine);border-radius:3px;background:#fff}
+.crop img{display:block;max-width:none;height:auto;border:0;border-radius:0}
+.endnote{margin:22px 30px 0;padding-top:10px;border-top:1px solid var(--line);font-size:11px;color:var(--muted)}
+@media (max-width:640px){.sheet{margin:0;border:0}.cover,.sec{padding-left:16px;padding-right:16px}.notice,.endnote{margin-left:16px;margin-right:16px}.ea,.figs{grid-template-columns:1fr}.kv th{width:38%}.kicker{font-size:34px}.grid{display:block;overflow-x:auto}}
+.lede{margin:0 0 4px;font-size:12px}
+@media screen{.pill{font-size:11px}}
+@media print{body{background:#fff;font-size:12px}.sec{margin-top:14px}.cover{padding:18px 26px 16px}.sec,.notice,.endnote{padding-left:26px;padding-right:26px}.notice{margin-left:26px;margin-right:26px;padding-left:12px;padding-right:12px}.endnote{margin-left:0;margin-right:0}figcaption{margin:4px 0 7px}.endnote{display:none}.docnav{display:none}.sheet{margin:0;border:0;box-shadow:none;max-width:none;padding:0}
+ .sec.keep,.ea,table,tr,figure,.notice{break-inside:avoid}.sec.evidence{break-before:page}.sec h2{break-after:avoid}}
+</style></head><body>
+<nav class="docnav" aria-label="Document"><a href="../docs.html">← QA documents</a><a href="../assets/docs/sample-bug-report.pdf" download>Download PDF</a></nav>
+<main class="sheet">
+<header class="cover">
+ <div class="brandrow"><span class="who">Riham Awol · Junior QA Engineer</span><span class="tag">Sample portfolio work report</span></div>
+ <p class="kicker">Bug report</p>
+ <h1>Bulk-tier prices are advertised on the product page but never charged</h1>
+ <div class="chips"><span class="chip id">BUG-02</span><span class="chip sev">Severity: Major</span><span class="chip pri">Priority: P1 · High</span>
+  <span class="chip st">Status: open, not fixed</span><span class="chip rep">Reproducibility: always</span></div>
+</header>
+<p class="notice"><b>Independently developed and tested project.</b> BevSupply is a B2B wholesale e-commerce application I built myself.
+I tested it on its live production site in my main test cycle on 15 December 2026 to demonstrate my QA skills. It is not client work,
+and the report contains no credentials, personal data or confidential employer information.</p>
+<section class='sec '><h2><span class='n'>01</span>Report details</h2><table class='kv'><tbody><tr><th scope='row'>Report title</th><td>Sample bug report: BUG-02, BevSupply bulk-tier pricing</td></tr><tr><th scope='row'>Project / application</th><td>BevSupply, B2B wholesale e-commerce (my own application) · module: Pricing / Cart</td></tr><tr><th scope='row'>Bug ID</th><td>BUG-02</td></tr><tr><th scope='row'>Bug title</th><td>Bulk-tier prices are advertised on the product page but never charged</td></tr><tr><th scope='row'>Date reported</th><td>15 December 2026</td></tr><tr><th scope='row'>Reported by</th><td>Riham Awol · Junior QA Engineer</td></tr><tr><th scope='row'>Requirement</th><td>REQ-BS-04: the tier price applies from each tier&#x27;s minimum quantity, on the product page and in the cart.</td></tr><tr><th scope='row'>Found during</th><td>15 Dec cycle: UI script (boundary values 47 / 48)</td></tr></tbody></table></section>
+<section class='sec '><h2><span class='n'>02</span>Test environment</h2><table class='kv'><tbody><tr><th scope='row'>Testing environment</th><td>Production (live site; no staging environment was available) · <span class='url'>https://e-commerce-frontend-eta-lac.vercel.app</span></td></tr><tr><th scope='row'>Browser and device</th><td>Chromium 158, desktop 1366×900 viewport · headless Chromium driven by Playwright 1.63; every result and screenshot reviewed by hand</td></tr><tr><th scope='row'>Operating system</th><td>Linux</td></tr><tr><th scope='row'>Test account</th><td>None: signed out (the cart works without an account)</td></tr></tbody></table></section>
+<section class='sec '><h2><span class='n'>03</span>Preconditions</h2><ul><li>Signed out (cart works without an account).</li><li>Product: Classic Cola 330ml Can (tiers: 6+ $0.50, 48+ $0.48, 240+ $0.45).</li></ul></section>
+<section class='sec '><h2><span class='n'>04</span>Steps to reproduce</h2><ol class='steps'><li>Open /product/classic-cola-330ml-can</li><li>Set quantity to 47 and note the subtotal</li><li>Set quantity to 48 and note the subtotal</li><li>Click <b>Add to cart</b> and open the cart</li></ol></section>
+<section class='sec keep'><h2><span class='n'>05</span>Expected result and actual result</h2><div class="ea"><div class="exp"><h3>Expected result</h3><p>47 units = $23.50 (47 × $0.50); 48 units = $23.04 (48 × $0.48) on the product page and in the cart</p></div>
+<div class="act"><h3>Actual result</h3><p>48 units = $24.00 on the product page and $24.00 in the cart: the 48+ tier price is never applied (same for 240+).</p></div></div>
+<table class="grid"><thead><tr><th>Quantity</th><th>Tier price that should apply</th><th>Expected subtotal</th><th>Actual subtotal</th><th>Result</th></tr></thead><tbody>
+<tr><td>47 units</td><td>$0.50 (6+ tier)</td><td>$23.50</td><td>$23.50 on the product page</td><td><span class="ok">As expected</span></td></tr>
+<tr><td>48 units</td><td>$0.48 (48+ tier)</td><td>$23.04</td><td>$24.00 on the product page and in the cart</td><td><span class="bad">$0.96 too high</span></td></tr>
 </tbody></table>
-<h2>2. Steps to reproduce</h2><ol><li>Open /product/classic-cola-330ml-can</li><li>Set quantity to 47 and note the subtotal</li><li>Set quantity to 48 and note the subtotal</li><li>Click <b>Add to cart</b> and open the cart</li></ol>
-<h2>3. Result</h2>
-<table class="sb"><tbody>
-<tr><th scope='row'>Expected result</th><td>47 units = $23.50 (47 × $0.50); 48 units = $23.04 (48 × $0.48) on the product page and in the cart</td></tr>
-<tr><th scope='row'>Actual result</th><td>48 units = $24.00 on the product page and $24.00 in the cart: the 48+ tier price is never applied (same for 240+).</td></tr>
-</tbody></table>
-<h2>4. Assessment</h2>
-<table class="sb"><tbody>
-<tr><th scope='row'>Severity</th><td><span class='sev'>Major</span> money is calculated wrongly for an advertised feature; there is a workaround only in the sense of not buying in bulk.</td></tr>
-<tr><th scope='row'>Priority</th><td><span class='pri'>P1</span> High: fix order, set separately from severity</td></tr>
-<tr><th scope='row'>User impact</th><td>Wholesale customers pay the base price although a lower bulk price is advertised; on 240+ units the overcharge grows. Risk of complaints and refunds.</td></tr>
-<tr><th scope='row'>Reproducibility</th><td>Always: 48 and 240 units at every attempt</td></tr>
-</tbody></table>
-<h2>5. Evidence</h2><p>Screenshots captured by the test script on 15 Dec 2026 and reviewed by hand. Related test cases: E-14, E-18.</p><figure><img src='../assets/evidence/bevsupply/E-14-bulk-tier-48.jpg' alt='Product page: 48 units, tier says $0.48, subtotal still $24.00'><figcaption>Product page: 48 units, tier says $0.48, subtotal still $24.00 · BUG-02, 15 Dec 2026</figcaption></figure><figure><img src='../assets/evidence/bevsupply/E-18-cart-48-units.jpg' alt='Cart: 48 units charged at $0.50 = $24.00'><figcaption>Cart: 48 units charged at $0.50 = $24.00 · BUG-02, 15 Dec 2026</figcaption></figure>
-<h2>6. Investigation notes</h2><p><b>Identified in code review:</b> The tier table is only displayed; the subtotal in ProductDetail.tsx and the cart total in store/cart.ts both use the base unit price. To be confirmed by the fix and retest.</p><p>Found in: 15 Dec cycle: UI script (boundary values 47 / 48).</p>
-<h2>7. Suggested resolution</h2><p>Use the matching tier price in the product-page subtotal and in the cart total (one shared price function), and add a unit test at each tier boundary.</p>
-<h2>8. Retest status</h2><p>Not retested (no fix deployed). Current status: New (No fix deployed yet).</p>
-<p style="font-size:12px;color:#5d6578;margin-top:22px">This is a sample of how I write bug reports, using a real defect from my own BevSupply application. All 17 standard fields are filled from the recorded test cycle; nothing is simulated. The full defect list is at riham-awol.github.io/QAPortfolio/defects.html.</p>
-</main></body></html>
+<p class="src">Values recorded in test cases E-14 (product page) and E-18 (cart) of the 15 Dec 2026 run.</p></section>
+<section class='sec keep'><h2><span class='n'>06</span>Severity, priority and impact</h2><table class='kv'><tbody><tr><th scope='row'>Severity</th><td><span class='pill sev'>Major</span> Money is calculated wrongly for an advertised feature; there is a workaround only in the sense of not buying in bulk.</td></tr><tr><th scope='row'>Priority</th><td><span class='pill pri'>P1 · High</span> Fix order, set separately from severity.</td></tr><tr><th scope='row'>User impact</th><td>Wholesale customers pay the base price although a lower bulk price is advertised; on 240+ units the overcharge grows. Risk of complaints and refunds. The customer pays $0.96 more per 48 units than the price on the page, and more at the 240+ tier.</td></tr><tr><th scope='row'>Reproducibility</th><td>Always: 48 and 240 units at every attempt.</td></tr></tbody></table></section>
+<section class='sec evidence'><h2><span class='n'>07</span>Screenshots and evidence</h2><p class="lede">Captured by the test script during the run and reviewed by hand. The enlarged details are crops of the same screenshots; nothing has been edited.</p>
+<div class="figs">
+ <figure><img src="../assets/evidence/bevsupply/E-14-bulk-tier-48.jpg" alt="Product page: 48 units, tier says $0.48, subtotal still $24.00"><figcaption><b>Figure 1 · test case E-14</b> Product page: 48 units, tier says $0.48, subtotal still $24.00.</figcaption>
+  <div class='crop' style='aspect-ratio:605/272'><img src='../assets/evidence/bevsupply/E-14-bulk-tier-48.jpg' alt='Detail: bulk pricing tiers, quantity 48 and subtotal $24.00' style='width:225.785%;margin-left:-114.876%;margin-top:-66.116%'></div><figcaption><b>Figure 1a</b> Detail of Figure 1: the 48+ tier says $0.48, the subtotal is $24.00.</figcaption></figure>
+ <figure><img src="../assets/evidence/bevsupply/E-18-cart-48-units.jpg" alt="Cart: 48 units charged at $0.50 = $24.00"><figcaption><b>Figure 2 · test case E-18</b> Cart: 48 units charged at $0.50 = $24.00.</figcaption>
+  <div class='crop' style='aspect-ratio:365/143'><img src='../assets/evidence/bevsupply/E-18-cart-48-units.jpg' alt='Detail: order summary, subtotal for 48 items $24.00' style='width:374.247%;margin-left:-252.055%;margin-top:-99.178%'></div><figcaption><b>Figure 2a</b> Detail of Figure 2: order summary, subtotal (48 items) $24.00.</figcaption></figure>
+</div>
+<p class="src">Online defect record: riham-awol.github.io/QAPortfolio/defects.html#BUG-02 · Case study: riham-awol.github.io/QAPortfolio/case-studies.html#pricing ·
+Test scripts and raw results: github.com/Riham-Awol/QAPortfolio/tree/main/qa-runs/2026-12-15</p></section>
+<section class='sec keep'><h2><span class='n'>08</span>Investigation notes</h2><ul>
+<li><b>Boundary analysis:</b> 47 units: $23.50 (correct). 48 units: $24.00 on the product page and in the cart. The 48+ tier is shown but not applied.</li>
+<li><b>Identified in code review:</b> The tier table is only displayed; the subtotal in ProductDetail.tsx and the cart total in store/cart.ts both use the base unit price. To be confirmed by the fix and retest.</li>
+<li><b>Scope:</b> The product page and the cart show the same wrong subtotal, so the error is not limited to one screen. The 240+ tier is not applied either.</li>
+</ul></section>
+<section class='sec keep'><h2><span class='n'>09</span>Suggested resolution</h2><p>Use the matching tier price in the product-page subtotal and in the cart total (one shared price function), and add a unit test at each tier boundary.</p></section>
+<section class='sec keep'><h2><span class='n'>10</span>Retest status</h2><table class='kv'><tbody><tr><th scope='row'>Retest status</th><td><span class='pill open'>Not retested</span> Status: New (open). No fix deployed yet, so the defect has not been fixed or verified.</td></tr><tr><th scope='row'>Planned retest</th><td>After a fix is deployed: 5, 6, 47, 48, 239, 240 units on the product page and in the cart, plus a coupon on top of a tier price.</td></tr></tbody></table></section>
+<p class="endnote">Sample portfolio work report by Riham Awol · Junior QA Engineer. Built from a real defect recorded in my test cycle of 15 December 2026 on BevSupply, an application I developed and tested independently. Not client work.</p></main></body></html>

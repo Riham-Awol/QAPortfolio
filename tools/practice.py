@@ -164,6 +164,8 @@ def build(H, root):
  <div class="slide"><h3>Classifications I use</h3>{table(["Classification", "Meaning"], [(f"<b>{a}</b>", b) for a, b in CLS], "mini")}</div>
  <h3 class="subhead">Real investigations</h3>
  <div class="grid g2 tri-grid">{"".join(inv(d) for d in TRI)}</div>
+ <div class="btns tri-dl"><a class="btn primary" href="{H.SAMPLE_BUG}" download>Download Sample Bug Report</a><a class="btn" href="defects.html">All bug reports</a></div>
+ <p class="small muted">The PDF is a real defect from this run (BUG-02, BevSupply bulk pricing) written up as a full bug report with screenshot evidence.</p>
  <h3 class="subhead">Samples</h3>
  <p class="small muted">The two cards below are written examples that show the method for classifications that did not come up in my recorded work. They are not results.</p>
  <div class="grid g2 tri-grid">{"".join(inv(d) for d in SAMPLES)}</div>
@@ -359,7 +361,7 @@ Console: {esc(inv_dev["consoleErrors"][0][:80])}…</pre>
         "A description of the issue, access to the app, and logs if you have them.",
         "Reproducible bug reports with steps, evidence, severity, priority and investigation notes.",
         "Reproduction and isolation with DevTools and direct API requests.",
-        "Fixing the code. A cause is labelled suspected unless a log or the code confirms it.", "Manual", ("Sample bug report (PDF)", "assets/docs/Sample-Bug-Report.pdf")),
+        "Fixing the code. A cause is labelled suspected unless a log or the code confirms it.", "Manual", ("Sample bug report (PDF)", H.SAMPLE_BUG)),
      "Regression testing": ("Features that worked before, re-checked after a release or a fix.",
         "Release notes or a list of changes, and existing test cases if you have them.",
         "A regression checklist, execution results and bug reports.",
@@ -382,7 +384,7 @@ Console: {esc(inv_dev["consoleErrors"][0][:80])}…</pre>
         return (f'<article class="slide svc-card" id="svc-{i}"><div class="slide-top"><span class="num">{i:02d}</span><span class="label block">{mode.split(" (")[0].split(",")[0]}</span></div><h3>{t}</h3><p class="muted">{d}</p>'
                 f'<dl class="svc-dl"><dt>What I will test</dt><dd>{w}</dd><dt>What you provide</dt><dd>{cp}</dd><dt>Deliverables</dt><dd>{dl}</dd>'
                 f'<dt>Included</dt><dd>{inc}</dd><dt>Not included</dt><dd>{exc}</dd><dt>Manual or automated</dt><dd>{mode}</dd></dl>'
-                f'<p class="small svc-sample">Sample deliverable: <a href="{sh}">{sn} →</a></p></article>')
+                f'<p class="small svc-sample">Sample deliverable: <a href="{sh}"{" download" if sh.endswith(".pdf") else ""}>{sn} →</a></p></article>')
     PKG = [("Quick test", "For a small site or one new feature", ["Smoke test of the main user journeys", "Functional checks of agreed pages or features", "One desktop browser and one phone size", "Bug reports with steps, screenshots and severity", "Short summary of what works and what doesn't"]),
            ("Standard QA", "For a web app before a release", ["Everything in Quick test", "Test cases for the agreed features (positive, negative, boundary)", "Exploratory session on the riskiest area", "Responsive check on phone, tablet and desktop", "Basic accessibility checks", "Bug reports with severity and priority", "One round of retesting after fixes", "Test summary report"]),
            ("Comprehensive QA", "For a SaaS product or a larger release", ["Everything in Standard QA", "Test plan and requirements traceability", "Role and permission testing", "API checks with a Postman collection", "Extra browsers as agreed (Firefox, WebKit)", "Regression checklist", "Playwright automation of agreed critical flows", "Retesting and a final execution report"])]
@@ -434,7 +436,7 @@ Console: {esc(inv_dev["consoleErrors"][0][:80])}…</pre>
 </div></section>
 <section class="band" id="packages"><div class="wrap">
  {head("Packages", "Ways to <em>work together</em>", "Starting points, not fixed offers. Every package is customised to your app and agreed before work starts. Price and timeline are on request, based on the scope.")}
- <div class="grid g3 pkgs">{"".join(f'<article class="slide pkg"><span class="kind">Customisable · on request</span><h3 class="deck-h">{t}</h3><p class="muted">{d}</p><ul>{"".join(f"<li>{x}</li>" for x in xs)}</ul><a class="btn sm primary" href="contact.html?package={H._q(t)}#inquiry">Ask about {t}</a></article>' for t, d, xs in PKG)}</div>
+ <div class="grid g3 pkgs">{"".join(f'<article class="slide pkg"><span class="kind">Customisable · on request</span><h3 class="deck-h">{t}</h3><p class="muted">{d}</p><ul>{"".join(f"<li>{x}</li>" for x in xs)}</ul><a class="btn sm primary" href="contact.html?package={H._q(t)}#contact-form">Ask about {t}</a></article>' for t, d, xs in PKG)}</div>
  <p class="pkg-note">All packages can be customized based on application size, testing scope, complexity and deadlines. Contact me to discuss your requirements and receive a project-specific quotation.</p>
  <p class="small muted">Coverage is always limited by time and access. Each report says exactly what was and was not tested, so “tested” never means more than it should.</p>
  <div class="btns"><a class="btn wine" href="contact.html#hire">Hire Me for QA Testing</a></div>
@@ -448,7 +450,7 @@ Console: {esc(inv_dev["consoleErrors"][0][:80])}…</pre>
   <div class="slide" id="inquiry"><h3>Inquiry</h3><p>Send the app link, what you want tested, the deadline and any test accounts you can share. I reply with questions or a short plan, and a quote based on the scope.</p>
    <h3>Availability</h3><ul>{"".join(f"<li>{x}</li>" for x in H.AVAIL)}</ul>
    <p class="small">{H.esc(H.TIMELINE_NOTE)}</p>
-   <p class="small muted">The projects on this site are my own and self-built applications, tested as a QA engineer. No client work or client feedback is shown.</p>
+   <p class="small muted">{H.esc(H.STATEMENT)} The applications tested on this site are my own; no client work or client feedback is shown.</p>
    <div class="btns"><a class="btn wine" href="contact.html#hire">Hire Me for QA Testing</a><a class="btn" href="{H.esc(H.MAILTO)}">E-mail me</a></div></div>
  </div>
 </div></section>"""

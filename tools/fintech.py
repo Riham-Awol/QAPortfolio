@@ -541,14 +541,14 @@ def work_hub(H, root, table):
     ]
     manual = [("Test plan", "docs/Test-Plan.html"), ("Test scenarios and cases", "test-cases.html"), ("Positive / negative cases", "test-cases.html"),
               ("Boundary value analysis", "fintech-qa.html#PAY-TC-05"), ("Equivalence partitioning", "fintech-qa.html#PAY-TC-05"), ("Regression checklist", "docs/Regression-Checklist.html"),
-              ("Exploratory session", "qa-practice.html#exploratory"), ("Sample bug report (PDF)", "assets/docs/Sample-Bug-Report.pdf"), ("Execution report", "docs/Test-Execution-Report.html"), ("Traceability (RTM)", "docs/RTM.html")]
+              ("Exploratory session", "qa-practice.html#exploratory"), ("Sample bug report (PDF)", H.SAMPLE_BUG), ("Execution report", "docs/Test-Execution-Report.html"), ("Traceability (RTM)", "docs/RTM.html")]
     body = page_head("Testing work", "My testing work", "Everything in one place. Work on my own live applications and work on the simulated payment system are labelled, and their numbers are never added together.") + f"""
 <section><div class="wrap">
  <div class="grid g3 work">{''.join(f'<a class="slide work-card" href="{h}">{tag[k]}<h3>{t}</h3><p>{esc(d)}</p><span class="more">Open →</span></a>' for h, k, t, d in cards)}</div>
 </div></section>
 <section class="band where-look"><div class="wrap">
  {head("Manual testing evidence", "Where to <em>look</em>")}
- <ul class="chips">{''.join(f'<li><a href="{h}">{t}</a></li>' for t, h in manual)}</ul>
+ <ul class="chips">{''.join(f'<li><a href="{h}"{" download" if h.endswith(".pdf") else ""}>{t}</a></li>' for t, h in manual)}</ul>
  <div class="src-panel" aria-labelledby="src-h">
   <h3 id="src-h">Numbers by source</h3>
   <div class="src-grid">

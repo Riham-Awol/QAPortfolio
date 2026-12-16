@@ -13,7 +13,7 @@ EXPERIENCE = [
       tech=["Manual testing", "Functional testing", "Regression testing"],
       qa=["Testing on the Shared Digital Lending project", "Internal systems, data and documents are confidential and are not shown or described on this site"],
       dev=[], helps="", deliver=[], proof=""),
- dict(type="Personal QA project", org="Independent QA test cycle: five live web applications", role="QA tester (independent project)", when="December 2026",
+ dict(type="Independent project", org="Independent QA test cycle: five of my own live web applications", role="QA tester (independently developed and tested applications)", when="December 2026",
       kind="QA", tech=["Playwright", "Python (urllib)", "Chrome DevTools", "GitHub Actions logs", "Markdown / PDF reporting"],
       qa=[f"Wrote and ran {_S['ui_cases']} UI test cases on TaskFlow, BevSupply, BrandAI, CineVault and Her Solution: {_S['ui_passed']} passed, {_S['ui_failed']} failed",
           f"Ran {_S['api_checks']} API checks on two back ends ({_S['api_passed']} passed) and a screen-size check at 6 sizes on TaskFlow and BevSupply",
@@ -28,7 +28,7 @@ EXPERIENCE = [
       dev=["Built and fixed user interfaces in web applications", "Worked through the development cycle from requirements to deployment"],
       helps="Building interfaces taught me where UI bugs come from (state, validation, layout breakpoints, API errors), how to read front-end code and DevTools, and how to write bug reports a developer can act on quickly.",
       deliver=["UI features and fixes", "Code review feedback"], proof=""),
- dict(type="Own applications", org="Freelance full-stack developer & tester", role="Developer and tester of my own web applications", when="2024 – present",
+ dict(type="Independent project", org="Independent full-stack developer & tester", role="Built and tested my own web applications (not client work)", when="2024 – present",
       kind="Dev + QA", tech=["Next.js", "React", "Node.js", "PostgreSQL", "MySQL", "Prisma", "Vitest", "Playwright"],
       qa=["Wrote phase test reports for PaySure: integration 145/145 and receipt-upload E2E 24/24 (Phase 5, 2 Dec 2026)",
           "Found a boundary defect in PaySure (a sub-cent amount, 1500.001, crashed verification) and a chart that drew no lines",
@@ -172,7 +172,7 @@ PROJECTS = [
 # ------------------------------------------------------------------ case studies (12-part structure)
 CASES = [
  dict(id="pricing", title="BevSupply: the bulk discount that was never charged", bug="BUG-02", project="BevSupply",
-      background="BevSupply sells drinks in bulk. Product pages show price tiers: 6+ units $0.50, 48+ $0.48, 240+ $0.45.",
+      background="BevSupply, my own wholesale store application, sells drinks in bulk. Product pages show price tiers: 6+ units $0.50, 48+ $0.48, 240+ $0.45.",
       requirement="REQ-BS-04: the tier price applies from each tier's minimum quantity, on the product page and in the cart.",
       objective="Confirm the right unit price is charged at, just below and just above each tier boundary.",
       approach="Boundary value analysis: pick the values where behaviour should change (47 and 48), then follow the item into the cart.",
