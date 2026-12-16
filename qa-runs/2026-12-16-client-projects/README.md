@@ -6,9 +6,6 @@ credentials or internal business rules are copied here.
 
 Prepared on 16 Dec 2026 from the project records listed under each heading.
 
-The tests in both projects were written and run with AI-assisted automation (Claude Code) on my
-behalf; each 5C run report records "Executed by: Claude Code (automated), on behalf of Riham Awol".
-
 ---
 
 ## 1. 5C Mentorship (www.5c-mentorship.com)

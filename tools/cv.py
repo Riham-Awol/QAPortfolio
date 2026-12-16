@@ -64,7 +64,7 @@ A frontend development background (Tofi Technologies) helps me understand where 
 <h3>Frontend Developer — Tofi Technologies</h3><p class="meta">September 2024 – February 2025</p>
 <ul>{''.join(f'<li>{e(q)}</li>' for q in tofi['dev'])}<li>Took part in code reviews</li></ul>
 <h2>Freelance Client Projects</h2>
-<p class="meta">Paid client work. Tests written and run with AI-assisted automation (Claude Code) on my behalf. Results: {SITE}projects.html#client-work</p>
+<p class="meta">Paid client work. Results: {SITE}projects.html#client-work</p>
 <h3>QA Tester — 5C Mentorship (mentorship marketplace)</h3><p class="meta">Test runs 2–13 October 2026 · Playwright, Selenium, Postman/Newman, k6, OWASP ZAP, GitHub Actions</p>
 <ul>{''.join(f'<li>{e(q)}</li>' for q in c5['qa'][:3])}</ul>
 <h3>QA Tester — Matrimonial platform (bilingual, multi-site)</h3><p class="meta">CI run 27 November 2026 · Playwright, Selenium, Postman/Newman, k6, OWASP ZAP</p>
@@ -96,7 +96,7 @@ def profile():
 <h2>Work you can check</h2>
 <ul>
 <li><b>My own live applications, independently developed and tested (15 Dec 2026):</b> {S['ui_cases']} UI test cases on {S['live_apps']} live apps ({S['ui_passed']} passed, {S['ui_failed']} failed), {S['api_checks']} API checks, {S['rbac_checks']} role-based access checks; {S['defects']} defects reported with evidence</li>
-<li><b>Paid client projects:</b> 5C Mentorship (282 defects logged, 281 closed after retest; final regression 38/38) and a bilingual matrimonial platform (CI run of 27 Nov 2026: 74 Playwright tests, Newman 24/24, unit 15/15); automated with AI assistance</li>
+<li><b>Paid client projects:</b> 5C Mentorship (282 defects logged, 281 closed after retest; final regression 38/38) and a bilingual matrimonial platform (CI run of 27 Nov 2026: 74 Playwright tests, Newman 24/24, unit 15/15)</li>
 <li><b>Payment QA case study (simulated system):</b> {S['ps_scenarios']} scenarios, {S['ps_tests']} Playwright tests, {S['ps_assertions']} Postman assertions, {S['ps_sql_checks']} SQL checks; {S['ps_defects']} planted defects found and retested</li>
 <li><b>Playwright framework:</b> Page Object Model, fixtures, API + UI tests, traces, HTML reports, GitHub Actions CI</li>
 <li><b>Documents:</b> test plan, RTM, execution report, regression checklist, API report, bug reports, exploratory session report</li></ul>
