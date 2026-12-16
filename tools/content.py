@@ -33,7 +33,7 @@ EXPERIENCE = [
       qa=["Wrote phase test reports for PaySure: integration 145/145 and receipt-upload E2E 24/24 (Phase 5, 2 Dec 2026)",
           "Found a boundary defect in PaySure (a sub-cent amount, 1500.001, crashed verification) and a chart that drew no lines",
           "Wrote a 61-test Playwright suite for Yora Beauty (booking, billing, roles, accessibility, responsive); written, not yet executed, so it has no results"],
-      dev=["Built TaskFlow, BevSupply, BrandAI, CineVault, PaySure and Yora Beauty"], helps="",
+      dev=["Built TaskFlow, BevSupply, BrandAI, CineVault, PaySure and Yora Beauty", "Also built Xer Store, Ancharo, an Odoo ERP for agro-processing and the AFUR shop management system (not part of the test cycles)"], helps="",
       deliver=["Phase test reports in the PaySure repository", "Automated suites in CI"], proof="github.com/Riham-Awol/NehasPay"),
  dict(type="Internship", org="WeTech PLC", role="Software Engineering Intern (Das Homes Call Center project)", when="2026",
       kind="Development", tech=["Internal web tools", "Data workflows"],
@@ -368,3 +368,36 @@ PROJECT_EXTRA = {
             limits="The 61-test Playwright suite is written but has not been executed with a published report, so it has no results. CSP blocks injected scripts; the accessibility check bypassed CSP in the test browser only."),
    limitations=["61 automated tests written, not executed: no pass rate exists", "Booking and staff roles not tested live", "Free hosting sleeps (slow first request)"]),
 }
+
+# Applications I built that are NOT part of the QA test cycles on this site. Facts come from each repository's README and
+# code (read 16 Dec 2026); covers are screenshots of the repository code run locally on 16 Dec 2026. No QA results are
+# claimed except the Xer Store repository's own test suite, which was run (qa-runs/2026-12-16-more-apps).
+MORE_APPS = [
+    dict(name="Xer Store", slug="xer-store", kind="Marketplace · Node.js", cover="more/xer-local-desktop.jpg",
+         overview="A multi-store marketplace for resellers who bring products from Shein, Amazon and other sources and sell them locally.",
+         features=["Sellers open their own store and list products by category", "Products are “available now” (stock counts down) or “by order”",
+                   "Cart across stores becomes one order per store", "Order tracking by code and phone number"],
+         tech=["Node.js", "Express", "Cloudflare Workers", "D1 / SQLite", "Docker"],
+         status=("pass", "Repository test suite: 6/6 passed · run 16 Dec 2026"), evidence="qa-runs/2026-12-16-more-apps/xer-store-npm-test.txt",
+         live="", repo="https://github.com/Riham-Awol/Xer-Store"),
+    dict(name="Ancharo", slug="ancharo", kind="Fundraising website · HTML, CSS, JS", cover="more/anc-local-desktop.jpg",
+         overview="A fundraising and community website for the campaign to renew the city of Ancharo, in English and Amharic.",
+         features=["Fundraising progress, impact calculator and countdown", "Donor accounts: upload receipts and follow their status",
+                   "Admin panel for donations, projects, votes and news", "English / Amharic language switch"],
+         tech=["HTML", "CSS", "JavaScript", "Supabase", "Vercel"],
+         status=("block", "Not QA-tested in this portfolio"), evidence="", live="https://ancharo.vercel.app", repo="https://github.com/Riham-Awol/Ancharo"),
+    dict(name="Agro-processing ERP", slug="erp", kind="ERP · Odoo 17 add-ons", cover="more/erp-local-desktop.jpg",
+         overview="Seven custom Odoo 17 Community modules for a fruit-drying (agro-processing) plant, with a Next.js page that presents the proposal. Its README calls it a demo and proposal build, not a production deployment.",
+         features=["Farm-gate sourcing from outgrowers", "Three-stage dehydration bills of materials with yield control",
+                   "HACCP quality gates that block stock", "Farm-to-shelf traceability lookup"],
+         tech=["Odoo 17", "Python", "PostgreSQL", "Docker", "Next.js"],
+         status=("block", "Demo and proposal build · not QA-tested in this portfolio"), evidence="", live="https://erp-manufacturing-management.vercel.app",
+         repo="https://github.com/Riham-Awol/ERP-manufacturing-management"),
+    dict(name="AFUR Management System", slug="afur", kind="Business management · React + Express", cover="more/afur-local-desktop.jpg",
+         overview="Shop management for an auto-glass (windshield) business: point of sale, inventory, purchases, expenses, staff, cash-drawer shifts and reports.",
+         features=["Point of sale with split payments, drafts and an offline queue", "Inventory with low-stock alerts and a stock-movement audit trail",
+                   "Purchase orders, suppliers and customer history", "Profit and loss, sales trends and daily summary"],
+         tech=["React", "Vite", "Node.js", "Express", "MongoDB"],
+         status=("block", "Not QA-tested in this portfolio"), evidence="", live="https://afur-management-system.vercel.app",
+         repo="https://github.com/Riham-Awol/AFUR-Management--System"),
+]

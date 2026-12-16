@@ -993,3 +993,8 @@ main>section.band:last-child{margin-bottom:clamp(56px,8vh,96px)}
 @media (max-width:520px){.process-steps{grid-template-columns:1fr}}
 .logo .logo-mark{width:28px;height:28px;margin:-3px 2px -3px -10px;border-radius:6px;box-shadow:0 0 0 1px rgba(255,255,255,.22);flex:none}
 .tri-dec td:first-child{white-space:nowrap}
+.fbrand .fname{display:flex;align-items:center;gap:12px}
+.fbrand .fname .logo-mark{width:40px;height:40px;border-radius:9px;flex:none}
+.more-link.center{text-align:center;font-weight:500}
+.sent-count{margin:18px 0 0;font-size:15px;color:var(--ink-2)}
+.more-app{scroll-margin-top:96px}

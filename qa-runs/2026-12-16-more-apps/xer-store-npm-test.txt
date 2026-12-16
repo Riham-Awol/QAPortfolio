@@ -1,0 +1,23 @@
+Xer Store: the repository's own test suite (npm test = node --test test/*.test.js)
+Run on 16 Dec 2026 in a Linux container while preparing this portfolio, Node v22.23.5, commit 8d9bdc3f4c106b0e036c2dee7f576cda72703714 (demo data seeded by the app itself)
+
+# Subtest: full marketplace flow: stores, categories, availability, orders, stock
+ok 1 - full marketplace flow: stores, categories, availability, orders, stock
+# Subtest: validation and auth
+ok 2 - validation and auth
+# Subtest: photo upload is stored in the database and served back
+ok 3 - photo upload is stored in the database and served back
+# Subtest: two buyers racing for the last item: only one order succeeds
+ok 4 - two buyers racing for the last item: only one order succeeds
+# Subtest: stock can never go negative, even with a direct update
+ok 5 - stock can never go negative, even with a direct update
+# Subtest: demo data seeds stores, products with photos, and trackable orders
+ok 6 - demo data seeds stores, products with photos, and trackable orders
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 342.512475

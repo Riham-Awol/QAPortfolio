@@ -48,4 +48,25 @@
       try { document.execCommand('copy'); done(); } catch (x) { st.textContent = 'Copy failed: select the text and copy it manually.'; } ta.remove(); }
   });
   document.getElementById('send-edit').addEventListener('click', function () { panel.hidden = true; form.hidden = false; form.elements.message.focus(); });
+  // After the visitor opens a send option (Gmail, Outlook, their e-mail app) or copies the message, and then comes back
+  // to this tab, clear the form and show the confirmation page, which returns to this page after a few seconds.
+  // There is no backend, so the page cannot know whether the e-mail was really sent; the confirmation page says so.
+  var pending = false, left = false;
+  function arm() { pending = true; left = false; try { sessionStorage.setItem('qa-contact-pending', '1'); } catch (e) {} }
+  ['send-gmail', 'send-outlook', 'send-app'].forEach(function (id) { document.getElementById(id).addEventListener('click', arm); });
+  document.getElementById('send-copy').addEventListener('click', function () { setTimeout(function () { if (/Copied/.test(document.getElementById('send-status').textContent)) arm(); }, 50); });
+  function away() { if (pending) left = true; }
+  function back() {
+    if (!pending || !left) return;
+    pending = false; form.reset(); panel.hidden = true; form.hidden = false;
+    location.href = 'message-sent.html';
+  }
+  window.addEventListener('blur', away);
+  document.addEventListener('visibilitychange', function () { if (document.hidden) away(); else back(); });
+  window.addEventListener('focus', function () { setTimeout(back, 300); });
+  // coming back with the browser's Back button: start with an empty form
+  window.addEventListener('pageshow', function (e) {
+    var was = false; try { was = sessionStorage.getItem('qa-contact-pending') === '1'; sessionStorage.removeItem('qa-contact-pending'); } catch (x) {}
+    if (e.persisted || was) { form.reset(); panel.hidden = true; form.hidden = false; err.hidden = true; }
+  });
 })();

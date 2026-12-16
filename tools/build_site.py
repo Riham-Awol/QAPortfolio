@@ -109,7 +109,7 @@ def page(rel, title, desc, body, current, scripts=("main.js",), data=False):
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">{'<meta name="robots" content="noindex">' if rel == "message-sent.html" else ""}
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
 {FONTS}
@@ -326,6 +326,7 @@ def home():
   {head("QA projects", "Projects <em>tested</em>", f"{num(len(C.PROJECTS))} web applications I developed and tested independently to demonstrate my QA skills (not client work). Each has a full project report: scope, method, results, defects, evidence and lessons.")}
   <div class="pgrid">{''.join(cards)}</div>
   <div class="btns center"><a class="btn primary" href="projects.html">All projects →</a></div>
+  <p class="more-link center">Also built, not part of the test cycles: {", ".join(f'<a href="projects.html#{a["slug"]}">{esc(a["name"])}</a>' for a in C.MORE_APPS)}</p>
 </div></section>
 
 <section id="featured"><div class="wrap">
@@ -420,7 +421,7 @@ def footer(pre):
     col = lambda title, links: f'<div class="fcol"><h3>{title}</h3><ul>' + "".join(f'<li><a href="{h if h.startswith(("http", "mailto")) else pre + h}"{" target=_blank rel=noopener" if h.startswith("http") else ""}{" download" if h.endswith(".pdf") else ""}>{t}</a></li>' for t, h in links) + '</ul></div>'
     return f"""<footer class="site-footer">
  <div class="wrap fgrid">
-  <div class="fbrand"><h3 class="fname">Riham Awol</h3>
+  <div class="fbrand"><h3 class="fname"><img class="logo-mark" src="{pre}assets/img/favicon-192.png" alt="" width="40" height="40">Riham Awol</h3>
    <p>{TITLE}. Based in Ethiopia (UTC+3), available for international remote work.</p>
    <a class="btn sm primary" href="{pre}contact.html#hire">Hire me for QA testing</a></div>
   {col("Testing work", [("All testing work", "work.html"), ("Projects", "projects.html"), ("Sample bug report (PDF)", SAMPLE_BUG), ("Payment QA (simulated)", "fintech-qa.html"), ("Test cases", "test-cases.html"), ("Bug reports", "defects.html"), ("API testing", "api-testing.html"), ("Playwright framework", "playwright.html"), ("SQL testing", "sql-testing.html")])}
@@ -497,6 +498,12 @@ def contact():
    <p class="small">{esc(TIMELINE_NOTE)}</p></div>
  </div>
 </div></section>"""
+    sent = page_head("Contact", "Thank <em>you</em>", "Your message was prepared and handed to your e-mail. If you pressed Send there, it is on its way to me and I will reply by e-mail to the address you used.",
+        f'<p class="sent-count" role="status">Returning to the contact page in <b id="sent-sec">8</b> seconds.</p>'
+        f'<div class="btns"><a class="btn primary" href="contact.html">Back to the contact page now</a><a class="btn" href="index.html">Home</a></div>'
+        f'<p class="small muted ph-note">Did not send? Try again from the contact page, or write to <a href="{esc(MAILTO)}">{C.EMAIL}</a>.</p>'
+        '<noscript><meta http-equiv="refresh" content="8;url=contact.html"></noscript>')
+    page("message-sent.html", "Message sent — Riham Awol, Junior QA Engineer", "Confirmation after sending a message to Riham Awol from the contact page.", sent, "contact.html", scripts=("main.js", "sent.js"))
     page("contact.html", "Contact — Riham Awol, Junior QA Engineer", "Hire Riham Awol, Junior QA Engineer based in Ethiopia, for freelance QA testing: one-time projects, short-term contracts or ongoing assignments, remote.", body, "contact.html", scripts=("main.js", "contact.js"))
 
 # ======================================================================== dashboard
@@ -1056,9 +1063,19 @@ def projects_list():
 <div class="plist-body"><span class="kind">Case study · simulated system</span><h2 class="deck-h"><a href="fintech-qa.html">PaySim payment QA</a></h2><p>A payment API I built for practice, with planted defects, tested with Playwright, Postman/Newman and SQL. No real gateway and no real data; the runs and their results are real.</p>
 <p class="small"><span class='label fail'>{S['ps_v10_passed']}/{S['ps_tests']} on v1.0</span> <span class='label pass'>{S['ps_v11_passed']}/{S['ps_tests']} on v1.1</span></p>
 <div class="links"><a class="btn sm primary" href="fintech-qa.html">Case study →</a></div></div></article>""")
+    more_cards = [f"""<article class="slide plist more-app" id="{a['slug']}"><a class="cover" href="{a['repo']}" target="_blank" rel="noopener"><img src="assets/evidence/{a['cover']}"{dims("assets/evidence/" + a['cover'])} alt="{esc(a['name'])}: screenshot of the repository code running locally" loading="lazy"></a>
+<div class="plist-body"><span class="kind">{esc(a['kind'])}</span><h2 class="deck-h">{esc(a['name'])}</h2><p>{esc(a['overview'])}</p>
+<ul class="tight">{''.join(f'<li>{esc(f)}</li>' for f in a['features'])}</ul>
+<ul class="tags">{''.join(f'<li>{esc(t)}</li>' for t in a['tech'])}</ul>
+<p class="small"><span class="label {a['status'][0]}">{esc(a['status'][1])}</span>{f' <a href="{GH}/blob/main/{a["evidence"]}" target="_blank" rel="noopener">Test output →</a>' if a['evidence'] else ''}</p>
+<div class="links">{ext(a['repo'], 'Repository')}{(' ' + ext(a['live'], 'Live site')) if a['live'] else ''}</div></div></article>""" for a in C.MORE_APPS]
     body = page_head("QA projects", "Projects <em>tested</em>", f"{num(len(C.PROJECTS))} web applications I developed and tested independently to demonstrate my QA skills, plus one simulated payment case study. None of them is client work. Open any project for its full QA report.") + f"""
 <section><div class="wrap"><div class="plist-grid">{''.join(cards)}</div>
-<p class="more-link"><a href="test-cases.html">All test cases →</a> · <a href="defects.html">All bug reports →</a> · <a href="work.html">All testing work →</a></p></div></section>"""
+<p class="more-link"><a href="test-cases.html">All test cases →</a> · <a href="defects.html">All bug reports →</a> · <a href="work.html">All testing work →</a></p></div></section>
+<section id="more-apps" class="band"><div class="wrap">
+ {head("Also built", "More applications <em>I built</em>", "Development work, shown separately from the QA projects above: these applications were not part of my test cycles, so no test results are claimed for them, except where a run is linked. Screenshots are from running each repository's code locally on 16 Dec 2026.")}
+ <div class="plist-grid">{''.join(more_cards)}</div>
+</div></section>"""
     page("projects.html", "QA projects — Riham Awol", "QA projects tested by Riham Awol: TaskFlow, BevSupply, BrandAI, CineVault, Her Solution, PaySure and Yora Beauty, plus a simulated payment case study.", body, "projects.html")
 
 # ======================================================================== exports
