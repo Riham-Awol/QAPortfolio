@@ -24,7 +24,7 @@ def shell(title, docid, body, cycle="Live production test cycle, 15 Dec 2026: Ta
 
 def build(ROOT, TCS, BUGS, API, RTM, PM, write):
     import os
-    SHOTS = sum(len([f for f in fs if f.endswith((".jpg", ".png"))]) for _, _, fs in os.walk(os.path.join(ROOT, "assets/evidence")))
+    SHOTS = sum(len([f for f in fs if f.endswith((".jpg", ".png"))]) for d, _, fs in os.walk(os.path.join(ROOT, "assets/evidence")) if "paysure" not in d)  # PaySure covers are from a local run, not this cycle
     N = len(TCS); P = sum(t["status"] == "Passed" for t in TCS); F = N - P
     AP = sum(a["status"] == "Passed" for a in API)
     apps = D.APPS

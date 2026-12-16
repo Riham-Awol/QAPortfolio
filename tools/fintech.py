@@ -533,7 +533,7 @@ def work_hub(H, root, table):
      ("playwright.html", "sim", "Playwright framework", "Page objects, fixtures, API + UI tests, traces, HTML reports and GitHub Actions CI."),
      ("sql-testing.html", "sim", "SQL testing", f"{S['ps_sql_checks']} queries: joins, duplicates, NULLs, ledger and balance consistency, with output."),
      ("qa-practice.html", "real", "QA in practice", f"Exploratory session, {S['rbac_checks']} role-based access checks, accessibility and DevTools evidence."),
-     ("index.html#projects", "real", "Project reports", f"{S['projects_total']} projects, each with scope, environment, results and limits."),
+     ("projects.html", "real", "Project reports", f"{S['projects_total']} projects, each with scope, environment, results and limits."),
      ("dashboard.html", "real", "Dashboard", "Charts, traceability and the data audit behind every number on this site."),
      ("docs.html", "doc", "QA documents", "Test plan, RTM, execution, regression, API, bug, exploratory and payment reports (PDF, Excel, CSV)."),
      ("automation.html", "real", "Live-site automation", "Playwright scripts from the 15 Dec cycle and the CI runs I reviewed."),
@@ -541,12 +541,12 @@ def work_hub(H, root, table):
     ]
     manual = [("Test plan", "docs/Test-Plan.html"), ("Test scenarios and cases", "test-cases.html"), ("Positive / negative cases", "test-cases.html"),
               ("Boundary value analysis", "fintech-qa.html#PAY-TC-05"), ("Equivalence partitioning", "fintech-qa.html#PAY-TC-05"), ("Regression checklist", "docs/Regression-Checklist.html"),
-              ("Exploratory session", "qa-practice.html#exploratory"), ("Execution report", "docs/Test-Execution-Report.html"), ("Traceability (RTM)", "docs/RTM.html")]
+              ("Exploratory session", "qa-practice.html#exploratory"), ("Sample bug report (PDF)", "assets/docs/Sample-Bug-Report.pdf"), ("Execution report", "docs/Test-Execution-Report.html"), ("Traceability (RTM)", "docs/RTM.html")]
     body = page_head("Testing work", "My testing work", "Everything in one place. Work on my own live applications and work on the simulated payment system are labelled, and their numbers are never added together.") + f"""
 <section><div class="wrap">
  <div class="grid g3 work">{''.join(f'<a class="slide work-card" href="{h}">{tag[k]}<h3>{t}</h3><p>{esc(d)}</p><span class="more">Open →</span></a>' for h, k, t, d in cards)}</div>
 </div></section>
-<section class="band"><div class="wrap">
+<section class="band where-look"><div class="wrap">
  {head("Manual testing evidence", "Where to <em>look</em>")}
  <ul class="chips">{''.join(f'<li><a href="{h}">{t}</a></li>' for t, h in manual)}</ul>
  <div class="src-panel" aria-labelledby="src-h">

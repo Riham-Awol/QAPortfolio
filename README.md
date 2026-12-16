@@ -1,8 +1,8 @@
-# Riham Awol — QA Engineer Portfolio
+# Riham Awol — Junior QA Engineer Portfolio
 
-QA Engineer | Manual Testing | API Testing | Playwright Automation
+Junior QA Engineer | Manual Testing | SaaS Testing | API Testing | Exploratory Testing
 
-Based in Ethiopia (UTC+3). Open to remote full-time, remote contract, freelance and international opportunities.
+Based in Ethiopia (UTC+3). Available for international remote work: one-time QA testing projects, short-term freelance contracts and ongoing freelance QA assignments. Timelines depend on the application's size, scope, access and testing requirements.
 
 **Website:** https://riham-awol.github.io/QAPortfolio/ (GitHub Pages). You can also open `index.html` directly.
 
@@ -15,9 +15,9 @@ Based in Ethiopia (UTC+3). Open to remote full-time, remote contract, freelance 
 - **11 API checks** across both back ends, 7 passed. **6 screen sizes** on TaskFlow and BevSupply, from a 320 px phone to a 1920 px desktop.
 - **7 bugs reported in the main cycle** with steps and screenshots or CI logs:
   - **Critical:** no one can sign in to BevSupply, because every database call on its API returns HTTP 500.
-  - **High:** bulk-tier prices are shown but never charged.
+  - **Major:** bulk-tier prices are shown but never charged.
   - **Medium (×2):** TaskFlow's CI has been red since 10 Dec because of a wrong-length test key, and BrandAI's CI Docker build fails on a missing `public/` folder.
-  - **Low (×3):** broken product photos, a 4 px sideways scroll, and an intermittent React hydration error on CineVault.
+  - **Minor (×3):** broken product photos, a 4 px sideways scroll, and an intermittent React hydration error on CineVault.
 
 ## Follow-up session, same day (counted separately)
 - **Role-based access on TaskFlow:** 69 checks across Owner, Admin, Project Manager, Developer, Viewer, Client and signed-out; 68 matched the access defined in the app's permission table. The difference became **BUG-08** (Major): Developers get an error page on Finance / My expenses.

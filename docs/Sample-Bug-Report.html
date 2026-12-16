@@ -1,0 +1,38 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sample Bug Report: BUG-02 · BevSupply — Riham Awol</title><link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml"><link rel="icon" href="../assets/img/favicon-32.png" sizes="32x32" type="image/png"><link rel="stylesheet" href="../assets/css/doc.css"></head><body>
+<nav class="docnav"><a href="../docs.html">← QA documents</a><a href="../assets/docs/Sample-Bug-Report.pdf" target="_blank" rel="noopener">Download PDF</a></nav>
+<main class="doc">
+<header class="dochead"><p class="brand">RIHAM AWOL · QA</p><h1>Sample Bug Report: BUG-02 · BevSupply</h1>
+<table class="meta"><tr><th>Document ID</th><td>Sample-Bug-Report</td><th>Version</th><td>1.0</td></tr>
+<tr><th>Author</th><td>Riham Awol (QA Engineer)</td><th>Date</th><td>15 December 2026</td></tr>
+<tr><th>Cycle</th><td colspan="3">Main test cycle on live production sites, 15 Dec 2026</td></tr></table><div class="sb-banner"><b>Sample QA work report</b>Built from a real defect found in my 15 Dec 2026 test cycle on the live BevSupply site (my own application).</div></header>
+<style>.sb-banner{background:#232f4b;color:#fff;padding:12px 16px;border-left:6px solid #8b1e2f;border-radius:4px;margin-top:12px}.sb-banner b{color:#f3b8c2;letter-spacing:.12em;text-transform:uppercase;font-size:12px;display:block}
+.sb th[scope=row]{width:24%;background:#eef1f6;color:#232f4b} .sev{display:inline-block;background:#8b1e2f;color:#fff;font-weight:700;padding:1px 8px;border-radius:3px} .pri{display:inline-block;background:#232f4b;color:#fff;font-weight:700;padding:1px 8px;border-radius:3px} h2{border-bottom-color:#8b1e2f}</style>
+<h2>1. Report overview</h2>
+<table class="sb"><tbody>
+<tr><th scope='row'>Bug title</th><td>Bulk-tier prices are advertised on the product page but never charged</td></tr>
+<tr><th scope='row'>Project</th><td>BevSupply (my own e-commerce application, tested on its live production site)</td></tr>
+<tr><th scope='row'>Bug ID</th><td>BUG-02</td></tr>
+<tr><th scope='row'>Summary</th><td>Customers are shown a wholesale discount they do not get, and pay more than the price on the page.</td></tr>
+<tr><th scope='row'>Environment</th><td>Production · https://e-commerce-frontend-eta-lac.vercel.app · 15 Dec 2026<br>Chromium 158, desktop 1366×900<br>Module: Pricing / Cart</td></tr>
+<tr><th scope='row'>Preconditions</th><td>Signed out (cart works without an account). Product: Classic Cola 330ml Can (tiers: 6+ $0.50, 48+ $0.48, 240+ $0.45).</td></tr>
+</tbody></table>
+<h2>2. Steps to reproduce</h2><ol><li>Open /product/classic-cola-330ml-can</li><li>Set quantity to 47 and note the subtotal</li><li>Set quantity to 48 and note the subtotal</li><li>Click <b>Add to cart</b> and open the cart</li></ol>
+<h2>3. Result</h2>
+<table class="sb"><tbody>
+<tr><th scope='row'>Expected result</th><td>47 units = $23.50 (47 × $0.50); 48 units = $23.04 (48 × $0.48) on the product page and in the cart</td></tr>
+<tr><th scope='row'>Actual result</th><td>48 units = $24.00 on the product page and $24.00 in the cart: the 48+ tier price is never applied (same for 240+).</td></tr>
+</tbody></table>
+<h2>4. Assessment</h2>
+<table class="sb"><tbody>
+<tr><th scope='row'>Severity</th><td><span class='sev'>Major</span> money is calculated wrongly for an advertised feature; there is a workaround only in the sense of not buying in bulk.</td></tr>
+<tr><th scope='row'>Priority</th><td><span class='pri'>P1</span> High: fix order, set separately from severity</td></tr>
+<tr><th scope='row'>User impact</th><td>Wholesale customers pay the base price although a lower bulk price is advertised; on 240+ units the overcharge grows. Risk of complaints and refunds.</td></tr>
+<tr><th scope='row'>Reproducibility</th><td>Always: 48 and 240 units at every attempt</td></tr>
+</tbody></table>
+<h2>5. Evidence</h2><p>Screenshots captured by the test script on 15 Dec 2026 and reviewed by hand. Related test cases: E-14, E-18.</p><figure><img src='../assets/evidence/bevsupply/E-14-bulk-tier-48.jpg' alt='Product page: 48 units, tier says $0.48, subtotal still $24.00'><figcaption>Product page: 48 units, tier says $0.48, subtotal still $24.00 · BUG-02, 15 Dec 2026</figcaption></figure><figure><img src='../assets/evidence/bevsupply/E-18-cart-48-units.jpg' alt='Cart: 48 units charged at $0.50 = $24.00'><figcaption>Cart: 48 units charged at $0.50 = $24.00 · BUG-02, 15 Dec 2026</figcaption></figure>
+<h2>6. Investigation notes</h2><p><b>Identified in code review:</b> The tier table is only displayed; the subtotal in ProductDetail.tsx and the cart total in store/cart.ts both use the base unit price. To be confirmed by the fix and retest.</p><p>Found in: 15 Dec cycle: UI script (boundary values 47 / 48).</p>
+<h2>7. Suggested resolution</h2><p>Use the matching tier price in the product-page subtotal and in the cart total (one shared price function), and add a unit test at each tier boundary.</p>
+<h2>8. Retest status</h2><p>Not retested (no fix deployed). Current status: New (No fix deployed yet).</p>
+<p style="font-size:12px;color:#5d6578;margin-top:22px">This is a sample of how I write bug reports, using a real defect from my own BevSupply application. All 17 standard fields are filled from the recorded test cycle; nothing is simulated. The full defect list is at riham-awol.github.io/QAPortfolio/defects.html.</p>
+</main></body></html>

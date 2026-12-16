@@ -5,6 +5,13 @@
   if (!form) return;
   var err = form.querySelector('.form-error'), panel = document.getElementById('send-panel');
   var to = form.dataset.to;
+  // coming from a service or package button: preselect the topic and start the message
+  var qs = new URLSearchParams(location.search), want = qs.get('service') || qs.get('package');
+  var NAMES = { manual: 'manual QA testing', api: 'API testing', automation: 'Playwright automation testing' };
+  if (want) {
+    form.elements.subject.value = 'Freelance QA testing project';
+    if (!form.elements.message.value) form.elements.message.value = 'I am interested in ' + (NAMES[want] || 'the ' + want + ' package') + '.\n\nApplication URL:\nTesting requirements:\nExpected deadline:\nAvailable test environment:';
+  }
   function fieldMsg(el) {
     if (el.validity.valueMissing) return el.closest('label').firstChild.textContent.replace('*', '').trim() + ' is required.';
     if (el.validity.typeMismatch) return 'Enter a valid e-mail address, for example name@company.com.';

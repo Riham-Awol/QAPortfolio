@@ -2,7 +2,7 @@
 const { chromium } = require('playwright');
 const path = require('path');
 const ROOT = path.resolve(__dirname, '..');
-const DOCS = ['Test-Plan', 'RTM', 'Test-Execution-Report', 'Regression-Checklist', 'API-Test-Report', 'Automation-Report', 'Bug-Report', 'Exploratory-Session-Report', 'RBAC-Test-Report', 'Accessibility-Checklist', 'QA-Templates', 'Payment-QA-Report'];
+const DOCS = ['Test-Plan', 'RTM', 'Test-Execution-Report', 'Regression-Checklist', 'API-Test-Report', 'Automation-Report', 'Bug-Report', 'Exploratory-Session-Report', 'RBAC-Test-Report', 'Accessibility-Checklist', 'QA-Templates', 'Payment-QA-Report', 'Sample-Bug-Report'];
 (async () => {
   const b = await chromium.launch(); const p = await b.newPage();
   for (const d of DOCS) {

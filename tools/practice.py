@@ -328,6 +328,61 @@ Console: {esc(inv_dev["consoleErrors"][0][:80])}…</pre>
             ("Regression testing", "Re-check what worked before after each release or fix, using a checklist.", "docs/Regression-Checklist.html"),
             ("Basic accessibility testing", "Keyboard, focus, labels, contrast and headings against WCAG 2.2 AA (not a certified audit).", "qa-practice.html#accessibility"),
             ("Playwright automation", "Automated checks for the flows that must never break, with reports and traces.", "playwright.html")]
+    # per service: what I test, what the client provides, deliverables, included, excluded, manual or automated, sample deliverable
+    SD = {
+     "Website functional testing": ("Forms, links, navigation, sign-in, search and the main user journeys on the pages we agree.",
+        "The site URL (staging if possible), test accounts, and the pages or features that matter most.",
+        "Test cases (spreadsheet), bug reports with screenshots, a short summary report.",
+        "Positive, negative and boundary checks; one desktop browser and one phone size unless more are agreed.",
+        "Load or performance testing, security penetration testing, real payments.", "Manual", ("Sample test cases", "test-cases.html")),
+     "SaaS application testing": ("Multi-user workflows, settings, billing screens in test mode, roles, and data that must stay inside each account.",
+        "A test environment, one test account per role, and the billing test mode if billing is in scope.",
+        "Test cases, a role and permission matrix, bug reports, a summary report.",
+        "Role and permission checks; checks that one account cannot see another account's data.",
+        "Real card payments, changes to production data without your approval, compliance certification.", "Manual", ("Role permission matrix", "qa-practice.html#rbac")),
+     "Exploratory testing": ("The riskiest area of the app, in time-boxed sessions with a written charter.",
+        "Access to the app and a short note on what worries you most.",
+        "A session report (charter, notes, issues, questions) and bug reports.",
+        "The number and length of sessions agreed before we start.",
+        "Full regression coverage and a complete scripted test-case suite.", "Manual", ("Exploratory session report", "docs/Exploratory-Session-Report.html")),
+     "Responsive testing": ("Layouts at phone, tablet and desktop widths: overflow, menus, touch targets, text and images.",
+        "The URL, the pages to check, and the devices or browsers your users have.",
+        "A screen-size matrix with screenshots and bug reports.",
+        "Emulated sizes from 320 px to 1920 px in Chromium; other browsers as agreed.",
+        "Testing on physical devices I do not have (emulated sizes are used and labelled as such).", "Manual, with scripted screenshots", ("BevSupply screen-size results", "projects/bevsupply.html")),
+     "API testing": ("Status codes, response bodies, validation, authentication and error responses for the endpoints we agree.",
+        "API documentation or a list of endpoints, a test base URL, and test credentials shared securely (never in files).",
+        "A Postman collection with assertions, an environment template with placeholders, an API test report, bug reports.",
+        "GET, POST, PUT, PATCH and DELETE requests, negative cases and authorization checks.",
+        "Load testing and security penetration testing.", "Manual and automated (Postman / Newman)", ("API test report", "docs/API-Test-Report.html")),
+     "Bug investigation & reporting": ("Issues you already see: I reproduce them and isolate the layer (UI, API, data or environment).",
+        "A description of the issue, access to the app, and logs if you have them.",
+        "Reproducible bug reports with steps, evidence, severity, priority and investigation notes.",
+        "Reproduction and isolation with DevTools and direct API requests.",
+        "Fixing the code. A cause is labelled suspected unless a log or the code confirms it.", "Manual", ("Sample bug report (PDF)", "assets/docs/Sample-Bug-Report.pdf")),
+     "Regression testing": ("Features that worked before, re-checked after a release or a fix.",
+        "Release notes or a list of changes, and existing test cases if you have them.",
+        "A regression checklist, execution results and bug reports.",
+        "Re-running the agreed checklist and retesting fixed bugs.",
+        "Testing new features that are not in the agreed scope.", "Manual (automated where a suite already exists)", ("Regression checklist", "docs/Regression-Checklist.html")),
+     "Basic accessibility testing": ("Keyboard navigation, visible focus, labels, contrast and headings, plus automated axe rules.",
+        "The URL and the pages to check.",
+        "An accessibility checklist with results and a list of issues.",
+        "Checks against selected WCAG 2.2 AA criteria.",
+        "A certified audit or a compliance statement, and full screen-reader testing.", "Manual and automated rules (axe)", ("Accessibility checklist", "docs/Accessibility-Checklist.html")),
+     "Playwright automation": ("The critical journeys that must never break, in the browser and through the API.",
+        "Repository access (or a separate repository), a test environment, and test accounts provided as CI secrets.",
+        "A Playwright project (page objects, fixtures), HTML reports and traces, a GitHub Actions workflow, a README.",
+        "The critical flows we agree on.",
+        "Automating every test, and maintenance after handover unless agreed.", "Automated", ("Playwright framework", "playwright.html")),
+    }
+    assert [t for t, _, _ in SERV] == list(SD), "service details out of sync"
+    def svc_card(i, t, d):
+        w, cp, dl, inc, exc, mode, (sn, sh) = SD[t]
+        return (f'<article class="slide svc-card" id="svc-{i}"><div class="slide-top"><span class="num">{i:02d}</span><span class="label block">{mode.split(" (")[0].split(",")[0]}</span></div><h3>{t}</h3><p class="muted">{d}</p>'
+                f'<dl class="svc-dl"><dt>What I will test</dt><dd>{w}</dd><dt>What you provide</dt><dd>{cp}</dd><dt>Deliverables</dt><dd>{dl}</dd>'
+                f'<dt>Included</dt><dd>{inc}</dd><dt>Not included</dt><dd>{exc}</dd><dt>Manual or automated</dt><dd>{mode}</dd></dl>'
+                f'<p class="small svc-sample">Sample deliverable: <a href="{sh}">{sn} →</a></p></article>')
     PKG = [("Quick test", "For a small site or one new feature", ["Smoke test of the main user journeys", "Functional checks of agreed pages or features", "One desktop browser and one phone size", "Bug reports with steps, screenshots and severity", "Short summary of what works and what doesn't"]),
            ("Standard QA", "For a web app before a release", ["Everything in Quick test", "Test cases for the agreed features (positive, negative, boundary)", "Exploratory session on the riskiest area", "Responsive check on phone, tablet and desktop", "Basic accessibility checks", "Bug reports with severity and priority", "One round of retesting after fixes", "Test summary report"]),
            ("Comprehensive QA", "For a SaaS product or a larger release", ["Everything in Standard QA", "Test plan and requirements traceability", "Role and permission testing", "API checks with a Postman collection", "Extra browsers as agreed (Firefox, WebKit)", "Regression checklist", "Playwright automation of agreed critical flows", "Retesting and a final execution report"])]
@@ -359,8 +414,9 @@ Console: {esc(inv_dev["consoleErrors"][0][:80])}…</pre>
     ]
     COMM = ["Short written updates at the end of each testing day", "Blockers (no access, environment down) raised the same day", "Questions asked early, in English, by e-mail or your team's chat",
             "Reports in the format your team uses (Jira-style fields by default)"]
-    serv_html = page_head("QA services", "QA testing services", "Manual QA, API testing and Playwright automation for web applications and SaaS products. Based in Ethiopia (UTC+3), working remotely with international teams.") + f"""
-<section class="toc-band"><div class="wrap"><nav class="toc" aria-label="On this page">{"".join(f'<a href="#{k}">{t}</a>' for k, t, *_ in CATS)}<a href="#packages">Packages</a><a href="#process">Process</a><a href="#inquiry">Inquiry</a></nav></div></section>
+    serv_html = page_head("QA services", "QA testing services", "Manual, SaaS, API and exploratory testing for web applications, with Playwright automation where checks repeat. Based in Ethiopia (UTC+3), available for international remote work.",
+                          f'<div class="btns"><a class="btn wine" href="contact.html#hire">Hire Me for QA Testing</a><a class="btn" href="{H.esc(H.MAILTO)}">E-mail a project inquiry</a><a class="btn" href="{H.SAMPLE_BUG}" download>Sample bug report (PDF)</a></div>') + f"""
+<section class="toc-band"><div class="wrap"><nav class="toc" aria-label="On this page">{"".join(f'<a href="#{k}">{t}</a>' for k, t, *_ in CATS)}<a href="#more-services">All 9 services</a><a href="#packages">Packages</a><a href="#process">Process</a><a href="#inquiry">Inquiry</a></nav></div></section>
 {"".join(f"""<section id="{k}"{' class="band"' if i % 2 else ''}><div class="wrap">
  {head(f"Service {i + 1}", t, d)}
  <div class="grid g3 svc">
@@ -373,13 +429,15 @@ Console: {esc(inv_dev["consoleErrors"][0][:80])}…</pre>
  <div class="btns"><a class="btn primary" href="contact.html?service={k}">Ask about {t.lower()}</a></div>
 </div></section>""" for i, (k, t, d, what, recv, dl, ex) in enumerate(CATS))}
 <section id="more-services"><div class="wrap">
- {head("Also available", "Other <em>testing</em>", "Each links to real work on this site.")}
- <div class="grid g3">{"".join(f'<a class="slide comp-card" href="{h}"><span class="num">{i:02d}</span><h3>{t}</h3><p>{d}</p><span class="more">See an example →</span></a>' for i, (t, d, h) in enumerate(SERV, 1))}</div>
+ {head("All services", "Nine <em>services</em>", "What each one covers, what I need from you, what you receive and what is not included. Each links to a sample deliverable from my own work on this site.")}
+ <div class="grid g3 svc-cards">{"".join(svc_card(i, t, d) for i, (t, d, h) in enumerate(SERV, 1))}</div>
 </div></section>
 <section class="band" id="packages"><div class="wrap">
  {head("Packages", "Ways to <em>work together</em>", "Starting points, not fixed offers. Every package is customised to your app and agreed before work starts. Price and timeline are on request, based on the scope.")}
- <div class="grid g3 pkgs">{"".join(f'<article class="slide pkg"><span class="kind">Customisable · on request</span><h3 class="deck-h">{t}</h3><p class="muted">{d}</p><ul>{"".join(f"<li>{x}</li>" for x in xs)}</ul><a class="btn sm primary" href="contact.html">Ask about {t}</a></article>' for t, d, xs in PKG)}</div>
+ <div class="grid g3 pkgs">{"".join(f'<article class="slide pkg"><span class="kind">Customisable · on request</span><h3 class="deck-h">{t}</h3><p class="muted">{d}</p><ul>{"".join(f"<li>{x}</li>" for x in xs)}</ul><a class="btn sm primary" href="contact.html?package={H._q(t)}#inquiry">Ask about {t}</a></article>' for t, d, xs in PKG)}</div>
+ <p class="pkg-note">All packages can be customized based on application size, testing scope, complexity and deadlines. Contact me to discuss your requirements and receive a project-specific quotation.</p>
  <p class="small muted">Coverage is always limited by time and access. Each report says exactly what was and was not tested, so “tested” never means more than it should.</p>
+ <div class="btns"><a class="btn wine" href="contact.html#hire">Hire Me for QA Testing</a></div>
 </div></section>
 <section id="process"><div class="wrap">
  {head("How it works", "From first message to <em>final report</em>")}
@@ -388,13 +446,13 @@ Console: {esc(inv_dev["consoleErrors"][0][:80])}…</pre>
   <div class="slide"><h3>What you can expect from me</h3><ul><li><b>Communication:</b> clear, short updates in English, and questions asked early</li><li><b>Reliability:</b> I test what we agreed and say plainly what I could not test</li><li><b>Deadlines:</b> I agree dates I can keep, and warn you early if anything puts them at risk</li><li><b>Follow-through:</b> I retest fixes and close the loop on every bug I report</li></ul>
   <p class="small muted">No guaranteed bug counts or “100% coverage”: testing reduces risk within the agreed scope and time.</p></div>
   <div class="slide" id="inquiry"><h3>Inquiry</h3><p>Send the app link, what you want tested, the deadline and any test accounts you can share. I reply with questions or a short plan, and a quote based on the scope.</p>
-   <h3>Open to</h3><ul><li>Remote full-time roles</li><li>Remote contracts</li><li>Freelance projects</li><li>International teams</li></ul>
-   <p>Based in Ethiopia (UTC+3), remote. Overlap with European working hours and part of the US morning.</p>
+   <h3>Availability</h3><ul>{"".join(f"<li>{x}</li>" for x in H.AVAIL)}</ul>
+   <p class="small">{H.esc(H.TIMELINE_NOTE)}</p>
    <p class="small muted">The projects on this site are my own and self-built applications, tested as a QA engineer. No client work or client feedback is shown.</p>
-   <div class="btns"><a class="btn primary" href="contact.html">Hire me for QA testing</a><a class="btn" href="mailto:{H.C.EMAIL}">E-mail me</a></div></div>
+   <div class="btns"><a class="btn wine" href="contact.html#hire">Hire Me for QA Testing</a><a class="btn" href="{H.esc(H.MAILTO)}">E-mail me</a></div></div>
  </div>
 </div></section>"""
-    page("services.html", "QA testing services: manual, API, Playwright — Riham Awol", "QA services for web apps and SaaS: manual QA testing, API testing with Postman and Playwright automation. Deliverables, process and communication explained; packages on request.", serv_html, "services.html")
+    page("services.html", "QA testing services — Junior QA Engineer Riham Awol", "QA services for web apps and SaaS: manual, SaaS, API, exploratory, responsive and regression testing, plus Playwright automation. What is included, what you provide and what you receive.", serv_html, "services.html")
 
     return dict(rbac=RB, matched=matched, ax=AX, xp=XP, inv=INV, rc=RC, dt=DT, cls=CLS, tri=TRI)
 

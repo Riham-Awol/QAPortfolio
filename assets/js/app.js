@@ -133,6 +133,8 @@
     };
     tcf.addEventListener('input', render); tcf.addEventListener('change', render); tcf.addEventListener('reset', () => setTimeout(render));
     tcf.addEventListener('submit', (e) => e.preventDefault());
+    const qp = new URLSearchParams(location.search).get('project');
+    if (qp && tcf.elements.project && [...tcf.elements.project.options].some((o) => o.value === qp)) tcf.elements.project.value = qp;
     $('#tc-csv').addEventListener('click', () => csv(current, [['Test Case ID', 'id'], ['Project', 'project'], ['Scenario', 'scenario'], ['Requirement', 'req'], ['Type', 'type'], ['Preconditions', 'pre'], ['Steps', 'steps'], ['Test Data', 'data'], ['Expected', 'expected'], ['Actual', 'actual'], ['Status', 'status'], ['Priority', 'priority'], ['Date', 'date'], ['Bug', 'bug'], ['Evidence', 'evidence']], 'test-cases-filtered.csv'));
     render();
     const openHash = () => { const d = location.hash && document.getElementById(location.hash.slice(1)); if (d && d.tagName === 'DETAILS') { d.open = true; d.scrollIntoView({ block: 'start' }); } };
@@ -158,7 +160,8 @@
           <div class="funnel"><div class="stage"><b>Steps</b><div><ol>${b.steps.map((s) => `<li>${s}</li>`).join('')}</ol></div></div>
           <div class="stage"><b>Expected</b><div>${esc(b.expected)}</div></div><div class="stage"><b>Actual</b><div>${esc(b.actual)}</div></div>
           <div class="stage"><b>${esc(b.cause_label)} cause</b><div>${esc(b.cause)}</div></div><div class="stage"><b>Suggested resolution</b><div>${esc(b.fix)}</div></div></div>
-          <p class="small">${b.notes}</p></div>
+          <p class="small">${b.notes}</p>
+          ${(() => { const pr = QA.projects.find((x) => x.name === b.project); return pr && pr.slug ? `<p class="small"><a href="projects/${pr.slug}.html">${esc(b.project)} project report →</a>${QA.tcs.some((t) => t.project === b.project) ? ` · <a href="test-cases.html?project=${encodeURIComponent(b.project)}">${esc(b.project)} test cases →</a>` : ''}</p>` : ''; })()}</div>
         <div class="shots">${b.shots.map(([p, c]) => `<figure><button class="thumb-btn" data-full="assets/evidence/${p}" data-caption="${esc(c)} — ${b.id}"><img src="assets/evidence/${p}" alt="${esc(c)}" loading="lazy"></button><figcaption>${esc(c)}</figcaption></figure>`).join('')}
           ${b.log ? `<p class="small">Log evidence: <a href="${b.log}" target="_blank" rel="noopener">GitHub Actions run ↗</a></p>` : ''}</div></div></details>`).join('')
         : '<p class="empty">No defects match these filters.</p>';

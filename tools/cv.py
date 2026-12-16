@@ -13,9 +13,9 @@ OUT = os.path.join(ROOT, "job-applications/manual-qa-tester/01-cv")
 SITE = "https://riham-awol.github.io/QAPortfolio/"
 e = lambda s: html.escape(str(s))
 NAME = "Riham Awol"
-TITLE = "QA Engineer | Manual Testing | API Testing | Playwright Automation"
+TITLE = "Junior QA Engineer | Manual Testing | SaaS Testing | API Testing | Exploratory Testing"
 CONTACT = [C.EMAIL, "Addis Ababa, Ethiopia (UTC+3)", "LinkedIn: linkedin.com/in/riham-awol", "GitHub: github.com/Riham-Awol", "Portfolio: riham-awol.github.io/QAPortfolio"]
-PREFS = "Open to: remote full-time, remote contract, freelance and international opportunities."
+PREFS = "Based in Ethiopia and available for international remote work: QA roles, one-time testing projects, short-term freelance contracts and ongoing freelance QA assignments."
 
 CSS = """@page{size:A4;margin:13mm 15mm}
 body{font:10.2pt/1.42 Arial,Helvetica,sans-serif;color:#1d2433;margin:0}
@@ -50,9 +50,9 @@ def top():
 
 def cv():
     eth, cycle, tofi, free, wetech = C.EXPERIENCE
-    b = head(f"{NAME} — QA Engineer CV") + top()
-    b += f"""<h2>Summary</h2><p>Quality Assurance Engineer working across functional testing, API validation, regression testing and automated test workflows.
-Currently doing QA work at EthSwitch. I design test cases, reproduce and isolate defects, write reports developers can act on, and automate repeated checks with Playwright.
+    b = head(f"{NAME} — Junior QA Engineer CV") + top()
+    b += f"""<h2>Summary</h2><p>Junior QA engineer who tests web applications and SaaS products independently: I plan the checks, design test cases, reproduce and isolate defects, and write clear bug reports with evidence, severity and priority.
+I also run API checks and exploratory sessions, and automate repeated checks with Playwright. Currently doing QA work at EthSwitch.
 A frontend development background (Tofi Technologies) helps me understand where UI and API defects come from. {PREFS}</p>
 <h2>Skills</h2><div class="sk">{''.join(f'<p><b>{k}:</b> {e(v)}</p>' for k, v in SKILLS)}</div>
 <h2>QA Experience</h2>
@@ -84,7 +84,7 @@ A frontend development background (Tofi Technologies) helps me understand where 
 
 def profile():
     b = head(f"{NAME} — One-page QA profile").replace("10.2pt/1.42", "10pt/1.4") + top()
-    b += f"""<h2>Profile</h2><p>QA Engineer doing manual, functional, regression and API testing, with Playwright automation and SQL data checks. QA at EthSwitch since October 2026; previously Frontend Developer at Tofi Technologies (Sep 2024 – Feb 2025). BSc Computer Science, HiLCoE (2026). {PREFS}</p>
+    b += f"""<h2>Profile</h2><p>Junior QA engineer doing manual, SaaS, API, exploratory and regression testing of web applications, with Playwright automation and SQL data checks. QA at EthSwitch since October 2026; previously Frontend Developer at Tofi Technologies (Sep 2024 – Feb 2025). BSc Computer Science, HiLCoE (2026). {PREFS}</p>
 <h2>Core skills</h2><div class="sk">{''.join(f'<p><b>{k}:</b> {e(v)}</p>' for k, v in SKILLS[:6])}</div>
 <h2>Work you can check</h2>
 <ul>

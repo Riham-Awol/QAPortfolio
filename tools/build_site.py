@@ -43,9 +43,36 @@ def write(rel, text):
     open(p, "w", encoding="utf-8").write(text)
 
 # ======================================================================== layout
-NAV = [("index.html", "Home"), ("work.html", "Testing work"), ("fintech-qa.html", "Payment QA"), ("index.html#projects", "Projects"),
-       ("skills.html", "Skills"), ("defects.html", "Defects"), ("dashboard.html", "Dashboard"), ("docs.html", "QA docs"), ("services.html", "Services"), ("contact.html", "Contact")]
+NAV = [("index.html", "Home"), ("projects.html", "Projects"), ("work.html", "Testing work"), ("qa-practice.html", "QA in practice"), ("test-cases.html", "Test cases"),
+       ("defects.html", "Bug reports"), ("skills.html", "Skills"), ("docs.html", "QA docs"), ("services.html", "Services"), ("contact.html", "Contact")]
 SITE = "https://riham-awol.github.io/QAPortfolio/"
+TITLE = "Junior QA Engineer | Manual Testing | SaaS Testing | API Testing | Exploratory Testing"
+from urllib.parse import quote as _q
+HIRE_SUBJECT = "Freelance QA Testing Project Inquiry"
+HIRE_BODY = """Hello Riham,
+
+I am interested in discussing a QA testing project with you.
+
+Project details:
+Application URL:
+Testing requirements:
+Expected deadline:
+Available test environment:
+
+Please let me know your availability and next steps.
+
+Thank you."""
+MAILTO = "mailto:" + C.EMAIL + "?subject=" + _q(HIRE_SUBJECT) + "&body=" + _q(HIRE_BODY)
+GMAIL = "https://mail.google.com/mail/?view=cm&fs=1&to=" + _q(C.EMAIL) + "&su=" + _q(HIRE_SUBJECT) + "&body=" + _q(HIRE_BODY)
+AVAIL = ["Based in Ethiopia (UTC+3)", "Available for international remote work", "Open to one-time QA testing projects", "Available for short-term freelance contracts",
+         "Open to ongoing freelance QA assignments", "Manual website and SaaS testing", "API, exploratory, responsive and regression testing projects"]
+TIMELINE_NOTE = "Project timelines depend on the application's size, the testing scope, access to test environments and accounts, and the testing requirements. I confirm a timeline after reviewing the scope."
+SAMPLE_BUG = "assets/docs/Sample-Bug-Report.pdf"
+# project covers (desktop) and phone screenshots for the home showcase
+COVER = {"TaskFlow": "live/taskflow-desktop-1366-768.jpg", "BevSupply": "live/bevsupply-desktop-1366-768.jpg", "BrandAI": "live/brandai-desktop.jpg",
+         "CineVault": "live/cinevault-desktop.jpg", "Her Solution": "live/hersolution-desktop.jpg", "PaySure": "paysure/paysure-dashboard-desktop.jpg", "Yora Beauty": "live/yora-desktop.png"}
+PHONE = [("BrandAI", "live/brandai-mobile.jpg"), ("TaskFlow", "live/taskflow-pixel-7-emulated.jpg"), ("CineVault", "live/cinevault-mobile.jpg"),
+         ("Her Solution", "live/hersolution-mobile-unlocked.jpg"), ("BevSupply", "live/bevsupply-pixel-7-emulated.jpg"), ("PaySure", "paysure/paysure-mobile-dashboard.jpg"), ("Yora Beauty", "live/yora-mobile.png")]
 import stats as ST
 S = ST.STATS
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
@@ -65,13 +92,13 @@ def page(rel, title, desc, body, current, scripts=("main.js",), data=False):
     if current not in [h for h, _ in NAV]: current = "work.html"
     nav = "".join(f'<li><a href="{pre}{h}"{" aria-current=page class=active" if h == current else ""}>{t}</a></li>' for h, t in NAV)
     url = SITE + ("" if rel == "index.html" else rel)
-    og = (f'<link rel="canonical" href="{url}">\n<meta property="og:type" content="{"profile" if rel == "index.html" else "website"}">\n<meta property="og:site_name" content="Riham Awol · QA Engineer">'
+    og = (f'<link rel="canonical" href="{url}">\n<meta property="og:type" content="{"profile" if rel == "index.html" else "website"}">\n<meta property="og:site_name" content="Riham Awol · Junior QA Engineer">'
           f'\n<meta property="og:title" content="{esc(title)}">\n<meta property="og:description" content="{esc(desc)}">\n<meta property="og:url" content="{url}">'
           f'\n<meta property="og:image" content="{SITE}assets/img/og-image.png">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">'
-          f'\n<meta property="og:image:alt" content="Riham Awol, QA Engineer: manual testing, API testing, Playwright automation">'
+          f'\n<meta property="og:image:alt" content="Riham Awol, Junior QA Engineer: manual, SaaS, API and exploratory testing">'
           f'\n<meta name="twitter:card" content="summary_large_image">\n<meta name="twitter:title" content="{esc(title)}">\n<meta name="twitter:description" content="{esc(desc)}">\n<meta name="twitter:image" content="{SITE}assets/img/og-image.png">')
     if rel == "index.html":
-        og += '\n<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@type": "Person", "name": "Riham Awol", "jobTitle": "QA Engineer", "url": SITE,
+        og += '\n<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@type": "Person", "name": "Riham Awol", "jobTitle": "Junior QA Engineer", "url": SITE,
               "image": SITE + "assets/img/riham.jpg", "sameAs": [C.GITHUB, C.LINKEDIN], "alumniOf": "HiLCoE School of Computer Science & Technology",
               "knowsAbout": ["Manual testing", "API testing", "Playwright", "Postman", "SQL", "Regression testing"], "address": {"@type": "PostalAddress", "addressCountry": "ET"}}) + '</script>'
 
@@ -96,7 +123,7 @@ def page(rel, title, desc, body, current, scripts=("main.js",), data=False):
 <header class="site-header"><div class="wrap">
   <a class="logo" href="{pre}index.html">Riham <span>· QA</span></a>
   <button class="nav-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
-  <nav class="nav" id="nav" aria-label="Main"><ul>{nav}<li class="nav-cv"><a href="{pre}{CV}" download>CV ↓</a></li></ul></nav>
+  <nav class="nav" id="nav" aria-label="Main"><ul>{nav}<li class="nav-cv"><a href="{pre}{CV}" download>CV ↓</a></li><li class="nav-hire"><a href="{pre}contact.html#hire">Hire me</a></li></ul></nav>
 </div></header>
 <main id="main">
 {body.replace("{PRE}", pre)}
@@ -112,8 +139,8 @@ def page(rel, title, desc, body, current, scripts=("main.js",), data=False):
 
 def head(eyebrow, h2, lead="", id_=None):
     return f'<div class="section-head"><p class="eyebrow">{eyebrow}</p><h2>{h2}</h2>{f"<p class=lead>{lead}</p>" if lead else ""}</div>'
-def page_head(eyebrow, h1, lead):
-    return f'<section class="page-head"><div class="wrap"><p class="eyebrow">{eyebrow}</p><h1 class="ph">{h1}</h1><p class="lead">{lead}</p></div></section>'
+def page_head(eyebrow, h1, lead, extra=""):
+    return f'<section class="page-head"><div class="wrap"><p class="eyebrow">{eyebrow}</p><h1 class="ph">{h1}</h1><p class="lead">{lead}</p>{extra}</div></section>'
 
 # ======================================================================== shared data
 def project_meta():
@@ -176,16 +203,24 @@ def home():
             ("Roles & permissions", f"{len(RBAC)} role-based access checks on TaskFlow, expected vs observed, per role.", "qa-practice.html#rbac"),
             ("API testing", "Postman collections with assertions on status codes, bodies, auth and errors, run with Newman.", "api-testing.html"),
             ("Playwright automation", "Page objects, fixtures, API and UI tests, HTML reports, traces and CI.", "playwright.html")]
-    exp = "".join(f"""<article class="slide exp"><div class="slide-top"><span class="dots">•••</span><span>{esc(x['when'])}</span></div>
+    def exp_card(x): return f"""<article class="slide exp"><div class="slide-top"><span class="etype">{esc(x['type'])}</span><span>{esc(x['when'])}</span></div>
 <span class="kind">{esc(x['kind'])}</span><h3 class="deck-h">{esc(x['org'])}</h3><p class="role-line">{esc(x['role'])}</p>
 {('<div class="navy-box"><b>Testing work</b><ul>' + ''.join(f'<li>{esc(q)}</li>' for q in x['qa']) + '</ul></div>') if x['qa'] else ''}
 {('<div class="dev-box"><b>Development work</b><ul>' + ''.join(f'<li>{esc(q)}</li>' for q in x['dev']) + '</ul></div>') if x['dev'] else ''}
 {f'<p class="small"><b>How it helps my QA work:</b> {esc(x["helps"])}</p>' if x.get('helps') else ''}
-<ul class="tags">{''.join(f'<li>{esc(t)}</li>' for t in x['tech'])}</ul></article>""" for x in C.EXPERIENCE)
+<ul class="tags">{''.join(f'<li>{esc(t)}</li>' for t in x['tech'])}</ul></article>"""
+    by = {x["org"].split(":")[0]: x for x in C.EXPERIENCE}
+    left = ["EthSwitch", "Independent QA test cycle"]
+    right = ["WeTech PLC", "Tofi Technologies"]
+    wide = ["Freelance full-stack developer & tester"]  # own applications: full width under both columns
+    assert set(left + right + wide) == set(by), "experience columns out of sync"
+    exp = "".join('<div class="exp-col">' + "".join(exp_card(by[k]) for k in col) + "</div>" for col in (left, right)) + "".join(exp_card(by[k]).replace('class="slide exp"', 'class="slide exp exp-wide"', 1) for k in wide)
+    top_sk = [(cat, [n for n, l in C.SKILLS[cat] if l == "P"][:5]) for cat in ["Manual testing", "Defects", "API testing", "Automation"]]
+    skills_sample = "".join(f'<a class="slide sk-card" href="skills.html"><h3>{esc(cat)}</h3><ul>' + "".join(f"<li>{esc(n)}</li>" for n in ns) + '</ul><span class="more">Full list →</span></a>' for cat, ns in top_sk)
+    fan = "".join(f'<a href="projects/{next(p["slug"] for p in C.PROJECTS if p["name"] == n)}.html" style="--k:{k};--r:{k * 9}deg;z-index:{10 - abs(k)}"><img src="assets/evidence/{f}" alt="{esc(n)} on a phone screen" loading="lazy"><span>{esc(n)}</span></a>' for k, (n, f) in zip(range(-3, 4), PHONE))
     cards = []
     for p, m in zip(C.PROJECTS, PM):
-        ev = m["evidence"][:1] or {"PaySure": [], "Yora Beauty": ["live/yora-desktop.png"]}.get(p["name"], [])
-        thumb = tile(ev[0], p["name"] + " — evidence", "Evidence") if ev else '<div class="stat-tiles one"><div><b>145/145</b><span>integration, Phase 5 (documented)</span></div></div>'
+        thumb = f'<a class="cover" href="projects/{p["slug"]}.html"><img src="assets/evidence/{COVER[p["name"]]}"{dims("assets/evidence/" + COVER[p["name"]])} alt="{esc(p["name"])} desktop screenshot" loading="lazy"></a>'
         if m["executed"]:
             res = f"<span class='label {'pass' if not m['failed'] else 'fail'}'>{m['passed']}/{m['executed']} passed · 15 Dec</span>"
         elif p["name"] == "PaySure":
@@ -205,28 +240,28 @@ def home():
  <div class="hero-frame">
   <div class="hero-grid">
    <div>
-    <span class="sticker lav">QA Engineer · Based in Ethiopia · Open to remote work</span>
+    <span class="sticker lav">Junior QA Engineer · Based in Ethiopia · Open to remote work</span>
     <h1><span class="bold">Hey, it’s</span> <span class="bold">Riham</span></h1>
     <span class="script" aria-hidden="true">quality assurance</span>
-    <p class="role">QA Engineer | Manual Testing | API Testing | Playwright Automation</p>
-    <p class="lead">I am a Quality Assurance Engineer passionate about building reliable software through structured testing, automation, and detailed defect analysis. I work across functional testing, API validation, regression testing, and automated test workflows.</p>
+    <p class="role">{TITLE}</p>
+    <p class="lead">I am a junior QA engineer who tests web applications and SaaS products on my own: I plan the checks, run them, reproduce what fails and write clear bug reports with steps, evidence and severity. I also check APIs and automate repeat checks with Playwright.</p>
     <div class="btns">
       <a class="btn primary" href="work.html">View My Testing Work</a>
+      <a class="btn wine" href="contact.html#hire">Hire Me for QA Testing</a>
       <a class="btn" href="{CV}" download>Download My CV</a>
-      <a class="btn" href="contact.html">Contact Me</a>
     </div>
    </div>
    <div class="portrait">
     <div class="back"></div>
     <div class="photo"><img src="assets/img/riham.jpg"{dims("assets/img/riham.jpg")} alt="Portrait of Riham Awol"></div>
-    <span class="pill-tag t1">QA engineer</span>
+    <span class="pill-tag t1">junior QA engineer</span>
     <span class="sticker pink t2">open to remote roles</span>
     <span class="sticker sage t3">{P}/{N} cases passed</span>
     <div class="hero-social"><a href="{C.GITHUB}" target="_blank" rel="noopener">{svg("code")} GitHub</a><a class="li" href="{C.LINKEDIN}" target="_blank" rel="noopener">{svg("in")} LinkedIn</a></div>
    </div>
   </div>
   <nav class="quick" aria-label="Quick links"><span>Start here:</span>
-   <a href="fintech-qa.html">Payment QA case study</a><a href="api-testing.html">API testing</a><a href="playwright.html">Playwright framework</a><a href="sql-testing.html">SQL checks</a><a href="defects.html">Bug reports</a><a href="services.html">Services</a></nav>
+   <a href="fintech-qa.html">Payment QA case study</a><a href="api-testing.html">API testing</a><a href="playwright.html">Playwright framework</a><a href="sql-testing.html">SQL checks</a><a href="defects.html">Bug reports</a><a href="{SAMPLE_BUG}" target="_blank" rel="noopener">Sample bug report (PDF)</a><a href="services.html">Services</a></nav>
  </div>
 </div></section>
 
@@ -246,15 +281,32 @@ def home():
   <p class="more-link"><a href="services.html">QA services →</a> · <a href="skills.html">Skills matrix →</a></p>
 </div></section>
 
+<section id="skills" class="band"><div class="wrap">
+  {head("Skills", "Skills I <em>use</em>", "A sample from the skills matrix: skills used in the recorded work on this site. The full matrix also lists working knowledge and what I am still learning.")}
+  <div class="grid g4 sk-grid">{skills_sample}</div>
+  <div class="btns center"><a class="btn primary" href="skills.html">See the full skills matrix →</a></div>
+</div></section>
+
 <section id="experience"><div class="wrap">
-  {head("Professional experience", "Experience", "QA work and development work are listed separately. Confidential employer work is not described in detail.")}
-  <div class="grid g2">{exp}</div>
-  <p class="small muted">{esc(C.EDUCATION)}</p>
+  {head("Experience", "Experience", "Each card says what kind of work it was: employment, internship, or my own projects. QA work and development work are listed separately. Confidential employer work is not described in detail.")}
+  <div class="exp-cols">{exp}</div>
+</div></section>
+
+<section id="education" class="band"><div class="wrap">
+  {head("Education", "Education")}
+  <div class="edu-card slide"><span class="kind">BSc Computer Science</span><h3 class="deck-h">HiLCoE School of Computer Science &amp; Technology</h3><p>Addis Ababa · graduated 16 March 2026</p><p class="small muted">Previously at Hawassa University (2021–2022).</p></div>
+</div></section>
+
+<section id="works" class="works"><div class="wrap">
+  <div class="fan">{fan}</div>
+  <p class="works-title">My works</p>
+  <p class="center small muted">Mobile screenshots from my own applications. Tap one to open its QA project report.</p>
 </div></section>
 
 <section id="projects" class="band"><div class="wrap">
-  {head("QA projects", "Projects <em>tested</em>", f"{num(len(C.PROJECTS))} of my own applications, tested as a QA engineer. Each has a full project report: scope, method, results, defects, evidence and lessons.")}
+  {head("QA projects", "Projects <em>tested</em>", f"{num(len(C.PROJECTS))} of my own applications, tested as a QA engineer (personal projects, not client work). Each has a full project report: scope, method, results, defects, evidence and lessons.")}
   <div class="pgrid">{''.join(cards)}</div>
+  <div class="btns center"><a class="btn primary" href="projects.html">All projects →</a></div>
 </div></section>
 
 <section id="featured"><div class="wrap">
@@ -289,22 +341,25 @@ def home():
 <section id="docs" class="band"><div class="wrap">
   {head("QA documentation", "Documents a team <em>can use</em>")}
   <div class="grid g3">{''.join(f'<a class="slide doc-teaser" href="docs.html"><h3>{t}</h3><p>{d}</p><span class="label block">{f}</span></a>' for t, d, f in docs)}</div>
+  <div class="btns center"><a class="btn primary" href="{SAMPLE_BUG}" download>Download a sample bug report (PDF)</a><a class="btn" href="docs.html">All QA documents</a></div>
 </div></section>
 
 <section class="contact" id="contact"><div class="wrap">
   <p class="eyebrow">Contact</p>
   <h2>What’s <em>next?</em></h2>
-  <p class="lead">Based in Ethiopia (UTC+3). Open to remote full-time roles, remote contracts, freelance projects and international opportunities.</p>
+  <p class="lead">Based in Ethiopia (UTC+3). Available for international remote work: one-time QA testing projects, short-term freelance contracts and ongoing freelance QA assignments.</p>
   <ol class="steps">
     <li>{ic("send")}<b>1 · Send the task</b><small>App link, scope and deadline</small></li>
     <li>{ic("search")}<b>2 · I test</b><small>Test cases, exploratory checks, evidence</small></li>
     <li>{ic("doc")}<b>3 · You get the report</b><small>Clear bug reports and a summary</small></li>
     <li>{ic("redo")}<b>4 · Retest</b><small>Fixes verified, regression checked</small></li>
   </ol>
-  <div class="btns"><a class="btn primary" href="contact.html">Contact me</a><a class="btn" href="services.html">QA services</a><a class="btn" href="{CV}" download>Download CV</a><a class="btn" href="assets/docs/Riham-Awol-QA-Profile.pdf" target="_blank" rel="noopener">One-page profile</a></div>
+  <p class="small">{esc(TIMELINE_NOTE)}</p>
+  <div class="btns"><a class="btn wine" href="contact.html#hire">Hire Me for QA Testing</a><a class="btn primary" href="{esc(MAILTO)}">E-mail me</a><a class="btn" href="services.html">QA services</a><a class="btn" href="{CV}" download>Download CV</a></div>
+  <p class="small contact-links"><a href="{C.LINKEDIN}" target="_blank" rel="noopener">LinkedIn ↗</a> · <a href="{C.GITHUB}" target="_blank" rel="noopener">GitHub ↗</a> · <a href="assets/docs/Riham-Awol-QA-Profile.pdf" target="_blank" rel="noopener">One-page profile (PDF)</a></p>
 </div></section>"""
-    page("index.html", "Riham Awol — QA Engineer | Manual Testing | API Testing | Playwright Automation",
-         "Riham Awol, QA Engineer in Ethiopia, open to remote work: manual, functional, regression and API testing, Playwright automation and SQL data checks, with recorded results.",
+    page("index.html", "Riham Awol — " + TITLE,
+         "Riham Awol, Junior QA Engineer in Ethiopia, available for international remote work: manual, SaaS, API, exploratory, responsive and regression testing, with recorded results.",
          body, "index.html")
 
 ICON = {
@@ -347,11 +402,11 @@ def footer(pre):
     return f"""<footer class="site-footer">
  <div class="wrap fgrid">
   <div class="fbrand"><h3 class="fname">Riham Awol</h3>
-   <p>QA Engineer based in Ethiopia (UTC+3). Manual, functional, regression and API testing of web apps, with Playwright automation and SQL data checks.</p>
-   <a class="btn sm" href="{pre}contact.html">Send a message</a></div>
-  {col("Testing work", [("All testing work", "work.html"), ("Payment QA (simulated)", "fintech-qa.html"), ("Test cases", "test-cases.html"), ("Defects", "defects.html"), ("API testing", "api-testing.html"), ("Playwright framework", "playwright.html"), ("SQL testing", "sql-testing.html")])}
+   <p>{TITLE}. Based in Ethiopia (UTC+3), available for international remote work.</p>
+   <a class="btn sm primary" href="{pre}contact.html#hire">Hire me for QA testing</a></div>
+  {col("Testing work", [("All testing work", "work.html"), ("Projects", "projects.html"), ("Sample bug report (PDF)", SAMPLE_BUG), ("Payment QA (simulated)", "fintech-qa.html"), ("Test cases", "test-cases.html"), ("Defects", "defects.html"), ("API testing", "api-testing.html"), ("Playwright framework", "playwright.html"), ("SQL testing", "sql-testing.html")])}
   {col("More", [("Dashboard", "dashboard.html"), ("QA in practice", "qa-practice.html"), ("Case studies", "case-studies.html"), ("Live-site automation", "automation.html"), ("QA documents", "docs.html"), ("Services", "services.html"), ("Skills", "skills.html"), ("Approach", "approach.html")])}
-  {col("Get in touch", [("Contact page", "contact.html"), ("E-mail", "mailto:" + C.EMAIL), ("LinkedIn", C.LINKEDIN), ("GitHub", C.GITHUB), ("Download CV", CV)])}
+  {col("Get in touch", [("Hire me", "contact.html#hire"), ("E-mail", MAILTO), ("LinkedIn", C.LINKEDIN), ("GitHub", C.GITHUB), ("Download CV", CV)])}
  </div>
  <div class="fstrip"><div class="wrap">
   <div><b>Open to remote QA work</b><span>Remote full-time, remote contract, freelance and international opportunities.</span></div>
@@ -362,7 +417,8 @@ def footer(pre):
 </footer>"""
 
 def contact():
-    body = page_head("Contact", "Contact me", "Questions about my work, a QA role or a test task? Send a message and I will reply by e-mail.") + f"""
+    body = page_head("Contact", "Contact me", "A QA testing project, a QA role or a question about my work? E-mail me directly or use the form, and I will reply by e-mail.",
+                     f'<div class="btns"><a class="btn wine" href="#hire">Hire Me for QA Testing</a><a class="btn primary" href="{esc(MAILTO)}">E-mail me directly</a></div>') + f"""
 <section class="contact-page"><div class="wrap cp-grid">
  <div class="slide cp-form">
   <h2 class="cp-h">Send me a message</h2>
@@ -377,7 +433,7 @@ def contact():
     <label>Company<input name="company" autocomplete="organization" placeholder="Company or team (optional)"></label>
    </div>
    <label>Subject *<select name="subject" required>
-     <option value="">Choose a topic</option><option>QA role</option><option>Contract or freelance testing</option>
+     <option value="">Choose a topic</option><option>Freelance QA testing project</option><option>QA role</option><option>Contract or freelance testing</option>
      <option>Test task</option><option>Question about my portfolio</option><option>Other</option></select></label>
    <label>Message *<textarea name="message" rows="6" required minlength="10" placeholder="Your message"></textarea></label>
    <p class="form-error" role="alert" hidden></p>
@@ -403,12 +459,26 @@ def contact():
    <li><span class="ib">{svg("in")}</span><div><b>LinkedIn</b><a href="{C.LINKEDIN}" target="_blank" rel="noopener">linkedin.com/in/riham-awol</a></div></li>
    <li><span class="ib">{svg("code")}</span><div><b>GitHub</b><a href="{C.GITHUB}" target="_blank" rel="noopener">github.com/Riham-Awol</a></div></li>
    <li><span class="ib">{svg("pin")}</span><div><b>Location</b><span>Ethiopia (UTC+3)</span></div></li>
-   <li><span class="ib">{svg("globe")}</span><div><b>Availability</b><span>Open to international remote opportunities</span></div></li>
+   <li><span class="ib">{svg("globe")}</span><div><b>Availability</b><span>Available for international remote work</span></div></li>
   </ul>
   <div class="cp-connect"><b>Connect with me</b>{social("")}</div>
  </aside>
+</div></section>
+<section class="band hire" id="hire"><div class="wrap">
+ {head("Freelance QA testing", "Hire me for <em>QA testing</em>", "Send the application link and what you need tested. The e-mail button opens a ready-made project inquiry in your e-mail app; fill in the details and send.")}
+ <div class="grid g2 hire-grid">
+  <div class="slide"><h3>Send a project inquiry</h3>
+   <p>The draft has the subject <b>“{esc(HIRE_SUBJECT)}”</b> and asks for the application URL, testing requirements, expected deadline and available test environment.</p>
+   <div class="btns"><a class="btn wine" href="{esc(MAILTO)}">E-mail a project inquiry</a><a class="btn" href="{esc(GMAIL)}" target="_blank" rel="noopener">Open the draft in Gmail</a></div>
+   <p class="small muted">Or write to <a href="mailto:{C.EMAIL}">{C.EMAIL}</a>. Please do not send passwords by e-mail; we agree a secure way to share test accounts.</p>
+   <h3>See what you would receive</h3>
+   <p class="small"><a href="{SAMPLE_BUG}" download>Sample bug report (PDF)</a> · <a href="docs.html">QA documents</a> · <a href="services.html#more-services">What each service includes</a></p>
+   <p class="small"><a href="{C.LINKEDIN}" target="_blank" rel="noopener">LinkedIn ↗</a> · <a href="{C.GITHUB}" target="_blank" rel="noopener">GitHub ↗</a></p></div>
+  <div class="slide"><h3>Availability</h3><ul class="check">{''.join(f"<li>{esc(x)}</li>" for x in AVAIL)}</ul>
+   <p class="small">{esc(TIMELINE_NOTE)}</p></div>
+ </div>
 </div></section>"""
-    page("contact.html", "Contact — Riham Awol, QA Engineer", "Contact Riham Awol, QA Engineer based in Ethiopia and open to international remote roles.", body, "contact.html", scripts=("main.js", "contact.js"))
+    page("contact.html", "Contact — Riham Awol, Junior QA Engineer", "Hire Riham Awol, Junior QA Engineer based in Ethiopia, for freelance QA testing: one-time projects, short-term contracts or ongoing assignments, remote.", body, "contact.html", scripts=("main.js", "contact.js"))
 
 # ======================================================================== dashboard
 def dashboard():
@@ -671,14 +741,55 @@ DOCS = [
  ("Accessibility-Checklist", "Accessibility checklist", "Results on six pages plus a reusable WCAG 2.2 AA checklist. Not a compliance audit.", [("PDF", "assets/docs/Accessibility-Checklist.pdf"), ("CSV", "assets/docs/accessibility-checklist.csv")]),
  ("Payment-QA-Report", "Payment QA report (simulated)", "Final report for the PaySim case study: scope, 12 scenarios on both builds, 5 defects, regression checklist. Simulated system, real runs.", [("PDF", "assets/docs/Payment-QA-Report.pdf"), ("Excel (cases)", "assets/docs/payment-test-cases.xlsx"), ("CSV", "assets/docs/payment-defects.csv"), ("Postman", "assets/docs/PaySim.postman_collection.json")]),
  ("QA-Templates", "QA templates", "Blank bug report, test case, exploratory session and environment record forms.", [("PDF", "assets/docs/QA-Templates.pdf"), ("Excel", "assets/docs/qa-templates.xlsx")]),
+ ("Sample-Bug-Report", "Sample bug report", "Sample QA work report built from a real defect (BUG-02, BevSupply bulk pricing): all 17 report fields, with the screenshot evidence.", [("PDF", SAMPLE_BUG)]),
 ]
-DOC_KIND = {"QA-Templates": ("Template", "block"), "Payment-QA-Report": ("Simulated system", "block")}
+DOCS.insert(len(DOCS) - 1, DOCS.pop())  # sample bug report before the templates (templates stay last)
+DOC_KIND = {"QA-Templates": ("Template", "block"), "Payment-QA-Report": ("Simulated system", "block"), "Sample-Bug-Report": ("Real defect", "pass")}
+
+def sample_bug_report():
+    """Sample QA work report built from one real, documented defect (BUG-02). Nothing is invented: every field comes from the bug record."""
+    import docs_gen as G
+    b = next(x for x in BUGS if x["id"] == "BUG-02")
+    row = lambda k, v: f"<tr><th scope='row'>{k}</th><td>{v}</td></tr>"
+    figs = "".join(f"<figure><img src='../assets/evidence/{p}' alt='{esc(c)}'><figcaption>{esc(c)} · {b['id']}, 15 Dec 2026</figcaption></figure>" for p, c in b["shots"])
+    body = f"""<style>.sb-banner{{background:#232f4b;color:#fff;padding:12px 16px;border-left:6px solid #8b1e2f;border-radius:4px;margin-top:12px}}.sb-banner b{{color:#f3b8c2;letter-spacing:.12em;text-transform:uppercase;font-size:12px;display:block}}
+.sb th[scope=row]{{width:24%;background:#eef1f6;color:#232f4b}} .sev{{display:inline-block;background:#8b1e2f;color:#fff;font-weight:700;padding:1px 8px;border-radius:3px}} .pri{{display:inline-block;background:#232f4b;color:#fff;font-weight:700;padding:1px 8px;border-radius:3px}} h2{{border-bottom-color:#8b1e2f}}</style>
+<h2>1. Report overview</h2>
+<table class="sb"><tbody>
+{row("Bug title", esc(b["title"]))}
+{row("Project", f"{b['project']} (my own e-commerce application, tested on its live production site)")}
+{row("Bug ID", b["id"])}
+{row("Summary", esc(b["notes"].split(". ")[0] + "."))}
+{row("Environment", esc(b["env"]) + "<br>" + esc(b["device"]) + "<br>Module: " + esc(b["module"]))}
+{row("Preconditions", esc(b["pre"]))}
+</tbody></table>
+<h2>2. Steps to reproduce</h2><ol>{''.join(f"<li>{x}</li>" for x in b["steps"])}</ol>
+<h2>3. Result</h2>
+<table class="sb"><tbody>
+{row("Expected result", esc(b["expected"]))}
+{row("Actual result", esc(b["actual"]))}
+</tbody></table>
+<h2>4. Assessment</h2>
+<table class="sb"><tbody>
+{row("Severity", f"<span class='sev'>{b['severity']}</span> {esc(b['why'].split(': ', 1)[-1])}")}
+{row("Priority", f"<span class='pri'>{b['priority']}</span> High: fix order, set separately from severity")}
+{row("User impact", esc(b["impact"]))}
+{row("Reproducibility", esc(b["repro"]))}
+</tbody></table>
+<h2>5. Evidence</h2><p>Screenshots captured by the test script on 15 Dec 2026 and reviewed by hand. Related test cases: {", ".join(b["related"])}.</p>{figs}
+<h2>6. Investigation notes</h2><p><b>{esc(b["cause_label"])}:</b> {esc(b["cause"])}</p><p>Found in: {esc(b["found"])}.</p>
+<h2>7. Suggested resolution</h2><p>{esc(b["fix"])}</p>
+<h2>8. Retest status</h2><p>{esc(b["retest"])}. Current status: {esc(b["status"])} ({esc(b["status_note"])}).</p>
+<p style="font-size:12px;color:#5d6578;margin-top:22px">This is a sample of how I write bug reports, using a real defect from my own BevSupply application. All 17 standard fields are filled from the recorded test cycle; nothing is simulated. The full defect list is at riham-awol.github.io/QAPortfolio/defects.html.</p>"""
+    banner = '<div class="sb-banner"><b>Sample QA work report</b>Built from a real defect found in my 15 Dec 2026 test cycle on the live BevSupply site (my own application).</div>'
+    write("docs/Sample-Bug-Report.html", G.shell("Sample Bug Report: " + b["id"] + " · " + b["project"], "Sample-Bug-Report", body, cycle="Main test cycle on live production sites, 15 Dec 2026", banner=banner))
 def docs_page():
     cards = "".join(f"""<article class="slide doc"><div class="slide-top"><span class="label {DOC_KIND.get(k, ('Real data', 'pass'))[1]}">{DOC_KIND.get(k, ('Real data', 'pass'))[0]}</span><span>DOC {i:02d}</span></div><h3 class="deck-h">{t}</h3><p>{d}</p>
 <div class="icon-links">{fmt_btn("Read online", f"docs/{k}.html", primary=True)}{''.join(fmt_btn(f, h) for f, h in fs)}</div></article>""" for i, (k, t, d, fs) in enumerate(DOCS, 1))
     body = page_head("QA documentation center", "QA documents", "Reports and work samples from the 15 Dec 2026 main cycle and follow-up session, plus blank templates. Reports marked “Real data” contain only recorded results; the template contains none. Requirements are derived from each app's UI and README because no formal specification exists.") + f"""
 <section><div class="wrap"><div class="grid g3">{cards}</div>
 <h2 class="subhead">Also available</h2><ul class="plain">
+<li><a href="{SAMPLE_BUG}" download>Sample bug report (PDF)</a>: BUG-02 on BevSupply, all 17 fields with evidence</li>
 <li><a href="assets/docs/QA-Work-Sample-Report.pdf" target="_blank" rel="noopener">QA work sample report (PDF, 4 pages)</a>: TaskFlow and BevSupply summary</li>
 <li><a href="assets/docs/defects.xlsx" download>Defect log (Excel)</a> · <a href="assets/docs/defects.csv" download>CSV</a></li>
 <li><a href="{CV}" download>CV (PDF)</a> · <a href="assets/docs/Riham-Awol-QA-Profile.pdf" target="_blank" rel="noopener">One-page QA profile (PDF)</a></li></ul></div></section>"""
@@ -763,9 +874,15 @@ def project_pages():
         sec = lambda n, t, c: f"<section class='pp-sec' id='s{n}'><h2 class='h3'><span>{n:02d}</span>{t}</h2>{c}</section>"
         lst = lambda xs: "<ul>" + "".join(f"<li>{esc(x)}</li>" for x in xs) + "</ul>"
         envt = "<div class='table-wrap'><table class='mini env'><tbody>" + "".join(f"<tr><th scope='row'>{a}</th><td>{esc(X['env'][k])}</td></tr>" for a, k in ENVF) + "</tbody></table></div>"
-        body = f"""<section class="page-head"><div class="wrap"><p class="eyebrow"><a href="../index.html#projects">Projects</a> / {p['name']}</p><h1 class="ph">{p['name']}</h1>
+        if p["name"] == "PaySure":
+            ev = [("paysure/paysure-dashboard-desktop.jpg", "PaySure — signed-in merchant dashboard, desktop (local run of the repository with a fictional test business; no real data)", "Desktop"),
+                  ("paysure/paysure-landing-desktop.jpg", "PaySure — landing page, desktop (local run)", "Landing"),
+                  ("paysure/paysure-mobile-dashboard.jpg", "PaySure — dashboard on a Pixel 7 viewport (local run, fictional test business)", "Phone")] + ev
+        tc_link = f"<a href='../test-cases.html?project={_q(p['name'])}'>Open these test cases in the library →</a>" if tcs else ""
+        body = f"""<section class="page-head"><div class="wrap"><a class="back-link" href="../projects.html">← All projects</a><p class="eyebrow"><a href="../projects.html">Projects</a> / {p['name']}</p><h1 class="ph">{p['name']}</h1>
 <p class="lead">{esc(p['kind'])} · {esc(p['stack'])}</p>
-<div class="btns">{ext(p['live'], 'Open live site') if p['live'] else ''}{(' ' + ext(p['repo'], 'GitHub repository')) if p['repo'] else ''}</div></div></section>
+<div class="btns">{ext(p['live'], 'Open live site') if p['live'] else ''}{(' ' + ext(p['repo'], 'GitHub repository')) if p['repo'] else ''}</div>
+<div class="pp-cover"><img src="../assets/evidence/{COVER[p['name']]}"{dims("assets/evidence/" + COVER[p['name']])} alt="{esc(p['name'])} — desktop screenshot"></div></div></section>
 <section class="pp"><div class="wrap pp-grid">
 <aside class="pp-side"><div class="panel"><b>At a glance</b><dl class="kv">
 <dt>Focus</dt><dd>{esc(X['focus'])}</dd>
@@ -779,15 +896,40 @@ def project_pages():
 {sec(4, "Scope", f"<p><b>In scope:</b> {esc(p['scope'])}</p><p><b>Out of scope:</b> {esc(p['out'])}</p>")}
 {sec(5, "Test environment", envt + "<p class='small muted'>Passwords and tokens are never recorded; only the type of account.</p>")}
 {sec(6, "Testing methodology", f"<p>{esc(p['method'])}</p>" + ('<ul class="tags">' + ''.join(f'<li>{t}</li>' for t in types) + '</ul>' if types else '') + f"<p class='small'><b>Automation:</b> {esc(p['automation'])}</p><p class='small'><b>Manual vs automated:</b> the 15 Dec cases were executed by Playwright scripts and every result was reviewed by hand; exploratory checks and the investigation of failures were manual.</p>")}
-{sec(7, "Test cases", f"<div class='table-wrap'><table><thead><tr><th>ID</th><th>Scenario</th><th>Type</th><th>Result</th></tr></thead><tbody>{rows}</tbody></table></div>" if rows else '<p>No UI test cases recorded in the 15 Dec main cycle.</p>')}
+{sec(7, "Test cases", f"<p class='small'>{tc_link}</p><div class='table-wrap'><table><thead><tr><th>ID</th><th>Scenario</th><th>Type</th><th>Result</th></tr></thead><tbody>{rows}</tbody></table></div>" if rows else '<p>No UI test cases recorded in the 15 Dec main cycle.</p>')}
 {sec(8, "Execution results", results)}
 {sec(9, "Bugs found", ''.join(f"<p><a href='../defects.html#{b['id']}'>{b['id']}</a> {sev(b['severity'])} {b['priority']}: {esc(b['title'])} <small class='muted'>({esc(b['cycle_label'])})</small></p>" for b in bugs) or '<p>No defects reported for this project.</p>')}
 {sec(10, "Severity and impact", f"<div class='table-wrap'><table><thead><tr><th>Bug</th><th>Severity / priority</th><th>User impact</th><th>Why this severity</th></tr></thead><tbody>{sev_rows}</tbody></table></div>" if sev_rows else '<p>No defects, so no severity assessment.</p>')}
 {sec(11, "Evidence", ("<p class='small muted'>Screenshots from the 15 Dec 2026 runs, each reviewed by hand. Click to enlarge.</p><div class='ev-grid'>" + ''.join(tile(a, c, s, '../') for a, c, s in ev) + "</div>") if ev else '<p>No screenshots for this project; the evidence is the repository test reports listed above.</p>')}
 {sec(12, "Limitations", lst(X['limitations'] + p['challenges']))}
 {sec(13, "Lessons learned", f"<p>{esc(p['lessons'])}</p><h3>Recommendations</h3>" + lst(p['recs']))}
+<p class="pp-end"><a class="back-link" href="../projects.html">← All projects</a></p>
 </div></div></section>"""
-        page(f"projects/{p['slug']}.html", f"{p['name']} — QA project report — Riham Awol", f"QA project report for {p['name']}: purpose, scope, environment, method, results, defects, evidence and limitations.", body, "index.html#projects")
+        page(f"projects/{p['slug']}.html", f"{p['name']} — QA project report — Riham Awol", f"QA project report for {p['name']}: purpose, scope, environment, method, results, defects, evidence and limitations.", body, "projects.html")
+    projects_list()
+
+def projects_list():
+    cards = []
+    for p, m in zip(C.PROJECTS, PM):
+        if m["executed"]:
+            res = f"<span class='label {'pass' if not m['failed'] else 'fail'}'>{m['passed']}/{m['executed']} UI cases passed · 15 Dec</span>"
+        elif p["name"] == "PaySure":
+            res = "<span class='label block'>Documented phase reports · 2 Dec</span>"
+        else:
+            res = "<span class='label block'>Suite written · no published run</span>"
+        bugs = [b for b in BUGS if b["project"] == p["name"]]
+        cards.append(f"""<article class="slide plist"><a class="cover" href="projects/{p['slug']}.html"><img src="assets/evidence/{COVER[p['name']]}"{dims("assets/evidence/" + COVER[p['name']])} alt="{esc(p['name'])} desktop screenshot" loading="lazy"></a>
+<div class="plist-body"><span class="kind">{esc(p['kind'])}</span><h2 class="deck-h"><a href="projects/{p['slug']}.html">{p['name']}</a></h2><p>{esc(p['overview'])}</p>
+<p class="small">{res} {' '.join(f"<a class='bug-chip' href='defects.html#{b['id']}'>{b['id']}</a>" for b in bugs)}</p>
+<div class="links"><a class="btn sm primary" href="projects/{p['slug']}.html">Project report →</a>{(' ' + ext(p['live'], 'Live')) if p['live'] else ''}{(' ' + ext(p['repo'], 'Repo')) if p['repo'] else ''}</div></div></article>""")
+    cards.append(f"""<article class="slide plist"><a class="cover" href="fintech-qa.html"><img src="assets/evidence/paysim/report-v1.0-tc06.png"{dims("assets/evidence/paysim/report-v1.0-tc06.png")} alt="Playwright report for the payment simulator" loading="lazy"></a>
+<div class="plist-body"><span class="kind">Case study · simulated system</span><h2 class="deck-h"><a href="fintech-qa.html">PaySim payment QA</a></h2><p>A payment API I built for practice, with planted defects, tested with Playwright, Postman/Newman and SQL. No real gateway and no real data; the runs and their results are real.</p>
+<p class="small"><span class='label fail'>{S['ps_v10_passed']}/{S['ps_tests']} on v1.0</span> <span class='label pass'>{S['ps_v11_passed']}/{S['ps_tests']} on v1.1</span></p>
+<div class="links"><a class="btn sm primary" href="fintech-qa.html">Case study →</a></div></div></article>""")
+    body = page_head("QA projects", "Projects <em>tested</em>", f"{num(len(C.PROJECTS))} of my own applications, tested as a QA engineer, plus one simulated payment case study. These are personal projects, not client work. Open any project for its full QA report.") + f"""
+<section><div class="wrap"><div class="plist-grid">{''.join(cards)}</div>
+<p class="more-link"><a href="test-cases.html">All test cases →</a> · <a href="defects.html">All bug reports →</a> · <a href="work.html">All testing work →</a></p></div></section>"""
+    page("projects.html", "QA projects — Riham Awol", "QA projects tested by Riham Awol: TaskFlow, BevSupply, BrandAI, CineVault, Her Solution, PaySure and Yora Beauty, plus a simulated payment case study.", body, "projects.html")
 
 # ======================================================================== exports
 def exports():
@@ -861,7 +1003,7 @@ def rtm_cov(r):
 
 import docs_gen
 if __name__ == "__main__":
-    ST.write(ROOT); write_data(); home(); dashboard(); test_cases(); defects(); case_studies(); automation(); docs_page(); skills(); approach(); contact(); project_pages()
+    ST.write(ROOT); write_data(); home(); dashboard(); test_cases(); defects(); case_studies(); automation(); docs_page(); sample_bug_report(); skills(); approach(); contact(); project_pages()
     ctx = practice.build(sys.modules[__name__], ROOT)
     rtm = exports()
     docs_gen.build(ROOT, TCS, BUGS, API, rtm, PM, write)
