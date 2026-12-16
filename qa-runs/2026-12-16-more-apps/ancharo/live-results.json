@@ -1,0 +1,178 @@
+{
+ "app": "Ancharo",
+ "target": "https://ancharo.vercel.app/ (live)",
+ "run": "2026-12-16T13:43:39.802Z",
+ "browser": "Chromium (Playwright 1.63.0)",
+ "results": [
+  {
+   "id": "AN-01",
+   "title": "Every page loads",
+   "steps": "Open each of the 10 pages",
+   "expected": "HTTP 200, a title and one main heading on each",
+   "actual": "10/10 pages: 200 with a title and a heading",
+   "status": "Passed",
+   "severity": "",
+   "evidence": ""
+  },
+  {
+   "id": "AN-02",
+   "title": "Internal links and images",
+   "steps": "On every page, request each internal link (extension-less links resolved as Vercel does with cleanUrls) and check each image",
+   "expected": "No broken links; every image loads",
+   "actual": "73 link checks and 51 images: none broken",
+   "status": "Passed",
+   "severity": "",
+   "evidence": ""
+  },
+  {
+   "id": "AN-03",
+   "title": "Switch to Amharic and back",
+   "steps": "Home → click አማ; open About; click EN",
+   "expected": "Amharic text and lang=\"am\"; the choice is kept on other pages; EN restores English",
+   "actual": "home lang am, heading \"ከተማችን፣ ቤታችን፣ ነገአችን።\"; about am; after EN en",
+   "status": "Passed",
+   "severity": "",
+   "evidence": "anc-03-amharic.png"
+  },
+  {
+   "id": "AN-04",
+   "title": "Untranslated English left in Amharic mode",
+   "steps": "Set Amharic; on each public page list visible text that still contains English words",
+   "expected": "No English text left (names, numbers and brands aside)",
+   "actual": "none",
+   "status": "Passed",
+   "severity": "",
+   "evidence": ""
+  },
+  {
+   "id": "AN-05",
+   "title": "Impact calculator",
+   "steps": "Home: type 2000; then 100; then -500",
+   "expected": "2000 → 8 sets of textbooks, 4 desks, 1 metre of drainage, 13% of a street light; 100 → 40% of textbooks; -500 → treated as 0",
+   "actual": "2000: 8 sets of textbooks for students 4 new school desks 1 metre of road drainage 13% of a solar street light… | 100: 40% of a set of textbooks for a student … | -500: 0% of a set of textbooks for a…",
+   "status": "Passed",
+   "severity": "",
+   "evidence": "anc-05-impact.png"
+  },
+  {
+   "id": "AN-06",
+   "title": "Campaign progress and countdown follow the live figures",
+   "steps": "Home: read the database figures (public_stats) and compare with the progress bar, percentage and countdown",
+   "expected": "Percentage = raised ÷ goal; bar width matches; countdown shown only when a deadline is set",
+   "actual": "database: raised 0 of 5000000 ETB, deadline null; page: 0%, bar 0%, countdown hidden",
+   "status": "Passed",
+   "severity": "",
+   "evidence": ""
+  },
+  {
+   "id": "AN-07",
+   "title": "Gallery filter and viewer",
+   "steps": "Gallery → Projects filter → open a photo → Next → Esc",
+   "expected": "Only Projects photos shown; viewer opens, moves, closes with Esc",
+   "actual": "filters: All/Landscapes/City life/Projects; 2 photos after filter (projects); viewer opened true, next changed photo true, Esc closed true",
+   "status": "Passed",
+   "severity": "",
+   "evidence": "anc-07-lightbox.png"
+  },
+  {
+   "id": "AN-08",
+   "title": "Copy bank account number",
+   "steps": "Donate → click the first Copy button",
+   "expected": "The account number is on the clipboard; button shows \"Copied ✓\"",
+   "actual": "clipboard matches the account number: true; button \"Copied ✓\"",
+   "status": "Passed",
+   "severity": "",
+   "evidence": ""
+  },
+  {
+   "id": "AN-09",
+   "title": "Donate QR code",
+   "steps": "Donate → QR code → Download",
+   "expected": "A QR code image; clicking Download saves a PNG",
+   "actual": "QR shown: true; download: ancharo-donate-qr.png",
+   "status": "Passed",
+   "severity": "",
+   "evidence": ""
+  },
+  {
+   "id": "AN-10",
+   "title": "Share links",
+   "steps": "Home → share buttons",
+   "expected": "WhatsApp, Telegram, Facebook and X links carry the address of the site being viewed",
+   "actual": "4 share links; all contain the site address: true",
+   "status": "Passed",
+   "severity": "",
+   "evidence": ""
+  },
+  {
+   "id": "AN-11",
+   "title": "Phone number validation on sign-in",
+   "steps": "Account → Sign in with phone \"abc\" and any password",
+   "expected": "\"Please check your phone number.\" and no request sent",
+   "actual": "message shown: true; auth requests sent: 0",
+   "status": "Passed",
+   "severity": "",
+   "evidence": ""
+  },
+  {
+   "id": "AN-12",
+   "title": "Sign-in with a wrong password",
+   "steps": "Account → Sign in with a phone number that has no account and any password",
+   "expected": "A clear message that the phone or password is wrong; the button usable again",
+   "actual": "Message: \"Wrong phone number or password.\"; button: Sign in (disabled false)",
+   "status": "Passed",
+   "severity": "",
+   "evidence": "live-anc-12-signin-wrong.png"
+  },
+  {
+   "id": "AN-13",
+   "title": "Live data loads from the database",
+   "steps": "Open Home, News and Gallery; record every request to the database",
+   "expected": "Each database request succeeds (2xx); no error shown on the page",
+   "actual": "12 database requests, 0 failed; tables/paths: /rest/v1/rpc/public_stats, /rest/v1/announcements, /rest/v1/rpc/public_projects, /rest/v1/rpc/public_supporters, /rest/v1/gallery_photos, /rest/v1/expenses",
+   "status": "Passed",
+   "severity": "",
+   "evidence": ""
+  },
+  {
+   "id": "AN-17",
+   "title": "Create an account, upload a receipt, admin review",
+   "steps": "Create an account, sign in, upload a receipt; review it in the admin panel",
+   "expected": "Account created; receipt shown as pending; admin can approve it",
+   "actual": "Not run: it would create an account and a receipt in the live database",
+   "status": "Blocked",
+   "severity": "",
+   "evidence": ""
+  },
+  {
+   "id": "AN-14",
+   "title": "Phone layout (390 px)",
+   "steps": "Open each public page at 390 × 844",
+   "expected": "No sideways scrolling; floating Donate button shown after scrolling",
+   "actual": "overflow: none on 7 pages; floating Donate button: true",
+   "status": "Passed",
+   "severity": "",
+   "evidence": "anc-13-mobile.png"
+  },
+  {
+   "id": "AN-15",
+   "title": "Console errors on the live site",
+   "steps": "Open each public page and record console errors",
+   "expected": "No JavaScript errors ",
+   "actual": "none",
+   "status": "Passed",
+   "severity": "",
+   "evidence": ""
+  },
+  {
+   "id": "AN-16",
+   "title": "Accessibility basics",
+   "steps": "Check every public page for lang, image alt text, labelled form fields and buttons",
+   "expected": "All present",
+   "actual": "none found",
+   "status": "Passed",
+   "severity": "",
+   "evidence": ""
+  }
+ ]
+}

@@ -330,7 +330,7 @@ def home():
   <div class="pgrid">{''.join(cards)}</div>
   <div class="btns center"><a class="btn primary" href="projects.html">All projects →</a></div>
   <p class="more-link center">Paid freelance client projects, with their test results: {", ".join(f'<a href="projects.html#{c["slug"]}">{esc(c["name"])}</a>' for c in C.CLIENT_WORK)}</p>
-  <p class="more-link center">Also built and tested locally (independent projects, separate from the test cycles): {", ".join(f'<a href="projects.html#{a["slug"]}">{esc(a["name"])}</a>' for a in C.MORE_APPS)}</p>
+  <p class="more-link center">Also built and tested, live and locally (independent projects, separate from the test cycles): {", ".join(f'<a href="projects.html#{a["slug"]}">{esc(a["name"])}</a>' for a in C.MORE_APPS)}</p>
 </div></section>
 
 <section id="featured"><div class="wrap">
@@ -1072,7 +1072,7 @@ def projects_list():
         if not q:
             return ""
         rows = "".join(f"<tr><td>{esc(k)}</td><td>{esc(v)}</td></tr>" for k, v in q["rows"])
-        bugs = "".join(f"<li><b>{esc(i)}</b> <span class='label {'fail' if sev == 'High' else 'block'}'>{esc(sev)}</span> {esc(t)}</li>" for i, sev, t in q["defects"])
+        bugs = "".join(f"<li><b>{esc(i)}</b> <span class='label {'fail' if sev in ('Critical', 'High') else 'block'}'>{esc(sev)}</span> {esc(t)}</li>" for i, sev, t in q["defects"])
         ev = "<div class='ev-grid client-ev'>" + "".join(tile(f, cap, cap.split(":")[0].split(" (")[0], "") for f, cap in q["shots"]) + "</div>"
         return (f"<p class='small muted'>{esc(q['scope'])}. Run on 16 Dec 2026; no defect fixed or retested yet.</p>"
                 f"<table class='mini client-res'><tbody>{rows}</tbody></table>"
@@ -1102,7 +1102,7 @@ def projects_list():
  <div class="plist-grid client-grid">{''.join(client_card(c) for c in C.CLIENT_WORK)}</div>
 </div></section>
 <section id="more-apps"><div class="wrap">
- {head("Independent projects", "More applications <em>I built</em>", "Independent projects: applications I built myself, not client work. I tested Ancharo, AFUR and the agro-processing ERP on 16 Dec 2026 by running each repository's code locally, and ran Xer Store's own test suite; the live deployments were not tested. These results are kept separate from the 15 Dec test cycle above and are not added to the totals on this site.")}
+ {head("Independent projects", "More applications <em>I built</em>", "Independent projects: applications I built myself, not client work. I tested Ancharo, AFUR and the agro-processing ERP on 16 Dec 2026, on the live sites and on a local copy of each with test data (for the features that would write to live data), and ran Xer Store's own test suite. These results are kept separate from the 15 Dec test cycle above and are not added to the totals on this site.")}
  <div class="plist-grid">{''.join(more_cards)}</div>
 </div></section>"""
     page("projects.html", "QA projects — Riham Awol", "QA projects tested by Riham Awol: TaskFlow, BevSupply, BrandAI, CineVault, Her Solution, PaySure and Yora Beauty, plus a simulated payment case study.", body, "projects.html")

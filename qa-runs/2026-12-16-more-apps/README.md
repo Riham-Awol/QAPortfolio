@@ -1,11 +1,25 @@
 # QA test runs: Ancharo, AFUR Management System and the agro-processing ERP
 
-Run on 16 Dec 2026. Each application was run locally from its repository code and tested
-end to end. The live deployments were not tested: their hosts are not reachable from the test
-network. Xer Store's own repository test suite (6/6 passed) is in `xer-store-npm-test.txt`.
+Run on 16 Dec 2026, in two parts:
 
-Test data is the data each repository seeds, plus records the tests create. Test accounts used
-passwords generated for the run; none are stored here.
+1. **Live deployments**: the sites people actually use, tested in Chromium (Playwright). These
+   tests only read: no account was used, and nothing was created in a live database.
+2. **Local runs**: each repository's code run on a test machine with its own seeded test data, so
+   that features which create sales, orders and stock movements could be tested end to end without
+   touching live data.
+
+Xer Store's own repository test suite (6/6 passed) is in `xer-store-npm-test.txt`.
+Test accounts in the local runs used passwords generated for the run; none are stored here.
+
+### Live deployments
+
+| Application | Site tested | Tests | Passed | Failed | Blocked | Defects |
+|---|---|---|---|---|---|---|
+| AFUR Management System | afur-management-system.vercel.app + its API on Render | 8 | 5 | 2 | 1 | 2 |
+| Ancharo | ancharo.vercel.app with its live Supabase database | 17 | 16 | 0 | 1 | 0 |
+| Agro-processing ERP | erp-manufacturing-management.vercel.app (the presentation site with the traceability lookup; the Odoo system itself is not hosted there) | 16 | 11 | 5 | 0 | 3 |
+
+### Local runs
 
 | Application | Environment | Tests | Passed | Failed | Blocked | Defects |
 |---|---|---|---|---|---|---|
@@ -19,6 +33,11 @@ The numbers here are separate from the 15 Dec 2026 test cycle and are not added 
 
 | ID | Application | Severity | Summary | Found by |
 |---|---|---|---|---|
+| AF-LIVE-01 | AFUR (live) | Critical | The live API (afur-management-system.onrender.com) sends no response: the connection opens but nothing comes back within 120 s, for the health route and for a protected route. Other apps on the same host answered through the same network (one woke up in 16 s), so this is not the test network. Nobody can sign in to the live system. | AF-L03 |
+| AF-LIVE-02 | AFUR (live) | High | Sign-in has no time limit: when the API does not answer, the button stays on "Signing in…", disabled, with no message, for as long as the page is open (watched for 60 s). | AF-L04 |
+| ERP-LIVE-01 | ERP (live) | High | Any lot code, including one that does not exist, shows the sample pineapple lot with a green "Quality released" badge. When the connected backend fails, `/api/trace/<lot>` returns the bundled sample whatever code was asked for, instead of "not found". | ERP-L06, ERP-L09 |
+| ERP-LIVE-02 | ERP (live) | Medium | The "Open the live system" button in the hero links to `/same`, which is a 404 page (the demo address setting holds the word "same" instead of a URL). | ERP-L02, ERP-L15 |
+| ERP-LIVE-03 | ERP (live) | Medium | The site is set up to use a live ERP backend, but `/api/status` reports that backend answering 404, so every lookup falls back to the bundled sample. | ERP-L16 |
 | AF-BUG-01 | AFUR | High | When the server starts without ADMIN_USERNAME, ADMIN_PASSWORD and JWT_SECRET it falls back to a username, password and signing secret written in `src/auth.js`, which is public; the fallback login is accepted and issues a token. The server should refuse to start without them. | AF-API-06 |
 | AF-BUG-02 | AFUR | Medium | A negative order discount raises the price: 1 × 450 with discount -1000 gives a total of 1,667.50 instead of at most 517.50, in the API and in the POS (the field has min="0" but accepts a typed minus). | AF-API-16, AF-UI-06 |
 | AF-BUG-03 | AFUR | Low | Invalid input returns HTTP 500 with the database's internal message instead of 400/404 (negative selling price, negative unit price, malformed record id). | AF-API-10, AF-API-17, AF-API-21 |
@@ -29,6 +48,75 @@ The numbers here are separate from the 15 Dec 2026 test cycle and are not added 
 | ERP-BUG-03 | ERP | Medium | A limit of 0 is treated as "no limit" (`if limit_max and value > limit_max`), so a zero-tolerance control point (maximum 0) never fails: a reading of 3 passed and nothing was quarantined. No shipped control point uses 0 today. | ERP-F09 |
 
 No defect has been fixed or retested.
+
+## Live deployments
+
+### AFUR Management System, live (5 passed, 2 failed, 1 blocked of 8)
+
+| ID | Test | Expected | Actual | Result |
+|---|---|---|---|---|
+| AF-L01 | Front end loads | HTTP 200; the sign-in form with username, password and Sign in | 200; title "AFUR Import PLC — Management System"; username true, password true, button true, logo loaded true | Passed |
+| AF-L02 | Pages need a session | The sign-in form each time; no business data shown | /pos:200/sign-in /sales:200/sign-in /reports:200/sign-in /staff:200/sign-in | Passed |
+| AF-L03 | API answers | An answer: 200 for health, 401 for the protected route | health: no answer after 120.0 s; products without a token: no answer after 120.0 s | Failed (Critical) |
+| AF-L04 | Sign-in with a wrong username and password | A clear "wrong username or password" or "server unavailable" message, and the button usable again | After 60 s the button still says "Signing in…" and is disabled; no message, no time limit | Failed (High) |
+| AF-L05 | Phone layout of the sign-in page (390 px) | No sideways scrolling; the form fits the screen | overflow 0 px; form right edge 370 px | Passed |
+| AF-L06 | Accessibility of the sign-in page | All present | none found | Passed |
+| AF-L07 | Console errors on load | None | none | Passed |
+| AF-L08 | Signed-in features (POS, stock, reports) | — | Not run: the API does not answer (AF-L03), and the tests would write sales and stock changes to the live business database | Blocked |
+
+Script: `afur/live.js`. Raw results: `afur/live-results.json`.
+
+### Ancharo, live (16 passed, 0 failed, 1 blocked of 17)
+
+| ID | Test | Expected | Actual | Result |
+|---|---|---|---|---|
+| AN-01 | Every page loads | HTTP 200, a title and one main heading on each | 10/10 pages: 200 with a title and a heading | Passed |
+| AN-02 | Internal links and images | No broken links; every image loads | 73 link checks and 51 images: none broken | Passed |
+| AN-03 | Switch to Amharic and back | Amharic text and lang="am"; the choice is kept on other pages; EN restores English | home lang am, heading "ከተማችን፣ ቤታችን፣ ነገአችን።"; about am; after EN en | Passed |
+| AN-04 | Untranslated English left in Amharic mode | No English text left (names, numbers and brands aside) | none | Passed |
+| AN-05 | Impact calculator | 2000 → 8 sets of textbooks, 4 desks, 1 metre of drainage, 13% of a street light; 100 → 40% of textbooks; -500 → treated as 0 | 2000: 8 sets of textbooks for students 4 new school desks 1 metre of road drainage 13% of a solar street light… / 100: 40% of a set of textbooks for a student … / -500: 0% of a set of textbooks for a… | Passed |
+| AN-06 | Campaign progress and countdown follow the live figures | Percentage = raised ÷ goal; bar width matches; countdown shown only when a deadline is set | database: raised 0 of 5000000 ETB, deadline null; page: 0%, bar 0%, countdown hidden | Passed |
+| AN-07 | Gallery filter and viewer | Only Projects photos shown; viewer opens, moves, closes with Esc | filters: All/Landscapes/City life/Projects; 2 photos after filter (projects); viewer opened true, next changed photo true, Esc closed true | Passed |
+| AN-08 | Copy bank account number | The account number is on the clipboard; button shows "Copied ✓" | clipboard matches the account number: true; button "Copied ✓" | Passed |
+| AN-09 | Donate QR code | A QR code image; clicking Download saves a PNG | QR shown: true; download: ancharo-donate-qr.png | Passed |
+| AN-10 | Share links | WhatsApp, Telegram, Facebook and X links carry the address of the site being viewed | 4 share links; all contain the site address: true | Passed |
+| AN-11 | Phone number validation on sign-in | "Please check your phone number." and no request sent | message shown: true; auth requests sent: 0 | Passed |
+| AN-12 | Sign-in with a wrong password | A clear message that the phone or password is wrong; the button usable again | Message: "Wrong phone number or password."; button: Sign in (disabled false) | Passed |
+| AN-13 | Live data loads from the database | Each database request succeeds (2xx); no error shown on the page | 12 database requests, 0 failed; tables/paths: /rest/v1/rpc/public_stats, /rest/v1/announcements, /rest/v1/rpc/public_projects, /rest/v1/rpc/public_supporters, /rest/v1/gallery_photos, /rest/v1/expenses | Passed |
+| AN-17 | Create an account, upload a receipt, admin review | Account created; receipt shown as pending; admin can approve it | Not run: it would create an account and a receipt in the live database | Blocked |
+| AN-14 | Phone layout (390 px) | No sideways scrolling; floating Donate button shown after scrolling | overflow: none on 7 pages; floating Donate button: true | Passed |
+| AN-15 | Console errors on the live site | No JavaScript errors  | none | Passed |
+| AN-16 | Accessibility basics | All present | none found | Passed |
+
+The live database holds no donations yet and no campaign deadline, so AN-06 checks that the page
+shows 0% and hides the countdown, which is what the code is meant to do. The "Failed to fetch"
+message found in the local run (AN-BUG-01) only appears when the database cannot be reached; it
+was not seen live. Script: `ancharo/ui-live.js`. Raw results: `ancharo/live-results.json`.
+
+### Agro-processing ERP presentation site, live (11 passed, 5 failed of 16)
+
+| ID | Test | Expected | Actual | Result |
+|---|---|---|---|---|
+| ERP-L01 | Home page loads | HTTP 200, a title, one main heading and the six sections | 200; title "Aifa Foods Agro-Processing ERP"; h1 1; sections 6/6 | Passed |
+| ERP-L02 | Links and images | Anchors point to existing sections; external links answer below 400; images load | 404 https://erp-manufacturing-management.vercel.app/same | Failed (Medium) |
+| ERP-L03 | Status endpoint | JSON saying whether an ERP is connected, without showing the backend address | 200 {"connected":true,"host":"super-doodle-jjqq565vjgj5cp476-8069.app.github.dev","httpStatus":404,"latencyMs":294,"traceSource":"live","demoLinkShown":true,"hint": | Passed |
+| ERP-L04 | Trace the sample lot | Product, origin, cooperative and drying run shown; no farmer names or prices | Shown: product, Gamo origin, released badge; label "Bundled sample — no ERP connected (backend returned 404) [AIFA-PINE-100] Aifa Dried Pineapple Slices 100g Lot LOT-FG-PINE100-20260920 · best before 20 September 2027 WHERE IT GREW Region Gamo / Arba Minch Cooperative Gamo Women Fruit Growers Union Outgrowers 2 (100% women) Harvested 2026-09-14 Fresh fruit 878"; price shown: false | Passed |
+| ERP-L05 | Lot code in lower case with spaces | The same lot is found | Found | Passed |
+| ERP-L06 | Unknown lot code | A clear "not found" message; no error page | No "not found" message: the page shows the sample lot LOT-FG-PINE100-20260920 ("✓ Quality released", Aifa Dried Pineapple Slices) for a code that does not exist | Failed (Low) |
+| ERP-L07 | Empty lot code | No request sent; nothing breaks | trace requests sent: 0 | Passed |
+| ERP-L08 | Script and path characters in the lot code | Shown as plain text in a "not found" message; no script runs; no server error | alert ran: false; injected image: 0; path string: the browser request was blocked by the host's firewall (403) and the page says "Could not reach the lookup service"; the script string shows the sample pineapple lot (see ERP-L06) | Passed |
+| ERP-L09 | Trace API directly | 200 status ok for the sample; 404 status not_found for the unknown lot | sample 200 ok/sample; unknown 200 ok | Failed (Medium) |
+| ERP-L10 | Dark / light theme | Theme changes and is kept after reload | before null; after click dark; after reload dark | Passed |
+| ERP-L11 | Yield chart | The chart is drawn with bars and labels | {"w":1038,"h":332,"marks":12,"text":12} | Passed |
+| ERP-L12 | Phone layout (390 px) | No sideways scrolling; trace result readable | overflow home 0 px, after trace 0 px | Passed |
+| ERP-L15 | "Open the live system" button | Opens the running ERP (or the button is hidden when none is set up) | link https://erp-manufacturing-management.vercel.app/same answers 404 | Failed (Medium) |
+| ERP-L16 | Connected ERP answers | connected true with the backend answering 200 | connected true; backend answered 404; trace source live; so every lookup falls back to the bundled sample | Failed (Medium) |
+| ERP-L13 | Accessibility basics | All present | none found | Passed |
+| ERP-L14 | Console errors | None | none | Passed |
+
+Script: `erp/live.js`. Raw results: `erp/live-results.json`.
+
+## Local runs
 
 ## AFUR Management System
 

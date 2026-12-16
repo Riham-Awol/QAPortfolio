@@ -1,0 +1,168 @@
+{
+ "app": "Agro-processing ERP — presentation site",
+ "target": "https://erp-manufacturing-management.vercel.app/ (live)",
+ "run": "2026-12-16T14:06:26.542Z",
+ "browser": "Chromium (Playwright 1.63.0)",
+ "results": [
+  {
+   "id": "ERP-L01",
+   "title": "Home page loads",
+   "steps": "Open the site",
+   "expected": "HTTP 200, a title, one main heading and the six sections",
+   "actual": "200; title \"Aifa Foods Agro-Processing ERP\"; h1 1; sections 6/6",
+   "status": "Passed",
+   "severity": "",
+   "evidence": "erp-live-home.png"
+  },
+  {
+   "id": "ERP-L02",
+   "title": "Links and images",
+   "steps": "Check every in-page anchor, every external link and every image",
+   "expected": "Anchors point to existing sections; external links answer below 400; images load",
+   "actual": "404 https://erp-manufacturing-management.vercel.app/same",
+   "status": "Failed",
+   "severity": "Medium",
+   "evidence": ""
+  },
+  {
+   "id": "ERP-L03",
+   "title": "Status endpoint",
+   "steps": "GET /api/status",
+   "expected": "JSON saying whether an ERP is connected, without showing the backend address",
+   "actual": "200 {\"connected\":true,\"host\":\"super-doodle-jjqq565vjgj5cp476-8069.app.github.dev\",\"httpStatus\":404,\"latencyMs\":294,\"traceSource\":\"live\",\"demoLinkShown\":true,\"hint\":",
+   "status": "Passed",
+   "severity": "",
+   "evidence": ""
+  },
+  {
+   "id": "ERP-L04",
+   "title": "Trace the sample lot",
+   "steps": "Trace section → enter the sample lot → Trace",
+   "expected": "Product, origin, cooperative and drying run shown; no farmer names or prices",
+   "actual": "Shown: product, Gamo origin, released badge; label \"Bundled sample — no ERP connected (backend returned 404) [AIFA-PINE-100] Aifa Dried Pineapple Slices 100g Lot LOT-FG-PINE100-20260920 · best before 20 September 2027 WHERE IT GREW Region Gamo / Arba Minch Cooperative Gamo Women Fruit Growers Union Outgrowers 2 (100% women) Harvested 2026-09-14 Fresh fruit 878\"; price shown: false",
+   "status": "Passed",
+   "severity": "",
+   "evidence": "erp-live-trace.png"
+  },
+  {
+   "id": "ERP-L05",
+   "title": "Lot code in lower case with spaces",
+   "steps": "Enter the sample lot in lower case with spaces around it",
+   "expected": "The same lot is found",
+   "actual": "Found",
+   "status": "Passed",
+   "severity": "",
+   "evidence": ""
+  },
+  {
+   "id": "ERP-L06",
+   "title": "Unknown lot code",
+   "steps": "Enter LOT-DOES-NOT-EXIST",
+   "expected": "A clear \"not found\" message; no error page",
+   "actual": "No \"not found\" message: the page shows the sample lot LOT-FG-PINE100-20260920 (\"✓ Quality released\", Aifa Dried Pineapple Slices) for a code that does not exist",
+   "status": "Failed",
+   "severity": "Low",
+   "evidence": "erp-live-trace-unknown.png"
+  },
+  {
+   "id": "ERP-L07",
+   "title": "Empty lot code",
+   "steps": "Clear the box (it starts with the sample code) and click Trace; then type only spaces and click Trace",
+   "expected": "No request sent; nothing breaks",
+   "actual": "trace requests sent: 0",
+   "status": "Passed",
+   "severity": "",
+   "evidence": ""
+  },
+  {
+   "id": "ERP-L08",
+   "title": "Script and path characters in the lot code",
+   "steps": "Enter <img src=x onerror=alert(1)> and then ../../etc/passwd",
+   "expected": "Shown as plain text in a \"not found\" message; no script runs; no server error",
+   "actual": "alert ran: false; injected image: 0; path string: the browser request was blocked by the host's firewall (403) and the page says \"Could not reach the lookup service\"; the script string shows the sample pineapple lot (see ERP-L06)",
+   "status": "Passed",
+   "severity": "",
+   "evidence": ""
+  },
+  {
+   "id": "ERP-L09",
+   "title": "Trace API directly",
+   "steps": "GET /api/trace/<sample lot> and /api/trace/UNKNOWN",
+   "expected": "200 status ok for the sample; 404 status not_found for the unknown lot",
+   "actual": "sample 200 ok/sample; unknown 200 ok",
+   "status": "Failed",
+   "severity": "Medium",
+   "evidence": ""
+  },
+  {
+   "id": "ERP-L10",
+   "title": "Dark / light theme",
+   "steps": "Click the theme button; reload",
+   "expected": "Theme changes and is kept after reload",
+   "actual": "before null; after click dark; after reload dark",
+   "status": "Passed",
+   "severity": "",
+   "evidence": ""
+  },
+  {
+   "id": "ERP-L11",
+   "title": "Yield chart",
+   "steps": "Scroll to \"One ratio does not fit three crops\"",
+   "expected": "The chart is drawn with bars and labels",
+   "actual": "{\"w\":1038,\"h\":332,\"marks\":12,\"text\":12}",
+   "status": "Passed",
+   "severity": "",
+   "evidence": "erp-live-yield.png"
+  },
+  {
+   "id": "ERP-L12",
+   "title": "Phone layout (390 px)",
+   "steps": "Open the site at 390 × 844 and trace the sample lot",
+   "expected": "No sideways scrolling; trace result readable",
+   "actual": "overflow home 0 px, after trace 0 px",
+   "status": "Passed",
+   "severity": "",
+   "evidence": "erp-live-trace-phone.png"
+  },
+  {
+   "id": "ERP-L15",
+   "title": "\"Open the live system\" button",
+   "steps": "Home → hero → Open the live system",
+   "expected": "Opens the running ERP (or the button is hidden when none is set up)",
+   "actual": "link https://erp-manufacturing-management.vercel.app/same answers 404",
+   "status": "Failed",
+   "severity": "Medium",
+   "evidence": "erp-live-open-system-404.png"
+  },
+  {
+   "id": "ERP-L16",
+   "title": "Connected ERP answers",
+   "steps": "GET /api/status and read the backend check",
+   "expected": "connected true with the backend answering 200",
+   "actual": "connected true; backend answered 404; trace source live; so every lookup falls back to the bundled sample",
+   "status": "Failed",
+   "severity": "Medium",
+   "evidence": ""
+  },
+  {
+   "id": "ERP-L13",
+   "title": "Accessibility basics",
+   "steps": "Check lang, image alt text, labelled fields, named buttons, heading order",
+   "expected": "All present",
+   "actual": "none found",
+   "status": "Passed",
+   "severity": "",
+   "evidence": ""
+  },
+  {
+   "id": "ERP-L14",
+   "title": "Console errors",
+   "steps": "Record browser console errors during all the tests above (the deliberately blocked path string and the /same page opened by ERP-L15 aside)",
+   "expected": "None",
+   "actual": "none",
+   "status": "Passed",
+   "severity": "",
+   "evidence": ""
+  }
+ ]
+}

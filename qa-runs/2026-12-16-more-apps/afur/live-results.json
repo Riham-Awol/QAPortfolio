@@ -1,0 +1,88 @@
+{
+ "app": "AFUR Management System",
+ "target": "https://afur-management-system.vercel.app/ and https://afur-management-system.onrender.com (live)",
+ "run": "2026-12-16T14:05:21.346Z",
+ "browser": "Chromium (Playwright 1.63.0)",
+ "results": [
+  {
+   "id": "AF-L01",
+   "title": "Front end loads",
+   "steps": "Open the site",
+   "expected": "HTTP 200; the sign-in form with username, password and Sign in",
+   "actual": "200; title \"AFUR Import PLC — Management System\"; username true, password true, button true, logo loaded true",
+   "status": "Passed",
+   "severity": "",
+   "evidence": "afur-live-login.png"
+  },
+  {
+   "id": "AF-L02",
+   "title": "Pages need a session",
+   "steps": "Without signing in, open /pos, /sales, /reports and /staff directly",
+   "expected": "The sign-in form each time; no business data shown",
+   "actual": "/pos:200/sign-in /sales:200/sign-in /reports:200/sign-in /staff:200/sign-in",
+   "status": "Passed",
+   "severity": "",
+   "evidence": ""
+  },
+  {
+   "id": "AF-L03",
+   "title": "API answers",
+   "steps": "From the site, request the API health route and a protected route, waiting up to 120 s each (free hosting can take time to wake)",
+   "expected": "An answer: 200 for health, 401 for the protected route",
+   "actual": "health: no answer after 120.0 s; products without a token: no answer after 120.0 s",
+   "status": "Failed",
+   "severity": "Critical",
+   "evidence": ""
+  },
+  {
+   "id": "AF-L04",
+   "title": "Sign-in with a wrong username and password",
+   "steps": "Enter a made-up username and password; click Sign in; wait 60 s",
+   "expected": "A clear \"wrong username or password\" or \"server unavailable\" message, and the button usable again",
+   "actual": "After 60 s the button still says \"Signing in…\" and is disabled; no message, no time limit",
+   "status": "Failed",
+   "severity": "High",
+   "evidence": "afur-live-signin-hangs.png"
+  },
+  {
+   "id": "AF-L05",
+   "title": "Phone layout of the sign-in page (390 px)",
+   "steps": "Open the site at 390 × 844",
+   "expected": "No sideways scrolling; the form fits the screen",
+   "actual": "overflow 0 px; form right edge 370 px",
+   "status": "Passed",
+   "severity": "",
+   "evidence": "afur-live-login-phone.png"
+  },
+  {
+   "id": "AF-L06",
+   "title": "Accessibility of the sign-in page",
+   "steps": "Check lang, labels, alt text, button name",
+   "expected": "All present",
+   "actual": "none found",
+   "status": "Passed",
+   "severity": "",
+   "evidence": ""
+  },
+  {
+   "id": "AF-L07",
+   "title": "Console errors on load",
+   "steps": "Record console errors while opening the sign-in page and the protected routes",
+   "expected": "None",
+   "actual": "none",
+   "status": "Passed",
+   "severity": "",
+   "evidence": ""
+  },
+  {
+   "id": "AF-L08",
+   "title": "Signed-in features (POS, stock, reports)",
+   "steps": "Sign in and repeat the local API and UI tests on the live system",
+   "expected": "—",
+   "actual": "Not run: the API does not answer (AF-L03), and the tests would write sales and stock changes to the live business database",
+   "status": "Blocked",
+   "severity": "",
+   "evidence": ""
+  }
+ ]
+}

@@ -65,9 +65,9 @@ A frontend development background (Tofi Technologies) helps me understand where 
 <ul>{''.join(f'<li>{e(q)}</li>' for q in tofi['dev'])}<li>Took part in code reviews</li></ul>
 <h2>Freelance Client Projects</h2>
 <p class="meta">Paid client work. Results: {SITE}projects.html#client-work</p>
-<h3>QA Tester — 5C Mentorship (mentorship marketplace)</h3><p class="meta">Test runs 2–13 October 2026 · Playwright, Selenium, Postman/Newman, k6, OWASP ZAP, GitHub Actions</p>
+<h3>QA Tester — 5C Mentorship (mentorship marketplace)</h3><p class="meta">April – December 2026 (test runs 2–13 Oct) · Playwright, Selenium, Postman/Newman, k6, OWASP ZAP, GitHub Actions</p>
 <ul>{''.join(f'<li>{e(q)}</li>' for q in c5['qa'][:3])}</ul>
-<h3>QA Tester — Matrimonial platform (bilingual, multi-site)</h3><p class="meta">CI run 27 November 2026 · Playwright, Selenium, Postman/Newman, k6, OWASP ZAP</p>
+<h3>QA Tester — Matrimonial platform (bilingual, multi-site)</h3><p class="meta">August – December 2026 (CI run 27 Nov) · Playwright, Selenium, Postman/Newman, k6, OWASP ZAP</p>
 <ul>{''.join(f'<li>{e(q)}</li>' for q in mat['qa'][:2])}</ul>
 <h2>Independent QA Projects</h2>
 <p class="meta">Web applications I developed and tested independently to demonstrate my QA skills; not client work.</p>
