@@ -123,7 +123,7 @@ def page(rel, title, desc, body, current, scripts=("main.js",), data=False):
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header"><div class="wrap">
-  <a class="logo" href="{pre}index.html">Riham <span>· QA</span></a>
+  <a class="logo" href="{pre}index.html"><img class="logo-mark" src="{pre}assets/img/favicon-192.png" alt="" width="28" height="28">Riham <span>· QA</span></a>
   <button class="nav-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
   <nav class="nav" id="nav" aria-label="Main"><ul>{nav}<li class="nav-cv"><a href="{pre}{CV}" download>CV ↓</a></li><li class="nav-hire"><a href="{pre}contact.html#hire">Hire me</a></li></ul></nav>
 </div></header>
@@ -288,7 +288,7 @@ def home():
   <div class="stats">
     <div class="stat"><b>{N}</b><span>UI test cases executed on 5 live apps: {P} passed, {F} failed ({round(100 * P / N)}%)</span></div>
     <div class="stat"><b>{len(BUGS)}</b><span>defects reported: {len(MAIN_BUGS)} in the main cycle, {len(FU_BUGS)} in the follow-up session ({sev_counts['Critical']} critical, {sev_counts['Major']} major, {sev_counts['Medium']} medium, {sev_counts['Minor']} minor)</span></div>
-    <div class="stat"><b>{len(API)}</b><span>API checks on two back ends: {API_P} passed</span></div>
+    <div class="stat"><b>{len(API)}</b><span>API checks on two back ends: {API_P} passed, {len(API) - API_P} failed with server errors (500)</span></div>
     <div class="stat"><b>{RB_OK}/{len(RBAC)}</b><span>role-based access checks on TaskFlow matched the expected access (follow-up session)</span></div>
   </div>
   <p class="source">Main cycle and same-day follow-up session on the live production sites, 15 Dec 2026, counted separately. Scripts and raw results: <a href="{RUNS}" target="_blank" rel="noopener">qa-runs/2026-12-15</a>. <a href="dashboard.html">Open the dashboard →</a></p>

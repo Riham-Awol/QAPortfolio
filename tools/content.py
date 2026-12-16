@@ -32,7 +32,7 @@ EXPERIENCE = [
       kind="Dev + QA", tech=["Next.js", "React", "Node.js", "PostgreSQL", "MySQL", "Prisma", "Vitest", "Playwright"],
       qa=["Wrote phase test reports for PaySure: integration 145/145 and receipt-upload E2E 24/24 (Phase 5, 2 Dec 2026)",
           "Found a boundary defect in PaySure (a sub-cent amount, 1500.001, crashed verification) and a chart that drew no lines",
-          "Built a 61-test Playwright suite for Yora Beauty (booking, billing, roles, accessibility, responsive)"],
+          "Wrote a 61-test Playwright suite for Yora Beauty (booking, billing, roles, accessibility, responsive); written, not yet executed, so it has no results"],
       dev=["Built TaskFlow, BevSupply, BrandAI, CineVault, PaySure and Yora Beauty"], helps="",
       deliver=["Phase test reports in the PaySure repository", "Automated suites in CI"], proof="github.com/Riham-Awol/NehasPay"),
  dict(type="Internship", org="WeTech PLC", role="Software Engineering Intern (Das Homes Call Center project)", when="2026",

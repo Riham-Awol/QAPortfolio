@@ -97,6 +97,19 @@ def build(H, root):
  </article>
 </div></section>"""
 
+    # severity, priority, impact and retest: taken from the defect records and case studies only; nothing is marked fixed
+    blink = lambda i: f'<a href="defects.html#{i}">{i}</a>'
+    assert all(b["status"] == "New" for b in BUGS), "a defect changed status: update the retest text on QA in practice"
+    dec_rows = [(f"<b>{blink(i)}</b><br><small>{esc(bug[i]['project'])}</small>", f"<b>{bug[i]['severity']}</b>: {esc(bug[i]['why'].split(': ', 1)[-1])}", f"<b>{bug[i]['priority']}</b>", esc(bug[i]["impact"]))
+                for i in ["BUG-01", "BUG-02", "BUG-03", "BUG-05"]]
+    ret_rows = [(blink(c["bug"]), esc(c["project"]), esc(c["retest"])) for c in H.C.CASES if c.get("bug")]
+    decide_html = f"""<h3 class="subhead">Severity, priority and user impact</h3>
+ <p class="small muted">Severity is how badly users are hurt; priority is the order in which to fix. I set them separately, so BUG-03 is Medium severity but P1. One recorded defect per severity level:</p>
+ {table(["Defect", "Severity and why", "Priority", "User impact"], dec_rows, "mini tri-dec")}
+ <h3 class="subhead">Retest and regression after a fix</h3>
+ <p class="small muted">No fix has been deployed for any of the {len(BUGS)} defects, so none has been retested and none is marked as fixed. The retest is planned in advance; after it passes, I re-run the <a href="docs/Regression-Checklist.html">regression checklist</a> so the fix does not break something that worked before.</p>
+ {table(["Defect", "Project", "Planned retest (not yet run)"], ret_rows, "mini")}"""
+
     # ------------------------------------------------------------------ 2 triage
     CLS = [("Confirmed defect", "Reproduced, isolated, and the application behaves against its requirement. Only now is it reported as a bug."),
            ("Environment blocker", "The test environment (network, machine, browser setup) stops the test; the app itself may be fine."),
@@ -164,6 +177,7 @@ def build(H, root):
  <div class="slide"><h3>Classifications I use</h3>{table(["Classification", "Meaning"], [(f"<b>{a}</b>", b) for a, b in CLS], "mini")}</div>
  <h3 class="subhead">Real investigations</h3>
  <div class="grid g2 tri-grid">{"".join(inv(d) for d in TRI)}</div>
+ {decide_html}
  <div class="btns tri-dl"><a class="btn primary" href="{H.SAMPLE_BUG}" download>Download Sample Bug Report</a><a class="btn" href="defects.html">All bug reports</a></div>
  <p class="small muted">The PDF is a real defect from this run (BUG-02, BevSupply bulk pricing) written up as a full bug report with screenshot evidence.</p>
  <h3 class="subhead">Samples</h3>

@@ -24,12 +24,12 @@
 <meta name="twitter:title" content="QA in practice: exploratory, triage, roles, accessibility, DevTools — Riham Awol">
 <meta name="twitter:description" content="Real exploratory session, bug triage, role-based access matrix, basic accessibility checks and DevTools investigation on live web apps.">
 <meta name="twitter:image" content="https://riham-awol.github.io/QAPortfolio/assets/img/og-image.png">
-<link rel="stylesheet" href="assets/css/style.css?v=d14f3667">
+<link rel="stylesheet" href="assets/css/style.css?v=92649bfa">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header"><div class="wrap">
-  <a class="logo" href="index.html">Riham <span>· QA</span></a>
+  <a class="logo" href="index.html"><img class="logo-mark" src="assets/img/favicon-192.png" alt="" width="28" height="28">Riham <span>· QA</span></a>
   <button class="nav-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
   <nav class="nav" id="nav" aria-label="Main"><ul><li><a href="index.html">Home</a></li><li><a href="projects.html">Projects</a></li><li><a href="work.html">Testing work</a></li><li><a href="qa-practice.html" aria-current=page class=active>QA in practice</a></li><li><a href="test-cases.html">Test cases</a></li><li><a href="defects.html">Bug reports</a></li><li><a href="skills.html">Skills</a></li><li><a href="docs.html">QA docs</a></li><li><a href="services.html">Services</a></li><li><a href="contact.html">Contact</a></li><li class="nav-cv"><a href="assets/docs/Riham-Awol-QA-CV.pdf" download>CV ↓</a></li><li class="nav-hire"><a href="contact.html#hire">Hire me</a></li></ul></nav>
 </div></header>
@@ -94,6 +94,12 @@
 <h3>Two tabs submit the same project at the same moment</h3><dl class="kv">
 <dt>Description</dt><dd>Two tabs submitted the same name and code. One project was created; the second tab stayed on the form with no message.</dd><dt>Reproduction attempts</dt><dd>One attempt.</dd><dt>Environment</dt><dd>TaskFlow production, Chromium 158, desktop 1366×900, 15 Dec 2026</dd>
 <dt>Reproducible?</dt><dd>Not yet repeated.</dd><dt>Investigation</dt><dd>No duplicate data was created, which is the important part. Whether the missing message is a defect depends on how duplicates are meant to be reported.</dd><dt>Classification</dt><dd><b>Needs further investigation</b></dd><dt>Conclusion</dt><dd>Repeat several times and check the expected behaviour with the developer before reporting.</dd></dl></article></div>
+ <h3 class="subhead">Severity, priority and user impact</h3>
+ <p class="small muted">Severity is how badly users are hurt; priority is the order in which to fix. I set them separately, so BUG-03 is Medium severity but P1. One recorded defect per severity level:</p>
+ <div class="table-wrap"><table class="mini tri-dec"><thead><tr><th>Defect</th><th>Severity and why</th><th>Priority</th><th>User impact</th></tr></thead><tbody><tr><td><b><a href="defects.html#BUG-01">BUG-01</a></b><br><small>BevSupply</small></td><td><b>Critical</b>: the core purchase flow fails for every user, every time, with no workaround.</td><td><b>P0</b></td><td>No customer can sign in or register, so nobody can place an order. The shop still looks normal because the storefront falls back to a built-in catalogue, which hides the outage.</td></tr><tr><td><b><a href="defects.html#BUG-02">BUG-02</a></b><br><small>BevSupply</small></td><td><b>Major</b>: money is calculated wrongly for an advertised feature; there is a workaround only in the sense of not buying in bulk.</td><td><b>P1</b></td><td>Wholesale customers pay the base price although a lower bulk price is advertised; on 240+ units the overcharge grows. Risk of complaints and refunds.</td></tr><tr><td><b><a href="defects.html#BUG-03">BUG-03</a></b><br><small>TaskFlow</small></td><td><b>Medium</b>: a safety net is broken; the product works and tests can still be run by hand.</td><td><b>P1</b></td><td>No direct user impact today, but E2E and Docker checks have not run since 10 Dec, so regressions can reach production unnoticed.</td></tr><tr><td><b><a href="defects.html#BUG-05">BUG-05</a></b><br><small>BevSupply</small></td><td><b>Minor</b>: cosmetic, no function affected.</td><td><b>P3</b></td><td>On a narrow window the page can be nudged 4 px sideways, which feels loose on touch screens.</td></tr></tbody></table></div>
+ <h3 class="subhead">Retest and regression after a fix</h3>
+ <p class="small muted">No fix has been deployed for any of the 9 defects, so none has been retested and none is marked as fixed. The retest is planned in advance; after it passes, I re-run the <a href="docs/Regression-Checklist.html">regression checklist</a> so the fix does not break something that worked before.</p>
+ <div class="table-wrap"><table class="mini"><thead><tr><th>Defect</th><th>Project</th><th>Planned retest (not yet run)</th></tr></thead><tbody><tr><td><a href="defects.html#BUG-02">BUG-02</a></td><td>BevSupply</td><td>After the fix: 5, 6, 47, 48, 239, 240 units on the product page and in the cart, plus a coupon on top of a tier price.</td></tr><tr><td><a href="defects.html#BUG-01">BUG-01</a></td><td>BevSupply</td><td>API-02, -03, -04 and -08 return their expected codes; sign-in with a real test account succeeds; E-10 passes.</td></tr><tr><td><a href="defects.html#BUG-07">BUG-07</a></td><td>CineVault</td><td>20 fresh loads with no #418 error after the fix.</td></tr><tr><td><a href="defects.html#BUG-06">BUG-06</a></td><td>BrandAI</td><td>Next push: both jobs green.</td></tr></tbody></table></div>
  <div class="btns tri-dl"><a class="btn primary" href="assets/docs/sample-bug-report.pdf" download>Download Sample Bug Report</a><a class="btn" href="defects.html">All bug reports</a></div>
  <p class="small muted">The PDF is a real defect from this run (BUG-02, BevSupply bulk pricing) written up as a full bug report with screenshot evidence.</p>
  <h3 class="subhead">Samples</h3>
@@ -191,6 +197,6 @@ Console: Error: Minified React error #441; visit https://react.dev/errors/441 fo
 <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Enlarged screenshot">
   <button class="close">Close ✕</button><figure><img alt=""><figcaption></figcaption></figure></div>
 <div class="tip" id="tip" role="status" aria-live="polite" hidden></div>
-<script src="assets/js/main.js?v=d14f3667"></script>
+<script src="assets/js/main.js?v=92649bfa"></script>
 </body>
 </html>
