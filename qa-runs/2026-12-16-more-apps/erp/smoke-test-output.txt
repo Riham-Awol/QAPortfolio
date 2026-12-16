@@ -1,0 +1,15 @@
+  PASS   All seven modules installed             7/7
+  PASS   Nine security personas present          9/9
+  PASS   Crop master populated                   3 crop(s)
+  PASS   Crop yield standards are sane           
+  PASS   Tomato ratio is crop-specific (>12:1)   14.6 : 1
+  PASS   HACCP control points loaded             9 point(s), 7 blocking
+  PASS   Every CCP blocks release                4 CCP(s)
+  PASS   Lot and document sequences present      
+  PASS   Company currency is ETB                 
+  PASS   Farm-gate lots created                  5 batch(es) stocked
+  PASS   Genealogy resolves to the farm gate     1 lot(s) with resolved origin
+  PASS   Recall trace reaches distribution       2 line(s) across 1 recall(s)
+  PASS   KPI snapshots built                     24 snapshot(s)
+  PASS   Quarantine gate is holding stock        1 run(s) blocked from packing
+  14 passed, 0 failed, 0 skipped

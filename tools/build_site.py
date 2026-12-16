@@ -330,7 +330,7 @@ def home():
   <div class="pgrid">{''.join(cards)}</div>
   <div class="btns center"><a class="btn primary" href="projects.html">All projects →</a></div>
   <p class="more-link center">Paid freelance client projects, with their test results: {", ".join(f'<a href="projects.html#{c["slug"]}">{esc(c["name"])}</a>' for c in C.CLIENT_WORK)}</p>
-  <p class="more-link center">Also built (independent projects, not part of the test cycles): {", ".join(f'<a href="projects.html#{a["slug"]}">{esc(a["name"])}</a>' for a in C.MORE_APPS)}</p>
+  <p class="more-link center">Also built and tested locally (independent projects, separate from the test cycles): {", ".join(f'<a href="projects.html#{a["slug"]}">{esc(a["name"])}</a>' for a in C.MORE_APPS)}</p>
 </div></section>
 
 <section id="featured"><div class="wrap">
@@ -1067,15 +1067,25 @@ def projects_list():
 <div class="plist-body"><span class="kind">Case study · simulated system</span><h2 class="deck-h"><a href="fintech-qa.html">PaySim payment QA</a></h2><p>A payment API I built for practice, with planted defects, tested with Playwright, Postman/Newman and SQL. No real gateway and no real data; the runs and their results are real.</p>
 <p class="small"><span class='label fail'>{S['ps_v10_passed']}/{S['ps_tests']} on v1.0</span> <span class='label pass'>{S['ps_v11_passed']}/{S['ps_tests']} on v1.1</span></p>
 <div class="links"><a class="btn sm primary" href="fintech-qa.html">Case study →</a></div></div></article>""")
+    def more_qa(a):
+        q = a.get("qa")
+        if not q:
+            return ""
+        rows = "".join(f"<tr><td>{esc(k)}</td><td>{esc(v)}</td></tr>" for k, v in q["rows"])
+        bugs = "".join(f"<li><b>{esc(i)}</b> <span class='label {'fail' if sev == 'High' else 'block'}'>{esc(sev)}</span> {esc(t)}</li>" for i, sev, t in q["defects"])
+        ev = "<div class='ev-grid client-ev'>" + "".join(tile(f, cap, cap.split(":")[0].split(" (")[0], "") for f, cap in q["shots"]) + "</div>"
+        return (f"<p class='small muted'>{esc(q['scope'])}. Run on 16 Dec 2026; no defect fixed or retested yet.</p>"
+                f"<table class='mini client-res'><tbody>{rows}</tbody></table>"
+                f"<p class='small'><b>Defects reported</b></p><ul class='tight small more-bugs'>{bugs}</ul>{ev}")
     more_cards = [f"""<article class="slide plist more-app" id="{a['slug']}"><a class="cover" href="{a['repo']}" target="_blank" rel="noopener"><img src="assets/evidence/{a['cover']}"{dims("assets/evidence/" + a['cover'])} alt="{esc(a['name'])}: screenshot of the repository code running locally" loading="lazy"></a>
 <div class="plist-body"><span class="kind">Independent project · {esc(a['kind'])}</span><h2 class="deck-h">{esc(a['name'])}</h2><p>{esc(a['overview'])}</p>
 <ul class="tight">{''.join(f'<li>{esc(f)}</li>' for f in a['features'])}</ul>
 <ul class="tags">{''.join(f'<li>{esc(t)}</li>' for t in a['tech'])}</ul>
-<p class="small"><span class="label {a['status'][0]}">{esc(a['status'][1])}</span>{f' <a href="{GH}/blob/main/{a["evidence"]}" target="_blank" rel="noopener">Test output →</a>' if a['evidence'] else ''}</p>
+<p class="small"><span class="label {a['status'][0]}">{esc(a['status'][1])}</span>{f' <a href="{GH}/blob/main/{a["evidence"]}" target="_blank" rel="noopener">{"Test report →" if a.get("qa") else "Test output →"}</a>' if a['evidence'] else ''}</p>{more_qa(a)}
 <div class="links">{ext(a['repo'], 'Repository')}{(' ' + ext(a['live'], 'Live site')) if a['live'] else ''}</div></div></article>""" for a in C.MORE_APPS]
     def client_card(c):
-        cover = (f'<a class="cover" href="{c["live"]}" target="_blank" rel="noopener"><img src="assets/evidence/{c["cover"]}"{dims("assets/evidence/" + c["cover"])} alt="{esc(c["cover_alt"])}" loading="lazy"></a>'
-                 if c["cover"] else "")
+        img = f'<img src="assets/evidence/{c["cover"]}"{dims("assets/evidence/" + c["cover"])} alt="{esc(c["cover_alt"])}" loading="lazy">' if c["cover"] else ""
+        cover = (f'<a class="cover" href="{c["live"]}" target="_blank" rel="noopener">{img}</a>' if c["live"] else f'<div class="cover">{img}</div>') if img else ""
         rows = "".join(f"<tr><td>{esc(k)}</td><td>{esc(v)}</td></tr>" for k, v in c["results"])
         ev = ("<div class='ev-grid client-ev'>" + "".join(tile(f, cap, cap.split(":")[0], "") for f, cap in c["evidence"]) + "</div>") if c["evidence"] else ""
         return f"""<article class="slide plist client-card" id="{c['slug']}">{cover}
@@ -1092,7 +1102,7 @@ def projects_list():
  <div class="plist-grid client-grid">{''.join(client_card(c) for c in C.CLIENT_WORK)}</div>
 </div></section>
 <section id="more-apps"><div class="wrap">
- {head("Independent projects", "More applications <em>I built</em>", "Independent projects: applications I built myself, not client work. They are shown separately from the QA projects above because they were not part of my test cycles, so no test results are claimed for them, except where a run is linked. Screenshots are from running each repository's code locally on 16 Dec 2026.")}
+ {head("Independent projects", "More applications <em>I built</em>", "Independent projects: applications I built myself, not client work. I tested Ancharo, AFUR and the agro-processing ERP on 16 Dec 2026 by running each repository's code locally, and ran Xer Store's own test suite; the live deployments were not tested. These results are kept separate from the 15 Dec test cycle above and are not added to the totals on this site.")}
  <div class="plist-grid">{''.join(more_cards)}</div>
 </div></section>"""
     page("projects.html", "QA projects — Riham Awol", "QA projects tested by Riham Awol: TaskFlow, BevSupply, BrandAI, CineVault, Her Solution, PaySure and Yora Beauty, plus a simulated payment case study.", body, "projects.html")

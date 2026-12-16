@@ -40,7 +40,7 @@ Bilingual (English / Amharic) matrimonial platform that runs several matrimonial
 deployment. React, Node.js / Express, PostgreSQL.
 
 Source: GitHub Actions workflow "CI", run 45984458213, triggered 27 Nov 2026 10:43 UTC on the
-pull-request branch `claude/famour-handover-fixes` (commit 0d0e891). Counts copied from the job logs.
+pull-request branch (commit 0d0e891). Counts copied from the job logs.
 
 | Job | Conclusion | Result in the log |
 |---|---|---|

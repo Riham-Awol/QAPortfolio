@@ -1,0 +1,107 @@
+{
+ "app": "AFUR Management System",
+ "run": "2026-12-16T10:02:56.280Z",
+ "browser": "Chromium (Playwright 1.63.0)",
+ "results": [
+  {
+   "id": "AF-UI-01",
+   "title": "Sign in with a wrong password",
+   "steps": "Open the app; enter the test username and a wrong password; Sign in",
+   "expected": "An error message; stays on the sign-in form",
+   "actual": "Shown: \"Invalid username or password\"",
+   "status": "Passed",
+   "severity": "",
+   "evidence": "afur-ui-01-login-error.png"
+  },
+  {
+   "id": "AF-UI-02",
+   "title": "Sign in with the test account",
+   "steps": "Enter the configured username and password; Sign in",
+   "expected": "Dashboard with the sidebar",
+   "actual": "Dashboard loaded; sidebar has 11 links",
+   "status": "Passed",
+   "severity": "",
+   "evidence": "afur-ui-02-dashboard.png"
+  },
+  {
+   "id": "AF-UI-03",
+   "title": "Every page opens",
+   "steps": "Click each sidebar link in turn",
+   "expected": "Each page shows its heading; no console errors",
+   "actual": "11 pages: Dashboard, Point of Sale, Sales, Inventory, Purchases / Stock In, Expenses, Customers, Suppliers, Staff, Cash Drawer / Shifts, Reports & Analytics; console errors: 0",
+   "status": "Passed",
+   "severity": "",
+   "evidence": ""
+  },
+  {
+   "id": "AF-UI-04",
+   "title": "Sell an item at the point of sale",
+   "steps": "POS → search \"Hiace\" → add the item → Exact total → Complete sale; then open Inventory",
+   "expected": "Sale completed dialog with a number; Hiace stock 4 → 3",
+   "actual": "Sale SAL-00008 completed; Hiace stock now 3",
+   "status": "Passed",
+   "severity": "",
+   "evidence": "afur-ui-04-sale-done.png"
+  },
+  {
+   "id": "AF-UI-05",
+   "title": "Sale without payment is flagged",
+   "steps": "POS → add one item → no payment amount",
+   "expected": "A note that the sale will be marked UNPAID",
+   "actual": "UNPAID note shown",
+   "status": "Passed",
+   "severity": "",
+   "evidence": ""
+  },
+  {
+   "id": "AF-UI-06",
+   "title": "Negative order discount in the POS",
+   "steps": "With the Mica item in the cart, type -1000 in Order discount",
+   "expected": "The field refuses it, or the total stays at 517.50 or less",
+   "actual": "Button reads \"Complete sale · 1,667.50\": the negative discount raised the total",
+   "status": "Failed",
+   "severity": "Medium",
+   "evidence": "afur-ui-06-negative-discount.png"
+  },
+  {
+   "id": "AF-UI-07",
+   "title": "Offline sale is queued and synced",
+   "steps": "Clear the cart; go offline (browser network off); sell 1 × Mica with Exact total; go back online",
+   "expected": "Offline banner and \"1 sale pending sync\"; after reconnecting the pending count clears and the sale is in Sales",
+   "actual": "offline: banner true, \"○ Offline · 1 sale pending syncLog out\"; online: \"● OnlineLog out\"; sales listed: 6",
+   "status": "Passed",
+   "severity": "",
+   "evidence": "afur-ui-07-offline-queued.png"
+  },
+  {
+   "id": "AF-UI-08",
+   "title": "Low-stock alert on the dashboard",
+   "steps": "Open the dashboard",
+   "expected": "SRR-COR-01 (stock 2, reorder level 5) listed as low stock",
+   "actual": "Listed under low stock",
+   "status": "Passed",
+   "severity": "",
+   "evidence": ""
+  },
+  {
+   "id": "AF-UI-09",
+   "title": "Log out",
+   "steps": "Click Log out; reload the page",
+   "expected": "Sign-in form, also after reload",
+   "actual": "Sign-in form shown, also after reload",
+   "status": "Passed",
+   "severity": "",
+   "evidence": ""
+  },
+  {
+   "id": "AF-UI-10",
+   "title": "Phone width (390 px)",
+   "steps": "Sign in on a 390 × 844 viewport; open Dashboard and POS",
+   "expected": "No sideways scrolling; content readable",
+   "actual": "The dashboard is 135px wider than the screen and scrolls sideways (a chart tooltip box and the low-stock card run past the edge); POS fits (0px)",
+   "status": "Failed",
+   "severity": "Medium",
+   "evidence": "afur-ui-10-overflow.png"
+  }
+ ]
+}

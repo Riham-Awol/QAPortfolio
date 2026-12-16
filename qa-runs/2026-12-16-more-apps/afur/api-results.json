@@ -1,0 +1,214 @@
+{
+ "app": "AFUR Management System",
+ "run": "2026-12-16T10:02:30.065Z",
+ "duration_s": 0.289,
+ "results": [
+  {
+   "id": "AF-API-01",
+   "title": "Health check",
+   "steps": "GET /health",
+   "expected": "200 and ok: true",
+   "actual": "200 {\"ok\":true,\"name\":\"AFUR Import PLC API\"}",
+   "status": "Passed",
+   "severity": ""
+  },
+  {
+   "id": "AF-API-02",
+   "title": "Protected endpoint without a token",
+   "steps": "GET /api/products with no Authorization header",
+   "expected": "401 Not authenticated",
+   "actual": "401 Not authenticated",
+   "status": "Passed",
+   "severity": ""
+  },
+  {
+   "id": "AF-API-03",
+   "title": "Login with a wrong password",
+   "steps": "POST /api/auth/login with the test username and a wrong password",
+   "expected": "401, no token",
+   "actual": "401 Invalid username or password",
+   "status": "Passed",
+   "severity": ""
+  },
+  {
+   "id": "AF-API-04",
+   "title": "Login with the configured test account",
+   "steps": "POST /api/auth/login with the username and password set in the environment",
+   "expected": "200 with a token",
+   "actual": "200, token issued: true",
+   "status": "Passed",
+   "severity": ""
+  },
+  {
+   "id": "AF-API-05",
+   "title": "Tampered token is refused",
+   "steps": "GET /api/products with the token's last characters changed",
+   "expected": "401",
+   "actual": "401 Session expired, please log in again",
+   "status": "Passed",
+   "severity": ""
+  },
+  {
+   "id": "AF-API-06",
+   "title": "Server started without credentials in the environment",
+   "steps": "Start the API with no ADMIN_USERNAME / ADMIN_PASSWORD / JWT_SECRET; log in with the fallback username and password written in src/auth.js",
+   "expected": "The server refuses to start, or the fallback login is refused",
+   "actual": "200: the fallback login from the source code was accepted and a token issued (true); the same values are public in the repository",
+   "status": "Failed",
+   "severity": "High"
+  },
+  {
+   "id": "AF-API-07",
+   "title": "Product list returns the seeded catalogue",
+   "steps": "GET /api/products",
+   "expected": "10 seeded products",
+   "actual": "200, 10 products",
+   "status": "Passed",
+   "severity": ""
+  },
+  {
+   "id": "AF-API-08",
+   "title": "Low-stock filter",
+   "steps": "GET /api/products?lowStock=true",
+   "expected": "Only products at or below their reorder level (seed: SRR-COR-01, stock 2, level 5)",
+   "actual": "SRR-COR-01",
+   "status": "Passed",
+   "severity": ""
+  },
+  {
+   "id": "AF-API-09",
+   "title": "Create a product with opening stock",
+   "steps": "POST /api/products {code QA-TST-01, cost 100, sell 150, stock 5}; GET its movements",
+   "expected": "201; one \"initial\" movement of +5",
+   "actual": "201; movements: initial 5",
+   "status": "Passed",
+   "severity": ""
+  },
+  {
+   "id": "AF-API-10",
+   "title": "Create a product with a negative selling price",
+   "steps": "POST /api/products with sellPrice -50",
+   "expected": "400 with a validation message",
+   "actual": "500 Product validation failed: sellPrice: Path `sellPrice` (-50) is less than minimum allowed ",
+   "status": "Failed",
+   "severity": "Low"
+  },
+  {
+   "id": "AF-API-11",
+   "title": "Duplicate product code",
+   "steps": "POST /api/products with code QA-TST-01 again",
+   "expected": "400 or 409 \"code already exists\"",
+   "actual": "400 Product code already exists",
+   "status": "Passed",
+   "severity": ""
+  },
+  {
+   "id": "AF-API-12",
+   "title": "Cash sale: totals, tax and stock",
+   "steps": "POST /api/sales: 2 × FW-COR-01 (5,200), cash 11,960",
+   "expected": "Subtotal 10,400, VAT 15% 1,560, total 11,960, paid; stock 12 → 10; a \"sale\" movement of -2",
+   "actual": "201; SAL-00001: subtotal 10400, tax 1560, total 11960, paid true; stock now 10",
+   "status": "Passed",
+   "severity": ""
+  },
+  {
+   "id": "AF-API-13",
+   "title": "Sale for more than the stock",
+   "steps": "POST /api/sales: 99 × FW-COR-01",
+   "expected": "400 \"Not enough stock\", stock unchanged",
+   "actual": "400 Not enough stock for Front Windshield — Toyota Corolla: 10 available, 99 requested; stock 10",
+   "status": "Passed",
+   "severity": ""
+  },
+  {
+   "id": "AF-API-14",
+   "title": "Sale with zero or negative quantities only",
+   "steps": "POST /api/sales with qty 0 and qty -3",
+   "expected": "400 \"Sale needs at least one item\"",
+   "actual": "400 Sale needs at least one item",
+   "status": "Passed",
+   "severity": ""
+  },
+  {
+   "id": "AF-API-15",
+   "title": "Split payment, then partial payment",
+   "steps": "Sale of 1 × SLF-COR-01 (1,500 + VAT = 1,725) paid 1,000 by bank transfer; then POST /payments 725 cash",
+   "expected": "Unpaid after 1,000; paid after the 725",
+   "actual": "total 1725; paid after 1,000: false; after 725: true",
+   "status": "Passed",
+   "severity": ""
+  },
+  {
+   "id": "AF-API-16",
+   "title": "Negative order discount",
+   "steps": "POST /api/sales: 1 × MC-UNI-01 (450) with orderDiscount -1000",
+   "expected": "400; a discount cannot add to the price",
+   "actual": "201; draft saved with subtotal 450, discountTotal -1000, total 1667.5 (450 + VAT would be 517.5)",
+   "status": "Failed",
+   "severity": "Medium"
+  },
+  {
+   "id": "AF-API-17",
+   "title": "Negative unit price in a sale",
+   "steps": "POST /api/sales: 1 × MC-UNI-01 with unitPrice -450",
+   "expected": "400 with a validation message",
+   "actual": "500 Sale validation failed: items.0.unitPrice: Path `unitPrice` (-450) is less than minimum allowed valu",
+   "status": "Failed",
+   "severity": "Low"
+  },
+  {
+   "id": "AF-API-18",
+   "title": "Draft does not move stock; completing it does",
+   "steps": "Draft of 1 × FW-VIT-01, then PUT status completed",
+   "expected": "Stock 8 after the draft, 7 after completing",
+   "actual": "after draft 8; after completing 7 (completed)",
+   "status": "Passed",
+   "severity": ""
+  },
+  {
+   "id": "AF-API-19",
+   "title": "Void a sale returns the stock",
+   "steps": "DELETE /api/sales/{AF-API-12 sale}",
+   "expected": "Status void; FW-COR-01 back to 12; a \"void\" movement of +2",
+   "actual": "200; stock 12; movements void 2, sale -2, initial 12",
+   "status": "Passed",
+   "severity": ""
+  },
+  {
+   "id": "AF-API-20",
+   "title": "Offline sale synced twice",
+   "steps": "POST /api/sales twice with the same offlineId",
+   "expected": "One sale; the second call returns the first",
+   "actual": "same sale: true; stock 25 → 24",
+   "status": "Passed",
+   "severity": ""
+  },
+  {
+   "id": "AF-API-21",
+   "title": "Malformed record id",
+   "steps": "GET /api/sales/not-an-id",
+   "expected": "400 or 404 with a clear message",
+   "actual": "500 Cast to ObjectId failed for value \"not-an-id\" (type string) at path \"_id\" for model \"Sale\"",
+   "status": "Failed",
+   "severity": "Low"
+  },
+  {
+   "id": "AF-API-22",
+   "title": "Profit and loss matches the sales",
+   "steps": "GET /api/reports/pnl for today",
+   "expected": "Revenue = sum of completed sales totals; gross profit = revenue - VAT - cost of goods",
+   "actual": "report revenue 8050 vs sales 8050; gross profit 2550 vs 2550.00",
+   "status": "Passed",
+   "severity": ""
+  },
+  {
+   "id": "AF-API-23",
+   "title": "Cash drawer shift",
+   "steps": "Open a shift with 1,000; one cash sale of 1 × SM-UNI-01 (805); close with 1,800 counted",
+   "expected": "Expected cash 1,805; difference -5",
+   "actual": "201/200; expected 1805, difference -5",
+   "status": "Passed",
+   "severity": ""
+  }
+ ]
+}

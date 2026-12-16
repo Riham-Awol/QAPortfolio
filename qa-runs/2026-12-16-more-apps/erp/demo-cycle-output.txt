@@ -1,0 +1,18 @@
+--- Summary ---
+  Confirmed 3 field purchase(s)
+  Received 5 intake batch(es) at the plant
+  QA-accepted 5 batch(es); 3209.2 kg stocked under farm-gate lots
+  Paid one outgrower 16704.00 ETB (net of a 0.00 advance recovery)
+  Stage 1 prep: 878.4 kg raw -> 483.1 kg prepped (lot LOT-PREP-PINE-20261216)
+  Prep log balanced: 55.00% actual yield against a 55.00% standard
+  Stage 2 dry: 480.0 kg wet -> 81.6 kg dried at 17.0% yield, 4.510 kWh/kg (lot LOT-DRY-PINE-20261216-00005)
+  Release checks recorded; dried lot quality state = released
+  Stage 3 pack: 720 pouches of AIFA-PINE-100 (lot LOT-FG-PINE100-20261216)
+  Check-weigh: mean 102.08 g, sd 0.74 g, adjust
+  Genealogy: 2 farm-gate lot(s), 1 drying run(s), origin = 2 outgrower(s) across Gamo / Arba Minch
+  Consignment: 120 placed at a supermarket, 64 sold, order S00025 for 19716.00 ETB
+  Mock recall RCL/2026/0001: 2 lot(s), 1 customer destination(s), traced in 0.00 s
+  Built 24 daily KPI snapshot(s)
+  Impact: 3209 kg sourced, 1135 kg post-harvest loss averted, 5 outgrowers (60% women), 100% of scrap valorised
+Open the database and look at Aifa Agro > Processing > Dehydration Runs,
+then Traceability > Lot Genealogy on the finished goods lot.

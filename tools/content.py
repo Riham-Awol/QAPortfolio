@@ -33,7 +33,7 @@ EXPERIENCE = [
       qa=["Wrote phase test reports for PaySure: integration 145/145 and receipt-upload E2E 24/24 (Phase 5, 2 Dec 2026)",
           "Found a boundary defect in PaySure (a sub-cent amount, 1500.001, crashed verification) and a chart that drew no lines",
           "Wrote a 61-test Playwright suite for Yora Beauty (booking, billing, roles, accessibility, responsive); written, not yet executed, so it has no results"],
-      dev=["Built TaskFlow, BevSupply, BrandAI, CineVault, PaySure and Yora Beauty", "Also built Xer Store, Ancharo, an Odoo ERP for agro-processing and the AFUR shop management system: independent projects, not client work and not part of the test cycles"], helps="",
+      dev=["Built TaskFlow, BevSupply, BrandAI, CineVault, PaySure and Yora Beauty", "Also built Xer Store, Ancharo, an Odoo ERP for agro-processing and the AFUR shop management system: independent projects, not client work; QA-tested locally on 16 Dec 2026 (8 defects reported)"], helps="",
       deliver=["Phase test reports in the PaySure repository", "Automated suites in CI"], proof="github.com/Riham-Awol/NehasPay"),
  dict(type="Freelance client project", org="5C Mentorship", role="Paid freelance project: QA testing of the client's mentorship platform", when="October 2026 (test runs)",
       kind="QA", tech=["Playwright", "Selenium", "Postman / Newman", "k6", "OWASP ZAP", "GitHub Actions"],
@@ -383,9 +383,10 @@ PROJECT_EXTRA = {
    limitations=["61 automated tests written, not executed: no pass rate exists", "Booking and staff roles not tested live", "Free hosting sleeps (slow first request)"]),
 }
 
-# Applications I built that are NOT part of the QA test cycles on this site. Facts come from each repository's README and
-# code (read 16 Dec 2026); covers are screenshots of the repository code run locally on 16 Dec 2026. No QA results are
-# claimed except the Xer Store repository's own test suite, which was run (qa-runs/2026-12-16-more-apps).
+# Applications I built that are NOT part of the 15 Dec QA test cycle. Facts come from each repository's README and code;
+# covers are screenshots of the repository code run locally on 16 Dec 2026. Ancharo, AFUR and the ERP were QA-tested
+# locally on 16 Dec 2026 (qa-runs/2026-12-16-more-apps/README.md, numbers from the *-results.json files there);
+# Xer Store's own repository test suite was run the same day.
 MORE_APPS = [
     dict(name="Xer Store", slug="xer-store", kind="Marketplace · Node.js", cover="more/xer-local-desktop.jpg",
          overview="A multi-store marketplace for resellers who bring products from Shein, Amazon and other sources and sell them locally.",
@@ -399,21 +400,46 @@ MORE_APPS = [
          features=["Fundraising progress, impact calculator and countdown", "Donor accounts: upload receipts and follow their status",
                    "Admin panel for donations, projects, votes and news", "English / Amharic language switch"],
          tech=["HTML", "CSS", "JavaScript", "Supabase", "Vercel"],
-         status=("block", "Not QA-tested in this portfolio"), evidence="", live="https://ancharo.vercel.app", repo="https://github.com/Riham-Awol/Ancharo"),
+         status=("fail", "QA test 16 Dec 2026: 14 passed, 1 failed, 1 blocked"), evidence="qa-runs/2026-12-16-more-apps/README.md#ancharo", live="https://ancharo.vercel.app", repo="https://github.com/Riham-Awol/Ancharo",
+         qa=dict(scope="16 UI tests in Chromium (Playwright) on the repository code served locally, with its database (Supabase) unreachable",
+                 rows=[("Pages and links", "10 pages, 72 link checks, 51 images: none broken"), ("English / Amharic", "Switch works and is remembered; no English text left in Amharic mode"),
+                       ("Features", "Impact calculator, countdown, gallery viewer, copy account number, QR download, share links: all pass"),
+                       ("Phone (390 px)", "No sideways scrolling on 7 pages"), ("Blocked", "Accounts, receipts and admin panel need the database")],
+                 defects=[("AN-BUG-01", "Low", "With the database unreachable, sign-in shows the raw error “Failed to fetch”, also in Amharic")],
+                 shots=[("more/qa/ancharo-amharic.jpg", "Ancharo in Amharic mode (AN-03)"), ("more/qa/ancharo-impact-calculator.jpg", "Impact calculator at 2,000 birr (AN-05)"),
+                        ("more/qa/ancharo-bug-failed-to-fetch.jpg", "AN-BUG-01: “Failed to fetch” shown on sign-in")])),
     dict(name="Agro-processing ERP", slug="erp", kind="ERP · Odoo 17 add-ons", cover="more/erp-local-desktop.jpg",
          overview="Seven custom Odoo 17 Community modules for a fruit-drying (agro-processing) plant, with a Next.js presentation page. It is a demo build, not a production deployment.",
          features=["Farm-gate sourcing from outgrowers", "Three-stage dehydration bills of materials with yield control",
                    "HACCP quality gates that block stock", "Farm-to-shelf traceability lookup"],
          tech=["Odoo 17", "Python", "PostgreSQL", "Docker", "Next.js"],
-         status=("block", "Demo build · not QA-tested in this portfolio"), evidence="", live="https://erp-manufacturing-management.vercel.app",
-         repo="https://github.com/Riham-Awol/ERP-manufacturing-management"),
+         status=("fail", "QA test 16 Dec 2026: 24 passed, 3 failed"), evidence="qa-runs/2026-12-16-more-apps/README.md#agro-processing-erp-odoo-17-add-ons", live="https://erp-manufacturing-management.vercel.app",
+         repo="https://github.com/Riham-Awol/ERP-manufacturing-management",
+         qa=dict(scope="Odoo 17 Community and PostgreSQL 16 run locally: install, demo cycle, upgrade, 10 functional tests of the quality rules and 13 API and access tests",
+                 rows=[("Build checks", "Install of 7 modules, full farm-to-shelf demo cycle, upgrade: all pass; smoke test 14/14"),
+                       ("Quality rules", "8 of 10 pass: limits, quarantine, NCR workflow, waivers, lot release"),
+                       ("API and access", "12 of 13 pass: public trace page hides farmer data, offline sync is idempotent, server sets prices, field agent cannot read accounting")],
+                 defects=[("ERP-BUG-01", "High", "Collection centres are hidden from every normal user (admin: 0 of 5), so the field sync API rejects every centre"),
+                          ("ERP-BUG-02", "High", "A numeric HACCP check recorded with no measurement is stored as 0 and passes"),
+                          ("ERP-BUG-03", "Medium", "A limit of 0 is treated as no limit, so a zero-tolerance check never fails")],
+                 shots=[("more/qa/erp-public-trace-page.jpg", "Public trace page for a retail lot (ERP-API-01)"), ("more/qa/erp-dehydration-runs.jpg", "Dehydration runs after the demo cycle"),
+                        ("more/qa/erp-failed-checks.jpg", "Failed HACCP checks holding a mango lot")])),
     dict(name="AFUR Management System", slug="afur", kind="Business management · React + Express", cover="more/afur-local-desktop.jpg",
          overview="Shop management for an auto-glass (windshield) business: point of sale, inventory, purchases, expenses, staff, cash-drawer shifts and reports.",
          features=["Point of sale with split payments, drafts and an offline queue", "Inventory with low-stock alerts and a stock-movement audit trail",
                    "Purchase orders, suppliers and customer history", "Profit and loss, sales trends and daily summary"],
          tech=["React", "Vite", "Node.js", "Express", "MongoDB"],
-         status=("block", "Not QA-tested in this portfolio"), evidence="", live="https://afur-management-system.vercel.app",
-         repo="https://github.com/Riham-Awol/AFUR-Management--System"),
+         status=("fail", "QA test 16 Dec 2026: 26 passed, 7 failed"), evidence="qa-runs/2026-12-16-more-apps/README.md#afur-management-system", live="https://afur-management-system.vercel.app",
+         repo="https://github.com/Riham-Awol/AFUR-Management--System",
+         qa=dict(scope="23 API tests and 10 UI tests (Chromium, Playwright) on the repository code with MongoDB 7, run locally",
+                 rows=[("API", "18 of 23 pass: sign-in, stock, VAT totals, split and partial payments, void, offline de-duplication, profit and loss, cash drawer"),
+                       ("UI", "8 of 10 pass: every page, POS sale with receipt, offline sale queued and synced, low-stock alert, log out")],
+                 defects=[("AF-BUG-01", "High", "Without its environment settings the API accepts a fallback admin login written in the public source code"),
+                          ("AF-BUG-02", "Medium", "A negative order discount raises the total (450 → 1,667.50)"),
+                          ("AF-BUG-03", "Low", "Invalid input returns a 500 server error with an internal message"),
+                          ("AF-BUG-04", "Medium", "Dashboard is 135 px wider than a 390 px phone screen")],
+                 shots=[("more/qa/afur-sale-receipt.jpg", "POS sale completed with receipt (AF-UI-04)"), ("more/qa/afur-offline-queued.jpg", "Sale saved offline, pending sync (AF-UI-07)"),
+                        ("more/qa/afur-bug-negative-discount.jpg", "AF-BUG-02: a −1,000 discount raises the total to 1,667.50")])),
 ]
 
 
@@ -437,7 +463,7 @@ CLIENT_WORK = [
                    ("client/5c-def-034-03-after.jpg", "DEF-034-03 after the fix: the profile menu fits at 320 px (retest passed)"),
                    ("client/5c-webkit-payment.jpg", "E2E-035: payment confirmation in WebKit (test account, no live payment)")]),
     dict(name="Matrimonial platform (Mawaddah)", slug="client-matrimonial", kind="Bilingual matrimonial platform", when="CI run 27 Nov 2026",
-         cover="", cover_alt="", live="",
+         cover="client/matrimonial-local-desktop.jpg", cover_alt="Mawaddah landing page, repository code run locally on 16 Dec 2026", live="",
          overview="A bilingual (English / Amharic) matrimonial platform that runs several matrimonial sites from one deployment, each with its own members, matchmakers and admin. React, Node.js / Express, PostgreSQL.",
          results=[("E2E workbook (42 cases)", "Playwright: 74 tests passed"),
                   ("API (Newman)", "24 assertions, 0 failed"),
@@ -448,6 +474,6 @@ CLIENT_WORK = [
                   ("OWASP ZAP baseline", "0 failures, 6 warnings, 65 passed")],
          notes=["Results of one GitHub Actions run (27 Nov 2026, pull-request branch), against a local test server and test database, not the live site.",
                 "The ZAP job was marked failed only because uploading its report failed. Later main-branch runs (30 Nov) failed at install and upload steps; they were not investigated.",
-                "No screenshots: the platform holds members' personal data."],
+                "The screenshot is the public landing page, from the repository code run locally on 16 Dec 2026; no member profiles are shown."],
          evidence=[]),
 ]

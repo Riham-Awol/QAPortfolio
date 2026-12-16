@@ -1,0 +1,123 @@
+{
+ "app": "Agro-processing ERP (Odoo 17)",
+ "run": "2026-12-16T12:33:28.017Z",
+ "results": [
+  {
+   "id": "ERP-API-01",
+   "title": "Public trace page for a retail lot",
+   "steps": "GET /trace/LOT-FG-PINE100-20261216 without signing in",
+   "expected": "200; shows the origin (region, union, outgrower count); no farmer names, phone numbers or prices",
+   "actual": "200; origin shown: true; farmer names in page: 0; price shown: false",
+   "status": "Passed",
+   "severity": ""
+  },
+  {
+   "id": "ERP-API-02",
+   "title": "Unknown code on the trace page",
+   "steps": "GET /trace/NOT-A-LOT-123",
+   "expected": "A friendly \"not found\" page, not an error",
+   "actual": "200; \"Trace We could not find lot NOT-A-LOT-123\"",
+   "status": "Passed",
+   "severity": ""
+  },
+  {
+   "id": "ERP-API-03",
+   "title": "Trace API for a retail lot",
+   "steps": "POST /aifa/api/v1/traceability/LOT-FG-PINE100-20261216",
+   "expected": "status ok with provenance; no personal data",
+   "actual": "status ok; keys: lot, product, released, quality_state, expiry, regions, cooperatives, outgrower_count; farmer names: 0",
+   "status": "Passed",
+   "severity": ""
+  },
+  {
+   "id": "ERP-API-04",
+   "title": "Trace API for an unknown lot",
+   "steps": "POST /aifa/api/v1/traceability/NOPE",
+   "expected": "status error, code not_found",
+   "actual": "{\"status\":\"error\",\"error\":{\"code\":\"not_found\",\"message\":\"Unknown lot code.\"}}",
+   "status": "Passed",
+   "severity": ""
+  },
+  {
+   "id": "ERP-API-05",
+   "title": "Sourcing API without signing in",
+   "steps": "POST /aifa/api/v1/sourcing/bootstrap with no session",
+   "expected": "Refused (session required)",
+   "actual": "error: odoo.http.SessionExpiredException",
+   "status": "Passed",
+   "severity": ""
+  },
+  {
+   "id": "ERP-API-06",
+   "title": "Field agent signs in and loads the offline cache",
+   "steps": "Authenticate as the field-agent test user; POST /sourcing/bootstrap",
+   "expected": "ok with farmers, crops and grade prices",
+   "actual": "status ok; 6 farmers, 3 crops, 10 prices",
+   "status": "Passed",
+   "severity": ""
+  },
+  {
+   "id": "ERP-API-07",
+   "title": "Collection centres are visible to users",
+   "steps": "As admin and as the field agent, search_read aifa.collection.centre (5 centres in the module data)",
+   "expected": "All 5 centres listed for both",
+   "actual": "admin sees 0, field agent sees 0: the multi-company rule [('warehouse_id.company_id','in',company_ids + [False])] hides every centre without a depot warehouse, and the warehouse is optional; sync calls then fail with \"Unknown collection centre\"",
+   "status": "Failed",
+   "severity": "High"
+  },
+  {
+   "id": "ERP-API-08",
+   "title": "Offline field purchase: server sets the price",
+   "steps": "POST /sourcing/field-purchase with a line that also sends price_per_kg 1",
+   "expected": "Order created; the price comes from the grade matrix, not the client",
+   "actual": "ok FPO/202612/00008; price used 24 ETB/kg (client sent 1)",
+   "status": "Passed",
+   "severity": ""
+  },
+  {
+   "id": "ERP-API-09",
+   "title": "Replaying the same offline document",
+   "steps": "POST the same payload (same client_ref) again",
+   "expected": "duplicate: true, same id; no second order",
+   "actual": "duplicate true; same id true; orders with this ref: 1",
+   "status": "Passed",
+   "severity": ""
+  },
+  {
+   "id": "ERP-API-10",
+   "title": "Missing client_ref",
+   "steps": "POST /sourcing/field-purchase without client_ref",
+   "expected": "error asking for client_ref",
+   "actual": "client_ref is required so the replay stays idempotent.",
+   "status": "Passed",
+   "severity": ""
+  },
+  {
+   "id": "ERP-API-11",
+   "title": "Unknown outgrower",
+   "steps": "POST with farmer_ref FRM/99999",
+   "expected": "not_found error; nothing created",
+   "actual": "not_found: Unknown outgrower FRM/99999.",
+   "status": "Passed",
+   "severity": ""
+  },
+  {
+   "id": "ERP-API-12",
+   "title": "Negative weight in a field purchase",
+   "steps": "POST a line with gross_weight_kg -50",
+   "expected": "Refused; a weighing cannot be negative",
+   "actual": "The operation cannot be completed: Gross weight cannot be negative.",
+   "status": "Passed",
+   "severity": ""
+  },
+  {
+   "id": "ERP-API-13",
+   "title": "Field agent cannot read accounting",
+   "steps": "As the field agent, search_read account.move",
+   "expected": "Access error",
+   "actual": "odoo.exceptions.AccessError",
+   "status": "Passed",
+   "severity": ""
+  }
+ ]
+}
