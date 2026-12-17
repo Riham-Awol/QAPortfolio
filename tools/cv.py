@@ -49,7 +49,7 @@ def top():
     return f'<h1>{NAME}</h1><div class="title">{TITLE}</div><div class="contact">{" · ".join(e(c) for c in CONTACT)}</div>'
 
 def cv():
-    eth, cycle, tofi, free, c5, mat, afur, wetech = C.EXPERIENCE
+    eth, cycle, tofi, free, c5, mat, anc, afur, wetech = C.EXPERIENCE
     b = head(f"{NAME} — Junior QA Engineer CV") + top()
     b += f"""<h2>Summary</h2><p>Junior QA engineer who tests web applications and SaaS products independently: I plan the checks, design test cases, reproduce and isolate defects, and write clear bug reports with evidence, severity and priority.
 I also run API checks and exploratory sessions, and automate repeated checks with Playwright. Currently doing QA work at EthSwitch.
@@ -69,6 +69,8 @@ A frontend development background (Tofi Technologies) helps me understand where 
 <ul>{''.join(f'<li>{e(q)}</li>' for q in c5['qa'][:3])}</ul>
 <h3>QA Tester — Matrimonial platform (bilingual, multi-site)</h3><p class="meta">August – December 2026 (CI run 27 Nov) · Playwright, Selenium, Postman/Newman, k6, OWASP ZAP</p>
 <ul>{''.join(f'<li>{e(q)}</li>' for q in mat['qa'][:2])}</ul>
+<h3>Developer and QA Tester — Ancharo (bilingual fundraising website)</h3><p class="meta">November – December 2026 (tested 16 Dec) · HTML, CSS, JavaScript, Supabase, Playwright</p>
+<ul>{''.join(f'<li>{e(q)}</li>' for q in anc['qa'][:1])}</ul>
 <h3>Developer and QA Tester — AFUR Import PLC (shop management system)</h3><p class="meta">July – December 2026 (tested 16 Dec) · React, Node.js / Express, MongoDB, Playwright</p>
 <ul>{''.join(f'<li>{e(q)}</li>' for q in afur['qa'][:1])}</ul>
 <h2>Independent QA Projects</h2>
@@ -76,8 +78,7 @@ A frontend development background (Tofi Technologies) helps me understand where 
 <h3>QA Tester — Independent test cycle on five of my own live web applications</h3><p class="meta">December 2026 · Playwright, Python, Chrome DevTools · {SITE}work.html</p>
 <ul>{''.join(f'<li>{e(q)}</li>' for q in cycle['qa'][:3])}</ul>
 <h3>Payment Transaction QA case study (simulated system)</h3><p class="meta">{SITE}fintech-qa.html · PaySim is a fictional payment API I built for practice; no real payment system or data</p>
-<ul><li>Designed {S['ps_scenarios']} payment scenarios (approval, decline, duplicate, reversal, amount boundaries, timeout, retry, authentication, cross-merchant access, reconciliation, references, concurrency)</li>
-<li>Automated them in Playwright ({S['ps_tests']} API and UI tests, Page Object Model, fixtures, CI) and wrote a {S['ps_requests']}-request Postman collection ({S['ps_assertions']} assertions) and {S['ps_sql_checks']} SQL checks</li>
+<ul><li>Designed {S['ps_scenarios']} payment scenarios (approval, decline, duplicate, reversal, timeout, retry, access, reconciliation) and automated them in Playwright ({S['ps_tests']} API and UI tests, Page Object Model, fixtures, CI) and wrote a {S['ps_requests']}-request Postman collection ({S['ps_assertions']} assertions) and {S['ps_sql_checks']} SQL checks</li>
 <li>Found the {S['ps_defects']} planted defects (double charge on timeout, cross-merchant data exposure, wrong settlement total, amount rounding, idempotency race) and verified the fixes: {S['ps_v11_passed']}/{S['ps_tests']} tests pass on the fixed build</li></ul>
 <h3>TaskFlow — multi-company project management (my own application)</h3><p class="meta">Next.js, PostgreSQL · {SITE}projects/taskflow.html</p>
 <ul><li>Role-based access: {S['rbac_checks']} checks across 6 roles, {S['rbac_matched']} as expected; reported an error page shown to Developers on Finance (BUG-08); an exploratory session found a misleading “Required” error (BUG-09)</li></ul>
@@ -85,7 +86,6 @@ A frontend development background (Tofi Technologies) helps me understand where 
 <ul><li>Reported a critical sign-in outage (every database-backed API call returned 500) and isolated it to the database layer; boundary testing (47 vs 48 units) showed bulk-tier prices were never charged</li></ul>
 <h2>Education</h2>
 <h3>BSc Computer Science — HiLCoE School of Computer Science &amp; Technology, Addis Ababa</h3><p class="meta">Graduated 16 March 2026</p>
-<h2>Links</h2><p>Portfolio: {SITE} · GitHub: {C.GITHUB} · LinkedIn: {C.LINKEDIN} · E-mail: {C.EMAIL}</p>
 </body></html>"""
     return b
 

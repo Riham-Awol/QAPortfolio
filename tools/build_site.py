@@ -221,7 +221,7 @@ def home():
     # B. professional experience (employers), C. paid freelance client projects and A. independent projects
     # (own applications) are kept apart
     pro, pro_wide = ["EthSwitch", "WeTech PLC"], ["Tofi Technologies"]
-    cli = ["5C Mentorship", "Matrimonial platform (Mawaddah)", "AFUR Import PLC"]
+    cli = ["5C Mentorship", "Matrimonial platform (Mawaddah)", "Ancharo", "AFUR Import PLC"]
     ind = ["Independent QA test cycle", "Independent full-stack developer & tester"]
     assert set(pro + pro_wide + cli + ind) == set(by), "experience groups out of sync"
     wide_card = lambda k: exp_card(by[k]).replace('class="slide exp"', 'class="slide exp exp-wide"', 1)
@@ -1099,11 +1099,11 @@ def projects_list():
 <section><div class="wrap"><div class="plist-grid">{''.join(cards)}</div>
 <p class="more-link"><a href="test-cases.html">All test cases →</a> · <a href="defects.html">All bug reports →</a> · <a href="work.html">All testing work →</a> · <a href="#client-work">Paid client projects ↓</a></p></div></section>
 <section id="client-work" class="band"><div class="wrap">
- {head("Freelance client projects", "Paid <em>client</em> work", "Three paid freelance projects. For 5C Mentorship and the matrimonial platform the results come from each project's own test records; those repositories are private, so a summary is published instead. AFUR Import PLC was tested on its live site and on a local copy with test data on 16 Dec 2026. No client data, member data or credentials are shown. These numbers are kept separate from the test cycles above and are not added to the totals on this site.")}
+ {head("Freelance client projects", "Paid <em>client</em> work", "Four paid freelance projects. For 5C Mentorship and the matrimonial platform the results come from each project's own test records; those repositories are private, so a summary is published instead. Ancharo and AFUR Import PLC were tested on their live sites and on a local copy with test data on 16 Dec 2026. No client data, member data or credentials are shown. These numbers are kept separate from the test cycles above and are not added to the totals on this site.")}
  <div class="plist-grid client-grid">{''.join(client_card(c) for c in C.CLIENT_WORK)}</div>
 </div></section>
 <section id="more-apps"><div class="wrap">
- {head("Independent projects", "More applications <em>I built</em>", "Independent projects: applications I built myself, not client work. I tested Ancharo and the agro-processing ERP on 16 Dec 2026, on the live sites and on a local copy of each with test data (for the features that would write to live data), and ran Xer Store's own test suite. These results are kept separate from the 15 Dec test cycle above and are not added to the totals on this site.")}
+ {head("Independent projects", "More applications <em>I built</em>", "Independent projects: applications I built myself, not client work. I tested the agro-processing ERP on 16 Dec 2026, on its live site and on a local copy with test data, and ran Xer Store's own test suite. These results are kept separate from the 15 Dec test cycle above and are not added to the totals on this site.")}
  <div class="plist-grid">{''.join(more_cards)}</div>
 </div></section>"""
     page("projects.html", "QA projects — Riham Awol", "QA projects tested by Riham Awol: TaskFlow, BevSupply, BrandAI, CineVault, Her Solution, PaySure and Yora Beauty, plus a simulated payment case study.", body, "projects.html")
