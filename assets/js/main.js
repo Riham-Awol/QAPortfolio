@@ -9,6 +9,16 @@ nav?.addEventListener('click', (e) => {
   if (e.target.closest('a')) { nav.classList.remove('open'); toggle.setAttribute('aria-expanded', 'false'); }
 });
 
+// "QA work" drop-down: opens on hover and keyboard focus (CSS), and on click / tap
+const drop = document.querySelector('.nav-drop');
+const dropBtn = drop?.querySelector('.nav-drop-btn');
+const setDrop = (open) => { drop.classList.toggle('open', open); dropBtn.setAttribute('aria-expanded', String(open)); };
+dropBtn?.addEventListener('click', (e) => { e.stopPropagation(); setDrop(!drop.classList.contains('open')); });
+drop?.addEventListener('mouseenter', () => dropBtn.setAttribute('aria-expanded', 'true'));
+drop?.addEventListener('mouseleave', () => { if (!drop.classList.contains('open')) dropBtn.setAttribute('aria-expanded', 'false'); });
+document.addEventListener('click', (e) => { if (drop && !drop.contains(e.target)) setDrop(false); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && drop?.classList.contains('open')) { setDrop(false); dropBtn.focus(); } });
+
 // Highlight the current section in the nav
 const links = [...document.querySelectorAll('.nav a[href*="#"]')].filter((a) => a.pathname === location.pathname);
 const io = new IntersectionObserver((entries) => {

@@ -45,6 +45,8 @@ def write(rel, text):
 # ======================================================================== layout
 NAV = [("index.html", "Home"), ("projects.html", "Projects"), ("work.html", "Testing work"), ("qa-practice.html", "QA in practice"), ("test-cases.html", "Test cases"),
        ("defects.html", "Bug reports"), ("skills.html", "Skills"), ("docs.html", "QA docs"), ("services.html", "Services"), ("contact.html", "Contact")]
+# grouped under the "QA work" drop-down in the header (links unchanged)
+NAV_QA = ["work.html", "qa-practice.html", "test-cases.html", "defects.html"]
 SITE = "https://riham-awol.github.io/QAPortfolio/"
 TITLE = "Junior QA Engineer | Manual Testing | SaaS Testing | API Testing | Exploratory Testing"
 from urllib.parse import quote as _q
@@ -92,7 +94,17 @@ def page(rel, title, desc, body, current, scripts=("main.js",), data=False):
     V = asset_version()
     pre = "../" * rel.count("/")
     if current not in [h for h, _ in NAV]: current = "work.html"
-    nav = "".join(f'<li><a href="{pre}{h}"{" aria-current=page class=active" if h == current else ""}>{t}</a></li>' for h, t in NAV)
+    link = lambda h, t: f'<li><a href="{pre}{h}"{" aria-current=page class=active" if h == current else ""}>{t}</a></li>'
+    nav = ""
+    for h, t in NAV:
+        if h in NAV_QA[1:]:
+            continue
+        if h == NAV_QA[0]:
+            act = " active" if current in NAV_QA else ""
+            nav += (f'<li class="nav-drop"><button type="button" class="nav-drop-btn{act}" aria-expanded="false" aria-controls="nav-qa">QA work <span aria-hidden="true">▾</span></button>'
+                    f'<ul class="nav-sub" id="nav-qa">{"".join(link(x, y) for x, y in NAV if x in NAV_QA)}</ul></li>')
+        else:
+            nav += link(h, t)
     url = SITE + ("" if rel == "index.html" else rel)
     og = (f'<link rel="canonical" href="{url}">\n<meta property="og:type" content="{"profile" if rel == "index.html" else "website"}">\n<meta property="og:site_name" content="Riham Awol · Junior QA Engineer">'
           f'\n<meta property="og:title" content="{esc(title)}">\n<meta property="og:description" content="{esc(desc)}">\n<meta property="og:url" content="{url}">'
