@@ -67,10 +67,10 @@ MAILTO = "mailto:" + C.EMAIL + "?subject=" + _q(HIRE_SUBJECT) + "&body=" + _q(HI
 GMAIL = "https://mail.google.com/mail/?view=cm&fs=1&to=" + _q(C.EMAIL) + "&su=" + _q(HIRE_SUBJECT) + "&body=" + _q(HIRE_BODY)
 AVAIL = ["Based in Ethiopia (UTC+3)", "Available for international remote work", "Open to one-time QA testing projects", "Available for short-term freelance contracts",
          "Open to ongoing freelance QA assignments", "Manual website and SaaS testing", "API, exploratory, responsive and regression testing projects"]
-TIMELINE_NOTE = "Project timelines depend on the application's size, the testing scope, access to test environments and accounts, and the testing requirements. I confirm a timeline after reviewing the scope."
+TIMELINE_NOTE = "Timelines depend on app size, scope and access. I confirm one after reviewing the scope."
 SAMPLE_BUG = "assets/docs/sample-bug-report.pdf"
-STATEMENT = ("My portfolio demonstrates practical QA experience through independently developed and tested web applications, alongside my professional experience. "
-             "I am available for international freelance QA assignments, including one-time testing projects and short-term contracts.")
+STATEMENT = ("QA experience from my job, paid client projects and apps I built and tested myself. "
+             "Available for remote freelance QA: one-time projects and short contracts.")
 INDEPENDENT = "Independently developed and tested project: I built this application myself and tested it to demonstrate my QA skills. It is not client work."
 # project covers (desktop) and phone screenshots for the home showcase
 COVER = {"TaskFlow": "live/taskflow-desktop-1366-768.jpg", "BevSupply": "live/bevsupply-desktop-1366-768.jpg", "BrandAI": "live/brandai-desktop.jpg",
@@ -272,7 +272,7 @@ def home():
     <h1><span class="bold">Hey, it’s</span> <span class="bold">Riham</span></h1>
     <span class="script" aria-hidden="true">quality assurance</span>
     <p class="role">{TITLE}</p>
-    <p class="lead">I am a junior QA engineer who tests web applications and SaaS products on my own: I plan the checks, run them, reproduce what fails and write clear bug reports with steps, evidence and severity. I also check APIs and automate repeat checks with Playwright.</p>
+    <p class="lead">I test web apps and SaaS products: I plan tests, reproduce failures, write clear bug reports and automate repeat checks with Playwright.</p>
     <div class="btns">
       <a class="btn primary" href="work.html">View My Testing Work</a>
       <a class="btn wine" href="contact.html#hire">Hire Me for QA Testing</a>
@@ -306,23 +306,23 @@ def home():
     <div class="stat"><b>{len(API)}</b><span>API checks on two back ends: {API_P} passed, {len(API) - API_P} failed with server errors (500)</span></div>
     <div class="stat"><b>{RB_OK}/{len(RBAC)}</b><span>role-based access checks on TaskFlow matched the expected access (follow-up session)</span></div>
   </div>
-  <p class="source">Main cycle and same-day follow-up session on the live production sites, 15 Dec 2026, counted separately. Scripts and raw results: <a href="{RUNS}" target="_blank" rel="noopener">qa-runs/2026-12-15</a>. <a href="dashboard.html">Open the dashboard →</a></p>
+  <p class="source">Live-site testing, 15 Dec 2026 (main cycle and follow-up, counted separately). Scripts and raw results: <a href="{RUNS}" target="_blank" rel="noopener">qa-runs/2026-12-15</a>. <a href="dashboard.html">Open the dashboard →</a></p>
 </div></section>
 
 <section id="competencies"><div class="wrap">
-  {head("What I do", "How I can help <em>your team</em>", "I take an application, design the tests, run them, reproduce and isolate what fails, and report it with evidence a developer can act on. Where checks repeat, I automate them.")}
+  {head("What I do", "How I can help <em>your team</em>", "I design and run tests, isolate failures and report them with clear evidence. Repeat checks get automated.")}
   <div class="grid g3 comp">{''.join(f'<a class="slide comp-card" href="{h}"><span class="num">0{i}</span><h3>{t}</h3><p>{d}</p></a>' for i, (t, d, h) in enumerate(comp, 1))}</div>
   <p class="more-link"><a href="services.html">QA services →</a> · <a href="skills.html">Skills matrix →</a></p>
 </div></section>
 
 <section id="skills" class="band"><div class="wrap">
-  {head("Skills", "Skills I <em>use</em>", "A sample from the skills matrix: skills used in the recorded work on this site. The full matrix also lists working knowledge and what I am still learning.")}
+  {head("Skills", "Skills I <em>use</em>", "A sample of skills used in the work on this site.")}
   <div class="grid g4 sk-grid">{skills_sample}</div>
   <div class="btns center"><a class="btn primary" href="skills.html">See the full skills matrix →</a></div>
 </div></section>
 
 <section id="experience"><div class="wrap">
-  {head("Experience", "Experience", STATEMENT + " Confidential employer work is not described in detail.")}
+  {head("Experience", "Experience", STATEMENT + " Confidential employer work is not detailed.")}
   {exp}
 </div></section>
 
@@ -338,7 +338,7 @@ def home():
 
 
 <section id="projects" class="band"><div class="wrap">
-  {head("QA projects", "Projects <em>tested</em>", f"{num(len(C.PROJECTS))} web applications I developed and tested independently to demonstrate my QA skills (not client work). Each has a full project report: scope, method, results, defects, evidence and lessons.")}
+  {head("QA projects", "Projects <em>tested</em>", f"{num(len(C.PROJECTS))} apps I built and tested myself (not client work), each with a full QA report.")}
   <div class="pgrid">{''.join(cards)}</div>
   <div class="btns center"><a class="btn primary" href="projects.html">All projects →</a></div>
   <p class="more-link center">Paid freelance client projects, with their test results: {", ".join(f'<a href="projects.html#{c["slug"]}">{esc(c["name"])}</a>' for c in C.CLIENT_WORK)}</p>
@@ -354,7 +354,7 @@ def home():
    <div class="stat"><b>{S['ps_v11_passed']}/{S['ps_tests']}</b><span>passed on v1.1 after the fixes: every defect retested</span></div>
   </div>
   <div class="feat-row">
-   <div class="feat-text"><h3>Three layers of checks</h3><p>Playwright for the API and the merchant console, a Postman collection run with Newman ({S['ps_requests']} requests, {S['ps_assertions']} assertions), and {S['ps_sql_checks']} SQL checks on the ledger. Each layer caught defects the others missed: Postman could not see the double charge on a timeout, SQL could not see one merchant reading another's payment.</p>
+   <div class="feat-text"><h3>Three layers of checks</h3><p>Playwright for the API and the merchant console, a Postman collection run with Newman ({S['ps_requests']} requests, {S['ps_assertions']} assertions), and {S['ps_sql_checks']} SQL checks on the ledger. Each layer caught defects the others missed.</p>
     <div class="btns"><a class="btn primary" href="fintech-qa.html">Read the case study</a><a class="btn" href="assets/docs/Payment-QA-Report.pdf" target="_blank" rel="noopener">QA report (PDF)</a></div><p class="small" style="margin:12px 0 0"><a href="playwright.html">See the Playwright tests →</a> · <a href="sql-testing.html">SQL checks →</a></p></div>
    <div class="feat-shot">{tile("paysim/report-v1.0-tc06.png", "Playwright report: PAY-TC-06 failed, one debit written on a timeout (simulated system, real run)", "PAY-TC-06 failure")}</div>
   </div>
@@ -383,7 +383,7 @@ def home():
 <section class="contact" id="contact"><div class="wrap">
   <p class="eyebrow">Contact</p>
   <h2>What’s <em>next?</em></h2>
-  <p class="lead">Based in Ethiopia (UTC+3). Available for international remote work: one-time QA testing projects, short-term freelance contracts and ongoing freelance QA assignments.</p>
+  <p class="lead">Based in Ethiopia (UTC+3). Available for remote QA work: one-time projects, short contracts and ongoing assignments.</p>
   <ol class="steps">
     <li>{ic("send")}<b>1 · Send the task</b><small>App link, scope and deadline</small></li>
     <li>{ic("search")}<b>2 · I test</b><small>Test cases, exploratory checks, evidence</small></li>
@@ -501,7 +501,7 @@ def contact():
  </aside>
 </div></section>
 <section class="band hire" id="hire"><div class="wrap">
- {head("Freelance QA testing", "Hire me for <em>QA testing</em>", "Send the application link and what you need tested. The e-mail button opens a ready-made project inquiry in your e-mail app; fill in the details and send.")}
+ {head("Freelance QA testing", "Hire me for <em>QA testing</em>", "Send the app link and what you need tested. The e-mail button opens a ready-made inquiry.")}
  <div class="grid g2 hire-grid">
   <div class="slide"><h3>Send a project inquiry</h3>
    <p>The draft has the subject <b>“{esc(HIRE_SUBJECT)}”</b> and asks for the application URL, testing requirements, expected deadline and available test environment.</p>
@@ -634,7 +634,7 @@ def defects():
       <dt>Medium</dt><dd>A feature is partly broken or a workaround exists. Example: BUG-03, CI is red but the app works.</dd>
       <dt>Minor</dt><dd>A small visual or usability problem with limited impact. Example: BUG-09, a misleading message on very long names.</dd></dl></div>
     <div class="panel"><h3>Priority: how soon to fix</h3><dl class="kv"><dt>P0</dt><dd>Immediate: stop and fix</dd><dt>P1</dt><dd>High: fix in this release</dd><dt>P2</dt><dd>Medium: schedule soon</dd><dt>P3</dt><dd>Low: when convenient</dd></dl>
-    <p class="small"><b>Severity and priority are separate.</b> Severity describes the damage to users; priority is the business decision on fix order. BUG-03 is only Medium (users are not affected) but P1, because a red pipeline hides every future failure.</p>
+    <p class="small"><b>Severity and priority are separate.</b> Severity describes the damage to users; priority is the business decision on fix order. Example: BUG-03 is Medium but P1, because a red pipeline hides future failures.</p>
     <p class="small muted">Original reports used a P1–P4 scale and a High/Low severity wording; values were mapped one-to-one onto P0–P3 and Critical/Major/Medium/Minor.</p></div>
   </div>
   <form class="filterbar" id="bug-filters" aria-label="Filter defects">
@@ -672,7 +672,7 @@ def case_studies():
             rows.append(f"<div class='cs-row'><h3>{h}</h3><div>{v}</div></div>")
         parts.append(f"<article class='slide cs' id='{c['id']}'><div class='slide-top'><span class='dots'>•••</span><span>{c['project']} · independent project</span></div><h2 class='cs-title'>{esc(c['title'])}</h2>{''.join(rows)}</article>")
     nav = "".join(f"<a href='#{c['id']}'>{esc(c['title'].split(':')[0])}: {esc(c['title'].split(':')[1].strip())}</a>" for c in C.CASES)
-    body = page_head("QA case studies", "Case studies", "Each one follows the same 12-part structure and uses evidence from the real run. All five come from web applications I developed and tested independently, not from client work. Where a cause is not confirmed, it is labelled suspected.") + f"""
+    body = page_head("QA case studies", "Case studies", "Five case studies in one 12-part format, from apps I built and tested myself (not client work). Unconfirmed causes are labelled suspected.") + f"""
 <section><div class="wrap"><nav class="toc" aria-label="Case studies">{nav}</nav>{''.join(parts)}</div></section>"""
     page("case-studies.html", "QA case studies — Riham Awol", "Five QA case studies: pricing boundary defect, API outage, intermittent hydration error, multi-tenant access control, CI pipeline failure.", body, "case-studies.html")
 
@@ -706,7 +706,7 @@ def automation():
   {head("A · Playwright", "Playwright <em>on live sites</em>", "JavaScript scripts that drive production sites, assert results, save a screenshot per check and write JSON results.")}
   <div class="grid g2">
     <div class="slide"><h3>Architecture</h3><pre class="tree">{esc(tree)}</pre>
-      <p class="small">Each script records <code>{{id, app, title, steps, expected, actual, status, shot}}</code>. Sign-in state is saved once (<code>storageState</code>) and reused, which works like a fixture. Credentials come from environment variables, never the code.</p>
+      <p class="small">Each script records <code>{{id, app, title, steps, expected, actual, status, shot}}</code>. Sign-in is saved once (<code>storageState</code>) and reused; credentials come from environment variables.</p>
       <p>{ext(RUNS, 'Open the scripts on GitHub')}</p></div>
     <div class="slide"><h3>What it covers</h3><ul>
       <li>Positive and negative flows, boundary values (47/48 units, dates, negative numbers)</li>
@@ -754,13 +754,13 @@ src/test/resources/features/
     <tr><td>{ext(D.TF_CI_RUN, "TaskFlow #49236596441")}</td><td>2026-12-14</td><td>161/165 (4 failed)</td><td>{label("Failed")}</td><td>30-byte test key; E2E and Docker skipped (BUG-03)</td></tr>
     <tr><td>{ext(GH + "/actions", "QAPortfolio: Pages deploy")}</td><td>2026-12</td><td>—</td><td>{label("Passed")}</td><td>Publishes this site on every push to main</td></tr>
   </tbody></table></div>
-  <p class="small muted">The live-site Playwright scripts are not in CI: they run against production with a real test account, so they are run by hand and reviewed. Adding them to CI needs a staging environment and stored secrets.</p>
+  <p class="small muted">The live-site scripts run by hand, not in CI: they use production and a real test account.</p>
 </div></section>
 
 <section id="api" class="band"><div class="wrap">
   {head("API testing", "API tests <em>with results</em>", f"{len(API)} requests against two live back ends on 15 Dec 2026: {API_P} passed. The four failures are all BUG-01.")}
   <div class="grid g2">
-    <div class="slide"><h3>How the failures isolated the cause</h3><p>Requests rejected <i>before</i> the database (400 validation, 401 missing token) answered correctly. Every request that needed the database returned 500, and <code>/api/health</code> said OK because it doesn't check the database. That points at the API's database access (suspected, not confirmed).</p></div>
+    <div class="slide"><h3>How the failures isolated the cause</h3><p>Requests rejected <i>before</i> the database (400, 401) answered correctly; every request that needed it returned 500. Suspected cause: the API's database access (not confirmed).</p></div>
     <div class="slide"><h3>Coverage</h3><table class="mini"><tbody>{''.join(f"<tr><td>{m}</td><td>{label(s) if s in ('Tested','Checked') else '<span class=\"label block\">' + s + '</span>'}</td><td class='small'>{d}</td></tr>" for m, s, d in methods)}</tbody></table></div>
   </div>
   <div class="table-wrap"><table><thead><tr><th>ID</th><th>App</th><th>Request</th><th>Check</th><th>Expected</th><th>Actual</th><th>Result</th></tr></thead><tbody>{api_rows}</tbody></table></div>
@@ -937,7 +937,7 @@ figcaption{font-size:11px;color:var(--ink2);margin:5px 0 10px;line-height:1.4}fi
 def docs_page():
     cards = "".join(f"""<article class="slide doc"><div class="slide-top"><span class="label {DOC_KIND.get(k, ('Real data', 'pass'))[1]}">{DOC_KIND.get(k, ('Real data', 'pass'))[0]}</span><span>DOC {i:02d}</span></div><h3 class="deck-h">{t}</h3><p>{d}</p>
 <div class="icon-links">{fmt_btn("Read online", f"docs/{k}.html", primary=True)}{''.join(fmt_btn(f, h) for f, h in fs)}</div></article>""" for i, (k, t, d, fs) in enumerate(DOCS, 1))
-    body = page_head("QA documentation center", "QA documents", "Reports and work samples from the 15 Dec 2026 main cycle and follow-up session, plus blank templates. Reports marked “Real data” contain only recorded results; the template contains none. Requirements are derived from each app's UI and README because no formal specification exists.",
+    body = page_head("QA documentation center", "QA documents", "Reports from the 15 Dec 2026 cycle, plus blank templates. “Real data” reports hold only recorded results. Requirements come from each app's UI and README (no formal spec exists).",
                      f'<div class="btns"><a class="btn primary" href="{SAMPLE_BUG}" download>Download Sample Bug Report</a></div>') + f"""
 <section><div class="wrap"><div class="grid g3">{cards}</div>
 <h2 class="subhead">Also available</h2><ul class="plain">
@@ -951,7 +951,7 @@ def docs_page():
 def skills():
     legend = "".join(f"<span class='lvl-chip {k}'>{v}</span>" for k, v in C.LEVELS.items())
     cols = "".join(f"<div class='slide skillset'><h3>{cat}</h3><ul>{''.join(f'<li><span>{esc(n)}</span><span class=\"lvl-chip {l}\">{C.LEVELS[l]}</span></li>' for n, l in items)}</ul></div>" for cat, items in C.SKILLS.items())
-    body = page_head("Skills matrix", "QA skills", "Grouped by area and rated honestly. <b>Practical experience</b> means used in the recorded work; <b>working knowledge</b> means used, but not yet shown here; <b>currently learning</b> means in progress.") + f"""
+    body = page_head("Skills matrix", "QA skills", "Rated honestly: <b>practical</b> (used in the work here), <b>working knowledge</b>, or <b>currently learning</b>.") + f"""
 <section><div class="wrap"><p class="legend">{legend}</p><div class="skills-grid">{cols}</div></div></section>"""
     page("skills.html", "QA skills — Riham Awol", "QA skills by proficiency: fundamentals, manual testing, test design, defects, automation, API and tools.", body, "skills.html")
 
@@ -1009,7 +1009,7 @@ def project_pages():
         if doc: results += "<p class='small'>Documented in the repository or CI (not executed by me in this cycle; each run listed separately, never added together):</p><ul>" + "".join(f"<li>{esc(d['suite'])}: {d['passed']}{'/' + str(d['total']) if d['total'] else ' passed'} ({d['date']}, {esc(d['source'])})</li>" for d in doc) + "</ul>"
         if p["name"] == "TaskFlow":
             results += (f"<p><b>Follow-up session (same day):</b> {RB_OK} of {len(RBAC)} role-based access checks matched the expected access; the difference is BUG-08. "
-                        "A 12-probe exploratory session on “Create project” found BUG-09 and two items that need further investigation. "
+                        "An exploratory session on “Create project” found BUG-09. "
                         "<a href='../qa-practice.html#rbac'>Permission matrix</a> · <a href='../qa-practice.html#exploratory'>Session report</a></p>")
         if p["name"] == "Yora Beauty":
             results += "<p><span class='label block'>Not executed</span> The 61-test Playwright suite (25 spec files) is written but has not been run with a published report, so there is no pass rate.</p>"
@@ -1017,7 +1017,7 @@ def project_pages():
             a = AXP[p["name"]]; k = a["keyboardSummary"]
             results += (f"<p><b>Basic accessibility (15 Dec, {esc(a['page'])} page):</b> axe violations: {', '.join(v['id'] + ' (' + str(v['nodes']) + ')' for v in a['axe']['violations']) or 'none'}; "
                         f"visible keyboard focus on {k['withVisibleFocus']} of {k['stopsReached']} Tab stops; {'skipped heading levels' if a['headingCheck']['skippedLevels'] else 'heading order fine'}. "
-                        "Automated rules and a keyboard script only, not a WCAG audit. <a href='../qa-practice.html#accessibility'>Details</a></p>")
+                        "Automated checks only, not an audit. <a href='../qa-practice.html#accessibility'>Details</a></p>")
         if p["name"] in ("BevSupply", "CineVault"):
             results += {"BevSupply": "<p><b>DevTools:</b> the sign-in request <code>POST /api/auth/login</code> returns 500 (BUG-01, still reproducing on 15 Dec); one product image returns 404 (BUG-04). <a href='../qa-practice.html#devtools'>Details</a></p>",
                         "CineVault": "<p><b>DevTools:</b> poster requests to archive.org failed in the test browser because the test network blocks that host: classified as an environment blocker, not an app defect. <a href='../qa-practice.html#tri-archive'>Investigation</a></p>"}[p["name"]]
@@ -1107,15 +1107,15 @@ def projects_list():
 <table class="mini client-res"><tbody>{rows}</tbody></table>
 {bugs}<ul class="tight small">{''.join(f'<li>{esc(n)}</li>' for n in c['notes'])}</ul>{ev}
 <div class="links"><a href="{GH}/blob/main/{c.get('report', 'qa-runs/2026-12-16-client-projects/README.md')}" target="_blank" rel="noopener">{'Test report' if c.get('report') else 'Results summary'} ↗</a>{(' ' + ext(c['live'], 'Live site')) if c['live'] else ''}</div></div></article>"""
-    body = page_head("QA projects", "Projects <em>tested</em>", f"{num(len(C.PROJECTS))} web applications I developed and tested independently to demonstrate my QA skills, plus one simulated payment case study. None of them is client work; paid client projects are listed separately below. Open any project for its full QA report.") + f"""
+    body = page_head("QA projects", "Projects <em>tested</em>", f"{num(len(C.PROJECTS))} apps I built and tested myself, plus a simulated payment case study. Not client work; paid projects are listed below.") + f"""
 <section><div class="wrap"><div class="plist-grid">{''.join(cards)}</div>
 <p class="more-link"><a href="test-cases.html">All test cases →</a> · <a href="defects.html">All bug reports →</a> · <a href="work.html">All testing work →</a> · <a href="#client-work">Paid client projects ↓</a></p></div></section>
 <section id="client-work" class="band"><div class="wrap">
- {head("Freelance client projects", "Paid <em>client</em> work", "Four paid freelance projects. For 5C Mentorship and the matrimonial platform the results come from each project's own test records; those repositories are private, so a summary is published instead. Ancharo and AFUR Import PLC were tested on their live sites and on a local copy with test data on 16 Dec 2026. No client data, member data or credentials are shown. These numbers are kept separate from the test cycles above and are not added to the totals on this site.")}
+ {head("Freelance client projects", "Paid <em>client</em> work", "Four paid projects. 5C and matrimonial results come from their private test records; Ancharo and AFUR were tested live and locally (16 Dec 2026). No client data shown; not added to the totals.")}
  <div class="plist-grid client-grid">{''.join(client_card(c) for c in C.CLIENT_WORK)}</div>
 </div></section>
 <section id="more-apps"><div class="wrap">
- {head("Independent projects", "More applications <em>I built</em>", "Independent projects: applications I built myself, not client work. I tested the agro-processing ERP on 16 Dec 2026, on its live site and on a local copy with test data, and ran Xer Store's own test suite. These results are kept separate from the 15 Dec test cycle above and are not added to the totals on this site.")}
+ {head("Independent projects", "More applications <em>I built</em>", "Apps I built myself, not client work. The ERP was tested live and locally on 16 Dec 2026; Xer Store's own suite was run. Results kept separate from the totals above.")}
  <div class="plist-grid">{''.join(more_cards)}</div>
 </div></section>"""
     page("projects.html", "QA projects — Riham Awol", "QA projects tested by Riham Awol: TaskFlow, BevSupply, BrandAI, CineVault, Her Solution, PaySure and Yora Beauty, plus a simulated payment case study.", body, "projects.html")

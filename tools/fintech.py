@@ -13,9 +13,8 @@ import json, os, re, shutil
 from stats import STATS as S, PAYSIM
 
 PS_RUN = "qa-runs/2026-12-15-paysim"
-SIM_BANNER = ('<p class="sim-banner" role="note"><b>SIMULATED</b> PaySim is a fictional payment API I built for practice. '
-              'Merchants, payers, keys and amounts are invented. No real payment gateway, bank, card network or employer system was tested, '
-              'and no confidential data is used.</p>')
+SIM_BANNER = ('<p class="sim-banner" role="note"><b>SIMULATED</b> PaySim is a fictional payment API I built for practice, with invented data. '
+              'No real payment gateway, bank or employer system was tested.</p>')
 
 # --------------------------------------------------------------------------- scenarios (test design; results come from the runs)
 SCEN = [
@@ -211,7 +210,7 @@ def build(H, root):
               ("PAY-BUG-03 reconciliation", "✓ TC-10", "✓ #27", "✓ Q11"), ("PAY-BUG-04 3 decimals", "✓ TC-05", "✓ #15", "✕"), ("PAY-BUG-05 race", "✓ TC-12", "✕", "✓ Q05")]
     v10_sql_fail = [r for r in SQL10 if r["passed"] is False]
     regression = "".join(f'<div class="slide"><h3>{esc(g)}</h3><ul class="check">{"".join(f"<li>{esc(i)}</li>" for i in items)}</ul></div>' for g, items in REGRESSION)
-    body = page_head("Fintech QA case study · simulated", "Payment transaction QA", "A complete test cycle on a payment API: 12 scenarios, automated in Playwright, checked again with Postman and SQL, with 5 defects reported and retested. The system under test is a simulator I wrote, so the results are real runs of a simulated system.") + f"""
+    body = page_head("Fintech QA case study · simulated", "Payment transaction QA", "A full test cycle on a simulated payment API I wrote: 12 scenarios in Playwright, Postman and SQL; 5 defects reported and retested. Real runs of a simulated system.") + f"""
 <section><div class="wrap">
 {SIM_BANNER}
 <div class="stats">{stat(f"{S['ps_scenarios']}", "payment scenarios (PAY-TC-01 to 12)")}{stat(f"{S['ps_v10_passed']}/{S['ps_tests']}", f"Playwright tests passed on v1.0, the build with planted defects ({S['ps_v10_failed']} failed)")}
@@ -251,7 +250,7 @@ def build(H, root):
  ])}
  <h3 class="subhead">Which layer caught which defect</h3>
  {table(["Defect", "Playwright", "Postman", "SQL"], detect, "mini")}
- <p class="small muted">No single tool found everything: Postman runs requests one at a time and cannot see the ledger, so it missed the race and the timeout debit; SQL cannot see who read a record. That is why the plan used all three.</p>
+ <p class="small muted">No single tool found everything: Postman can't see the ledger, and SQL can't see who read a record. Hence all three.</p>
  <div class="tiles">{shots()}</div>
  <div class="btns"><a class="btn primary" href="{PS_RUN}/playwright-report-v1.0/index.html" target="_blank" rel="noopener">Open the v1.0 Playwright report</a><a class="btn" href="{PS_RUN}/playwright-report-v1.1/index.html" target="_blank" rel="noopener">Open the v1.1 report</a></div>
 </div></section>
@@ -286,7 +285,7 @@ def build(H, root):
 <section id="report"><div class="wrap">
  {head("8 · Final QA report", "Summary and <em>sign-off</em>")}
  <div class="grid g2">
-  <div class="slide"><h3>Assessment</h3><p>v1.0 is <b>not fit for release</b>: three critical defects can charge customers twice or expose other merchants' data. v1.1 passes all {S['ps_tests']} tests, all {S['ps_assertions']} Postman assertions and all {S['ps_sql_assert']} SQL checks, and is recommended for release <i>for the scope tested</i>.</p></div>
+  <div class="slide"><h3>Assessment</h3><p>v1.0 is <b>not fit for release</b>: three critical defects (double charges, data exposure). v1.1 passes all {S['ps_tests']} tests, all {S['ps_assertions']} Postman assertions and all {S['ps_sql_assert']} SQL checks, and is recommended for release <i>for the scope tested</i>.</p></div>
   <div class="slide"><h3>Not covered</h3><ul><li>Real payment networks, card data, PCI DSS, 3-D Secure</li><li>Load and performance beyond 5 parallel requests</li><li>Currency conversion, fees, partial refunds, chargebacks</li><li>Webhook delivery and retries</li><li>Browsers other than Chromium</li></ul></div>
  </div>
  <div class="btns"><a class="btn primary" href="assets/docs/Payment-QA-Report.pdf" target="_blank" rel="noopener">Final QA report (PDF)</a><a class="btn" href="docs/Payment-QA-Report.html">Read online</a></div>
@@ -306,7 +305,7 @@ def build(H, root):
  {head("A · Live applications", f"{S['api_checks']} requests on <em>two live back ends</em>", f"BevSupply and TaskFlow production APIs, 15 Dec 2026, Python script: {S['api_passed']} passed. The four failures are all BUG-01 (BevSupply database outage).")}
  {table(["ID", "App", "Request", "Check", "Expected", "Actual", "Result"], api_rows)}
  <div class="grid g2">
-  <div class="slide"><h3>How the failures isolated the cause</h3><p>Requests rejected <i>before</i> the database (400 validation, 401 missing token) answered correctly. Every request that needed the database returned 500, while <code>/api/health</code> said OK because it does not check the database. That points at the database layer (suspected, not confirmed). <a href="defects.html#BUG-01">BUG-01 →</a></p></div>
+  <div class="slide"><h3>How the failures isolated the cause</h3><p>Requests rejected <i>before</i> the database (400, 401) answered correctly; every request that needed it returned 500. Suspected cause: the database layer (not confirmed). <a href="defects.html#BUG-01">BUG-01 →</a></p></div>
   <div class="slide"><h3>Limits</h3><ul><li>Only GET and POST: there was no safe target for PUT, PATCH or DELETE on production</li><li>Response times were not recorded in this run</li><li>No JSON Schema validation</li></ul><p class="small">These gaps are covered in the PaySim collection below.</p></div>
  </div>
  <div class="btns"><a class="btn" href="assets/docs/API-Test-Report.pdf" target="_blank" rel="noopener">API test report (PDF)</a><a class="btn" href="assets/docs/qa-api-checks.postman_collection.json" download>Postman collection (live apps)</a><a class="btn" href="assets/docs/api-tests.csv" download>CSV</a></div>
@@ -542,7 +541,7 @@ def work_hub(H, root, table):
     manual = [("Test plan", "docs/Test-Plan.html"), ("Test scenarios and cases", "test-cases.html"), ("Positive / negative cases", "test-cases.html"),
               ("Boundary value analysis", "fintech-qa.html#PAY-TC-05"), ("Equivalence partitioning", "fintech-qa.html#PAY-TC-05"), ("Regression checklist", "docs/Regression-Checklist.html"),
               ("Exploratory session", "qa-practice.html#exploratory"), ("Sample bug report (PDF)", H.SAMPLE_BUG), ("Execution report", "docs/Test-Execution-Report.html"), ("Traceability (RTM)", "docs/RTM.html")]
-    body = page_head("Testing work", "My testing work", "Everything in one place. Work on my own live applications and work on the simulated payment system are labelled, and their numbers are never added together.") + f"""
+    body = page_head("Testing work", "My testing work", "All my testing work in one place. Live-app and simulated work are labelled and never added together.") + f"""
 <section><div class="wrap">
  <div class="grid g3 work">{''.join(f'<a class="slide work-card" href="{h}">{tag[k]}<h3>{t}</h3><p>{esc(d)}</p><span class="more">Open →</span></a>' for h, k, t, d in cards)}</div>
 </div></section>

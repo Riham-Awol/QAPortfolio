@@ -36,7 +36,7 @@
 <main id="main">
 <section class="page-head"><div class="wrap"><p class="eyebrow">SQL testing · simulated data</p><h1 class="ph">SQL for QA</h1><p class="lead">Queries a tester uses to confirm what the UI and API cannot show: duplicates, missing values, ledger counts and balances. Run on the databases the PaySim test runs left behind.</p></div></section>
 <section><div class="wrap">
- <p class="sim-banner" role="note"><b>SIMULATED</b> PaySim is a fictional payment API I built for practice. Merchants, payers, keys and amounts are invented. No real payment gateway, bank, card network or employer system was tested, and no confidential data is used.</p>
+ <p class="sim-banner" role="note"><b>SIMULATED</b> PaySim is a fictional payment API I built for practice, with invented data. No real payment gateway, bank or employer system was tested.</p>
  <div class="grid g3">
   <div class="slide"><h3>Covered</h3><ul class="check"><li>SELECT, filtering, sorting</li><li>JOIN across three tables</li><li>GROUP BY and counts</li><li>Duplicate detection</li><li>NULL checks</li><li>Ledger / balance consistency</li><li>Transaction verification and reconciliation</li></ul></div>
   <div class="slide"><h3>How it ran</h3><p><code>run_checks.py</code> opens each database read-only, runs the 13 named queries and writes the rows to JSON. A check “passes” when it returns what a healthy database returns (usually no rows). 6 queries are informational.</p></div>

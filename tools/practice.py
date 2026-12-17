@@ -66,7 +66,7 @@ def build(H, root):
     b9 = bug["BUG-09"]
     exp_html = f"""
 <section id="exploratory"><div class="wrap">
- {head("01 · Exploratory testing", "Exploratory testing <em>in practice</em>", "Exploratory testing means learning the application, designing tests and running them at the same time, guided by a charter instead of a script. Notes are taken as I go, and anything surprising is investigated on the spot.")}
+ {head("01 · Exploratory testing", "Exploratory testing <em>in practice</em>", "Learning the app, designing tests and running them at the same time, guided by a charter instead of a script.")}
  <div class="grid g2">
   <div class="slide"><h3>Techniques I use</h3>{table(["Technique", "What I try", "Where it was used"], [(a, esc(b), esc(c)) for a, b, c in techniques], "mini")}</div>
   <div class="slide"><h3>How a session runs</h3><ol class="tight">
@@ -107,7 +107,7 @@ def build(H, root):
  <p class="small muted">Severity is how badly users are hurt; priority is the order in which to fix. I set them separately, so BUG-03 is Medium severity but P1. One recorded defect per severity level:</p>
  {table(["Defect", "Severity and why", "Priority", "User impact"], dec_rows, "mini tri-dec")}
  <h3 class="subhead">Retest and regression after a fix</h3>
- <p class="small muted">No fix has been deployed for any of the {len(BUGS)} defects, so none has been retested and none is marked as fixed. The retest is planned in advance; after it passes, I re-run the <a href="docs/Regression-Checklist.html">regression checklist</a> so the fix does not break something that worked before.</p>
+ <p class="small muted">No fix has been deployed for the {len(BUGS)} defects, so none is retested or marked fixed. After a fix, I retest it and re-run the <a href="docs/Regression-Checklist.html">regression checklist</a>.</p>
  {table(["Defect", "Project", "Planned retest (not yet run)"], ret_rows, "mini")}"""
 
     # ------------------------------------------------------------------ 2 triage
@@ -173,7 +173,7 @@ def build(H, root):
     ]
     tri_html = f"""
 <section id="triage" class="band"><div class="wrap">
- {head("02 · Bug investigation & issue triage", "Is it really <em>a bug?</em>", "Not every failure is a defect. Before I report a bug I reproduce it, change one thing at a time, and check whether the cause is the application, the environment, the account or a third party. An issue is called a confirmed defect only when the evidence supports it.")}
+ {head("02 · Bug investigation & issue triage", "Is it really <em>a bug?</em>", "Not every failure is a defect. I reproduce it, change one thing at a time, and confirm a defect only when the evidence supports it.")}
  <div class="slide"><h3>Classifications I use</h3>{table(["Classification", "Meaning"], [(f"<b>{a}</b>", b) for a, b in CLS], "mini")}</div>
  <h3 class="subhead">Real investigations</h3>
  <div class="grid g2 tri-grid">{"".join(inv(d) for d in TRI)}</div>
@@ -204,18 +204,18 @@ def build(H, root):
     st = lambda s: label("Passed").replace("Passed", "Tested") if s == "Tested" else f'<span class="label block">{s}</span>'
     rbac_html = f"""
 <section id="rbac"><div class="wrap">
- {head("03 · Role-based access control", "Who can see <em>what</em>", "TaskFlow has nine organization roles defined in its code. Before testing I read the permission table in the source and the README, wrote the expected access for each role, and then checked what the live application actually did.")}
+ {head("03 · Role-based access control", "Who can see <em>what</em>", "TaskFlow has nine roles. I wrote the expected access for each from its code, then checked what the live app did.")}
  <div class="stats mini-stats">{stat(len(RB), "access checks across 6 roles and signed-out")}{stat(f"{matched}/{len(RB)}", "matched the expected behaviour")}{stat(len(RB) - matched, "difference: reported as BUG-08")}{stat(len(RC), "steps in the role-change and session test")}</div>
  <div class="grid g2">
   <div class="slide"><h3>Roles: requested vs available</h3><p class="small">The brief named Admin, Manager, Employee and Client. TaskFlow's closest roles were tested:</p>
    {table(["Brief", "TaskFlow role tested"], [("Admin", "Owner and Admin"), ("Manager", "Project Manager"), ("Employee", "Developer (and Viewer, read-only)"), ("Client", "Client (portal user)")], "mini")}
-   <p class="small muted">Not tested: Team Lead, QA Tester, Finance Manager and the platform Super Admin. The README's demo accounts don't exist on production (<a href="#tri-demo">access blocker</a>), so five test users were invited into the QA Test Workspace.</p></div>
+   <p class="small muted">Not tested: Team Lead, QA Tester, Finance Manager and the platform Super Admin. Five test users were invited instead of the README's demo accounts (<a href="#tri-demo">access blocker</a>).</p></div>
   <div class="slide"><h3>What was covered</h3>{table(["Test", "Status", "Notes"], [(a, st(b), esc(c)) for a, b, c in tested], "mini")}</div>
  </div>
  <h3 class="subhead">Permission matrix: expected vs observed</h3>
- <p class="small muted">Each cell shows the expected access (from the permission table in the code) above what the live site did. ✓ = as expected, ✕ = different. “Denied: message” means TaskFlow's own “You don't have access” page; “Denied: 404 page” means the page pretends not to exist.</p>
+ <p class="small muted">Each cell: expected access above what the live site did. ✓ = as expected, ✕ = different. “Denied: 404 page” means the page pretends not to exist.</p>
  {matrix}
- <p class="small muted">Correction made while reviewing: the script's expected value for Developer → Finance was based on <i>finance.view</i> only. The Finance layout also admits roles with <i>expense.submit</i> to “My expenses”, so the expected result is that page, and the defect is the error shown when it opens.</p>
+ <p class="small muted">Correction in review: Developers may open “My expenses” (<i>expense.submit</i>), so the defect is the error that page shows.</p>
  <div class="grid g2">
   <div class="slide"><h3>Role change on a live session</h3>{table(["#", "Step", "Observed"], rc_rows, "mini")}
    <p class="small">The new role took effect on the existing session without signing in again, and the old session cookie was rejected after sign-out. The Developer role was restored afterwards.</p></div>
@@ -261,7 +261,7 @@ def build(H, root):
     ]
     a11y_html = f"""
 <section id="accessibility" class="band"><div class="wrap">
- {head("04 · Accessibility", "Basic accessibility <em>checks</em>", "Checked against WCAG 2.2 level AA success criteria as a reference. These are automated rules (axe-core 4.14) plus scripted keyboard checks on one page per app. They find common problems; they are <b>not</b> a full audit and do not show that any site is WCAG compliant.")}
+ {head("04 · Accessibility", "Basic accessibility <em>checks</em>", "Automated axe-core and keyboard checks on one page per app (WCAG 2.2 AA as reference). <b>Not</b> a full audit; no site is claimed to be WCAG compliant.")}
  {table(["Check", "WCAG 2.2", "How I tested", "Expected", "Actual (15 Dec 2026)", "Evidence", "Who is affected"], [(f"<b>{a}</b>", b, c, d, esc(e) if "<" not in e else e, f, g) for a, b, c, d, e, f, g in checks])}
  <h3 class="subhead">Results per page</h3>
  {table(["App / page", "axe violations (elements)", "Visible focus", "Unnamed stops", "h1", "Skipped levels", "Images without alt", "lang"], per_app)}
@@ -292,7 +292,7 @@ def build(H, root):
               ("Browser-specific", "Same steps pass in one browser and fail in another", "Not determined: only Chromium was used, so no result is called browser-specific")]
     dev_html = f"""
 <section id="devtools"><div class="wrap">
- {head("05 · Browser DevTools", "What DevTools <em>tells me</em>", "When something looks wrong, the browser's developer tools show which layer failed. The examples below were captured on 15 Dec 2026 with Playwright's console, network and storage events: the same data the DevTools Console, Network and Application panels show.")}
+ {head("05 · Browser DevTools", "What DevTools <em>tells me</em>", "DevTools shows which layer failed. These console, network and storage captures are from 15 Dec 2026.")}
  {table(["Panel", "What I look at", "Real example"], [(f"<b>{a}</b>", b, c) for a, b, c in panels])}
  <div class="grid g2">
   <div class="slide"><h3>Example: BevSupply sign-in (BUG-01)</h3>
@@ -306,7 +306,7 @@ Response body: {esc(req["responseBody"])}</pre>
 Documents:  {esc(", ".join(inv_dev["documents"]))}
 Failed requests: {len(inv_dev["failedRequests"])}
 Console: {esc(inv_dev["consoleErrors"][0][:80])}…</pre>
-   <p class="small">No request failed and the page came back 200, yet the user sees an error: the page failed while it was being built for this role. Comparing roles (Owner fine, Viewer correctly denied) narrowed it to the role's permissions.</p></div>
+   <p class="small">Every request succeeded, yet the user sees an error: the page failed while rendering for this role. Comparing roles narrowed it to permissions.</p></div>
  </div>
  <h3 class="subhead">Telling the layers apart</h3>
  {table(["Layer", "Signal in DevTools", "Example from my work"], [(f"<b>{a}</b>", b, c) for a, b, c in layers])}
@@ -328,7 +328,7 @@ Console: {esc(inv_dev["consoleErrors"][0][:80])}…</pre>
 </div></section>"""
 
     toc = [("exploratory", "Exploratory testing"), ("triage", "Bug investigation & triage"), ("rbac", "Role-based access"), ("accessibility", "Accessibility"), ("devtools", "DevTools"), ("environment", "Environment record")]
-    body = page_head("QA in practice", "Testing in practice", "How I explore an application, investigate a problem, check roles and permissions, test basic accessibility and use DevTools, shown with real sessions from 15 Dec 2026. Expected and observed behaviour are kept apart, and samples are labelled.") + f"""
+    body = page_head("QA in practice", "Testing in practice", "Exploratory testing, bug triage, roles, accessibility and DevTools, shown with real sessions from 15 Dec 2026.") + f"""
 <section class="toc-band"><div class="wrap"><nav class="toc" aria-label="On this page">{"".join(f'<a href="#{a}">{b}</a>' for a, b in toc)}</nav></div></section>
 {exp_html}{tri_html}{rbac_html}{a11y_html}{dev_html}{env_html}"""
     page("qa-practice.html", "QA in practice: exploratory, triage, roles, accessibility, DevTools — Riham Awol",
@@ -430,7 +430,7 @@ Console: {esc(inv_dev["consoleErrors"][0][:80])}…</pre>
     ]
     COMM = ["Short written updates at the end of each testing day", "Blockers (no access, environment down) raised the same day", "Questions asked early, in English, by e-mail or your team's chat",
             "Reports in the format your team uses (Jira-style fields by default)"]
-    serv_html = page_head("QA services", "QA testing services", "Manual, SaaS, API and exploratory testing for web applications, with Playwright automation where checks repeat. Based in Ethiopia (UTC+3), available for international remote work.",
+    serv_html = page_head("QA services", "QA testing services", "Manual, API and exploratory testing for web apps, with Playwright automation. Remote, from Ethiopia (UTC+3).",
                           f'<div class="btns"><a class="btn wine" href="contact.html#hire">Hire Me for QA Testing</a><a class="btn" href="{H.esc(H.MAILTO)}">E-mail a project inquiry</a><a class="btn" href="{H.SAMPLE_BUG}" download>Sample bug report (PDF)</a></div>') + f"""
 <section class="toc-band"><div class="wrap"><nav class="toc" aria-label="On this page">{"".join(f'<a href="#{k}">{t}</a>' for k, t, *_ in CATS)}<a href="#more-services">All 9 services</a><a href="#packages">Packages</a><a href="#process">Process</a><a href="#inquiry">Inquiry</a></nav></div></section>
 {"".join(f"""<section id="{k}"{' class="band"' if i % 2 else ''}><div class="wrap">
@@ -445,11 +445,11 @@ Console: {esc(inv_dev["consoleErrors"][0][:80])}…</pre>
  <div class="btns"><a class="btn primary" href="contact.html?service={k}">Ask about {t.lower()}</a></div>
 </div></section>""" for i, (k, t, d, what, recv, dl, ex) in enumerate(CATS))}
 <section id="more-services"><div class="wrap">
- {head("All services", "Nine <em>services</em>", "What each one covers, what I need from you, what you receive and what is not included. Each links to a sample deliverable from my own work on this site.")}
+ {head("All services", "Nine <em>services</em>", "What each covers, what I need and what you receive, with a sample deliverable.")}
  <div class="grid g3 svc-cards">{"".join(svc_card(i, t, d) for i, (t, d, h) in enumerate(SERV, 1))}</div>
 </div></section>
 <section class="band" id="packages"><div class="wrap">
- {head("Packages", "Ways to <em>work together</em>", "Starting points, not fixed offers. Every package is customised to your app and agreed before work starts. Price and timeline are on request, based on the scope.")}
+ {head("Packages", "Ways to <em>work together</em>", "Starting points, customised to your app. Price and timeline on request.")}
  <div class="grid g3 pkgs">{"".join(f'<article class="slide pkg"><span class="kind">Customisable · on request</span><h3 class="deck-h">{t}</h3><p class="muted">{d}</p><ul>{"".join(f"<li>{x}</li>" for x in xs)}</ul><a class="btn sm primary" href="contact.html?package={H._q(t)}#contact-form">Ask about {t}</a></article>' for t, d, xs in PKG)}</div>
  <p class="pkg-note">All packages can be customized based on application size, testing scope, complexity and deadlines. Contact me to discuss your requirements and receive a project-specific quotation.</p>
  <p class="small muted">Coverage is always limited by time and access. Each report says exactly what was and was not tested, so “tested” never means more than it should.</p>
@@ -461,10 +461,10 @@ Console: {esc(inv_dev["consoleErrors"][0][:80])}…</pre>
  <div class="grid g2" style="margin-top:24px">
   <div class="slide"><h3>What you can expect from me</h3><ul><li><b>Communication:</b> clear, short updates in English, and questions asked early</li><li><b>Reliability:</b> I test what we agreed and say plainly what I could not test</li><li><b>Deadlines:</b> I agree dates I can keep, and warn you early if anything puts them at risk</li><li><b>Follow-through:</b> I retest fixes and close the loop on every bug I report</li></ul>
   <p class="small muted">No guaranteed bug counts or “100% coverage”: testing reduces risk within the agreed scope and time.</p></div>
-  <div class="slide" id="inquiry"><h3>Inquiry</h3><p>Send the app link, what you want tested, the deadline and any test accounts you can share. I reply with questions or a short plan, and a quote based on the scope.</p>
+  <div class="slide" id="inquiry"><h3>Inquiry</h3><p>Send the app link, what to test and your deadline. I reply with a short plan and a quote.</p>
    <h3>Availability</h3><ul>{"".join(f"<li>{x}</li>" for x in H.AVAIL)}</ul>
    <p class="small">{H.esc(H.TIMELINE_NOTE)}</p>
-   <p class="small muted">{H.esc(H.STATEMENT)} The applications tested on this site are my own; no client work or client feedback is shown.</p>
+   <p class="small muted">{H.esc(H.STATEMENT)} No client feedback is shown.</p>
    <div class="btns"><a class="btn wine" href="contact.html#hire">Hire Me for QA Testing</a><a class="btn" href="{H.esc(H.MAILTO)}">E-mail me</a></div></div>
  </div>
 </div></section>"""
