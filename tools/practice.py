@@ -431,7 +431,7 @@ Console: {esc(inv_dev["consoleErrors"][0][:80])}…</pre>
     COMM = ["Short written updates at the end of each testing day", "Blockers (no access, environment down) raised the same day", "Questions asked early, in English, by e-mail or your team's chat",
             "Reports in the format your team uses (Jira-style fields by default)"]
     serv_html = page_head("QA services", "QA testing services", "Manual, API and exploratory testing for web apps, with Playwright automation. Remote, from Ethiopia (UTC+3).",
-                          f'<div class="btns"><a class="btn wine" href="contact.html#hire">Hire Me for QA Testing</a><a class="btn" href="{H.esc(H.MAILTO)}">E-mail a project inquiry</a><a class="btn" href="{H.SAMPLE_BUG}" download>Sample bug report (PDF)</a></div>') + f"""
+                          f'<div class="btns"><a class="btn wine" href="contact.html#hire">Hire Me for QA Testing</a><a class="btn primary" href="{H.esc(H.MAILTO)}">E-mail a project inquiry</a><a class="btn" href="{H.SAMPLE_BUG}" download>Sample bug report (PDF)</a></div>') + f"""
 <section class="toc-band"><div class="wrap"><nav class="toc" aria-label="On this page">{"".join(f'<a href="#{k}">{t}</a>' for k, t, *_ in CATS)}<a href="#more-services">All 9 services</a><a href="#packages">Packages</a><a href="#process">Process</a><a href="#inquiry">Inquiry</a></nav></div></section>
 {"".join(f"""<section id="{k}"{' class="band"' if i % 2 else ''}><div class="wrap">
  {head(f"Service {i + 1}", t, d)}
