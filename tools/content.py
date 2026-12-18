@@ -1,9 +1,7 @@
 """Written content for the portfolio pages. Facts come from the CV, the run records and the
 project repositories. Where something was not done, the text says so."""
 
-LINKEDIN = "https://linkedin.com/in/riham-awol"
 GITHUB = "https://github.com/Riham-Awol"
-EMAIL = "rihamha1920@gmail.com"
 
 # ------------------------------------------------------------------ experience
 from stats import STATS as _S

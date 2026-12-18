@@ -44,27 +44,12 @@ def write(rel, text):
 
 # ======================================================================== layout
 NAV = [("index.html", "Home"), ("projects.html", "Projects"), ("work.html", "Testing work"), ("qa-practice.html", "QA in practice"), ("test-cases.html", "Test cases"),
-       ("defects.html", "Bug reports"), ("skills.html", "Skills"), ("docs.html", "QA docs"), ("services.html", "Services"), ("contact.html", "Contact")]
+       ("defects.html", "Bug reports"), ("skills.html", "Skills"), ("docs.html", "QA docs"), ("services.html", "Services")]
 # grouped under the "QA work" drop-down in the header (links unchanged)
 NAV_QA = ["work.html", "qa-practice.html", "test-cases.html", "defects.html"]
 SITE = "https://riham-awol.github.io/QAPortfolio/"
 TITLE = "Junior QA Engineer | Manual Testing | SaaS Testing | API Testing | Exploratory Testing"
 from urllib.parse import quote as _q
-HIRE_SUBJECT = "Freelance QA Testing Project Inquiry"
-HIRE_BODY = """Hello Riham,
-
-I am interested in discussing a QA testing project with you.
-
-Application:
-Testing requirements:
-Expected deadline:
-Available test environment:
-
-Please let me know your availability and next steps.
-
-Thank you."""
-MAILTO = "mailto:" + C.EMAIL + "?subject=" + _q(HIRE_SUBJECT) + "&body=" + _q(HIRE_BODY)
-GMAIL = "https://mail.google.com/mail/?view=cm&fs=1&to=" + _q(C.EMAIL) + "&su=" + _q(HIRE_SUBJECT) + "&body=" + _q(HIRE_BODY)
 AVAIL = ["Based in Ethiopia (UTC+3)", "Available for international remote work", "Open to one-time QA testing projects", "Available for short-term freelance contracts",
          "Open to ongoing freelance QA assignments", "Manual website and SaaS testing", "API, exploratory, responsive and regression testing projects"]
 TIMELINE_NOTE = "Timelines depend on app size, scope and access. I confirm one after reviewing the scope."
@@ -113,7 +98,7 @@ def page(rel, title, desc, body, current, scripts=("main.js",), data=False):
           f'\n<meta name="twitter:card" content="summary_large_image">\n<meta name="twitter:title" content="{esc(title)}">\n<meta name="twitter:description" content="{esc(desc)}">\n<meta name="twitter:image" content="{SITE}assets/img/og-image.png">')
     if rel == "index.html":
         og += '\n<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@type": "Person", "name": "Riham Awol", "jobTitle": "Junior QA Engineer", "url": SITE,
-              "image": SITE + "assets/img/riham.jpg", "sameAs": [C.GITHUB, C.LINKEDIN], "alumniOf": "HiLCoE School of Computer Science & Technology",
+              "image": SITE + "assets/img/riham.jpg", "sameAs": [C.GITHUB], "alumniOf": "HiLCoE School of Computer Science & Technology",
               "knowsAbout": ["Manual testing", "API testing", "Playwright", "Postman", "SQL", "Regression testing"], "address": {"@type": "PostalAddress", "addressCountry": "ET"}}) + '</script>'
 
     js = (f'<script src="{pre}assets/data/qa-data.js?v={V}"></script>' if data else "") + "".join(f'<script src="{pre}assets/js/{s}?v={V}"></script>' for s in scripts)
@@ -121,7 +106,7 @@ def page(rel, title, desc, body, current, scripts=("main.js",), data=False):
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">{'<meta name="robots" content="noindex">' if rel == "message-sent.html" else ""}
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
 {FONTS}
@@ -137,7 +122,7 @@ def page(rel, title, desc, body, current, scripts=("main.js",), data=False):
 <header class="site-header"><div class="wrap">
   <a class="logo" href="{pre}index.html"><img class="logo-mark" src="{pre}assets/img/favicon-192.png" alt="" width="28" height="28">Riham <span>· QA</span></a>
   <button class="nav-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
-  <nav class="nav" id="nav" aria-label="Main"><ul>{nav}<li class="nav-cv"><a href="{pre}{CV}" download>CV ↓</a></li><li class="nav-hire"><a href="{pre}contact.html#hire">Hire me</a></li></ul></nav>
+  <nav class="nav" id="nav" aria-label="Main"><ul>{nav}<li class="nav-cv"><a href="{pre}{CV}" download>CV ↓</a></li></ul></nav>
 </div></header>
 <main id="main">
 {body.replace("{PRE}", pre)}
@@ -275,7 +260,6 @@ def home():
     <p class="lead">I test web apps and SaaS products: I plan tests, reproduce failures, write clear bug reports and automate repeat checks with Playwright.</p>
     <div class="btns">
       <a class="btn primary" href="work.html">View My Testing Work</a>
-      <a class="btn wine" href="contact.html#hire">Hire Me for QA Testing</a>
       <a class="btn" href="{CV}" download>Download My CV</a>
     </div>
    </div>
@@ -285,7 +269,7 @@ def home():
     <span class="pill-tag t1">junior QA engineer</span>
     <span class="sticker pink t2">open to remote roles</span>
     <span class="sticker sage t3">{P}/{N} cases passed</span>
-    <div class="hero-social"><a href="{C.GITHUB}" target="_blank" rel="noopener">{svg("code")} GitHub</a><a class="li" href="{C.LINKEDIN}" target="_blank" rel="noopener">{svg("in")} LinkedIn</a></div>
+    <div class="hero-social"><a href="{C.GITHUB}" target="_blank" rel="noopener">{svg("code")} GitHub</a></div>
    </div>
   </div>
   <nav class="quick" aria-label="Quick links"><span>Start here:</span>
@@ -391,8 +375,8 @@ def home():
     <li>{ic("redo")}<b>4 · Retest</b><small>Fixes verified, regression checked</small></li>
   </ol>
   <p class="small">{esc(TIMELINE_NOTE)}</p>
-  <div class="btns"><a class="btn wine" href="contact.html#hire">Hire Me for QA Testing</a><a class="btn primary" href="{esc(MAILTO)}">E-mail me</a><a class="btn" href="services.html">QA services</a><a class="btn" href="{CV}" download>Download CV</a></div>
-  <p class="small contact-links"><a href="{C.LINKEDIN}" target="_blank" rel="noopener">LinkedIn ↗</a> · <a href="{C.GITHUB}" target="_blank" rel="noopener">GitHub ↗</a> · <a href="assets/docs/Riham-Awol-QA-Profile.pdf" target="_blank" rel="noopener">One-page profile (PDF)</a></p>
+  <div class="btns"><a class="btn primary" href="services.html">QA services</a><a class="btn" href="{CV}" download>Download CV</a></div>
+  <p class="small contact-links"><a href="{C.GITHUB}" target="_blank" rel="noopener">GitHub ↗</a> · <a href="assets/docs/Riham-Awol-QA-Profile.pdf" target="_blank" rel="noopener">One-page profile (PDF)</a></p>
 </div></section>"""
     page("index.html", "Riham Awol — " + TITLE,
          "Riham Awol, Junior QA Engineer in Ethiopia, available for international remote work: manual, SaaS, API, exploratory, responsive and regression testing, with recorded results.",
@@ -428,9 +412,7 @@ def fmt_btn(name, href, primary=False):
             f'<span class="ib">{svg(FMT_ICON.get(name, "download"))}</span><span class="ib-cap">{esc(name.replace(" (cases)", ""))}</span></a>')
 
 def social(pre):
-    return (f'<div class="social"><a href="{esc(MAILTO)}" aria-label="E-mail" title="E-mail">{svg("mail")}</a>'
-            f'<a href="{C.LINKEDIN}" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn">{svg("in")}</a>'
-            f'<a href="{C.GITHUB}" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub">{svg("code")}</a>'
+    return (f'<div class="social"><a href="{C.GITHUB}" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub">{svg("code")}</a>'
             f'<a href="{pre}{CV}" download aria-label="Download CV" title="Download CV">{svg("download")}</a></div>')
 
 def footer(pre):
@@ -438,89 +420,17 @@ def footer(pre):
     return f"""<footer class="site-footer">
  <div class="wrap fgrid">
   <div class="fbrand"><h3 class="fname"><img class="logo-mark" src="{pre}assets/img/favicon-192.png" alt="" width="40" height="40">Riham Awol</h3>
-   <p>{TITLE}. Based in Ethiopia (UTC+3), available for international remote work.</p>
-   <a class="btn sm primary" href="{pre}contact.html#hire">Hire me for QA testing</a></div>
+   <p>{TITLE}. Based in Ethiopia (UTC+3), available for international remote work.</p></div>
   {col("Testing work", [("All testing work", "work.html"), ("Projects", "projects.html"), ("Sample bug report (PDF)", SAMPLE_BUG), ("Payment QA (simulated)", "fintech-qa.html"), ("Test cases", "test-cases.html"), ("Bug reports", "defects.html"), ("API testing", "api-testing.html"), ("Playwright framework", "playwright.html"), ("SQL testing", "sql-testing.html")])}
   {col("More", [("Dashboard", "dashboard.html"), ("QA in practice", "qa-practice.html"), ("Case studies", "case-studies.html"), ("Live-site automation", "automation.html"), ("QA documents", "docs.html"), ("Services", "services.html"), ("Skills", "skills.html"), ("Approach", "approach.html")])}
-  {col("Get in touch", [("Hire me", "contact.html#hire"), ("E-mail", MAILTO), ("LinkedIn", C.LINKEDIN), ("GitHub", C.GITHUB), ("Download CV", CV)])}
+  {col("Links", [("GitHub", C.GITHUB), ("Download CV", CV), ("One-page profile (PDF)", "assets/docs/Riham-Awol-QA-Profile.pdf")])}
  </div>
  <div class="fstrip"><div class="wrap">
   <div><b>Open to remote QA work</b><span>International remote QA roles, one-time testing projects and short-term freelance contracts.</span></div>
-  <div><b>E-mail</b><a href="{esc(MAILTO)}">{C.EMAIL}</a></div>
   <div><b>Connect</b>{social(pre)}</div>
  </div>
  <div class="wrap fcopy">© 2026 Riham Awol · Results and screenshots come from recorded test runs, dated with each record. Work on the simulated payment system is labelled as simulated.</div></div>
 </footer>"""
-
-def contact():
-    body = page_head("Contact", "Contact me", "A QA testing project, a QA role or a question about my work? E-mail me directly or use the form, and I will reply by e-mail.",
-                     f'<div class="btns"><a class="btn wine" href="#hire">Hire Me for QA Testing</a><a class="btn primary" href="{esc(MAILTO)}">E-mail me directly</a></div>') + f"""
-<section class="contact-page"><div class="wrap cp-grid">
- <div class="slide cp-form">
-  <h2 class="cp-h">Send me a message</h2>
-  <p class="muted">Tell me about the role, project or test task. Fields marked * are required.</p>
-  <form id="contact-form" novalidate data-to="{C.EMAIL}">
-   <div class="frow">
-    <label>First name *<input name="first" autocomplete="given-name" required placeholder="Your first name"></label>
-    <label>Last name<input name="last" autocomplete="family-name" placeholder="Your last name"></label>
-   </div>
-   <div class="frow">
-    <label>E-mail *<input name="email" type="email" autocomplete="email" required placeholder="you@company.com"></label>
-    <label>Company<input name="company" autocomplete="organization" placeholder="Company or team (optional)"></label>
-   </div>
-   <label>Subject *<select name="subject" required>
-     <option value="">Choose a topic</option><option>{HIRE_SUBJECT}</option><option>QA role</option><option>Contract or freelance testing</option>
-     <option>Test task</option><option>Question about my portfolio</option><option>Other</option></select></label>
-   <label>Message *<textarea name="message" rows="6" required minlength="10" placeholder="Your message"></textarea></label>
-   <p class="form-error" role="alert" hidden></p>
-   <div class="form-foot"><p class="small muted">Your message is sent from your own e-mail account. Nothing is stored on this site.</p>
-    <button class="btn primary" type="submit">{svg("send")} Send message</button></div>
-  </form>
-  <div class="send-panel" id="send-panel" hidden tabindex="-1">
-   <h3>Your message is ready. Choose how to send it:</h3>
-   <div class="send-opts">
-    <a class="btn primary" id="send-gmail" target="_blank" rel="noopener">Send with Gmail</a>
-    <a class="btn" id="send-outlook" target="_blank" rel="noopener">Send with Outlook</a>
-    <a class="btn" id="send-app">Open my e-mail app</a>
-    <button class="btn" type="button" id="send-copy">Copy message</button>
-   </div>
-   <p class="small muted" id="send-status" role="status">Or e-mail it yourself to <a href="mailto:{C.EMAIL}">{C.EMAIL}</a>.</p>
-   <button class="linkish" type="button" id="send-edit">← Edit the message</button>
-  </div>
- </div>
- <aside class="cp-card">
-  <h2>Hi! I’m happy to help with your <em>testing</em>.</h2>
-  <ul class="cp-items">
-   <li><span class="ib">{svg("mail")}</span><div><b>E-mail</b><a href="{esc(MAILTO)}">{C.EMAIL}</a></div></li>
-   <li><span class="ib">{svg("in")}</span><div><b>LinkedIn</b><a href="{C.LINKEDIN}" target="_blank" rel="noopener">linkedin.com/in/riham-awol</a></div></li>
-   <li><span class="ib">{svg("code")}</span><div><b>GitHub</b><a href="{C.GITHUB}" target="_blank" rel="noopener">github.com/Riham-Awol</a></div></li>
-   <li><span class="ib">{svg("pin")}</span><div><b>Location</b><span>Ethiopia (UTC+3)</span></div></li>
-   <li><span class="ib">{svg("globe")}</span><div><b>Availability</b><span>Available for international remote work</span></div></li>
-  </ul>
-  <div class="cp-connect"><b>Connect with me</b>{social("")}</div>
- </aside>
-</div></section>
-<section class="band hire" id="hire"><div class="wrap">
- {head("Freelance QA testing", "Hire me for <em>QA testing</em>", "Send the app link and what you need tested. The e-mail button opens a ready-made inquiry.")}
- <div class="grid g2 hire-grid">
-  <div class="slide"><h3>Send a project inquiry</h3>
-   <p>The draft has the subject <b>“{esc(HIRE_SUBJECT)}”</b> and asks for the application URL, testing requirements, expected deadline and available test environment.</p>
-   <div class="btns"><a class="btn wine" href="{esc(MAILTO)}">E-mail a project inquiry</a><a class="btn" href="{esc(GMAIL)}" target="_blank" rel="noopener">Open the draft in Gmail</a></div>
-   <p class="small muted">Or write to <a href="{esc(MAILTO)}">{C.EMAIL}</a>. Please do not send passwords by e-mail; we agree a secure way to share test accounts.</p>
-   <h3>See what you would receive</h3>
-   <p class="small"><a href="{SAMPLE_BUG}" download>Sample bug report (PDF)</a> · <a href="docs.html">QA documents</a> · <a href="services.html#more-services">What each service includes</a></p>
-   <p class="small"><a href="{C.LINKEDIN}" target="_blank" rel="noopener">LinkedIn ↗</a> · <a href="{C.GITHUB}" target="_blank" rel="noopener">GitHub ↗</a></p></div>
-  <div class="slide"><h3>Availability</h3><ul class="check">{''.join(f"<li>{esc(x)}</li>" for x in AVAIL)}</ul>
-   <p class="small">{esc(TIMELINE_NOTE)}</p></div>
- </div>
-</div></section>"""
-    sent = page_head("Contact", "Thank <em>you</em>", "Your message was prepared and handed to your e-mail. If you pressed Send there, it is on its way to me and I will reply by e-mail to the address you used.",
-        f'<p class="sent-count" role="status">Returning to the contact page in <b id="sent-sec">8</b> seconds.</p>'
-        f'<div class="btns"><a class="btn primary" href="contact.html">Back to the contact page now</a><a class="btn" href="index.html">Home</a></div>'
-        f'<p class="small muted ph-note">Did not send? Try again from the contact page, or write to <a href="{esc(MAILTO)}">{C.EMAIL}</a>.</p>'
-        '<noscript><meta http-equiv="refresh" content="8;url=contact.html"></noscript>')
-    page("message-sent.html", "Message sent — Riham Awol, Junior QA Engineer", "Confirmation after sending a message to Riham Awol from the contact page.", sent, "contact.html", scripts=("main.js", "sent.js"))
-    page("contact.html", "Contact — Riham Awol, Junior QA Engineer", "Hire Riham Awol, Junior QA Engineer based in Ethiopia, for freelance QA testing: one-time projects, short-term contracts or ongoing assignments, remote.", body, "contact.html", scripts=("main.js", "contact.js"))
 
 # ======================================================================== dashboard
 def dashboard():
@@ -1192,7 +1102,7 @@ def rtm_cov(r):
 
 import docs_gen
 if __name__ == "__main__":
-    ST.write(ROOT); write_data(); home(); dashboard(); test_cases(); defects(); case_studies(); automation(); docs_page(); sample_bug_report(); skills(); approach(); contact(); project_pages()
+    ST.write(ROOT); write_data(); home(); dashboard(); test_cases(); defects(); case_studies(); automation(); docs_page(); sample_bug_report(); skills(); approach(); project_pages()
     ctx = practice.build(sys.modules[__name__], ROOT)
     rtm = exports()
     docs_gen.build(ROOT, TCS, BUGS, API, rtm, PM, write)

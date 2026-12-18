@@ -9,7 +9,7 @@
 | **Mobile** | Your own Android or iPhone for real-device checks; note the model and OS version | ⬜ |
 | **Testing tools** | Screenshot + recording (ShareX/Greenshot, OBS or Loom), Postman, Node.js + Playwright, Git, a text editor (VS Code), a spreadsheet app | ⬜ |
 | **Two-factor authentication** | Turn on 2FA with an authenticator app (Google/Microsoft Authenticator) for e-mail, GitHub, Google and any client account; store backup codes offline | ⬜ |
-| **Professional e-mail** | A professional address you check daily (current: rihamha1920@gmail.com is fine) and a clear signature with your portfolio link | ⬜ |
+| **Professional e-mail** | A professional address you check daily and a clear signature with your portfolio link | ⬜ |
 | **GitHub** | Profile photo, bio "Junior QA Engineer", pinned repos: QAPortfolio (+ qa-automation-learning when ready) | ⬜ |
 | **Portfolio access** | **QAPortfolio is currently private.** Make it public (or host it) and test the link in a private browser window | ⬜ |
 | **Public evidence** | QAPortfolio, Task-Management-System and E-Commerce must be public so reviewers can open them | ⬜ |

@@ -14,7 +14,7 @@ SITE = "https://riham-awol.github.io/QAPortfolio/"
 e = lambda s: html.escape(str(s))
 NAME = "Riham Awol"
 TITLE = "Junior QA Engineer | Manual Testing | SaaS Testing | API Testing | Exploratory Testing"
-CONTACT = [C.EMAIL, "Addis Ababa, Ethiopia (UTC+3)", "LinkedIn: linkedin.com/in/riham-awol", "GitHub: github.com/Riham-Awol", "Portfolio: riham-awol.github.io/QAPortfolio"]
+CONTACT = ["Addis Ababa, Ethiopia (UTC+3)", "GitHub: github.com/Riham-Awol", "Portfolio: riham-awol.github.io/QAPortfolio"]
 PREFS = "Based in Ethiopia and available for international remote work: QA roles, one-time testing projects, short-term freelance contracts and ongoing freelance QA assignments."
 
 CSS = """@page{size:A4;margin:13mm 15mm}
@@ -102,7 +102,7 @@ def profile():
 <li><b>Documents:</b> test plan, RTM, execution report, regression checklist, API report, bug reports, exploratory session report</li></ul>
 <h2>Example finding</h2><p><b>PAY-BUG-01 (Critical, simulated):</b> a payment that timed out still debited the payer, and a retry charged a second time. The API response looked correct; the ledger check in the Playwright test and the SQL check showed two debits.</p>
 <h2>How I work</h2><ul><li>Risk first: money, sign-in and data access before cosmetics</li><li>Every result dated and linked to its evidence; what was not tested is stated</li><li>Short written updates; blockers raised the same day</li></ul>
-<h2>Links</h2><p>Testing work: {SITE}work.html<br>Payment case study: {SITE}fintech-qa.html<br>GitHub: {C.GITHUB} · LinkedIn: {C.LINKEDIN}</p>
+<h2>Links</h2><p>Testing work: {SITE}work.html<br>Payment case study: {SITE}fintech-qa.html<br>GitHub: {C.GITHUB}</p>
 </body></html>"""
     return b
 

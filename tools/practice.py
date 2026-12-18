@@ -428,11 +428,11 @@ Console: {esc(inv_dev["consoleErrors"][0][:80])}…</pre>
       ["Agreed automated tests", "CI workflow", "Run report", "Handover notes"],
       [("Playwright framework", "playwright.html"), ("Live-site scripts", "automation.html")]),
     ]
-    COMM = ["Short written updates at the end of each testing day", "Blockers (no access, environment down) raised the same day", "Questions asked early, in English, by e-mail or your team's chat",
+    COMM = ["Short written updates at the end of each testing day", "Blockers (no access, environment down) raised the same day", "Questions asked early, in English, in your team's chat or tracker",
             "Reports in the format your team uses (Jira-style fields by default)"]
     serv_html = page_head("QA services", "QA testing services", "Manual, API and exploratory testing for web apps, with Playwright automation. Remote, from Ethiopia (UTC+3).",
-                          f'<div class="btns"><a class="btn wine" href="contact.html#hire">Hire Me for QA Testing</a><a class="btn primary" href="{H.esc(H.MAILTO)}">E-mail a project inquiry</a><a class="btn" href="{H.SAMPLE_BUG}" download>Sample bug report (PDF)</a></div>') + f"""
-<section class="toc-band"><div class="wrap"><nav class="toc" aria-label="On this page">{"".join(f'<a href="#{k}">{t}</a>' for k, t, *_ in CATS)}<a href="#more-services">All 9 services</a><a href="#packages">Packages</a><a href="#process">Process</a><a href="#inquiry">Inquiry</a></nav></div></section>
+                          f'<div class="btns"><a class="btn primary" href="{H.SAMPLE_BUG}" download>Sample bug report (PDF)</a></div>') + f"""
+<section class="toc-band"><div class="wrap"><nav class="toc" aria-label="On this page">{"".join(f'<a href="#{k}">{t}</a>' for k, t, *_ in CATS)}<a href="#more-services">All 9 services</a><a href="#packages">Packages</a><a href="#process">Process</a><a href="#inquiry">Availability</a></nav></div></section>
 {"".join(f"""<section id="{k}"{' class="band"' if i % 2 else ''}><div class="wrap">
  {head(f"Service {i + 1}", t, d)}
  <div class="grid g3 svc">
@@ -442,7 +442,6 @@ Console: {esc(inv_dev["consoleErrors"][0][:80])}…</pre>
    <h3>Communication</h3><ul class="tight">{"".join(f"<li>{x}</li>" for x in COMM[:2])}</ul>
    <p class="small"><b>Examples:</b> {" · ".join(f'<a href="{h}">{n}</a>' for n, h in ex)}</p></div>
  </div>
- <div class="btns"><a class="btn primary" href="contact.html?service={k}">Ask about {t.lower()}</a></div>
 </div></section>""" for i, (k, t, d, what, recv, dl, ex) in enumerate(CATS))}
 <section id="more-services"><div class="wrap">
  {head("All services", "Nine <em>services</em>", "What each covers, what I need and what you receive, with a sample deliverable.")}
@@ -450,10 +449,9 @@ Console: {esc(inv_dev["consoleErrors"][0][:80])}…</pre>
 </div></section>
 <section class="band" id="packages"><div class="wrap">
  {head("Packages", "Ways to <em>work together</em>", "Starting points, customised to your app. Price and timeline on request.")}
- <div class="grid g3 pkgs">{"".join(f'<article class="slide pkg"><span class="kind">Customisable · on request</span><h3 class="deck-h">{t}</h3><p class="muted">{d}</p><ul>{"".join(f"<li>{x}</li>" for x in xs)}</ul><a class="btn sm primary" href="contact.html?package={H._q(t)}#contact-form">Ask about {t}</a></article>' for t, d, xs in PKG)}</div>
+ <div class="grid g3 pkgs">{"".join(f'<article class="slide pkg"><span class="kind">Customisable · on request</span><h3 class="deck-h">{t}</h3><p class="muted">{d}</p><ul>{"".join(f"<li>{x}</li>" for x in xs)}</ul></article>' for t, d, xs in PKG)}</div>
  <p class="pkg-note">All packages can be customized based on application size, testing scope, complexity and deadlines. Contact me to discuss your requirements and receive a project-specific quotation.</p>
  <p class="small muted">Coverage is always limited by time and access. Each report says exactly what was and was not tested, so “tested” never means more than it should.</p>
- <div class="btns"><a class="btn wine" href="contact.html#hire">Hire Me for QA Testing</a></div>
 </div></section>
 <section id="process"><div class="wrap">
  {head("How it works", "From first message to <em>final report</em>")}
@@ -461,11 +459,9 @@ Console: {esc(inv_dev["consoleErrors"][0][:80])}…</pre>
  <div class="grid g2" style="margin-top:24px">
   <div class="slide"><h3>What you can expect from me</h3><ul><li><b>Communication:</b> clear, short updates in English, and questions asked early</li><li><b>Reliability:</b> I test what we agreed and say plainly what I could not test</li><li><b>Deadlines:</b> I agree dates I can keep, and warn you early if anything puts them at risk</li><li><b>Follow-through:</b> I retest fixes and close the loop on every bug I report</li></ul>
   <p class="small muted">No guaranteed bug counts or “100% coverage”: testing reduces risk within the agreed scope and time.</p></div>
-  <div class="slide" id="inquiry"><h3>Inquiry</h3><p>Send the app link, what to test and your deadline. I reply with a short plan and a quote.</p>
-   <h3>Availability</h3><ul>{"".join(f"<li>{x}</li>" for x in H.AVAIL)}</ul>
+  <div class="slide" id="inquiry"><h3>Availability</h3><ul>{"".join(f"<li>{x}</li>" for x in H.AVAIL)}</ul>
    <p class="small">{H.esc(H.TIMELINE_NOTE)}</p>
-   <p class="small muted">{H.esc(H.STATEMENT)} No client feedback is shown.</p>
-   <div class="btns"><a class="btn wine" href="contact.html#hire">Hire Me for QA Testing</a><a class="btn" href="{H.esc(H.MAILTO)}">E-mail me</a></div></div>
+   <p class="small muted">{H.esc(H.STATEMENT)} No client feedback is shown.</p></div>
  </div>
 </div></section>"""
     page("services.html", "QA testing services — Junior QA Engineer Riham Awol", "QA services for web apps and SaaS: manual, SaaS, API, exploratory, responsive and regression testing, plus Playwright automation. What is included, what you provide and what you receive.", serv_html, "services.html")
